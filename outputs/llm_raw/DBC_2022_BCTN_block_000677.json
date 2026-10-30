@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000677",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Các đơn vị thường xuyên trồng cây xanh xung quanh khu vực chăn nuôi, thực hiện các biện pháp chăn nuôi thú y và các biện pháp an toàn sinh học, vệ sinh sạch sẽ trong và ngoài đơn vị..."],
+      "reason": "Mô tả việc trồng cây xanh và thực hiện các biện pháp vệ sinh, liên quan đến tiêu thụ năng lượng và quản lý môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

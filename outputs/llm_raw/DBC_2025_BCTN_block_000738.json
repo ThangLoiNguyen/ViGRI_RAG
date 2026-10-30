@@ -1,0 +1,20 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000738",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 308-2", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 307-1", "decision": "NO"},
+    {"gri_code": "GRI 306-4", "decision": "NO"},
+    {"gri_code": "GRI 305-1", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}
+```
+
+Explanation:
+- The provided text does not contain any information related to environmental impacts, water discharge, non-compliance with environmental laws, waste diversion, or direct GHG emissions. The text is focused on the progress and status of various projects and investments, which are more related to business operations and not environmental disclosures.
+- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear context that the information provided is not related to the environmental GRI labels.

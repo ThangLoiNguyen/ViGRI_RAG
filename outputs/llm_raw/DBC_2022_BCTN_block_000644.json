@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000644",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Là doanh nghiệp hoạt động trong lĩnh vực Nông nghiệp - Thực phẩm, phát thải khí nhà kính trực tiếp và gián tiếp trong quá trình vận hành chủ yếu do tiêu thụ nhiên liệu, sử dụng phương tiện vận chuyển, máy móc thiết bị sản xuất, sử dụng điện năng (như điều hòa, đèn thắp sáng….)"],
+      "reason": "TARGET đề cập đến việc tiêu thụ nhiên liệu, điện năng, và các nguồn năng lượng khác, phù hợp với tiêu chuẩn của GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

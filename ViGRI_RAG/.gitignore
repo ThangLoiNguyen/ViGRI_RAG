@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+outputs/prompts/
+outputs/annotate_cache/*/*/*.prompt.txt
+outputs/augment_cache/*.prompt.txt
+outputs/*.log
+outputs/annotation/run.log
+*.bin
+*.safetensors
+models/
+~$*.xlsx

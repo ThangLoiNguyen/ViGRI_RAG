@@ -1,0 +1,16 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000392",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 308-2", "decision": "NO"},
+    {"gri_code": "GRI 304-2", "decision": "NO"},
+    {"gri_code": "GRI 305-1", "decision": "NO"},
+    {"gri_code": "GRI 305-2", "decision": "NO"}
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không công bố thông tin số liệu, kết quả hoặc biện pháp đã thực hiện liên quan đến các tiêu chí của các CANDIDATE. TARGET chỉ đề cập đến báo cáo thường niên và kế hoạch sản phẩm, không có thông tin về môi trường."
+}
+```

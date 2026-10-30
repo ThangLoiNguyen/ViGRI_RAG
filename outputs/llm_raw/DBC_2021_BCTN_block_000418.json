@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000418",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["-> Quá trình sản xuất được vận hành tự động và được điều khiển từ xa thông qua hệ thống điều khiển trung tâm đảm bảo ổn định chất lượng sản phẩm."],
+      "reason": "Hệ thống điều khiển từ xa giúp tối ưu hóa quy trình sản xuất, giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

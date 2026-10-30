@@ -1,0 +1,16 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000157",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 302-3", "decision": "NO"},
+    {"gri_code": "GRI 303-4", "decision": "NO"},
+    {"gri_code": "GRI 305-4", "decision": "NO"},
+    {"gri_code": "GRI 306-1", "decision": "NO"},
+    {"gri_code": "GRI 306-2", "decision": "NO"}
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET chỉ cung cấp thông tin về địa chỉ của nhà máy, không có thông tin về năng lượng, nước thải, phát thải khí nhà kính, chất thải hay các biện pháp quản lý chất thải."
+}
+```

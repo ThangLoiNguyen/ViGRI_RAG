@@ -1,0 +1,20 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000940",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 305-1", "decision": "NO"},
+    {"gri_code": "GRI 305-2", "decision": "NO"},
+    {"gri_code": "GRI 305-4", "decision": "NO"},
+    {"gri_code": "GRI 307-1", "decision": "NO"},
+    {"gri_code": "GRI 306-4", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}
+```
+
+Explanation:
+- The provided text does not contain any information related to environmental disclosures or the candidates listed. The text is about the allocation of responsibilities among board members, which is a management and governance topic, not an environmental disclosure.
+- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear evidence that none of the candidates fit the context.

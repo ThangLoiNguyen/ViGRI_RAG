@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000659",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["dụng hợp lý nguồn năng lượng do doanh nghiệp trực tiếp hoặc gián tiếp tiêu thụ sẽ giúp giảm thiểu tác động đến môi trường. Bên cạnh đó, tránh lãng phí, tiết kiệm chi phí vận hành của Công ty."],
+      "reason": "TARGET đề cập đến việc sử dụng năng lượng một cách hợp lý để giảm tác động môi trường và tiết kiệm chi phí, phù hợp với tiêu chuẩn GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

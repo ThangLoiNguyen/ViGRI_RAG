@@ -1,0 +1,46 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000503",
+  "is_environmental": false,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": [],
+      "reason": "文档中提到的内容主要是关于人力资源管理的措施，并未具体涉及水资源的管理、使用或影响。"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO",
+      "confidence": 0.8,
+      "evidence": [],
+      "reason": "文档中没有提到温室气体排放强度的具体数据或目标。"
+    },
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "NO",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "文档中没有提到具体废物产生的数据或影响。"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "文档中没有提到废物管理的具体措施或数据。"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO",
+      "confidence": 0.9,
+      "evidence": [],
+      "reason": "文档中没有提到新供应商筛选的环境标准。"
+    }
+  ],
+  "rejected_candidates": [],
+  "abstain": true,
+  "abstain_reason": "文档中没有足够的信息来支持任何GRI标签。"
+}
+```

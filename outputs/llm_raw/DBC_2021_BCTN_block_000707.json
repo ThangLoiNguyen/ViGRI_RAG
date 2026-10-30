@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000707",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tập đoàn rất coi trọng và quan tâm xây dựng mối quan hệ mật thiết với các cộng đồng chủ chốt bằng các hình thức như ủng hộ xây dựng các công trình phúc lợi, đền ơn đáp nghĩa, tạo công ăn việc làm cho người dân, tích cực tham gia các hoạt động xã hội, các hoạt động từ thiện và bảo vệ môi trường tại địa phương."],
+      "reason": "Mô tả về việc tham gia các hoạt động từ thiện và bảo vệ môi trường tại địa phương phù hợp với tiêu chí của GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

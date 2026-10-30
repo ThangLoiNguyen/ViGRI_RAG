@@ -1,0 +1,20 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000105",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 305-1", "decision": "NO"},
+    {"gri_code": "GRI 305-2", "decision": "NO"},
+    {"gri_code": "GRI 303-5", "decision": "NO"},
+    {"gri_code": "GRI 304-3", "decision": "NO"},
+    {"gri_code": "GRI 307-1", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}
+```
+
+Explanation:
+- The TARGET "Thành lập Công ty TNHH Lợn giống DABACO Lương Tài" is a corporate governance action and does not provide any environmental, social, or governance (ESG) disclosure that would align with any of the provided GRI candidate labels.
+- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear evidence that the information does not fit any of the provided GRI labels.

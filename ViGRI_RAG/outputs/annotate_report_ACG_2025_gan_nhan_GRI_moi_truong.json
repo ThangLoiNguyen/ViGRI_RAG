@@ -1,0 +1,25 @@
+{
+  "file": "outputs/annotation/ACG_2025_gan_nhan_GRI_moi_truong_label.xlsx",
+  "sheet": "Samples_label",
+  "n_rows": 751,
+  "annotators": [
+    "claude-cli:haiku",
+    "claude-cli:sonnet",
+    "claude-cli:opus"
+  ],
+  "agreement": {
+    "đồng ý": 709,
+    "lệch": 42
+  },
+  "needs_human_review": 52,
+  "ai_env_rate": {
+    "claude-cli_haiku": 0.096,
+    "claude-cli_sonnet": 0.088,
+    "claude-cli_opus": 0.097
+  },
+  "ai_majority_vs_A00": {
+    "khớp": 725,
+    "khác": 26
+  },
+  "env_agreement_with_A00": 0.96
+}

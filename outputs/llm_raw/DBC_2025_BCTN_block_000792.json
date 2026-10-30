@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000792",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Bên cạnh đó, Dabaco tăng cường truyền thông nội bộ, nâng cao ý thức của người lao động trong việc sử dụng năng lượng hiệu quả, góp phần giảm thiểu tác động đến môi trường và hướng tới mô hình sản xuất xanh, thân thiện và bền vững."],
+      "reason": "Nội dung công bố về việc nâng cao ý thức sử dụng năng lượng hiệu quả, góp phần giảm thiểu tác động môi trường, phù hợp với tiêu chí GRI 302-4 về giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

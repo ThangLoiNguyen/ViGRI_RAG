@@ -1,0 +1,36 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000165",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Nhà máy chế biến thức ăn thủy sản Kinh Bắc được đầu tư dây chuyền thiết bị hiện đại, đồng bộ, xuất xứ Châu Âu, công suất 100.000 tấn/năm. Sản xuất đa dạng các loại sản phẩm đáp ứng nhu cầu chăn nuôi thủy hải sản thâm canh, hướng tới nền nông nghiệp phát triển bền vững, an toàn sinh học."],
+      "reason": "文本中提到了生产可持续和安全的水产饲料，这与GRI 307-1关于环境法规遵守情况的标签相关。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```
+
+**Note:** The evidence provided for GRI 307-1 is based on the context that the company is producing sustainable and safe feed for aquaculture, which aligns with the label's definition of environmental compliance. The other candidates were rejected as the document does not provide specific evidence related to their definitions.

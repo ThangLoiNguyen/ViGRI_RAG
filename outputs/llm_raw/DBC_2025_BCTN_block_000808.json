@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000808",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hàng năm, Tập đoàn đều phát động phong trào trồng cây xanh bao quanh nhà máy, vừa làm tăng mỹ quan, vừa làm xanh, sạch môi trường. Sử dụng hệ thống nước máy công nghiệp và bể chứa dự trữ đảm bảo cung cấp đủ nước sạch cho sản xuất, sinh hoạt."],
+      "reason": "TARGET đề cập đến việc sử dụng hệ thống nước máy công nghiệp và bể chứa dự trữ, phù hợp với tiêu chuẩn GRI 303-1 về tương tác với nước như một nguồn tài nguyên chung."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

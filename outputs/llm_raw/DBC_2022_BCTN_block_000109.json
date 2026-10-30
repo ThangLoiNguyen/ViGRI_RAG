@@ -1,0 +1,39 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000109",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["tác động môi trường tiêu cực phát hiện và hành động đã thực hiện"],
+      "reason": "Nhà máy đề cập đến việc nâng cấp trang thiết bị và cải tiến chất lượng sản phẩm, đây có thể liên quan đến việc kiểm soát và giảm tác động môi trường trong chuỗi cung ứng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```
+
+### Explanation:
+- **GRI 308-2**: The text mentions the improvement and modernization of equipment, which can be related to the reduction of negative environmental impacts in the supply chain and actions taken.
+- **Rejected Candidates**: The other candidates do not have strong evidence in the provided text.
+- **Abstain**: False, as there is a clear candidate that fits the disclosure.

@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000679",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Các đơn vị luôn thực hiện nghiêm túc các quy định về bảo vệ môi trường."],
+      "reason": "TARGET đề cập đến việc thực hiện nghiêm túc các quy định về bảo vệ môi trường, phù hợp với tiêu chí của GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

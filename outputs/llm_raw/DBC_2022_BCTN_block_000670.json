@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000670",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hệ thống thoát nước mưa, nước thải được xây dựng và lắp đặt riêng biệt với nhau, đáy bê tông và có nắp đậy bằng tấm đan đổ bê tông. Định kỳ dọn dẹp vệ sinh khơi thông cống rãnh đảm bảo tiêu thoát nước của Nhà máy."],
+      "reason": "Hệ thống thoát nước mưa và nước thải được xây dựng riêng biệt và có quy trình dọn dẹp, khơi thông cống rãnh, phù hợp với tiêu chuẩn GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

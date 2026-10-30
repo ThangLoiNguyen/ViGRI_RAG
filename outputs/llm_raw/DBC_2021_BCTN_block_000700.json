@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000700",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn luôn luôn thực hiện tốt các biện pháp bảo vệ môi trường, không ngừng nghiên cứu, cải tiến, ứng dụng khoa học công nghệ cao vào sản xuất góp phần bảo vệ môi trường ngày càng tốt hơn."],
+      "reason": "Mention of environmental protection measures and continuous improvement in technology aligns with GRI 305-7."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

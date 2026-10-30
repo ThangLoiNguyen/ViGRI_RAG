@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000661",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tập đoàn tích cực nghiên cứu đổi mới, cải tiến trang thiết bị và tìm kiếm các giải pháp tiết kiệm năng lượng và nước phục vụ sản xuất, giảm chi phí và thân thiện với môi trường."],
+      "reason": "Nội dung công bố về việc cải tiến trang thiết bị và tìm kiếm giải pháp tiết kiệm năng lượng và nước phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

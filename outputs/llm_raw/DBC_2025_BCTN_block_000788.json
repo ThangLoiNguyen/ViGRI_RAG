@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000788",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["DABACO sẵn sàng cùng các đối tác triển khai các sáng kiến phát triển bền vững, hướng đến mục tiêu bảo vệ môi trường và nâng cao trách nhiệm xã hội trong hoạt động"],
+      "reason": "TARGET đề cập đến việc triển khai các sáng kiến phát triển bền vững và nâng cao trách nhiệm xã hội, phù hợp với GRI 308-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

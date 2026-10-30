@@ -1,0 +1,40 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000889",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": [
+        "Triển khai hiệu quả mô hình chăn nuôi công nghiệp, tuần hoàn, tái sử dụng phụ phẩm, tiết kiệm tài nguyên, giảm phát thải, đáp ứng yêu cầu phát triển bền vững và các tiêu chuẩn môi trường."
+      ],
+      "reason": "Mô tả về việc tái sử dụng phụ phẩm và giảm phát thải liên quan đến quản lý chất thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```
+
+Explanation:
+- **GRI 306-2** was selected because the text mentions "tái sử dụng phụ phẩm, tiết kiệm tài nguyên, giảm phát thải," which aligns with the definition of GRI 306-2.
+- **GRI 307-1, GRI 308-2, GRI 302-4, GRI 303-1** were rejected as they do not have strong evidence in the provided text.

@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000668",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["không gian quét dọn, trồng cây xanh, khơi thông cống rãnh, phun thuốc sát trùng, vận hành hệ thống xử lý chất thải.... đảm bảo các tiêu chuẩn về khí thải, chất thải, nước thải nằm trong giới hạn cho phép"],
+      "reason": "TARGET đề cập đến các biện pháp giảm thiểu tác động môi trường và đảm bảo tiêu chuẩn về chất thải, phù hợp với GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

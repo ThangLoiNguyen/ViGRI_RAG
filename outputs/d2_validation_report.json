@@ -1,0 +1,347 @@
+{
+  "n_samples": 11713,
+  "n_real": 11713,
+  "n_synthetic": 0,
+  "n_environmental": 364,
+  "n_with_disclosure": 311,
+  "n_multilabel": 105,
+  "n_table": 775,
+  "annotation_status": {
+    "pre_annotated": 751,
+    "annotated": 10961,
+    "needs_review": 1
+  },
+  "split": {
+    "ACG": "train",
+    "BAF": "train",
+    "BSR": "train",
+    "DBC": "test"
+  },
+  "split_sizes": {
+    "train": 10314,
+    "test": 1399
+  },
+  "files_by_split": {
+    "train": [
+      "ACG_2025_gan_nhan_GRI_moi_truong.xlsx",
+      "BAF_2021_gan_nhan_GRI.xlsx",
+      "BAF_2022_gan_nhan_GRI.xlsx",
+      "BAF_2023_gan_nhan_GRI.xlsx",
+      "BAF_2024_gan_nhan_GRI.xlsx",
+      "BAF_2025_gan_nhan_GRI.xlsx",
+      "BSR_2022_gan_nhan_GRI.xlsx",
+      "BSR_2023_gan_nhan_GRI.xlsx",
+      "BSR_2024_gan_nhan_GRI.xlsx",
+      "BSR_2025_gan_nhan_GRI.xlsx"
+    ],
+    "validation": [],
+    "test": [
+      "DBC_2021_gan_nhan_GRI.xlsx",
+      "DBC_2022_gan_nhan_GRI.xlsx",
+      "DBC_2025_gan_nhan_GRI.xlsx"
+    ]
+  },
+  "label_counts_by_split": {
+    "train": [
+      [
+        "GRI 305-5",
+        54
+      ],
+      [
+        "GRI 302-4",
+        44
+      ],
+      [
+        "GRI 306-2",
+        44
+      ],
+      [
+        "GRI 303-1",
+        36
+      ],
+      [
+        "GRI 303-2",
+        30
+      ],
+      [
+        "GRI 307-1",
+        25
+      ],
+      [
+        "GRI 305-7",
+        20
+      ],
+      [
+        "GRI 302-1",
+        17
+      ],
+      [
+        "GRI 305-1",
+        14
+      ],
+      [
+        "GRI 306-1",
+        14
+      ],
+      [
+        "GRI 305-2",
+        12
+      ],
+      [
+        "GRI 303-3",
+        11
+      ],
+      [
+        "GRI 306-4",
+        8
+      ],
+      [
+        "GRI 304-3",
+        7
+      ],
+      [
+        "GRI 303-5",
+        7
+      ],
+      [
+        "GRI 305-4",
+        6
+      ],
+      [
+        "GRI 302-3",
+        6
+      ],
+      [
+        "GRI 301-1",
+        5
+      ],
+      [
+        "GRI 304-2",
+        5
+      ],
+      [
+        "GRI 306-3",
+        4
+      ],
+      [
+        "GRI 303-4",
+        4
+      ],
+      [
+        "GRI 308-1",
+        4
+      ],
+      [
+        "GRI 308-2",
+        3
+      ],
+      [
+        "GRI 301-2",
+        3
+      ],
+      [
+        "GRI 306-5",
+        2
+      ],
+      [
+        "GRI 304-1",
+        1
+      ]
+    ],
+    "validation": [],
+    "test": [
+      [
+        "GRI 303-2",
+        11
+      ],
+      [
+        "GRI 307-1",
+        11
+      ],
+      [
+        "GRI 302-4",
+        10
+      ],
+      [
+        "GRI 303-1",
+        6
+      ],
+      [
+        "GRI 306-2",
+        5
+      ],
+      [
+        "GRI 305-7",
+        5
+      ],
+      [
+        "GRI 302-1",
+        2
+      ],
+      [
+        "GRI 306-4",
+        2
+      ],
+      [
+        "GRI 305-1",
+        1
+      ],
+      [
+        "GRI 303-5",
+        1
+      ],
+      [
+        "GRI 303-3",
+        1
+      ],
+      [
+        "GRI 304-3",
+        1
+      ],
+      [
+        "GRI 305-5",
+        1
+      ]
+    ]
+  },
+  "issues_by_type": {
+    "target_over_5_sentences": 27
+  },
+  "issues": [
+    {
+      "sample_id": "ACG_2025_00185",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "ACG_2025_00203",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "ACG_2025_00233",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "BAF_2021_BCTN_block_000613",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BAF_2024_BCTN_block_000879",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "BAF_2024_BCTN_block_001426",
+      "type": "target_over_5_sentences",
+      "detail": 11
+    },
+    {
+      "sample_id": "BAF_2024_BCTN_block_001545",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BAF_2025_BCTN_block_001217",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_000774",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_001007",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_001018",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_001299",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_001358",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_001936",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2022_BCTN_block_002112",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2023_BCTN_block_001094",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "BSR_2023_BCTN_block_001505",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "BSR_2023_BCTN_block_001565",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "BSR_2025_BCTN_block_000274",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "DBC_2022_BCTN_block_000784",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000012",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000022",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000479",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000492",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000828",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000889",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "DBC_2025_BCTN_block_000921",
+      "type": "target_over_5_sentences",
+      "detail": 9
+    }
+  ]
+}

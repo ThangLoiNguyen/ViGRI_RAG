@@ -1,0 +1,41 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000785",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1 (Direct (Scope 1) GHG emissions / Phát thải khí nhà kính trực tiếp (Phạm vi 1))",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": [],
+      "reason": "TARGET không cung cấp thông tin cụ thể về phát thải khí nhà kính trực tiếp."
+    },
+    {
+      "gri_code": "GRI 305-2 (Energy indirect (Scope 2) GHG emissions / Phát thải khí nhà kính gián tiếp từ năng lượng (Phạm vi 2))",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": [],
+      "reason": "TARGET không cung cấp thông tin cụ thể về phát thải khí nhà kính gián tiếp từ năng lượng."
+    },
+    {
+      "gri_code": "GRI 305-7 (Nitrogen oxides (NOx), sulfur oxides (SOx), and other significant air emissions / NOx, SOx và các khí thải đáng kể khác)",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": [],
+      "reason": "TARGET không cung cấp thông tin cụ thể về phát thải NOx, SOx và các khí thải đáng kể khác."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1 (Non-compliance with environmental laws and regulations / Không tuân thủ luật và quy định về môi trường)",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-2 (Negative environmental impacts in the supply chain and actions taken / Tác động môi trường tiêu cực trong chuỗi cung ứng và biện pháp xử lý)",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về phát thải khí nhà kính trực tiếp, gián tiếp và các khí thải đáng kể khác. Các thông tin về hoạt động từ thiện, hỗ trợ giáo dục, y tế, bảo vệ môi trường, phát triển bền vững không liên quan đến các tiêu chuẩn GRI được đề xuất."
+}
+```

@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000341",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Địa chỉ: KCN Đại Đồng, X. Hoàn Sơn, H. Tiên Du, Bắc Ninh"],
+      "reason": "Địa chỉ nhà máy có thể liên quan đến các biện pháp xử lý tác động môi trường trong chuỗi cung ứng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

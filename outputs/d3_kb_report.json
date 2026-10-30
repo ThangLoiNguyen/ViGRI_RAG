@@ -1,0 +1,50 @@
+{
+  "n_cards": 240,
+  "by_type": {
+    "standard": 32,
+    "labeled_example": 161,
+    "hard_negative": 47
+  },
+  "n_train_samples": 10314,
+  "n_heldout_samples": 1399,
+  "leakage_check": {
+    "heldout_ids_in_kb": [],
+    "dropped_near_duplicates": []
+  },
+  "examples_per_label": {
+    "GRI 305-5": 8,
+    "GRI 302-1": 8,
+    "GRI 302-4": 8,
+    "GRI 305-1": 8,
+    "GRI 305-2": 8,
+    "GRI 304-3": 7,
+    "GRI 305-4": 6,
+    "GRI 303-2": 8,
+    "GRI 306-2": 8,
+    "GRI 303-1": 8,
+    "GRI 302-3": 6,
+    "GRI 303-3": 8,
+    "GRI 303-5": 7,
+    "GRI 306-4": 8,
+    "GRI 306-1": 8,
+    "GRI 306-3": 4,
+    "GRI 303-4": 4,
+    "GRI 308-1": 4,
+    "GRI 307-1": 8,
+    "GRI 308-2": 3,
+    "GRI 305-7": 8,
+    "GRI 301-2": 3,
+    "GRI 301-1": 5,
+    "GRI 306-5": 2,
+    "GRI 304-2": 5,
+    "GRI 304-1": 1
+  },
+  "labels_without_examples": [
+    "GRI 301-3",
+    "GRI 302-2",
+    "GRI 302-5",
+    "GRI 304-4",
+    "GRI 305-3",
+    "GRI 305-6"
+  ]
+}

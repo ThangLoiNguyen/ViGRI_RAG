@@ -1,0 +1,40 @@
+```json
+{
+  "sample_id": "DBC_2021_BCTN_block_000456",
+  "is_environmental": false,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": [],
+      "reason": "虽然提到了年度报告，但没有具体提到供应链中的环境影响或采取的措施。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有足够的信息来确定是否符合任何候选标签。"
+}
+```
+
+### Explanation:
+- **GRI 308-2**: The term "Báo cáo thường niên 2021" (Annual Report 2021) is mentioned, but there is no specific information about negative environmental impacts in the supply chain or actions taken. Therefore, the decision is "UNCERTAIN" with a confidence level of 0.5.
+- **Rejected Candidates**: The other candidates are rejected because the document does not provide sufficient evidence to support them.
+- **Abstain**: Since there is no strong evidence to support any of the candidates, the decision is to abstain.

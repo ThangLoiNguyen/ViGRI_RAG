@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000803",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đầu tư đầy đủ các hệ thống xử lý khí thải, nước thải tại tất cả các đơn vị; Tuân thủ việc lập báo cáo đánh giá tác động môi trường (ĐTM) trước khi triển khai xây dựng và lập báo cáo đề xuất cấp giấy phép môi trường trước khi vào vận hành chính thức; Thực hiện quan trắc môi trường định kỳ và lập báo cáo công tác bảo vệ môi trường định kỳ hàng năm nộp cho các cơ quan quản lý môi trường đúng thời hạn"],
+      "reason": "Công ty đầu tư vào hệ thống xử lý khí thải và nước thải, tuân thủ các quy định về ĐTM và lập báo cáo định kỳ."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

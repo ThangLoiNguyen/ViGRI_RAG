@@ -1,0 +1,77 @@
+{
+  "n_train": 10314,
+  "n_train_env_labeled": 276,
+  "n_test": 1399,
+  "classes": [
+    "GRI 301-1",
+    "GRI 301-2",
+    "GRI 302-1",
+    "GRI 302-3",
+    "GRI 302-4",
+    "GRI 303-1",
+    "GRI 303-2",
+    "GRI 303-3",
+    "GRI 303-4",
+    "GRI 303-5",
+    "GRI 304-2",
+    "GRI 304-3",
+    "GRI 305-1",
+    "GRI 305-2",
+    "GRI 305-4",
+    "GRI 305-5",
+    "GRI 305-7",
+    "GRI 306-1",
+    "GRI 306-2",
+    "GRI 306-3",
+    "GRI 306-4",
+    "GRI 306-5",
+    "GRI 307-1",
+    "GRI 308-1",
+    "GRI 308-2"
+  ],
+  "environmental_detection": {
+    "P": 0.6458,
+    "R": 0.6889,
+    "F1": 0.6667
+  },
+  "env_recall_at_threshold": {
+    "0.3": {
+      "recall": 0.7556,
+      "kept_ratio": 0.055
+    },
+    "0.5": {
+      "recall": 0.6889,
+      "kept_ratio": 0.0343
+    },
+    "0.7": {
+      "recall": 0.5333,
+      "kept_ratio": 0.0207
+    },
+    "0.8": {
+      "recall": 0.4444,
+      "kept_ratio": 0.015
+    },
+    "0.9": {
+      "recall": 0.3333,
+      "kept_ratio": 0.0114
+    }
+  },
+  "classification_disclosure": {
+    "TP": 35,
+    "FP": 42,
+    "FN": 22,
+    "micro_P": 0.4545,
+    "micro_R": 0.614,
+    "micro_F1": 0.5224,
+    "macro_F1": 0.3796
+  },
+  "classification_standard": {
+    "TP": 33,
+    "FP": 35,
+    "FN": 16,
+    "micro_P": 0.4853,
+    "micro_R": 0.6735,
+    "micro_F1": 0.5641,
+    "macro_F1": 0.451
+  }
+}

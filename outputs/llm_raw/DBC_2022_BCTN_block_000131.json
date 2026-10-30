@@ -1,0 +1,38 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000131",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Địa chỉ: Khu CN Đại Đồng - Hoàn Sơn, xã Hoàn Sơn, huyện Tiên Du, Bắc Ninh"],
+      "reason": "地 址 信 息 可 能 与 水 排 放 管 理 有 关 。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```
+
+**Explanation:**
+- **GRI 303-2** was chosen because the address provided could be related to water discharge management. The address is a strong indicator that the facility is located in a specific industrial area, which could involve water discharge regulations and management.
+- **GRI 307-1, GRI 304-1, GRI 303-1, and GRI 305-4** were rejected because the provided address does not provide enough evidence to support these specific GRI labels. The address is more general and does not indicate compliance with environmental laws, protected areas, water resource interactions, or greenhouse gas emissions intensity.

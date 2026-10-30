@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000681",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Nhờ thực hiện tốt các hoạt động bảo vệ môi trường nên trong suốt những năm qua Tập đoàn được Sở Tài nguyên và Môi trường Bắc Ninh đánh giá là đơn vị đi đầu, luôn chấp hành tốt và không vi phạm pháp luật về bảo vệ môi trường trong suốt quá trình hoạt động sản xuất, kinh doanh."],
+      "reason": "TARGET xác nhận không vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

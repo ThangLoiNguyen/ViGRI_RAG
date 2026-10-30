@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000648",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Giám sát sử dụng thiết bị điện, điều hòa một cách hợp lý theo nhu cầu sử dụng, có quy định và kiểm tra hàng ngày việc tắt các thiết bị điện sau giờ làm việc."],
+      "reason": "TARGET đề cập đến việc giám sát và quản lý sử dụng năng lượng một cách hợp lý, phù hợp với tiêu chí giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```

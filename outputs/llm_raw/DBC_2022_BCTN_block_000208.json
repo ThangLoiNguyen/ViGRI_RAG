@@ -1,0 +1,21 @@
+```json
+{
+  "sample_id": "DBC_2022_BCTN_block_000208",
+  "is_environmental": false,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 305-7", "decision": "NO"},
+    {"gri_code": "GRI 302-1", "decision": "NO"},
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 305-5", "decision": "NO"},
+    {"gri_code": "GRI 303-1", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}
+```
+
+Explanation:
+- The target text "Địa chỉ: Cụm CN Lạc Vệ, Tiên Du, Bắc Ninh" is simply a location address and does not provide any information related to environmental disclosures such as emissions, energy consumption, recycled materials, greenhouse gas emissions, or water resource interactions.
+- None of the provided GRI candidate labels are supported by the evidence in the target text.
+- Therefore, no labels are predicted, and the abstain flag is set to false as there is clear evidence that the target text does not pertain to any of the given GRI labels.

@@ -1,0 +1,34 @@
+```json
+{
+  "sample_id": "DBC_2025_BCTN_block_000397",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Công ty TNHH Đầu tư phát triển chăn nuôi lợn DABACO được thành lập tháng 8/2008 với nhiệm vụ phát triển trang trại chăn nuôi lợn thịt cung cấp cho thị trường. Hiện Công ty có hệ thống trang trại chăn nuôi lợn thịt tập trung tại hầu hết các tỉnh phía Bắc như Bắc Ninh, Bắc Giang, Hưng Yên, Hà Nội, Vĩnh Phúc, Hoà Bình, Hải Dương..."],
+      "reason": "Công ty có hệ thống trang trại chăn nuôi lợn, có thể có tác động môi trường từ hoạt động này, phù hợp với GRI 308-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}
+```
