@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000893",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 304-2",
+      "gri_code": "GRI 306-2",
       "decision": "YES",
-      "confidence": 0.8,
+      "confidence": 0.9,
       "evidence": ["Công tác quản lý môi trường được thực hiện thường xuyên, bao gồm: lập và gửi báo cáo môi trường định kỳ; thực hiện quan trắc môi trường theo quy định; vận hành, giám sát các hệ thống xử lý nước thải, khí thải, mùi; quản lý, phân loại và chuyển giao chất thải đúng quy định."],
-      "reason": "Mention of environmental management activities and reporting, which aligns with GRI 304-2."
+      "reason": "TARGET đề cập đến việc quản lý chất thải, bao gồm lập báo cáo, quan trắc, vận hành hệ thống xử lý và quản lý chất thải, phù hợp với GRI 306-2."
     }
   ],
   "rejected_candidates": [
-    {
-      "gri_code": "GRI 305-7",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 303-2",
-      "decision": "NO"
-    },
     {
       "gri_code": "GRI 307-1",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 305-5",
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": null
 }
-```

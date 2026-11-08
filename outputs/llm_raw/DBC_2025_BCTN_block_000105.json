@@ -1,20 +1,33 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000105",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 305-1", "decision": "NO"},
-    {"gri_code": "GRI 305-2", "decision": "NO"},
-    {"gri_code": "GRI 303-5", "decision": "NO"},
-    {"gri_code": "GRI 304-3", "decision": "NO"},
-    {"gri_code": "GRI 307-1", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Thành lập Công ty TNHH Lợn giống DABACO Lương Tài."],
+      "reason": "虽然提到了成立新的公司，但没有具体说明与直接排放相关的信息。"
+    }
   ],
-  "abstain": false,
-  "abstain_reason": ""
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有足够的信息来确定是否与直接排放相关，也没有其他明确的环境披露。"
 }
-```
-
-Explanation:
-- The TARGET "Thành lập Công ty TNHH Lợn giống DABACO Lương Tài" is a corporate governance action and does not provide any environmental, social, or governance (ESG) disclosure that would align with any of the provided GRI candidate labels.
-- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear evidence that the information does not fit any of the provided GRI labels.

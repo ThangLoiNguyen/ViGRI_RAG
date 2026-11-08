@@ -1,0 +1,14 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001416",
+  "is_environmental": true,
+  "predicted_labels": [],
+  "rejected_candidates": [
+    {"gri_code": "GRI 306-3", "decision": "NO", "confidence": 0.9, "evidence": ["doanh thu thuần hợp nhất toàn Tập đoàn đạt 9.249 tỷ đồng, tăng gần 11% so với cùng kỳ năm 2020."], "reason": "TARGET không nói về khối lượng chất thải phát sinh."},
+    {"gri_code": "GRI 306-4", "decision": "NO", "confidence": 0.9, "evidence": ["doanh thu thuần hợp nhất toàn Tập đoàn đạt 9.249 tỷ đồng, tăng gần 11% so với cùng kỳ năm 2020."], "reason": "TARGET không nói về khối lượng chất thải được chuyển hướng khỏi xử lý tiêu hủy."},
+    {"gri_code": "GRI 301-1", "decision": "NO", "confidence": 0.9, "evidence": ["doanh thu thuần hợp nhất toàn Tập đoàn đạt 9.249 tỷ đồng, tăng gần 11% so với cùng kỳ năm 2020."], "reason": "TARGET không nói về nguyên vật liệu sử dụng theo khối lượng hoặc thể tích."},
+    {"gri_code": "GRI 302-1", "decision": "NO", "confidence": 0.9, "evidence": ["doanh thu thuần hợp nhất toàn Tập đoàn đạt 9.249 tỷ đồng, tăng gần 11% so với cùng kỳ năm 2020."], "reason": "TARGET không nói về tiêu thụ năng lượng trong nội bộ tổ chức."},
+    {"gri_code": "GRI 303-3", "decision": "NO", "confidence": 0.9, "evidence": ["doanh thu thuần hợp nhất toàn Tập đoàn đạt 9.249 tỷ đồng, tăng gần 11% so với cùng kỳ năm 2020."], "reason": "TARGET không nói về lượng nước khai thác/lấy vào."}
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về các chỉ số môi trường được liệt kê trong các mã GRI."
+}

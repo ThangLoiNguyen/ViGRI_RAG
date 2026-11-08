@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000794",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 306-2",
       "decision": "YES",
       "confidence": 0.9,
       "evidence": ["tất cả các nhà máy sản xuất, đơn vị chăn nuôi của công ty đều được đầu tư hệ thống xử lý môi trường hiện đại, tuân thủ đúng các tiêu chuẩn về môi trường theo qui định hiện hành"],
-      "reason": "TARGET đề cập đến việc tuân thủ các tiêu chuẩn môi trường và đầu tư hệ thống xử lý môi trường, phù hợp với GRI 307-1."
+      "reason": "TARGET đề cập đến việc đầu tư hệ thống xử lý môi trường và tuân thủ các tiêu chuẩn môi trường, phù hợp với GRI 306-2."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 305-7",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 305-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 305-2",
+      "gri_code": "GRI 307-1",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 303-2",
       "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": null
 }
-```

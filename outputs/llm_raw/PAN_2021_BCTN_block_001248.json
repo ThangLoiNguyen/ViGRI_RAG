@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001248",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["PAN cùng các đối tác sẽ tiếp tục có những hoạt động bảo tồn thiên nhiên, phát triển rừng ngập mặn... trong giai đoạn tiếp theo"],
+      "reason": "TARGET đề cập đến các hoạt động bảo tồn thiên nhiên và phát triển rừng ngập mặn, đây là các biện pháp giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

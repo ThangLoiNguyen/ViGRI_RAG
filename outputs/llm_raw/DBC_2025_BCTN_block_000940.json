@@ -1,20 +1,32 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000940",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 305-1", "decision": "NO"},
-    {"gri_code": "GRI 305-2", "decision": "NO"},
-    {"gri_code": "GRI 305-4", "decision": "NO"},
-    {"gri_code": "GRI 307-1", "decision": "NO"},
-    {"gri_code": "GRI 306-4", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Hội đồng quản trị phân công từng thành viên phụ trách các lĩnh vực cụ thể của công ty."],
+      "reason": "虽然没有直接提到环境法律违规，但该披露涉及公司治理和责任分配，符合GRI 307-1的定义，即关于环境法律和规定的遵守情况。"
+    }
   ],
-  "abstain": false,
-  "abstain_reason": ""
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
 }
-```
-
-Explanation:
-- The provided text does not contain any information related to environmental disclosures or the candidates listed. The text is about the allocation of responsibilities among board members, which is a management and governance topic, not an environmental disclosure.
-- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear evidence that none of the candidates fit the context.

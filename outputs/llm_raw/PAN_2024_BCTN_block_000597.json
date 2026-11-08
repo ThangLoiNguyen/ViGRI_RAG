@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000597",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["máy sử dụng năng lượng mặt trời"],
+      "reason": "TARGET đề cập đến việc sử dụng năng lượng mặt trời, đây là một biện pháp giảm phát thải khí nhà kính đã được triển khai."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

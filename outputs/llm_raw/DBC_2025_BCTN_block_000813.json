@@ -1,34 +1,32 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000813",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-1",
+      "gri_code": "GRI 303-2",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Quy trình công nghệ dây chuyền sản xuất của nhà máy được đánh giá là không ảnh hưởng đến môi trường, tiếng ồn và nồng độ bụi nằm trong giới hạn cho phép, đảm bảo tiêu chuẩn, quy chuẩn Việt Nam hiện hành."],
-      "reason": "TARGET đề cập đến việc quy trình sản xuất không ảnh hưởng đến môi trường, tiếng ồn và nồng độ bụi, phù hợp với GRI 306-1."
+      "evidence": ["Quy trình công nghệ dây chuyền sản xuất của nhà máy được đánh giá là không ảnh hưởng đến môi trường, tiếng ồn và nồng độ bụi nằm trong giới hạn cho phép, đảm bảo tiêu chuẩn, quy chuẩn Việt Nam hiện hành"],
+      "reason": "Quy trình sản xuất không ảnh hưởng đến môi trường và nằm trong giới hạn cho phép của quy chuẩn Việt Nam hiện hành, phù hợp với tiêu chuẩn GRI 303-2."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 303-2",
+      "gri_code": "GRI 305-7",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 303-4",
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 307-1",
       "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 303-3",
-      "decision": "NO"
     }
   ],
   "abstain": false
 }
-```

@@ -1,4 +1,3 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000791",
   "is_environmental": true,
@@ -8,24 +7,20 @@
       "decision": "YES",
       "confidence": 0.9,
       "evidence": ["Năm 2025, Tập đoàn Dabaco tiếp tục đẩy mạnh các giải pháp kiểm soát và giảm thiểu phát thải trong toàn bộ hoạt động sản xuất kinh doanh, phù hợp với định hướng phát triển bền vững. Tập đoàn duy trì việc theo dõi, vận hành và bảo trì định kỳ hệ thống máy móc, thiết bị nhằm tối ưu hiệu suất và tiết kiệm năng lượng; đồng thời kiểm soát chặt chẽ việc sử dụng điện, hạn chế lãng phí trong quá trình vận hành."],
-      "reason": "Tiêu chí này đề cập đến việc giảm tiêu thụ năng lượng thông qua các giải pháp kiểm soát và tối ưu hóa hiệu suất."
+      "reason": "TARGET đề cập đến việc kiểm soát và giảm thiểu phát thải, đồng thời đề cập đến việc tối ưu hóa hiệu suất và tiết kiệm năng lượng, phù hợp với tiêu chí của GRI 302-4."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 301-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-3",
+      "gri_code": "GRI 305-5",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-3",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 304-2",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
@@ -33,6 +28,6 @@
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

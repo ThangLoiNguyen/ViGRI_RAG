@@ -1,0 +1,40 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000944",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["lắp đặt mới hệ thống điện mặt trời mái nhà công suất 1,38 MWp và chuyển đổi lò hơi đốt dầu Diesel sang sử dụng nguồn hơi từ nhiên liệu sinh khối (vỏ trấu) tại Khang An Foods, qua đó giúp giảm khoảng 321.910 lít dầu DO mỗi năm"],
+      "reason": "TARGET đã đề cập đến việc triển khai các sáng kiến cụ thể giúp giảm phát thải khí nhà kính, cụ thể là việc chuyển đổi từ nhiên liệu hóa thạch sang năng lượng tái tạo và nhiên liệu sinh khối."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

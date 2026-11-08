@@ -1,19 +1,22 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000649",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.8,
       "evidence": ["Yêu cầu toàn thể CBCNV nâng cao ý thức, trách nhiệm trong việc sử dụng tiết kiệm năng lượng"],
-      "reason": "TARGET đề cập đến việc nâng cao ý thức và trách nhiệm trong việc sử dụng tiết kiệm năng lượng, phù hợp với tiêu chí của GRI 302-1."
+      "reason": "TARGET đề cập đến việc nâng cao ý thức và trách nhiệm trong việc tiết kiệm năng lượng, phù hợp với tiêu chí của GRI 302-4."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-4",
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
       "decision": "NO"
     },
     {
@@ -21,14 +24,10 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 301-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 303-4",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": null
 }
-```

@@ -1,0 +1,37 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_001027",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Năm 2025, Trung tâm MT& NS đã cung cấp 546.837 m3 nước sạch cho các đơn vị và xử lý 434.965 m3 nước thải từ các đơn vị đưa về."],
+      "reason": "TARGET cung cấp số liệu về lượng nước sạch và nước thải, phù hợp với GRI 303-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

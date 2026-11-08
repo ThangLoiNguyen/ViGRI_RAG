@@ -1,0 +1,22 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_000779",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Hoạt động sản xuất điện của Công ty được phát huy theo hướng phát triển năng lượng tái tạo. Ngoài tận dụng bã mía sau quá trình sản xuất đường, Công ty còn sử dụng các nguồn sinh khối khác như dăm gỗ, mùn cưa,…ở vùng Tây Nguyên để sản xuất điện ngoài vụ."],
+      "reason": "TARGET đề cập đến việc sử dụng các nguồn sinh khối khác như dăm gỗ, mùn cưa để sản xuất điện, đây là một biện pháp giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 305-4", "decision": "NO"},
+    {"gri_code": "GRI 302-1", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

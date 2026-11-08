@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000696",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Công ty lắp đặt Trạm quan trắc khí thải và nước thải online; đến thời điểm hiện nay Công ty triển khai lắp đặt cho 03 Trạm quan trắc khí thải lò hơi tại Nhà máy đường An Khê và Nhà máy Điện sinh khối An Khê, 01 trạm nước thải online cho Nhà máy Đường an Khê với mức đầu tư gần 10 tỷ đồng."],
+      "reason": "TARGET đề cập đến việc lắp đặt trạm quan trắc khí thải và nước thải, phù hợp với GRI 305-7."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

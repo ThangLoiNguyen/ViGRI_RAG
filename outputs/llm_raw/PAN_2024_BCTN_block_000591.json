@@ -1,0 +1,36 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000591",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["PAN đã và đang triển khuyễn các chương trình chiến lược nhằm tăng cường sự kết nối giữa công ty mẹ và các công ty thành viên thông qua các hoạt động môi trường, phát triển bền vững và các sự kiện như CEO Summit. Các chương trình này giúp lãnh đạo và nhân viên các công ty thành viên chia sẻ kinh nghiệm và cải thiện hiệu quả vận hành, đồng thời thúc đẩy hợp tác thực chất."],
+      "reason": "TARGET đề cập đến các chương trình chiến lược nhằm tăng cường kết nối thông qua các hoạt động môi trường và phát triển bền vững, đây là một phần của việc giảm tiêu thụ năng lượng thông qua chia sẻ kinh nghiệm và cải thiện hiệu quả vận hành."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

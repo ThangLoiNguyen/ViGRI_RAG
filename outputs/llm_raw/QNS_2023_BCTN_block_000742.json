@@ -1,0 +1,29 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000742",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["kiểm soát chất lượng sản phẩm, công tác bảo vệ môi trường, áp dụng các hệ thống, công cụ quản lý,…tại các đơn vị thành viên"],
+      "reason": "TARGET đề cập đến công tác bảo vệ môi trường và áp dụng các hệ thống, công cụ quản lý tại các đơn vị thành viên, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_001172",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["tất các nguồn chất thải phát sinh trong quá trình hoạt động đều được quản lý, thu gom, lưu giữ, xử lý đạt yêu cầu theo các quy chuẩn kỹ thuật Quốc gia về môi trường, các quy định của pháp luật hiện hành"],
+      "reason": "Tiêu dùng và sản xuất có trách nhiệm bao gồm quản lý chất thải theo quy chuẩn kỹ thuật và pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

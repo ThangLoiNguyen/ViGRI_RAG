@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000363",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Phát triển năng lượng tái tạo là một định hướng được xác định trong Chiến lược phát triển quốc gia của Việt Nam. Với những lợi thế về nhiên liệu sinh khối, kinh nghiệm đầu tư và vận hành thiết bị điện, Công ty tiếp tục khai thác hiệu quả sản xuất mía đường thông qua sản xuất điện sinh khối và góp phần tạo ra nguồn năng lượng tái tạo sạch phù hợp với chiến lược phát triển kinh tế xã hội của Chính phủ."],
+      "reason": "TARGET đề cập đến việc phát triển năng lượng tái tạo, cụ thể là sản xuất điện sinh khối, phù hợp với tiêu chuẩn GRI 302-4 về giảm tiêu thụ năng lượng thông qua các sáng kiến tiết kiệm và hiệu quả năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

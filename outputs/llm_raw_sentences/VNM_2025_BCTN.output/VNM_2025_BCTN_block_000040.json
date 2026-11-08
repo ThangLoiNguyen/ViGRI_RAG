@@ -1,0 +1,13 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000040",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "ENV",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Cam kết về Net Zero Phát thải ròng bằng 0 là một mục tiêu môi trường chung, không cung cấp thông tin cụ thể về số liệu hoặc biện pháp đã thực hiện."
+    }
+  ]
+}

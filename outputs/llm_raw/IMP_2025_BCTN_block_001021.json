@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001021",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Chuẩn hóa và tối ưu hoạt động tại các nhà máy hiện hữu thông qua rà soát quy trình, nâng cao hiệu quả sử dụng nguyên vật liệu, năng lượng, kiểm soát hao hụt và quản lý chặt môi trường sản xuất, trên nền tảng tăng cường áp dụng các công nghệ tiên tiến."],
+      "reason": "Câu văn đề cập đến việc nâng cao hiệu quả sử dụng năng lượng và kiểm soát hao hụt, phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

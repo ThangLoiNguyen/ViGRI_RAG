@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2021_BCTN_block_000657",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["vi phạm pháp luật môi trường, xử phạt môi trường"],
+      "reason": "TARGET đề cập đến việc vi phạm pháp luật môi trường và đã được giải quyết, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

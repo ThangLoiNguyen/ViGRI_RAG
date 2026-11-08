@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000947",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đề án sẽ hỗ trợ nâng cao kỹ thuật canh tác lúa, thúc đẩy bà con nông dân sử dụng giống bản quyền, giảm lượng phân bón và thuốc bảo vệ thực vật có nguồn gốc hóa học trong sản xuất lúa."],
+      "reason": "TARGET đề cập đến việc giảm lượng phân bón và thuốc bảo vệ thực vật, thuộc GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

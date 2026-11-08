@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000810",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["công ty cũng có thể bị ô nhiễm từ bên"],
+      "reason": "TARGET đề cập đến rủi ro môi trường liên quan đến ô nhiễm từ bên ngoài, phù hợp với GRI 306-2 về quản lý tác động đáng kể liên quan đến chất thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

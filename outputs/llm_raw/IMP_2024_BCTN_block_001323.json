@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001323",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["kiểm soát chặt chẽ nguyên liệu đầu vào, tiết kiệm năng lượng, sử dụng hệ thống chiếu sáng LED và triển khai công nghệ đồng xử lý chất thải"],
+      "reason": "TARGET đề cập đến các biện pháp tiết kiệm năng lượng cụ thể như sử dụng hệ thống chiếu sáng LED và triển khai công nghệ đồng xử lý chất thải, phù hợp với tiêu chuẩn của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

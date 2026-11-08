@@ -1,0 +1,33 @@
+{
+  "sample_id": "DBC_2025_BCTN_block_000027",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Đánh giá của Hội đồng quản trị liên quan đến trách nhiệm môi trường và xã hội của công ty."],
+      "reason": "Đánh giá của Hội đồng quản trị liên quan đến trách nhiệm môi trường và xã hội có thể bao gồm việc tuân thủ hoặc không tuân thủ các quy định pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

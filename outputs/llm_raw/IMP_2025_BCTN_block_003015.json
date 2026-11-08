@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_003015",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["phát sinh từ việc quản lý và xử lý chất thải rắn, chất thải nguy hại, nước thải và khí thải không đáp ứng đầy đủ các yêu cầu kỹ thuật và quy định pháp luật"],
+      "reason": "TARGET đề cập đến quản lý chất thải rắn, chất thải nguy hại, nước thải và khí thải, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

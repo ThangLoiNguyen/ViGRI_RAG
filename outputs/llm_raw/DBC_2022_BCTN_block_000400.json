@@ -1,34 +1,37 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000400",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-4",
+      "gri_code": "GRI 305-5",
       "decision": "YES",
-      "confidence": 0.8,
-      "evidence": ["Chất thải được chuyển hướng khỏi xử lý tiêu hủy"],
-      "reason": "TARGET đề cập đến việc sử dụng phân bón hữu cơ thay thế phân chuồng, góp phần bảo vệ môi trường, tương tự như việc tái chế chất thải."
+      "confidence": 0.9,
+      "evidence": ["giảm phát thải khí nhà kính"],
+      "reason": "TARGET đề cập đến việc giảm phát thải khí nhà kính thông qua hoạt động sản xuất phân bón hữu cơ, phù hợp với GRI 305-5."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 302-4",
       "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 307-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 306-1",
-      "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": null
 }
-```

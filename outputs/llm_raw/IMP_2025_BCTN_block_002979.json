@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002979",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Imexpharm không thực hiện tuần hoàn hoặc tái sử dụng nước trong sản xuất. Thay vào đó, Công ty tập trung kiểm soát chặt chẽ đầu vào và xử lý triệt để nước thải đầu ra, phù hợp với định hướng phát thải bền vững và các quy định pháp luật hiện hành."],
+      "reason": "TARGET đề cập đến việc kiểm soát chặt chẽ đầu vào và xử lý triệt để nước thải, tương tác với nguồn nước như một nguồn tài nguyên chung."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

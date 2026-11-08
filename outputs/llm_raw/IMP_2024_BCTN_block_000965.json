@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_000965",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Imexpharm định hướng phát triển bền vững theo các tiêu chuẩn quốc tế, lấy Môi trường, Xã hội và Quản trị (ESG) làm ba trụ cột cốt lõi. Công ty không ngừng tối ưu hóa hoạt động sản xuất thân thiện với môi trường, nâng cao phúc lợi xã hội và áp dụng các mô hình quản trị tiên tiến, hướng đến sự phát triển toàn diện và bền vững."],
+      "reason": "Công ty đề cập đến việc tối ưu hóa hoạt động sản xuất thân thiện với môi trường, phù hợp với tiêu chí giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

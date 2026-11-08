@@ -1,0 +1,36 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000549",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["sự phát triển của cây đậu nành không còn thuận lợi như trước do nhiều yếu tố như: biến đổi khí hậu làm năng suất giảm, diện tích đậu nành giảm mạnh, các chính sách phát triển, hỗ trợ cây đậu nành hết hiệu lực,..."],
+      "reason": "TARGET đề cập đến các yếu tố như biến đổi khí hậu và chính sách phát triển, hỗ trợ cây đậu nành hết hiệu lực, đây có thể liên quan đến vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

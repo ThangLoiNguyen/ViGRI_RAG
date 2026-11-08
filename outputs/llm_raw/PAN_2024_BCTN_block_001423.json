@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001423",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn PAN luôn ý thức rõ trách nhiệm của mình đối với cộng đồng và môi trường xã hội. Bên cạnh việc phát triển kinh tế, công ty còn hướng tới các hoạt động mang lại lợi ích bền vững cho cộng đồng, góp phần xây dựng một xã hội công bằng và văn minh."],
+      "reason": "TARGET đề cập đến trách nhiệm với cộng đồng và môi trường xã hội, nhưng không cung cấp thông tin cụ thể về vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

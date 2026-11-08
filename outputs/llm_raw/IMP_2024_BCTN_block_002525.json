@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002525",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Hoạt động giám sát môi trường tại các cơ sở sản xuất được thực hiện thường xuyên, bao gồm kiểm soát phát thải, chất lượng không khí xung quanh, nước thải và môi trường làm việc. Trong năm 2025, Công ty ghi nhận một vấn đề tuân thủ môi trường ở mức độ nhỏ, và đã được giải quyết hoàn toàn phù hợp với"],
+      "reason": "TARGET đề cập đến việc giám sát môi trường và ghi nhận một vấn đề tuân thủ môi trường, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

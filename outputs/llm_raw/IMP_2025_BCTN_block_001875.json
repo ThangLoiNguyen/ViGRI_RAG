@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001875",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["gia tăng nhu cầu sử dụng điện năng và nhiên liệu, qua đó tạo áp lực về phát thải CO₂"],
+      "reason": "TARGET đề cập đến phát thải CO₂ do sử dụng năng lượng, phù hợp với GRI 305-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

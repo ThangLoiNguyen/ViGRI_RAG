@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002337",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Cường độ tiêu thụ nước: ↓13%(*"],
+      "reason": "TARGET cung cấp thông tin về cường độ tiêu thụ nước, phù hợp với định nghĩa của GRI 303-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

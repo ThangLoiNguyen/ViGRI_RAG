@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000931",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hệ thống sản xuất tiêu thụ ít năng lượng và tận dụng được phế thải từ sản xuất làm nhiên liệu đầu vào..."],
+      "reason": "TARGET đề cập đến việc tận dụng phế thải làm nhiên liệu, phù hợp với quản lý tác động đáng kể liên quan đến chất thải (GRI 306-2)."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

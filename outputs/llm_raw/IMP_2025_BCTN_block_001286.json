@@ -1,0 +1,37 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001286",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tổng năng lượng tiết kiệm 2025"],
+      "reason": "TARGET cung cấp số liệu cụ thể về năng lượng tiết kiệm, phù hợp với tiêu chuẩn của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

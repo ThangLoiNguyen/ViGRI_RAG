@@ -1,0 +1,40 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002913",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["sử dụng năng lượng, tiêu thụ nước, nguyên vật liệu, phát sinh chất thải rắn, chất thải nguy hại, nước thải và khí thải - được nhận diện, đánh giá định kỳ và lồng ghép các biện pháp kiểm soát ngay từ khâu lập kế hoạch đến vận hành và bảo trì thiết bị"],
+      "reason": "TARGET đề cập đến việc nhận diện và đánh giá định kỳ các rủi ro môi trường, bao gồm cả phát thải khí nhà kính, phù hợp với định nghĩa của GRI 305-4."
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.85,
+      "evidence": ["sử dụng năng lượng, tiêu thụ nước, nguyên vật liệu, phát sinh chất thải rắn, chất thải nguy hại, nước thải và khí thải - được nhận diện, đánh giá định kỳ và lồng ghép các biện pháp kiểm soát ngay từ khâu lập kế hoạch đến vận hành và bảo trì thiết bị"],
+      "reason": "TARGET đề cập đến việc nhận diện và đánh giá định kỳ các rủi ro môi trường, bao gồm cả phát thải khí nhà kính, phù hợp với định nghĩa của GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

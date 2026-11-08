@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001313",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["giảm khí thải nhà kính thông qua các chương trình toạ đàm và dự án cụ thể"],
+      "reason": "TARGET đề cập đến việc giảm phát thải khí nhà kính thông qua các chương trình cụ thể, phù hợp với GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

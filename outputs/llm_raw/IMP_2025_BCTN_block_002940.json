@@ -1,0 +1,22 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002940",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Trong năm 2025, Imexpharm tiếp tục triển khai các giải pháp sử dụng năng lượng hiệu quả theo định hướng tối ưu vận hành - giảm tiêu hao - giảm phát thải, gắn với mục tiêu phát triển bền vững và tuân thủ các yêu cầu về bảo vệ môi trường trong sản xuất dược phẩm."],
+      "reason": "TARGET đề cập đến việc giảm tiêu hao năng lượng và giảm phát thải, phù hợp với tiêu chuẩn của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 305-1", "decision": "NO"},
+    {"gri_code": "GRI 305-2", "decision": "NO"},
+    {"gri_code": "GRI 305-5", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001143",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Các điều khoản này được công ty văn bản hóa trong Bộ nguyên tắc hành động môi trường xã hội của Tập đoàn."],
+      "reason": "文理不涉及具体的环境绩效数据、结果或措施，仅是关于环境合规性的声明。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

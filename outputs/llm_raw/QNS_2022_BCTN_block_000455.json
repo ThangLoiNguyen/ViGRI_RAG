@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000455",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Cạnh tranh chiến lược, địa chính trị giữa các nước lớn, xung đột quân sự giữa Nga và U-crai-na; thiên tai, dịch bệnh, biến đổi khí hậu, mưa bão, hạn hán... đã làm gia tăng rủi ro đến thị trường tài chính, tiền tệ, an ninh năng lượng, an ninh lương thực toàn cầu"],
+      "reason": "TARGET đề cập đến các rủi ro do biến đổi khí hậu, xung đột quân sự, và thiên tai, đây là các vấn đề môi trường, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

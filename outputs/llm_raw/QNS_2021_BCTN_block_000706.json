@@ -1,0 +1,36 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000706",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["hệ thống xử lý nước thải, trạm xử lý nước thải, QCVN nước thải, quan trắc nước thải, tiêu chuẩn xả thải, nước thải đạt chuẩn"],
+      "reason": "TARGET đề cập đến hệ thống xử lý nước thải và tiêu chuẩn xả thải, phù hợp với GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

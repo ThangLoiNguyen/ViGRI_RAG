@@ -1,0 +1,21 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000293",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Ông Bình sinh năm 1973. Ông đảm nhận vị trí Kế toán trưởng từ tháng 12/2017 đến nay."],
+      "reason": "TARGET không cung cấp thông tin cụ thể về biện pháp quản lý chất thải, phân loại, thu gom, xử lý chất thải."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 303-4", "decision": "NO"},
+    {"gri_code": "GRI 305-1", "decision": "NO"},
+    {"gri_code": "GRI 305-2", "decision": "NO"},
+    {"gri_code": "GRI 305-4", "decision": "NO"}
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về phát thải khí nhà kính, nước thải, cường độ phát thải."
+}

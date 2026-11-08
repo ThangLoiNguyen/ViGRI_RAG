@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_000822",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Nhiên liệu, điện và nguồn nước đều được sử dụng một cách tiết kiệm và hợp lý."],
+      "reason": "TARGET đề cập đến việc sử dụng tiết kiệm nhiên liệu, điện và nước, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

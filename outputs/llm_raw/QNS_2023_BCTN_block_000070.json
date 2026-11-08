@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000070",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Ông Võ Thành Đàng - Tổng giám đốc Công ty Cổ phần Đường Quảng Ngãi (người đứng hàng trên, thứ 5 từ phải sang) chụp hình lưu niệm tại Lễ biểu dương người nộp thuế tiêu biểu giai đoạn 2020-2022"],
+      "reason": "TARGET không cung cấp thông tin về vi phạm pháp luật môi trường, do đó, không gán mã GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

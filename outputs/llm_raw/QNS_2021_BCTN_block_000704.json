@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000704",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tuân thủ các quy định của pháp luật về bảo vệ môi trường, chủ động phòng ngừa, giảm thiểu tác động xấu tới môi trường, khắc phục sự cố, xử lý ô nhiễm, phục hồi và cải thiện môi trường."],
+      "reason": "TARGET đề cập đến việc tuân thủ quy định pháp luật về bảo vệ môi trường và các biện pháp khắc phục sự cố, xử lý ô nhiễm, đây là nội dung phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

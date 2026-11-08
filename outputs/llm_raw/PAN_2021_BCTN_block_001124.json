@@ -1,0 +1,16 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001124",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO",
+      "confidence": 0,
+      "evidence": [],
+      "reason": "TARGET không đề cập đến vi phạm pháp luật môi trường hay chế tài liên quan."
+    }
+  ],
+  "rejected_candidates": [],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về vi phạm pháp luật môi trường hay chế tài liên quan, chỉ chung chung về việc tuân thủ các quy định."
+}

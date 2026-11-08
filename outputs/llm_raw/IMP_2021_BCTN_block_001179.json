@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2021_BCTN_block_001179",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Công việc thực hiện môi trường năm 2021: thực hiện quan trắc các thông số môi trường theo báo cáo đánh giá tác động môi trường được phê duyệt."],
+      "reason": "Công ty đã thực hiện quan trắc các thông số môi trường, đây là một hoạt động liên quan đến việc tuân thủ pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

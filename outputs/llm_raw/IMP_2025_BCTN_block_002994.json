@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002994",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.95,
+      "evidence": ["tCO₂e 1.198"],
+      "reason": "TARGET cung cấp số liệu phát thải khí nhà kính trực tiếp (tCO₂e), phù hợp với định nghĩa của GRI 305-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

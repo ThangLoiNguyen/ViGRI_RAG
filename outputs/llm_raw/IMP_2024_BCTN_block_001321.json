@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001321",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["tuân thủ nghiêm ngặt các tiêu chuẩn quốc tế như ISO 14001, EU-GMP, cùng với chủ động cải tiến công nghệ sản xuất thân thiện với môi trường"],
+      "reason": "TARGET đề cập đến việc cải tiến công nghệ sản xuất thân thiện với môi trường, phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,20 +1,33 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000738",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 308-2", "decision": "NO"},
-    {"gri_code": "GRI 303-2", "decision": "NO"},
-    {"gri_code": "GRI 307-1", "decision": "NO"},
-    {"gri_code": "GRI 306-4", "decision": "NO"},
-    {"gri_code": "GRI 305-1", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-2",
+      "decision": "UNCERTAIN",
+      "confidence": 0.6,
+      "evidence": ["Năm 2025, Tập đoàn tích cực đẩy nhanh tiến độ các dự án đã được phê duyệt và khởi công xây dựng một số dự án quan trọng gồm: Đường H2 theo hình thức BT; Nhà máy TACN Hà Tĩnh; Khu chăn nuôi lợn tại Quảng Ninh và Ngọc Lặc (Thanh Hóa); đẩy nhanh tiến độ hoàn thiện các thủ tục đầu tư các dự án: Cụm công nghiệp Lạc Vệ, Tòa nhà phức hợp tại đường Lý Thái Tổ, Bắc Ninh (35 tầng), Viện nghiên cứu vắc xin; các Khu chăn nuôi lợn tại Lam Sơn Như Xuân (Thanh Hóa); Quảng Trị; Lào Cai, Thái Nguyên..."],
+      "reason": "虽然提到了项目和建设，但没有具体提到供应链环境影响或采取的措施。"
+    }
   ],
-  "abstain": false,
-  "abstain_reason": ""
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有足够的信息来确定是否符合GRI 308-2或其他候选标签。"
 }
-```
-
-Explanation:
-- The provided text does not contain any information related to environmental impacts, water discharge, non-compliance with environmental laws, waste diversion, or direct GHG emissions. The text is focused on the progress and status of various projects and investments, which are more related to business operations and not environmental disclosures.
-- Therefore, none of the candidates are applicable, and the output is set to abstain as false since there is clear context that the information provided is not related to the environmental GRI labels.

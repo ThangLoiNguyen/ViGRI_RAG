@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_002585",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Địa chỉ: Ấp 9, Xã Tân Thạch, Huyện Châu Thành, Tỉnh Bến Tre."],
+      "reason": "Thông tin về địa chỉ không liên quan đến việc vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001247",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 304-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn PAN tiếp tục triển khai dự án Nguồn Sống Lâm Sinh với mong muốn trồng được thêm nhiều cây rừng, chống biến đổi khí hậu và phòng chống thiên tai, tạo nguồn sinh kế tốt hơn cho người dân. Trong năm 2021, Tập đoàn PAN đã hoàn thành trồng 110.330 cây rừng, vượt so với mục tiêu trồng thêm 100.000 đã đưa ra."],
+      "reason": "TARGET đề cập đến việc trồng thêm cây rừng, phục hồi sinh cảnh, tạo nguồn sinh kế cho người dân, phù hợp với tiêu chuẩn của GRI 304-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

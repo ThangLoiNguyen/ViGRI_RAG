@@ -1,0 +1,37 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000711",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["sinh khối: Bã mía, bã cà phê, mùn cưa, trấu…để sản xuất điện, giải"],
+      "reason": "TARGET đề cập đến nguồn phát sinh chất thải (bã mía, bã cà phê, mùn cưa, trấu) trong quá trình sản xuất điện, phù hợp với GRI 306-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

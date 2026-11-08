@@ -1,14 +1,13 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000653",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Thực hiện nghiêm ngặt qui trình sản xuất, giám sát chặt chẽ tất cả các công đoạn từ nhập nguyên liệu đầu vào đến sản phẩm đầu ra, tiết kiệm triệt để các chi phí, hạn chế việc dừng máy, chạy không tải, sửa chữa, lãng phí điện năng làm tăng giá thành sản phẩm."],
-      "reason": "TARGET đề cập đến việc giám sát và quản lý quy trình sản xuất, tiết kiệm chi phí và hạn chế lãng phí, phù hợp với GRI 306-2."
+      "evidence": ["tiết kiệm triệt để các chi phí, hạn chế việc dừng máy, chạy không tải, sửa chữa, lãng phí điện năng làm tăng giá thành sản phẩm"],
+      "reason": "TARGET đề cập đến việc tiết kiệm năng lượng và giảm lãng phí điện năng, phù hợp với tiêu chí của GRI 302-4."
     }
   ],
   "rejected_candidates": [
@@ -17,18 +16,18 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 301-1",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 306-4",
+      "gri_code": "GRI 307-1",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-4",
+      "gri_code": "GRI 303-1",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

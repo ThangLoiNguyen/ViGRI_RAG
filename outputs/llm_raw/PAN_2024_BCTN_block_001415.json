@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001415",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": [""],"年份2024，PAN已经实施了1035.3公顷高质量、低排放的水稻种植面积。455公顷的可可原料种植区获得了USDA、EU和JAS的有机认证。":"",
+      "reason": "该段落提到了2024年实施的低排放水稻种植面积和有机认证的可可原料种植区，符合GRI 305-5关于减少温室气体排放的要求。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

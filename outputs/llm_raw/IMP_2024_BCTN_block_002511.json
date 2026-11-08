@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002511",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tổng lượng nước tiêu thụ của công ty đạt 96.465 m³, với hệ thống cấp nước được kiểm tra và bảo trì thường xuyên nhằm ngăn ngừa thất thoát và lãng phí trong quá trình sản xuất."],
+      "reason": "TARGET cung cấp số liệu về lượng nước khai thác, phù hợp với tiêu chuẩn GRI 303-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

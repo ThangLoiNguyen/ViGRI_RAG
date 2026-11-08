@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000959",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Biến đổi khí hậu, tình hình dịch bệnh diễn biến ngày càng phức tạp và khó lường, gây thiệt hại cho sản xuất nông nghiệp, đặc biệt là những quốc gia chịu ảnh hưởng mạnh của biến đổi khí hậu như Việt Nam, xâm nhập mặn, lũ lụt, dịch bệnh thường xuyên xảy ra, tác động rất lớn đến diện tích canh tác, năng suất và chất lượng cây trồng"],
+      "reason": "TARGET đề cập đến tác động của biến đổi khí hậu, bao gồm xâm nhập mặn và lũ lụt, gây ảnh hưởng đến năng suất và chất lượng cây trồng, phù hợp với GRI 305-4 về cường độ phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

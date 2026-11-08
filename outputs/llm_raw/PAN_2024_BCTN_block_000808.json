@@ -1,0 +1,29 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000808",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 304-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["ảnh hưởng đến chính môi trường sản xuất, đặc"],
+      "reason": "TARGET đề cập đến tác động đến môi trường sản xuất, phù hợp với định nghĩa của GRI 304-2 về tác động đáng kể đến đa dạng sinh học."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

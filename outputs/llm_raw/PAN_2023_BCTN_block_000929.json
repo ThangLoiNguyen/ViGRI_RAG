@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000929",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["PAN còn liên tục nâng cấp và đầu tư các nhà máy, thiết bị và công nghệ để giảm tối đa các tác động tiêu cực đến môi trường"],
+      "reason": "TARGET đề cập đến việc nâng cấp và đầu tư công nghệ để giảm tác động môi trường, phù hợp với GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

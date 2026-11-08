@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_001161",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["NĂNG LƯỢNG SẠCH VỚI GIÁ THÀNH HỢP LÝ"],
+      "reason": "TARGET đề cập đến việc giảm tiêu thụ năng lượng với giá thành hợp lý, phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

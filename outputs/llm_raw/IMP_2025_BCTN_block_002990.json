@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002990",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Phát thải khí nhà kính tại Imexpharm chủ yếu là phát thải gián tiếp, phát sinh từ việc tiêu thụ năng lượng phục vụ hoạt động sản xuất và vận hành nhà máy. Trong năm 2025, Công ty tiếp tục theo dõi và tổng hợp phát thải khí nhà kính theo các phạm vi áp dụng, làm cơ sở cho công tác quản trị môi trường và xây dựng lộ trình giảm phát thải phù hợp."],
+      "reason": "TARGET đã cung cấp thông tin về phát thải khí nhà kính trực tiếp (phạm vi 1) từ hoạt động sản xuất và vận hành nhà máy."
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Trong năm 2025, Công ty tiếp tục theo dõi và tổng hợp phát thải khí nhà kính theo các phạm vi áp dụng, làm cơ sở cho công tác quản trị môi trường và xây dựng lộ trình giảm phát thải phù hợp."],
+      "reason": "TARGET đề cập đến việc theo dõi và tổng hợp phát thải khí nhà kính, có thể bao gồm cả việc giảm phát thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

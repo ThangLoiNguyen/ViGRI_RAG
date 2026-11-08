@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000946",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["tài nguyên nước"],
+      "reason": "TARGET đề cập đến việc tương tác với tài nguyên nước, phù hợp với tiêu chuẩn GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

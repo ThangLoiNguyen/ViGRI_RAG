@@ -1,0 +1,37 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002975",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["300,0"],
+      "reason": "TARGET cung cấp số liệu về lượng nước tiêu thụ, phù hợp với định nghĩa của GRI 303-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

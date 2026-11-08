@@ -1,14 +1,13 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000164",
   "is_environmental": true,
   "predicted_labels": [
     {
       "gri_code": "GRI 308-2",
-      "decision": "YES",
-      "confidence": 0.8,
-      "evidence": ["Công ty TNHH Lợn giống hạt nhân DABACO có quy mô đàn lợn hạt nhân lớn nhất cả nước hiện nay với 4.500 lợn giống gốc, lợn giống cụ kỵ, ông bà các chủng loại như: Duroc, Pietrain, Landrace, Yorkshire, được nhập từ Canada, Đan Mạch, Mỹ,…"],
-      "reason": "TARGET đề cập đến quy mô đàn lợn hạt nhân lớn nhất cả nước, có thể liên quan đến tác động môi trường trong chuỗi cung ứng và biện pháp xử lý."
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Công ty TNHH Lợn giống hạt nhân DABACO có quy mô đàn lợn hạt nhân lớn nhất cả nước hiện nay với 4.500 lợn giống gốc, lợn giống cụ kỵ, ông bà các chủng loại như: Duroc, Pietrain, Landrace, Yorkshire, được nhập từ Canada, Đan Mạch, Mỹ,..."],
+      "reason": "虽然提到了公司的规模和品种，但没有具体提到供应链中的环境影响或采取的措施。"
     }
   ],
   "rejected_candidates": [
@@ -21,14 +20,14 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-4",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 306-1",
+      "gri_code": "GRI 306-2",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": true,
+  "abstain_reason": "没有足够的信息来确定是否符合GRI 308-2或其他候选标签。"
 }
-```

@@ -1,0 +1,33 @@
+{
+  "sample_id": "DBC_2025_BCTN_block_000411",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Địa chỉ: Bản Lâm Sản, xã Bảo Hà, tỉnh Lào Cai Lĩnh vực sản xuất kinh doanh chính: Chăn nuôi lợn. Vốn điều lệ: 85 tỷ đồng, Tập đoàn sở hữu 99,94% VĐL."],
+      "reason": "Thông tin về địa chỉ và lĩnh vực kinh doanh chỉ là chung chung, không có thông tin cụ thể về quản lý chất thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

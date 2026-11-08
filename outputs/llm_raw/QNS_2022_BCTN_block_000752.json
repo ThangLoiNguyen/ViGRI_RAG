@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000752",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Áp dụng các công cụ quản lý tiên tiến, các giải pháp tiết kiệm nguyên - nhiên vật liệu, năng lượng trong sản xuất"],
+      "reason": "TARGET đề cập đến việc áp dụng các giải pháp tiết kiệm nguyên - nhiên vật liệu và năng lượng, phù hợp với tiêu chuẩn của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

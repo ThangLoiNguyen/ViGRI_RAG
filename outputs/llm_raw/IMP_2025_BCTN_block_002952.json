@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002952",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Bên cạnh việc duy trì các giải pháp kỹ thuật nền tảng, Imexpharm tiếp tục triển khai nhiều sáng kiến cải tiến kỹ thuật nhằm nâng cao hiệu quả sử dụng năng lượng trong vận hành và sản xuất. Tổng năng lượng tiết kiệm từ các sáng kiến năm 2025: 42.600 kWh/năm"],
+      "reason": "TARGET cung cấp số liệu cụ thể về năng lượng tiết kiệm, phù hợp với tiêu chuẩn của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

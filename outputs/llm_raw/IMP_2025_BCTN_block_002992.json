@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002992",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Imexpharm luôn cam kết thực hiện nghiêm túc Trách nhiệm mở rộng của nhà sản xuất (EPR) thông qua hình thức đóng góp tài chính vào Quỹ Bảo vệ môi trường Việt Nam để hỗ trợ hoạt động tái chế quốc gia."],
+      "reason": "CAMKẾT thực hiện Trách nhiệm mở rộng của nhà sản xuất (EPR) thông qua đóng góp tài chính vào Quỹ Bảo vệ môi trường Việt Nam."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

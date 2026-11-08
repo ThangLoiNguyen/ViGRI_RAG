@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000943",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["giảm phát thải CO 2 trên doanh thu (tấn CO 2 e/tỷ VND vẫn giảm 2,3% so với năm trước, cho thấy hiệu quả của các giải pháp tối ưu hóa vận hành và sử dụng năng lượng"],
+      "reason": "TARGET đề cập đến việc giảm phát thải CO2, phù hợp với tiêu chí của GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

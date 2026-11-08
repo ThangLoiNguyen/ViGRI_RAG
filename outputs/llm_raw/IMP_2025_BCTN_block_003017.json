@@ -1,0 +1,25 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_003017",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Rủi ro về sử dụng tài nguyên: phát sinh từ nhu cầu sử dụng nước và năng lượng với cường độ cao trong hoạt động sản xuất, có thể tạo áp lực lên nguồn tài nguyên thiên nhiên nếu không được quản lý hiệu quả."],
+      "reason": "TARGET đề cập đến rủi ro liên quan đến việc sử dụng nước và năng lượng, tương tác với nguồn nước, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

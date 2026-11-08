@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_000968",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Xây dựng mô hình "],
+      "reason": "TARGET đề cập đến việc xây dựng mô hình nhà máy xanh với hệ thống điện mặt trời, thuộc tiêu chí tiêu thụ năng lượng trong nội bộ tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

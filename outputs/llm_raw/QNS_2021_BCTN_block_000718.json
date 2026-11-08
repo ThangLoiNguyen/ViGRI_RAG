@@ -1,0 +1,40 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000718",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đậu nành : 18.000 tấn"],
+      "reason": "TARGET cung cấp thông tin về nguyên vật liệu sử dụng theo khối lượng, phù hợp với GRI 301-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

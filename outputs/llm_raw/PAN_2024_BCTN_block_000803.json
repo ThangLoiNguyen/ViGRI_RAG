@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000803",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["Công ty có thể phát sinh những nguồn gây rủi ro"],
+      "reason": "TARGET chỉ nói về khả năng phát sinh các nguồn gây rủi ro mà không cung cấp thông tin cụ thể về tương tác với nước, tiêu thụ, xả nước, hoặc xác định tác động liên quan đến nước."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET chỉ nói chung về khả năng phát sinh các nguồn gây rủi ro mà không cung cấp thông tin cụ thể về các hoạt động liên quan đến nước, chất thải, khí thải, hoặc lượng nước thải xả ra."
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000828",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Hội đồng Quản trị, Ban Tổng Giám đốc và hệ thống điều hành Công ty đã hoàn thành tốt chức năng, nhiệm vụ trong năm 2021. Với những định hướng đúng đắn và quyết định điều hành kịp thời đã đưa Công ty vượt qua nhiều khó khăn trước những biến động kinh tế - xã hội phức tạp, dịch bênh, biến đổi khí hậu trong năm 2021; tổ chức điều hành hoạt động sản xuất kinh doanh và tài chính đạt hiệu quả."],
+      "reason": "文段提到了公司在应对复杂经济和社会变化、疾病和气候变化方面采取了有效的管理措施，这可能涉及到环境法规的遵守情况。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_000605",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.6,
+      "evidence": ["Với định hướng trên, Tập đoàn PAN thiết lập những mục tiêu về kinh tế, tăng trưởng gắn liền với mục tiêu về môi trường - xã hội - quản trị trong ngắn hạn và dài hạn."],
+      "reason": "虽然提到了环境、社会和治理目标，但没有具体说明减少能源消耗的具体措施或结果。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有具体说明减少能源消耗的具体措施或结果，不足以确定为GRI 302-4。"
+}

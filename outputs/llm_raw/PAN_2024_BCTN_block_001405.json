@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001405",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn PAN luôn cam kết phát triển bền vững, thực hiện các chiến lược mang lại giá trị lâu dài cho doanh nghiệp và cộng đồng. Nhằm hiện thực hóa tầm nhìn và sứ mệnh của mình, Tập đoàn không chỉ chú trọng đến tăng trưởng kinh tế mà còn đặc biệt quan tâm đến trách nhiệm xã hội và bảo vệ môi trường. Tập đoàn đã thực hiện các hành động cụ thể để giảm thiểu tác động tiêu cực đến tự nhiên, đồng thời xây dựng các chương trình mang lại lợi ích cho cộng đồng, người lao động và các bên liên quan."],
+      "reason": "TARGET đề cập đến việc Tập đoàn thực hiện các hành động cụ thể để giảm thiểu tác động tiêu cực đến tự nhiên, phù hợp với GRI 302-4 về giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

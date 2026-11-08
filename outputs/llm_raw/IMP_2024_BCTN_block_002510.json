@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002510",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Imexpharm áp dụng hệ thống phân loại rác tại nguồn, chia thành rác tái chế, không tái chế, và rác thải nguy hại, tuân thủ quy định pháp luật."],
+      "reason": "TARGET đề cập đến việc phân loại và quản lý rác thải nguy hại, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

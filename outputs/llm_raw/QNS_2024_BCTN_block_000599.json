@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000599",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["đơn vị và xử lý 399.000 m 3 nước thải từ các đơn vị đưa về"],
+      "reason": "TARGET đề cập đến việc xử lý nước thải, phù hợp với tiêu chuẩn tối thiểu về chất lượng nước thải và cách xác định các tiêu chuẩn đó."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

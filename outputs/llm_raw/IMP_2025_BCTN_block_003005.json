@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_003005",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Trong năm 2025, Công ty đã hoàn thành trách nhiệm này với các thông số cụ thể như sau: 1.360.344,98 kg"],
+      "reason": "TARGET đề cập đến việc hoàn thành trách nhiệm với các thông số cụ thể, phù hợp với tiêu chí giảm phát thải khí nhà kính đã triển khai."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

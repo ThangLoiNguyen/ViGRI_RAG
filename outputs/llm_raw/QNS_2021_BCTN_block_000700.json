@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000700",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Những năm qua, hoạt động sản xuất kinh doanh của Công ty luôn gắn liền với các hành động cụ thể để đảm bảo tốt nhất trách nhiệm với môi trường, xã hội và cộng đồng."],
+      "reason": "虽然提到了环境责任，但没有具体提到违反环境法规的情况。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "尽管提到了环境责任，但没有具体提到违反环境法规的情况，也没有提供足够的证据来支持其他环境相关标签。"
+}

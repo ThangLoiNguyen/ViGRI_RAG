@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002469",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Giảm phát thải khí nhà kính trong hoạt động sản xuất"],
+      "reason": "TARGET đề cập đến việc giảm phát thải khí nhà kính, phù hợp với tiêu chuẩn GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

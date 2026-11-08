@@ -1,0 +1,22 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000759",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Nhà máy điện sinh khối An Khê sử dụng nhiên liệu từ các nguồn sinh khối: Bã mía, bã cà phê, mùn cưa, trấu…để sản xuất điện, giải quyết vấn đề ô nhiễm môi trường và cung cấp điện lên lưới điện Quốc gia - góp phần đáp ứng sự tăng trưởng phụ tải hằng năm của tỉnh Gia Lai."],
+      "reason": "TARGET đề cập đến việc sử dụng nhiên liệu sinh khối để sản xuất điện, đây là một nguồn phát thải khí nhà kính trực tiếp (Phạm vi 1)."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 305-2", "decision": "NO"},
+    {"gri_code": "GRI 305-5", "decision": "NO"},
+    {"gri_code": "GRI 306-1", "decision": "NO"},
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 302-1", "decision": "NO"}
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

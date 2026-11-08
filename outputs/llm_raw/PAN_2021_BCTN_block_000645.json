@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000645",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Xây dựng và cải tiến liên tục hệ thống quản lý các vấn đề môi trường xã hội theo tiêu chuẩn của Tập đoàn, phù hợp với các thông lệ quốc tế"],
+      "reason": "TARGET đề cập đến việc xây dựng và cải tiến hệ thống quản lý môi trường xã hội, phù hợp với các thông lệ quốc tế, thể hiện khả năng không tuân thủ luật pháp môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

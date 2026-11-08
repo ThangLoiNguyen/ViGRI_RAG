@@ -1,19 +1,22 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000046",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 305-5",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Song song với mục tiêu tăng trưởng, Dabaco luôn chú trọng phát triển bền vững, cân bằng giữa hiệu quả kinh doanh với trách nhiệm xã hội và bảo vệ môi trường. Việc từng bước tích hợp các yếu tố ESG vào hoạt động quản trị và vận hành đã góp phần nâng cao năng lực cạnh tranh, đồng thời tạo dựng niềm tin lâu dài với cổ đông và các bên liên quan."],
-      "reason": "TARGET đề cập đến việc tích hợp các yếu tố ESG vào hoạt động quản trị và vận hành, đây là một phần của mục tiêu giảm phát thải khí nhà kính."
+      "evidence": ["Dabaco luôn chú trọng phát triển bền vững, cân bằng giữa hiệu quả kinh doanh với trách nhiệm xã hội và bảo vệ môi trường. Việc từng bước tích hợp các yếu tố ESG vào hoạt động quản trị và vận hành đã góp phần nâng cao năng lực cạnh tranh, đồng thời tạo dựng niềm tin lâu dài với cổ đông và các bên liên quan."],
+      "reason": "TARGET đề cập đến việc tích hợp các yếu tố ESG vào hoạt động quản trị và vận hành, đây là một phần của nỗ lực giảm tiêu thụ năng lượng thông qua các sáng kiến tiết kiệm năng lượng."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
@@ -21,14 +24,9 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 305-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 305-2",
+      "gri_code": "GRI 305-4",
       "decision": "NO"
     }
   ],
   "abstain": false
 }
-```

@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002539",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Đánh giá về rủi ro/tác động giữa các hoạt động cốt lõi của công ty với môi trường"],
+      "reason": "TARGET đề cập đến việc đánh giá rủi ro/tác động giữa các hoạt động cốt lõi của công ty với môi trường, phù hợp với tiêu chí của GRI 307-1 về không tuân thủ luật và quy định về môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000719",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đối với sản phẩm cá tra, nguy cơ lớn đến từ suy thoái môi trường, vệ sinh an toàn thực phẩm và dịch bệnh trên cá nuôi."],
+      "reason": "TARGET đề cập đến nguy cơ môi trường liên quan đến sản phẩm cá tra, phù hợp với tiêu chí giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

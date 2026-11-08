@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001874",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hoạt động sản xuất của Imexpharm tiềm ẩn các rủi ro liên quan đến môi trường, bao gồm nguy cơ ô nhiễm nước thải, phát thải khí nhà kính và mức tiêu thụ năng lượng cao tại các nhà máy. Quá trình sản xuất dược phẩm phát sinh nước thải chứa hóa chất và hợp chất hữu cơ; nếu không được xử lý nghiêm ngặt có thể ảnh hưởng đến môi trường xung quanh."],
+      "reason": "TARGET đề cập đến nguy cơ ô nhiễm nước thải, phát thải khí nhà kính và mức tiêu thụ năng lượng cao, phù hợp với tiêu chuẩn GRI 303-2 về quản lý tác động liên quan đến xả nước thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

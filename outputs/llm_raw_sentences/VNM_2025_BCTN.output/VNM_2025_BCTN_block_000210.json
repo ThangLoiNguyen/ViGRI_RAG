@@ -1,0 +1,13 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000210",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "ENV",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Cam kết tạo môi trường làm việc và truyền cảm hứng cho nhân viên, thuộc môi trường chung"
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000661",
   "is_environmental": true,
@@ -6,29 +5,29 @@
     {
       "gri_code": "GRI 302-4",
       "decision": "YES",
-      "confidence": 0.8,
-      "evidence": ["Tập đoàn tích cực nghiên cứu đổi mới, cải tiến trang thiết bị và tìm kiếm các giải pháp tiết kiệm năng lượng và nước phục vụ sản xuất, giảm chi phí và thân thiện với môi trường."],
-      "reason": "Nội dung công bố về việc cải tiến trang thiết bị và tìm kiếm giải pháp tiết kiệm năng lượng và nước phù hợp với tiêu chí của GRI 302-4."
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn tích cực nghiên cứu đổi mới, cải tiến trang thiết bị và tìm kiếm các giải pháp tiết kiệm năng lượng và nước phục vụ sản xuất, giảm chi phí và thân thiện với môi trường"],
+      "reason": "TARGET đề cập đến việc nghiên cứu và cải tiến trang thiết bị để tiết kiệm năng lượng, phù hợp với tiêu chuẩn GRI 302-4."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-3",
+      "gri_code": "GRI 305-5",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-5",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 306-4",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 303-1",
       "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

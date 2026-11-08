@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000691",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tuân thủ các quy định của pháp luật về bảo vệ môi trường, chủ động phòng ngừa, giảm thiểu tác động xấu tới môi trường."],
+      "reason": "TARGET đề cập đến việc tuân thủ quy định pháp luật về bảo vệ môi trường và chủ động phòng ngừa, giảm thiểu tác động xấu, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

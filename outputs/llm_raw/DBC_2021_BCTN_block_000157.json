@@ -1,16 +1,32 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000157",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 302-3", "decision": "NO"},
-    {"gri_code": "GRI 303-4", "decision": "NO"},
-    {"gri_code": "GRI 305-4", "decision": "NO"},
-    {"gri_code": "GRI 306-1", "decision": "NO"},
-    {"gri_code": "GRI 306-2", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Địa chỉ: Suối Đôi, Tân Hưng, Đồng Phú, Bình Phước"],
+      "reason": "地 址 信 息 通 常 与 办 公 地 点 或 生 产 地 点 相 关 ， 可 能 涉 及 能 源 管 理 。"
+    }
   ],
-  "abstain": true,
-  "abstain_reason": "TARGET chỉ cung cấp thông tin về địa chỉ của nhà máy, không có thông tin về năng lượng, nước thải, phát thải khí nhà kính, chất thải hay các biện pháp quản lý chất thải."
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
 }
-```

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001124",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn PAN tiếp tục tuân thủ chặt chẽ các quy định môi trường trong năm qua, đồng thời liên tục cải tiến và đầu tư vào các nhà máy, thiết bị và công nghệ để giảm các tác động tiêu cực do hoạt động sản xuất."],
+      "reason": "TARGET đề cập đến việc tuân thủ các quy định môi trường và cải tiến để giảm tác động tiêu cực, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

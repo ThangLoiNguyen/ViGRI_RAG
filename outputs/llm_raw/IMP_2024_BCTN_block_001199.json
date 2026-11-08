@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001199",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Báo cáo đánh giá liên quan đến trách nhiệm về môi trường và xã hội của công ty (tiếp theo)"],
+      "reason": "TARGET đề cập đến báo cáo đánh giá liên quan đến trách nhiệm về môi trường và xã hội, phù hợp với GRI 307-1 về không tuân thủ luật và quy định về môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

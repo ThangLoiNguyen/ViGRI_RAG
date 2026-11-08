@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2021_BCTN_block_000709",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Áp dụng các tiêu chuẩn sản xuất hiện đại, an toàn thân thiện với môi trường"],
+      "reason": "TARGET đề cập đến việc áp dụng các tiêu chuẩn sản xuất hiện đại, an toàn thân thiện với môi trường, phù hợp với tiêu chí của GRI 302-4 về việc giảm tiêu thụ năng lượng thông qua các sáng kiến và biện pháp."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

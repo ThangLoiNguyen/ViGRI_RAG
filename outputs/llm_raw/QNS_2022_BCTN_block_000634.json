@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000634",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tổng sản lượng điện tiêu thụ trong năm gần 148 triệu Kwh giảm 2% so với năm 2021"],
+      "reason": "TARGET cung cấp số liệu về tiêu thụ năng lượng trong nội bộ tổ chức, phù hợp với GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

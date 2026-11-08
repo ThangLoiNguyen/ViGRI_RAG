@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000381",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đến 2030 trở thành tập đoàn Nông nghiệp và Thực phẩm hàng đầu về ESG trong khu vực"],
+      "reason": "Mục tiêu ESG bao gồm việc giảm phát thải khí nhà kính, phù hợp với GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

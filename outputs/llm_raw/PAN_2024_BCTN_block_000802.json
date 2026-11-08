@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000802",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Rủi ro ô nhiễm và sự cố môi trường"],
+      "reason": "TARGET đề cập đến rủi ro ô nhiễm và sự cố môi trường, phù hợp với GRI 307-1 về không tuân thủ luật và quy định về môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

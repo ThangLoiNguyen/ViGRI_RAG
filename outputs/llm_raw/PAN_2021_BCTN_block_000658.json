@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000658",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["12; MÔ TẢ: Phát thải CO2 năng lượng (tấn)/ 1 tỷ đồng doanh thu. (tấn CO2). 12; CHỈ TIÊU: < 8,1 tấn/tỷ doanh thu. 12; NHÓM VẤN ĐỀ: An toàn & trách nhiệm xã hội."],
+      "reason": "TARGET đề cập đến phát thải CO2 năng lượng, phù hợp với GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

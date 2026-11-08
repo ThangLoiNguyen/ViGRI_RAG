@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001408",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["dụng năng lượng. Năm 2024, đã loại bỏ 100% than đá sử dụng trong các nhà máy sản xuất bánh kẹo. Triển khai một loạt các giải pháp hiệu quả năng lượng, nâng cao hiệu quả sản xuất."],
+      "reason": "TARGET đề cập đến việc loại bỏ than đá và triển khai giải pháp hiệu quả năng lượng, đây là giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

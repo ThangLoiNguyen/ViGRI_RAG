@@ -1,27 +1,26 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000140",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Công ty chế biến thức ăn chăn nuôi Nasaco Hà Nam được đầu tư xây dựng trên diện tích 68.000m2, công suất 350.000 tấn/năm, công nghệ Châu Âu, là Nhà máy có quy mô lớn và công nghệ hiện đại bậc nhất hiện nay, sản xuất tất cả các dòng sản phẩm thức ăn cho lợn, gà, ngan, vịt, chim cút và bò chất lượng cao và ổn định."],
-      "reason": "Mô tả về quy mô và công nghệ của nhà máy liên quan đến tiêu thụ năng lượng."
+      "evidence": ["Công nghệ Châu Âu, là Nhà máy có quy mô lớn và công nghệ hiện đại bậc nhất hiện nay, sản xuất tất cả các dòng sản phẩm thức ăn cho lợn, gà, ngan, vịt, chim cút và bò chất lượng cao và ổn định."],
+      "reason": "Công nghệ hiện đại và quy mô lớn có thể liên quan đến việc giảm tiêu thụ năng lượng."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-4",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 302-1",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 308-1",
+      "gri_code": "GRI 305-5",
       "decision": "NO"
     },
     {
@@ -31,4 +30,3 @@
   ],
   "abstain": false
 }
-```

@@ -1,0 +1,37 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000461",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["TỔNG SẢN LƯỢNG ĐIỆN NĂM 2024"],
+      "reason": "TARGET đề cập đến tổng lượng điện sản xuất trong năm, phù hợp với tiêu chuẩn GRI 302-1 về tiêu thụ năng lượng trong nội bộ tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

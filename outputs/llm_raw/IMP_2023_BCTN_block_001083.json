@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_001083",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Lưu ý rằng tất cả các chất thải của nhà máy đều được kiểm soát chặt chẽ để đảm bảo đáp ứng các quy định môi trường liên quan trước khi thải ra môi trường"],
+      "reason": "TARGET đề cập đến việc kiểm soát chất thải trước khi thải ra môi trường, phù hợp với tiêu chuẩn tối thiểu về chất lượng nước thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

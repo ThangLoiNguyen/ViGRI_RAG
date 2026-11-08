@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001324",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["nỗ lực cụ thể cho chiến lược phát triển bền vững, trong đó nổi bật nhất là những hoạt động hưởng ứng xu hướng cắt giảm khí nhà kính, thúc đẩy sản xuất bền vững kết hợp bảo vệ môi trường"],
+      "reason": "TARGET đề cập đến các hoạt động cụ thể nhằm giảm khí nhà kính, phù hợp với tiêu chuẩn GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

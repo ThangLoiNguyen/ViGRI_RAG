@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001287",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "YES",
+      "confidence": 0.95,
+      "evidence": ["kWh/năm 42.600"],
+      "reason": "TARGET cung cấp số liệu về năng lượng tiêu thụ theo năm, phù hợp với định nghĩa của GRI 302-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

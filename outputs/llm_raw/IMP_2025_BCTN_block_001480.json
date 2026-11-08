@@ -1,0 +1,39 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001480",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Song song đó, Imexpharm triển khai đồng bộ các giải pháp tiết kiệm và sử dụng hiệu quả năng lượng, nước và tài nguyên thông qua tối ưu hóa quy trình sản xuất, nâng cấp hệ thống thiết bị, HVAC, CIP/SIP, chiếu sáng LED và từng bước đầu tư hệ thống điện mặt trời áp mái."],
+      "reason": "TARGET đề cập đến việc triển khai các giải pháp tiết kiệm và sử dụng hiệu quả năng lượng, phù hợp với tiêu chuẩn của GRI 302-4."
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.85,
+      "evidence": ["Công tác quản lý chất thải, khí thải và nước thải được thực hiện nghiêm túc theo quy định, với việc hợp tác cùng các đối tác xử lý chất thải uy tín và duy trì quan trắc môi trường định kỳ nhằm chủ động phòng ngừa rủi ro và đáp ứng các tiêu chuẩn môi trường hiện hành."],
+      "reason": "TARGET đề cập đến việc quản lý chất thải và nước thải theo quy định, phù hợp với tiêu chuẩn của GRI 303-2."
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Công tác quản lý chất thải, khí thải và nước thải được thực hiện nghiêm túc theo quy định, với việc hợp tác cùng các đối tác xử lý chất thải uy tín và duy trì quan trắc môi trường định kỳ nhằm chủ động phòng ngừa rủi ro và đáp ứng các tiêu chuẩn môi trường hiện hành."],
+      "reason": "TARGET đề cập đến việc quản lý chất thải và nước thải theo quy định, phù hợp với tiêu chuẩn của GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

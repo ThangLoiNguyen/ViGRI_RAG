@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000489",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["chất lượng nguồn nước nuôi thủy sản luôn được kiểm tra chặt chẽ trước khi lấy vào, đồng thời tuần hoàn sử dụng nước nhằm chủ động kiểm soát chất lượng nước"],
+      "reason": "TARGET đề cập đến việc kiểm tra chất lượng nguồn nước và tuần hoàn sử dụng nước, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

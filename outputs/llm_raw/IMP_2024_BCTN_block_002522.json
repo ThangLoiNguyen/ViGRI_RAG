@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002522",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Phát thải khí nhà kính gián tiếp khác (scope 3) Imexpharm không áp dụng"],
+      "reason": "TARGET đã xác định rõ phát thải khí nhà kính gián tiếp khác (scope 3) không áp dụng cho Imexpharm, phù hợp với định nghĩa của GRI 305-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

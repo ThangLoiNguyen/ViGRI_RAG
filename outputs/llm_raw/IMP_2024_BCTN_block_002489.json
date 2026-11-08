@@ -1,0 +1,37 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002489",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Năm 2024, Imexpharm đã đạt được những kết quả tích cực trong việc cải thiện hiệu quả sử dụng tài nguyên và giảm thiểu tác động đến môi trường so với năm 2023"],
+      "reason": "TARGET đề cập đến việc cải thiện hiệu quả sử dụng tài nguyên và giảm tác động môi trường, phù hợp với GRI 302-4 về giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

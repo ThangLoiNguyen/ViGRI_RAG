@@ -7,7 +7,9 @@ Tab 2-4: kết quả đánh giá, ma trận báo cáo × disclosure, dữ liệu
 """
 import hashlib
 import html
+import io
 import json
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -16,8 +18,9 @@ import streamlit as st
 from vigri.common import (F_ERRORS, F_FINAL, F_KNOWLEDGE, F_METRICS, F_PER_LABEL, F_RETRIEVAL, F_STANDARDS, OUT, PROC,
                           is_substring, norm_text, read_jsonl)
 from vigri.d4_retrieve import TfidfBackend, build_query, card_chunks
-from vigri.d5_classify import build_prompt, classify_one, load_kb
-from vigri.llm import ManualPending, available_backends
+from vigri.d5_classify import build_prompt, classify_one, fuse_candidates, load_baseline_scores, load_kb
+from vigri.label_excel import filter_blocks, label_block, prepare_knowledge, read_blocks, split_blocks
+from vigri.llm import ManualPending, available_backends, cache_valid, check_ollama
 
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 st.set_page_config(page_title="ViGRI-RAG demo", page_icon="🌿", layout="wide")
@@ -97,7 +100,9 @@ backend = st.sidebar.selectbox("LLM backend", backends, index=backends.index(def
 if backend not in detected:
     st.sidebar.warning(f"Chưa phát hiện {backend} đang chạy" + (" (mở ứng dụng Ollama)" if backend == "ollama" else ""))
 model = st.sidebar.text_input("Model (để trống = mặc định)", value="qwen2.5:7b" if backend == "ollama" else "")
-qtype = st.sidebar.radio("Kiểu query cho retriever (mục 4.1)", ["Q2", "Q1", "Q3"], horizontal=True)
+qtype = st.sidebar.radio("Kiểu query cho retriever (mục 4.1)", ["Q1", "Q2", "Q3"], horizontal=True)
+n_fuse = st.sidebar.slider("Thêm tối đa n nhãn từ baseline vào candidate", 0, 5, 3,
+                           help="0 = chỉ dùng retriever. Baseline TF-IDF + LR học từ nhãn TRAIN của nhóm.")
 st.sidebar.markdown("""
 **Luồng (mục 4 → 17)**
 1. Input chuẩn hóa có tag (mục 4)
@@ -107,8 +112,151 @@ st.sidebar.markdown("""
 5. Đánh giá · báo cáo × disclosure (mục 10, 16)
 """)
 
-tab_run, tab_eval, tab_report, tab_data = st.tabs(
-    ["🔎 Chạy luồng", "📊 Đánh giá", "🗂️ Báo cáo × Disclosure", "📁 Dữ liệu"])
+tab_file, tab_run, tab_eval, tab_report, tab_data = st.tabs(
+    ["📄 Gán nhãn cả file", "🔎 Chạy luồng", "📊 Đánh giá", "🗂️ Báo cáo × Disclosure", "📁 Dữ liệu"])
+
+# ---------------------------------------------------------------- tab 0: gán nhãn cả file Excel theo câu
+LEVEL_STYLE = {  # nền sáng + chữ đen để đọc được ở cả giao diện sáng và tối
+    "DISCLOSURE": ("#c6f6d5", "Mã GRI cụ thể"),
+    "STANDARD": ("#bee3f8", "Chỉ nhánh GRI"),
+    "ENV": ("#e2e8f0", "Môi trường chung"),
+}
+
+
+@st.cache_resource(show_spinner="Đang dựng kiến thức từ dữ liệu đã gán nhãn…")
+def knowledge(exclude, samples_mtime):
+    return prepare_knowledge(exclude)
+
+
+def sentence_html(rows):
+    parts = []
+    for r in rows:
+        text = html.escape(r["text"])
+        style = LEVEL_STYLE.get(r["label_level"])
+        if not style:
+            parts.append(f"<span style='opacity:0.75'>{text}</span>")
+            continue
+        tag = r["gri_disclosure"] or r["gri_standard"] or "ENV"
+        warn = " ⚠" if r["needs_review"] else ""
+        parts.append(f"<span style='background:{style[0]};color:#1a202c;padding:1px 3px;border-radius:4px'>{text}"
+                     f" <b style='font-size:0.8em'>[{tag}{warn}]</b></span>")
+    return "<div style='line-height:1.9'>" + " ".join(parts) + "</div>"
+
+
+with tab_file:
+    st.markdown("Tải lên **file Excel chưa gán nhãn** (đầu ra bước PDF → Excel, có sheet `Blocks`). Model lọc các "
+                "block môi trường, chia câu và gán **mỗi câu một nhãn**: mã GRI cụ thể, chỉ nhánh GRI, "
+                "môi trường chung hoặc không liên quan.")
+    up = st.file_uploader("File Excel", type=["xlsx"], label_visibility="collapsed")
+    o1, o2, o3 = st.columns(3)
+    use_llm = o1.toggle("Dùng LLM (chính xác hơn, chậm hơn)", value=True,
+                        help="Tắt: chỉ dùng baseline TF-IDF + LR, vài giây là xong.")
+    max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 20,
+                                 help="Model 7b mất khoảng 30-60 giây mỗi block. Chạy thử với 20 block trước.")
+    thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, 0.3, 0.05)
+
+    if up is not None and st.button("▶ Gán nhãn file", type="primary"):
+        err = check_ollama(model or None) if use_llm and backend == "ollama" else None
+        if err:
+            st.error(err)
+        else:
+            from vigri.common import F_SAMPLES
+            blocks = read_blocks(io.BytesIO(up.getvalue()), up.name)
+            try:
+                know = knowledge(tuple(sorted({b["document_id"] for b in blocks})),
+                                 F_SAMPLES.stat().st_mtime if F_SAMPLES.exists() else 0)
+            except FileNotFoundError as e:
+                st.error(str(e))
+                st.stop()
+            except MemoryError:
+                st.error("Máy hết RAM khi dựng kiến thức. Hãy đóng bớt trình duyệt/ứng dụng khác, tắt app (Ctrl+C) "
+                         "rồi chạy lại `streamlit run app.py`. Xem dung lượng RAM trong Task Manager → Memory.")
+                st.stop()
+            try:
+                kept = filter_blocks(blocks, know, thr)
+            except MemoryError:
+                st.error("Máy hết RAM. Hãy đóng bớt ứng dụng khác rồi bấm lại.")
+                st.stop()
+            kept = kept[:max_blocks] if max_blocks else kept
+            by_block = split_blocks(kept, know)
+            bar_ = st.progress(0.0, text="Đang gán nhãn…")
+            rows = []
+            cache = OUT / "llm_raw_sentences" / Path(up.name).stem
+            for i, b in enumerate(kept, 1):
+                try:
+                    rows += label_block(b, by_block.get(b["sample_id"], []), know, backend, model or None, use_llm, cache)
+                except ManualPending:
+                    st.warning("Backend manual không dùng được cho cả file. Chọn ollama hoặc tắt LLM.")
+                    break
+                bar_.progress(i / max(len(kept), 1), text=f"{i}/{len(kept)} block")
+            bar_.empty()
+            st.session_state["file_result"] = {
+                "name": up.name, "n_blocks": len(blocks), "n_kept": len(kept), "rows": rows,
+                "blocks": {b["sample_id"]: {"page": b["page"], "section": b["section_title"],
+                                            "p_env": b["_p_env"]} for b in kept},
+                "who": f"LLM {model or backend}" if use_llm else "baseline"}
+
+    res = st.session_state.get("file_result")
+    if res:
+        df = pd.DataFrame(res["rows"])
+        st.subheader(f"Kết quả: {res['name']}")
+        st.caption(f"Gán bởi {res['who']}. Nhãn là gợi ý của model, các câu ⚠ cần người duyệt.")
+        if df.empty:
+            st.info("Không có câu nào được gán nhãn.")
+        else:
+            m = st.columns(5)
+            m[0].metric("Block nội dung", res["n_blocks"])
+            m[1].metric("Block môi trường", res["n_kept"])
+            m[2].metric("Số câu", len(df))
+            m[3].metric("Câu có mã GRI", int((df["label_level"] == "DISCLOSURE").sum()))
+            m[4].metric("Câu cần duyệt ⚠", int(df["needs_review"].sum()))
+            st.markdown(" ".join(f"<span style='background:{c};color:#1a202c;padding:2px 8px;border-radius:4px'>"
+                                 f"{name}</span>" for c, name in LEVEL_STYLE.values())
+                        + " <span style='opacity:0.75'>không liên quan</span>", unsafe_allow_html=True)
+
+            summ = df[df["label_level"].isin(["DISCLOSURE", "STANDARD"])].assign(
+                nhãn=lambda d: d["gri_disclosure"].where(d["gri_disclosure"] != "", d["gri_standard"]))
+            if not summ.empty:
+                st.markdown("**Các mã GRI tìm thấy**")
+                tbl = summ.groupby("nhãn").agg(n=("text", "size"),
+                                               trang=("page", lambda x: ", ".join(map(str, sorted(set(x))))),
+                                               review=("needs_review", "sum")).reset_index()
+                st.dataframe(tbl.rename(columns={"nhãn": "Nhãn", "n": "Số câu", "trang": "Trang",
+                                                 "review": "Cần duyệt ⚠"}), hide_index=True, width="stretch")
+
+            f1, f2 = st.columns([1, 2])
+            view = f1.radio("Hiển thị", ["Block có mã GRI", "Mọi block môi trường", "Chỉ câu cần duyệt"],
+                            horizontal=False)
+            codes = sorted(set(summ["nhãn"])) if not summ.empty else []
+            pick = f2.multiselect("Lọc theo mã", codes, placeholder="Chọn mã GRI…")
+            shown = 0
+            for bid, g in df.groupby("block_id", sort=False):
+                g_rows = g.to_dict("records")
+                has_code = any(r["label_level"] in ("DISCLOSURE", "STANDARD") for r in g_rows)
+                if view == "Block có mã GRI" and not has_code:
+                    continue
+                if view == "Chỉ câu cần duyệt" and not g["needs_review"].any():
+                    continue
+                if view == "Mọi block môi trường" and (g["label_level"] == "NONE").all():
+                    continue
+                if pick and not set(pick) & (set(g["gri_disclosure"]) | set(g["gri_standard"])):
+                    continue
+                meta = res["blocks"].get(bid, {})
+                tags = sorted({r["gri_disclosure"] or r["gri_standard"] for r in g_rows
+                               if r["label_level"] in ("DISCLOSURE", "STANDARD")})
+                with st.container(border=True):
+                    st.markdown(f"**{bid}** · trang {meta.get('page')} · {meta.get('section') or '—'}"
+                                + (f" · **{', '.join(tags)}**" if tags else ""))
+                    st.markdown(sentence_html(g_rows), unsafe_allow_html=True)
+                    with st.expander("Chi tiết từng câu"):
+                        st.dataframe(g[["text", "label_level", "gri_disclosure", "gri_standard", "confidence",
+                                        "reason", "review_reason"]].rename(columns={
+                                            "text": "Câu", "label_level": "Mức", "gri_disclosure": "Mã",
+                                            "gri_standard": "Nhánh", "confidence": "Tin cậy", "reason": "Lý do",
+                                            "review_reason": "Cần duyệt vì"}), hide_index=True, width="stretch")
+                shown += 1
+            if not shown:
+                st.info("Không có block nào khớp bộ lọc.")
 
 # ---------------------------------------------------------------- tab 1
 with tab_run:
@@ -147,36 +295,42 @@ with tab_run:
         st.subheader("Bước 2 · D4 · Retriever (mục 4, 7, 7.1)")
         stored = load_retrieval().get((record["sample_id"], qtype))
         q, cands_live, per_chunk = retrieve_live(record, qtype)
-        cands = stored["candidates"] if stored else cands_live
+        retr_cands = stored["candidates"] if stored else cands_live
+        base_scores = st.cache_data(load_baseline_scores)().get(record["sample_id"])
+        cands = fuse_candidates(retr_cands, base_scores, n_fuse) if n_fuse else \
+            [{**c, "source": "retriever"} for c in retr_cands]
         cq, cr = st.columns([1, 1])
         cq.markdown(f"**Query {qtype} (có tag)**")
         cq.code(q, language="text", wrap_lines=True)
         gold = set(record.get("labels") or [])
         table = pd.DataFrame([{
-            "Hạng": c["rank"], "Nhãn": ("★ " if c["gri_code"] in gold else "") + c["gri_code"],
+            "Hạng": str(c["rank"]) if c.get("rank") else "—", "Nhãn": ("★ " if c["gri_code"] in gold else "") + c["gri_code"],
+            "Nguồn": c.get("source", "retriever"),
             "definition": per_chunk.get(c["gri_code"], {}).get("definition", 0),
             "requirements": per_chunk.get(c["gri_code"], {}).get("requirements", 0),
             "inclusion_cues": per_chunk.get(c["gri_code"], {}).get("inclusion_cues", 0),
-            "S(g) = max": c["retrieval_score"]} for c in cands])
-        cr.markdown("**Top-k candidate · điểm chunk → điểm nhãn** (★ = nhãn đúng)")
+            "S(g) = max": c.get("retrieval_score"),
+            "Điểm baseline": c.get("baseline_score")} for c in cands])
+        cr.markdown("**Candidate = top-k retriever + nhãn baseline** (★ = nhãn đúng)")
         cr.dataframe(table.style.format(precision=3), hide_index=True, width="stretch")
         if gold:
             hit = gold & {c["gri_code"] for c in cands}
-            cr.caption(f"Recall@{len(cands)} của sample này: {len(hit)}/{len(gold)}")
+            cr.caption(f"Nhãn đúng có trong {len(cands)} candidate: {len(hit)}/{len(gold)}")
 
         st.subheader("Bước 3 · D3 · Thẻ kiến thức của các candidate (mục 5)")
         kb = load_kb()
         with st.expander("Xem thẻ"):
             for c in cands:
-                card = kb[0][c["gri_code"]]
+                card = kb["cards"][c["gri_code"]]
                 st.markdown(f"**{card['gri_code']} · {card['title_vi']}**  \n{card['description']}  \n"
                             f"🟢 *Nên gán khi:* {', '.join(card['inclusion_cues'])}  \n"
                             f"🔴 *Không gán khi:* {'; '.join(card['exclusion_notes']) or '—'}")
 
         st.subheader("Bước 4 · D5 · LLM (mục 8, 9)")
+        prompt = build_prompt(record, cands, kb)
         with st.expander("Prompt candidate-constrained gửi cho LLM"):
-            st.code(build_prompt(record, cands, *kb), language="text", wrap_lines=True)
-        cached = (OUT / "llm_raw" / f"{record['sample_id']}.json").exists()
+            st.code(prompt, language="text", wrap_lines=True)
+        cached = cache_valid(prompt, OUT / "llm_raw" / f"{record['sample_id']}.json")
         go = st.button("▶ Chạy LLM" + (" (đã có kết quả cache)" if cached else f" bằng {backend}"), type="primary")
         if go or cached:
             try:
@@ -235,7 +389,10 @@ with tab_eval:
         c[0].metric("Disclosure micro-F1", f"{d['micro_F1']:.3f}", help=f"P {d['micro_P']:.3f} · R {d['micro_R']:.3f}")
         c[1].metric("Standard micro-F1", f"{metrics['classification_standard']['micro_F1']:.3f}")
         c[2].metric("Phát hiện môi trường F1", f"{metrics['environmental_detection']['F1']:.3f}")
-        c[3].metric("Retriever Recall@5", f"{metrics['retrieval']['Recall@5']:.3f}")
+        cand_rec = metrics["retrieval"].get("candidate_recall")
+        c[3].metric("Retriever Recall@5", f"{metrics['retrieval']['Recall@5']:.3f}",
+                    help=None if cand_rec is None else
+                    f"Nhãn đúng có trong candidate (retriever + baseline): {cand_rec:.3f}")
 
         left, right = st.columns(2)
         if rmet:

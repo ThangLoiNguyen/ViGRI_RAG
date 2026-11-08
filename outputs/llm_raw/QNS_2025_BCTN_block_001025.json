@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_001025",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tổ chức các hoạt động tuyên truyền, giáo dục nâng cao nhận thức về bảo vệ môi trường cho cán bộ, công nhân viên và người lao động"],
+      "reason": "Hoạt động tuyên truyền và giáo dục nâng cao nhận thức về bảo vệ môi trường liên quan đến việc tiết kiệm năng lượng và hiệu quả năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

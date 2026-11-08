@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002488",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.95,
+      "evidence": ["Tổng lượng điện tiêu thụ trong năm 2024 của Công ty là 16.554.356 kwh"],
+      "reason": "TARGET cung cấp số liệu cụ thể về lượng điện tiêu thụ trong năm 2024, phù hợp với tiêu chuẩn của GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

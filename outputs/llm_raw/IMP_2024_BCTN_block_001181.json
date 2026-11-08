@@ -1,0 +1,29 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001181",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["phát thải khí nhà kính trực tiếp (Scope 1) duy trì ở mức kiểm soát và không có vi phạm nào về môi trường trong năm 2024"],
+      "reason": "TARGET đề cập đến phát thải khí nhà kính trực tiếp (Scope 1) và không có vi phạm, phù hợp với tiêu chí của GRI 305-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

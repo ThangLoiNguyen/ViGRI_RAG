@@ -1,24 +1,32 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000800",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 302-3",
-      "decision": "YES",
-      "confidence": 0.9,
-      "evidence": ["Dabaco xác định rằng việc sử dụng hợp lý và hiệu quả nguồn năng lượng là yếu tố then chốt trong chiến lược phát triển bền vững. Năm 2025, tập đoàn đẩy mạnh các sáng kiến xanh nhằm tối ưu hóa tiêu thụ năng lượng và nước, giảm thiểu tác động đến môi trường. Các biện pháp quan trọng bao gồm ứng dụng công nghệ tiết kiệm năng lượng bằng cách sử dụng hệ thống giám sát tự động để theo dõi và điều chỉnh mức tiêu thụ điện, nước tại các nhà máy, giúp giảm thiểu lãng phí và tiết kiệm chi phí vận hành."],
-      "reason": "TARGET đề cập đến việc tối ưu hóa tiêu thụ năng lượng, phù hợp với GRI 302-3."
-    },
-    {
       "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Dabaco xác định rằng việc sử dụng hợp lý và hiệu quả nguồn năng lượng là yếu tố then chốt trong chiến lược phát triển bền vững. Năm 2025, tập đoàn đẩy mạnh các sáng kiến xanh nhằm tối ưu hóa tiêu thụ năng lượng và nước, giảm thiểu tác động đến môi trường. Các biện pháp quan trọng bao gồm ứng dụng công nghệ tiết kiệm năng lượng bằng cách sử dụng hệ thống giám sát tự động để theo dõi và điều chỉnh mức tiêu thụ điện, nước tại các nhà máy, giúp giảm thiểu lãng phí và tiết kiệm chi phí vận hành."],
-      "reason": "TARGET đề cập đến các biện pháp tiết kiệm năng lượng, phù hợp với GRI 302-4."
+      "evidence": ["Dabaco đầu tư vào năng lượng tái tạo, đẩy mạnh nghiên cứu và triển khai các dự án điện mặt trời áp mái tại nhà máy và trang trại, hướng tới mục tiêu giảm phát thải khí carbon."],
+      "reason": "TARGET đề cập đến việc sử dụng năng lượng tái tạo và giảm phát thải khí carbon, phù hợp với tiêu chuẩn GRI 302-4."
     }
   ],
-  "rejected_candidates": [],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    }
+  ],
   "abstain": false
 }
-```

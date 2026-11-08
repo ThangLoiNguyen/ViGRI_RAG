@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000692",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO",
+      "confidence": 0,
+      "evidence": [],
+      "reason": "TARGET không nói về vi phạm pháp luật môi trường, chỉ nói về việc tổ chức các hoạt động tuyên truyền, giáo dục."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp đủ thông tin để xác định một trong các mã GRI được liệt kê."
+}

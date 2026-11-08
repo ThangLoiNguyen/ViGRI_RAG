@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000637",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Trong thời gian đến, nhờ việc phục hồi vùng nguyên liệu mía, sản lượng điện của Công ty kỳ vọng sẽ tăng"],
+      "reason": "陈述中提到未来产量的预期增加可能涉及直接排放，尽管没有具体数据，但符合直接排放的潜在情境。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

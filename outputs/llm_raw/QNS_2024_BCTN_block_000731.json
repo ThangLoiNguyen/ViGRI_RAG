@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000731",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.6,
+      "evidence": ["các xu hướng mới thân thiện với môi trường, bền vững và có tính tiện ích cao"],
+      "reason": "虽然提到了环保和可持续性，但没有具体说明减少能源消耗或节能的具体措施或结果。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

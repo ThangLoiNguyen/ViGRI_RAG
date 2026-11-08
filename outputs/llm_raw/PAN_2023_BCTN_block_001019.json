@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_001019",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["giải quyết tốt các vấn đề môi trường, xã hội và quản trị là yếu tố quan trọng để đạt được mục tiêu đó"],
+      "reason": "TARGET đề cập đến việc giải quyết các vấn đề môi trường, xã hội và quản trị, trong đó có phát thải khí nhà kính, phù hợp với GRI 305-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

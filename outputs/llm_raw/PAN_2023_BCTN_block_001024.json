@@ -1,0 +1,36 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_001024",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Đóng góp vào các vấn đề nóng của xã hội hiện nay như giảm phát thải khí nhà kính"],
+      "reason": "TARGET đề cập đến việc đóng góp vào giảm phát thải khí nhà kính, phù hợp với tiêu chí của GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 304-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

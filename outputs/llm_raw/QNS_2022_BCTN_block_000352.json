@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000352",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["Phát triển năng lượng tái tạo là một định hướng được xác định trong Chiến lược phát triển quốc gia của Việt Nam. Với những lợi thế về nhiên liệu sinh khối, kinh nghiệm đầu tư và vận hành thiết bị điện, Công ty tiếp tục khai thác hiệu quả sản xuất mía đường thông qua sản xuất điện sinh khối và góp phần tạo ra nguồn năng lượng tái tạo sạch phù hợp với chiến lược phát triển kinh tế xã hội của Chính phủ."],
+      "reason": "虽然提到了开发可再生能源，但没有具体说明如何减少能源消耗或节约能源的具体措施。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "尽管提到了开发可再生能源，但没有具体说明如何减少能源消耗或节约能源的具体措施，不足以确定是否符合GRI 302-4的标准。"
+}

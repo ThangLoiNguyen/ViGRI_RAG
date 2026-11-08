@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000666",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.9,
       "evidence": ["Đồng thời, Tập đoàn tập trung đầu tư nâng cấp cơ sở hạ tầng, xây mới các cơ sở sản xuất, trại chăn nuôi, cải tiến công nghệ, tối ưu hóa dây chuyền sản xuất nhằm hạn chế và giảm tác động tiêu cực tới môi trường, bảo vệ môi trường một cách bền vững."],
-      "reason": "Nội dung này đề cập đến các biện pháp quản lý và giảm thiểu tác động môi trường, phù hợp với GRI 306-2."
+      "reason": "TARGET đề cập đến việc cải tiến công nghệ và tối ưu hóa dây chuyền sản xuất để giảm tác động tiêu cực đến môi trường, phù hợp với tiêu chuẩn của GRI 302-4."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-3",
+      "gri_code": "GRI 306-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 306-4",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 305-4",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-4",
+      "gri_code": "GRI 301-2",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": null
 }
-```

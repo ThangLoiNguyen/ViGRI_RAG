@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002327",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["tại imexpharm, 3 khía cạnh trụ cột của phát triển bền vững là e (môi trường), s (xã hội) và g (quản trị) đã được tích hợp vào mọi chức năng hoạt động của công ty và trở thành kim chỉ nam trong mọi quyết định điều hành kinh doanh của ban lãnh đạo"],
+      "reason": "虽然提到了环境、社会和治理三个支柱，但没有具体提到能源消耗或节能减排的具体措施。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有具体提到能源消耗或节能减排的具体措施，也没有提到与水相关的管理或使用情况。"
+}

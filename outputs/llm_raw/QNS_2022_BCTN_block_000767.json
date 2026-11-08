@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000767",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Malt : 5,2 triệu tấn"],
+      "reason": "TARGET cung cấp số liệu về lượng malt tiêu thụ, phù hợp với định nghĩa của GRI 301-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

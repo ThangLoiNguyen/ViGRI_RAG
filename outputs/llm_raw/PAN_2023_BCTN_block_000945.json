@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000945",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tập đoàn PAN hợp tác chặt chẽ với nông dân để thúc đẩy các dự án hợp tác, phát huy thế mạnh và hỗ trợ người nông dân để cùng phát triển, qua đó tạo nhiều lợi ích nhất. Người nông dân ngày càng yên tâm hợp tác với Tập đoàn PAN với sự hỗ trợ về kỹ thuật, tài chính, vật tư nông nghiệp và tiêu thụ đầu ra."],
+      "reason": "TARGET đề cập đến việc hỗ trợ nông dân, nhưng không có thông tin cụ thể về lượng chất thải phát sinh, nên chỉ có thể gán mã GRI 306-3 với độ tin cậy thấp."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

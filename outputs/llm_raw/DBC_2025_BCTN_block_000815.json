@@ -1,19 +1,18 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000815",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 303-1",
+      "gri_code": "GRI 303-2",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["" SOURCES OF AGRICULTURAL WASTEWATER ARE TREATED TO MEET THE STANDARDS SPECIFIED BY CURRENT REGULATIONS BEFORE BEING DISCHARGED INTO THE ENVIRONMENT THROUGH THE INVESTMENT AND COMPLETION OF THE BIOGAS SYSTEM AND BIOLOGICAL AND CHEMICAL TREATMENT SYSTEMS FOR AGRICULTURAL UNITS. AFTER TREATMENT, THE AGRICULTURAL WASTEWATER CAN BE RECYCLED FOR IRRIGATION."],
-      "reason": "The disclosure describes the treatment process of agricultural wastewater, which aligns with the definition of GRI 303-1."
+      "evidence": ["hệ thống xử lý nước thải bằng phương pháp sinh học kết hợp hoá lý cho các đơn chăn nuôi. Sau xử lý, nguồn nước thải hoàn toàn có thể sử dụng tuần hoàn cho mục đích tưới tiêu"],
+      "reason": "TARGET đề cập đến việc xử lý nước thải đạt tiêu chuẩn và sử dụng tuần hoàn, phù hợp với tiêu chuẩn GRI 303-2."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 303-2",
+      "gri_code": "GRI 303-1",
       "decision": "NO"
     },
     {
@@ -21,14 +20,13 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 306-4",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 303-4",
+      "gri_code": "GRI 303-3",
       "decision": "NO"
     }
   ],
   "abstain": false
 }
-```

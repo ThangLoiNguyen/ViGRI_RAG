@@ -1,46 +1,32 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000503",
-  "is_environmental": false,
+  "is_environmental": true,
   "predicted_labels": [
     {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Dabaco hiện đang thực hiện các giải pháp như: Hoàn thiện các quy chế, chính sách hiện đang áp dụng tại doanh nghiệp, đảm bảo công bằng và hợp lý trong chi trả lương cho người lao động, tạo tính cạnh tranh trong việc thu hút nguồn lực bên ngoài và giữ chân nguồn lực bên trong; Cải thiện môi trường làm việc; Tiến hành đánh giá năng lực của từng nhân viên theo định kỳ ngoài trình độ chuyên môn còn phải trao dồi thêm về trình độ ngoại ngữ, nhằm xem xét khả năng của từng người để lên kế hoạch đào tạo hoặc tái đào tạo với mục đích nâng cao hơn nữa hiệu quả công việc của nhân viên."],
+      "reason": "Các giải pháp đề cập đến việc hoàn thiện quy chế, chính sách và cải thiện môi trường làm việc có thể liên quan đến việc tuân thủ pháp luật môi trường, mặc dù không có thông tin cụ thể về vi phạm."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
       "gri_code": "GRI 303-1",
-      "decision": "UNCERTAIN",
-      "confidence": 0.5,
-      "evidence": [],
-      "reason": "文档中提到的内容主要是关于人力资源管理的措施，并未具体涉及水资源的管理、使用或影响。"
+      "decision": "NO"
     },
     {
       "gri_code": "GRI 305-4",
-      "decision": "NO",
-      "confidence": 0.8,
-      "evidence": [],
-      "reason": "文档中没有提到温室气体排放强度的具体数据或目标。"
-    },
-    {
-      "gri_code": "GRI 306-1",
-      "decision": "NO",
-      "confidence": 0.9,
-      "evidence": [],
-      "reason": "文档中没有提到具体废物产生的数据或影响。"
-    },
-    {
-      "gri_code": "GRI 306-2",
-      "decision": "NO",
-      "confidence": 0.9,
-      "evidence": [],
-      "reason": "文档中没有提到废物管理的具体措施或数据。"
-    },
-    {
-      "gri_code": "GRI 308-1",
-      "decision": "NO",
-      "confidence": 0.9,
-      "evidence": [],
-      "reason": "文档中没有提到新供应商筛选的环境标准。"
+      "decision": "NO"
     }
   ],
-  "rejected_candidates": [],
-  "abstain": true,
-  "abstain_reason": "文档中没有足够的信息来支持任何GRI标签。"
+  "abstain": false
 }
-```

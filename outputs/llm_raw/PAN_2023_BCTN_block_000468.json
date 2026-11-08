@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000468",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Ứng phó dựa trên định hướng giảm bớt sự phụ thuộc vào tự nhiên. Thúc đẩy nghiên cứu các sản phẩm, các giống cây trồng, vật nuôi có khả năng thích ứng tốt. Bên cạnh đó, hệ thống sản xuất nông nghiệp cũng ứng dụng công nghệ cao để nuôi trồng, sản xuất trong những môi trường nhân tạo như nhà kính để kiểm soát dịch bệnh, thay đổi lịch sản xuất để tránh thời điểm khí hậu không thuận lợi."],
+      "reason": "TARGET đề cập đến việc giảm sự phụ thuộc vào tự nhiên và ứng dụng công nghệ cao, đây là các biện pháp giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

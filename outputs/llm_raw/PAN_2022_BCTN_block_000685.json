@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_000685",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Giải pháp hạn chế rủi ro : Lựa chọn những vùng nguyên liệu, vùng sản xuất an toàn, được quy hoạch và ít có rủi ro bị ô nhiễm, cử cán bộ kỹ thuật sát cánh cùng các hộ dân kiểm soát quy trình và chất lượng. Ví dụ như chất lượng nguồn nước nuôi thủy sản luôn được kiểm tra chặt chẽ trước khi lấy vào, đồng thời tuần hoàn sử dụng nước nhằm chủ động kiểm soát chất lượng nước, xây dựng hệ thống nhà lưới, nhà kính...."],
+      "reason": "TARGET đề cập đến việc kiểm tra và quản lý chất lượng nguồn nước nuôi thủy sản, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

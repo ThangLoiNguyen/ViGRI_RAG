@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001893",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["không ghi nhận sự cố môi trường trọng yếu; các chỉ tiêu môi trường tại các nhà máy đều nằm trong giới hạn cho phép"],
+      "reason": "TARGET đề cập đến việc không có vi phạm pháp luật môi trường, phù hợp với tiêu chí của GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

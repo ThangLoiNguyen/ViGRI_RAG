@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_001158",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tương tác với nước như một nguồn tài nguyên chung"],
+      "reason": "Nước sạch và vệ sinh đề cập đến tương tác với nước như một nguồn tài nguyên chung, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

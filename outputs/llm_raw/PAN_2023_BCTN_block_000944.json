@@ -1,0 +1,22 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000944",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["",{"abstain_reason": "TARGET chỉ nói về tuân thủ pháp luật môi trường chung chung, không có thông tin cụ thể về vi phạm hoặc tuân thủ."}
+    ],
+    "reason": "TARGET đề cập đến việc tuân thủ pháp luật môi trường, phù hợp với GRI 307-1."
+  }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 306-2", "decision": "NO"},
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 306-3", "decision": "NO"},
+    {"gri_code": "GRI 306-4", "decision": "NO"}
+  ],
+  "abstain": false
+}

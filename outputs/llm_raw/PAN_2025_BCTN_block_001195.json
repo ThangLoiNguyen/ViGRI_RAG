@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_001195",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["PAN tiếp tục duy trì các tiêu chuẩn quản lý chất lượng và môi trường theo các chuẩn mực quốc tế như ISO 14001, ASC, BAP và các hệ thống chứng nhận bền vững khác nhằm kiểm soát tác động của hoạt động sản xuất, nâng cao chất lượng sản phẩm và đáp ứng ngày càng tốt hơn các yêu cầu của thị trường toàn cầu."],
+      "reason": "TARGET đề cập đến việc duy trì các tiêu chuẩn quản lý chất lượng và môi trường, bao gồm ISO 14001, ASC, BAP, và các hệ thống chứng nhận bền vững khác, nhằm kiểm soát tác động của hoạt động sản xuất. Đây là một hoạt động giảm tiêu thụ năng lượng và nâng cao hiệu quả năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000476",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Cải tiến biện pháp sản xuất để thích nghi với những thay đổi tiêu cực của môi trường, sử dụng các biện pháp ngăn ngừa ô nhiễm từ bên ngoài như hệ thống đóng mở cống lấy nước, thiết lập vùng đệm để cách ly, chủ động theo dõi, quan trắc các yếu tố ô nhiễm để đưa ra các kế hoạch"],
+      "reason": "TARGET đề cập đến việc cải tiến biện pháp sản xuất để thích nghi với thay đổi môi trường, bao gồm việc ngăn ngừa ô nhiễm từ bên ngoài và theo dõi các yếu tố ô nhiễm, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

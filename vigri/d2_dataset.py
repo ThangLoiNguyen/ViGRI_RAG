@@ -62,12 +62,13 @@ def table_json_to_text(cell):
     return "\n".join(" | ".join(str(c) for c in row) for row in rows if any(str(c).strip() for c in row))
 
 
-def blocks_to_records(df, fname=""):
+def blocks_to_records(df, fname="", labeled_only=True):
     """Đọc sheet Blocks (6 cột nhãn sau table_json: is_environmental, gri_standard, gri_disclosure,
     evidence, needs_review, note). Bỏ dòng tiêu đề và dòng is_environmental để trống (chưa gán).
     previous/next_text lấy từ block nội dung liền kề theo reading_order."""
     df = df.copy()
-    df["_text"] = [clean(t) or table_json_to_text(j) for t, j in zip(df["text"], df.get("table_json", [None] * len(df)))]
+    tj = df["table_json"] if "table_json" in df else [None] * len(df)
+    df["_text"] = [clean(t) or table_json_to_text(j) for t, j in zip(df["text"], tj)]
     df = df[~df["content_type"].astype(str).str.match(HEADING_RE)]
     df = df[df["_text"] != ""].sort_values(["document_id", "reading_order"])
     records = []
@@ -76,10 +77,12 @@ def blocks_to_records(df, fname=""):
         parts = str(doc).split("_")
         for i, r in enumerate(rows):
             env = to_bool(r.get("is_environmental"))
-            if env is None:                       # chưa gán (vd phần tiếng Anh) -> chỉ dùng làm ngữ cảnh
+            if env is None and labeled_only:      # chưa gán (vd phần tiếng Anh) -> chỉ dùng làm ngữ cảnh
                 continue
             labels = parse_disclosures(r.get("gri_disclosure"))
             stds = parse_standards(r.get("gri_standard"))
+            if env is None:
+                labels, stds = [], []
             ctype = "table" if str(r["content_type"]).startswith("table") else "paragraph"
             heading = clean(r.get("heading"))
             records.append({
@@ -91,7 +94,7 @@ def blocks_to_records(df, fname=""):
                 "chapter": clean(r.get("chapter")),
                 "section_title": clean(r.get("section")) or clean(r.get("chapter")),
                 "target_text": r["_text"],
-                "is_environmental": bool(env) or bool(labels),
+                "is_environmental": (bool(env) or bool(labels)) if env is not None else None,
                 "labels": labels,
                 "labels_standard": sorted({l.split("-")[0] for l in labels} | set(stds)),
                 "evidence": parse_evidence_blocks(r.get("evidence")),
@@ -112,8 +115,44 @@ def blocks_to_records(df, fname=""):
     return records
 
 
+def sentences_to_records(df, fname=""):
+    """Đọc file nhãn THEO CÂU (sheet Sentences do vigri.label_excel tạo, sau khi người đã duyệt).
+    previous/next_text = câu liền kề trong cùng tài liệu."""
+    df = df[df["is_environmental"].map(to_bool).notna()].sort_values("sentence_id")
+    records = []
+    for doc, g in df.groupby("document_id", sort=False):
+        rows = g.to_dict("records")
+        parts = str(doc).split("_")
+        for i, r in enumerate(rows):
+            labels = parse_disclosures(r.get("gri_disclosure"))
+            stds = parse_standards(r.get("gri_standard"))
+            env = to_bool(r.get("is_environmental"))
+            records.append({
+                "sample_id": clean(r["sentence_id"]), "document_id": clean(doc), "company_id": parts[0],
+                "report_year": int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else None,
+                "page": int(r["page"]) if clean(r.get("page")) else None, "chapter": clean(r.get("chapter")),
+                "section_title": clean(r.get("section")) or clean(r.get("chapter")),
+                "subsection_title": clean(r.get("subsection")), "target_text": clean(r["text"]),
+                "is_environmental": bool(env) or bool(labels), "labels": labels,
+                "labels_standard": sorted({l.split("-")[0] for l in labels} | set(stds)),
+                "evidence": parse_evidence_blocks(r.get("evidence")),
+                "previous_text": clean(rows[i - 1]["text"]) if i else "",
+                "next_text": clean(rows[i + 1]["text"]) if i + 1 < len(rows) else "",
+                "content_type": "table" if str(r.get("content_type")).startswith("table") else "paragraph",
+                "block_type": clean(r.get("content_type")), "table_part": None, "granularity": "sentence",
+                "annotations": [{"annotator": "model+A00", "is_environmental": env, "labels": labels,
+                                 "labels_standard": stds, "note": clean(r.get("note"))}],
+                "annotation_status": "needs_review" if to_bool(r.get("needs_review")) else "annotated",
+                "needs_review": bool(to_bool(r.get("needs_review"))), "is_synthetic": False,
+                "source_ref": {"file": fname, "block_id": clean(r.get("block_id")), "page": r.get("page")},
+            })
+    return records
+
+
 def pick_sheet(path):
     sheets = pd.ExcelFile(path).sheet_names
+    if "Sentences" in sheets and "label_level" in pd.read_excel(path, sheet_name="Sentences", nrows=0).columns:
+        return "Sentences"
     if "Blocks" in sheets and "gri_disclosure" in pd.read_excel(path, sheet_name="Blocks", nrows=0).columns:
         return "Blocks"
     labeled = [s for s in sheets if s.endswith("_label")]
@@ -273,7 +312,11 @@ def read_excel_dir(folder):
         if not sheet:
             print(f"Bỏ qua {f.name}: chưa có sheet gán nhãn (Blocks, Samples hoặc *_label)")
             continue
-        if sheet == "Blocks":
+        if sheet == "Sentences":
+            recs = sentences_to_records(pd.read_excel(f, sheet_name="Sentences"), f.name)
+            print(f"Đọc {folder}/{f.name} [Sentences]: {len(recs)} câu đã gán "
+                  f"({sum(r['is_environmental'] for r in recs)} môi trường)")
+        elif sheet == "Blocks":
             recs = blocks_to_records(pd.read_excel(f, sheet_name="Blocks"), f.name)
             print(f"Đọc {folder}/{f.name} [Blocks]: {len(recs)} block đã gán "
                   f"({sum(r['is_environmental'] for r in recs)} môi trường)")

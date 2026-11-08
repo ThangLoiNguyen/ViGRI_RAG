@@ -1,23 +1,29 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000634",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 306-4", "decision": "NO"},
-    {"gri_code": "GRI 302-1", "decision": "NO"},
-    {"gri_code": "GRI 302-5", "decision": "NO"},
-    {"gri_code": "GRI 305-7", "decision": "NO"},
-    {"gri_code": "GRI 305-5", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Khảo sát, chăm sóc khách hàng mục tiêu ở những vùng tiềm năng, tạo cơ hội mở rộng hệ thống phân phối."],
+      "reason": "Mục tiêu của việc khảo sát và chăm sóc khách hàng mục tiêu có thể liên quan đến quản lý tác động đáng kể liên quan đến chất thải, mặc dù không trực tiếp đề cập đến chất thải, nhưng có thể liên quan đến quản lý rác thải từ hoạt động kinh doanh."
+    }
   ],
-  "abstain": true,
-  "abstain_reason": "TARGET không công bố thông tin số liệu, kết quả hay biện pháp đã thực hiện liên quan đến các CANDIDATE. Nội dung chỉ đề cập đến kế hoạch và hoạt động quản trị."
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
 }
-```
-
-### Explanation:
-- **is_environmental**: Set to `false` because the content does not discuss any environmental metrics or data.
-- **predicted_labels**: Empty list because none of the candidates are supported by the content.
-- **rejected_candidates**: List of candidates that were not applicable based on the content.
-- **abstain**: Set to `true` because the content does not provide any relevant disclosure to the given candidates.
-- **abstain_reason**: Explains why abstain is true.

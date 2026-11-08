@@ -1,4 +1,3 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000665",
   "is_environmental": true,
@@ -7,17 +6,21 @@
       "gri_code": "GRI 307-1",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["Tuân thủ việc lập báo cáo đánh giá tác động môi trường (ĐTM) trước khi triển khai xây dựng và lập báo cáo đề xuất cấp giấy phép môi trường trước khi vào vận hành chính thức"],
-      "reason": "TARGET công bố việc tuân thủ các quy định pháp luật về bảo vệ môi trường, bao gồm việc lập báo cáo ĐTM và đề xuất cấp giấy phép môi trường."
+      "evidence": ["Tập đoàn luôn tuân thủ các quy định của pháp luật về bảo vệ môi trường. Thực hiện đầu tư đầy đủ các hệ thống xử lý khí thải, nước thải tại tất cả các đơn vị. Tuân thủ việc lập báo cáo đánh giá tác động môi trường (ĐTM) trước khi triển khai xây dựng và lập báo cáo đề xuất cấp giấy phép môi trường trước khi vào vận hành chính thức; Thực hiện quan trắc môi trường định kỳ và lập báo cáo công tác bảo vệ môi trường định kỳ hàng năm nộp cho các cơ quan quản lý môi trường đúng thời hạn để nắm bắt, theo dõi và giám sát chỉ tiêu về môi trường đáp ứng các tiêu chuẩn qui định."],
+      "reason": "TARGET đề cập đến việc tuân thủ pháp luật về bảo vệ môi trường và thực hiện các báo cáo, quan trắc môi trường, đây là nội dung liên quan đến việc không tuân thủ pháp luật môi trường."
     }
   ],
   "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
     {
       "gri_code": "GRI 305-7",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 303-2",
+      "gri_code": "GRI 303-3",
       "decision": "NO"
     },
     {
@@ -25,10 +28,9 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 308-1",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     }
   ],
   "abstain": false
 }
-```

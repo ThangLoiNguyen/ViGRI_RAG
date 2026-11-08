@@ -49,7 +49,8 @@ def main():
     finals = []
     for p in preds:
         s = samples[p["sample_id"]]
-        gold, pred, retrieved = set(s["labels"]), set(p["final_labels"]), p["candidates"]
+        gold, pred = set(s["labels"]), set(p["final_labels"])
+        retrieved = p.get("retriever_candidates", p["candidates"])   # top-k của riêng retriever
         finals.append({
             "sample_id": s["sample_id"],
             "document_id": s["document_id"],
@@ -58,6 +59,7 @@ def main():
             "gold_is_environmental": s["is_environmental"],
             "gold_labels": s["labels"],
             "retrieved_labels": retrieved,
+            "candidate_labels": p["candidates"],                        # ứng viên LLM thực sự thấy
             "predicted_labels": p["final_labels"],
             "uncertain_labels": [l["gri_code"] for l in p.get("predicted_labels", []) if l["decision"] == "UNCERTAIN"],
             "pred_is_environmental": p.get("is_environmental", bool(pred)),
@@ -79,6 +81,10 @@ def main():
     def rr(f):
         return next((1 / (i + 1) for i, c in enumerate(f["retrieved_labels"]) if c in f["gold_labels"]), 0.0)
     retrieval = {f"Recall@{k}": recall_at(k) for k in (1, 3, 5)}
+    # Trần recall của LLM: nhãn đúng có nằm trong danh sách ứng viên cuối cùng (sau khi kết hợp baseline) không
+    retrieval["candidate_recall"] = round(sum(len(set(f["gold_labels"]) & set(f["candidate_labels"]))
+                                              / len(f["gold_labels"]) for f in with_gold) / max(len(with_gold), 1), 4)
+    retrieval["avg_n_candidates"] = round(sum(len(f["candidate_labels"]) for f in finals) / max(len(finals), 1), 2)
     retrieval["MRR"] = round(sum(rr(f) for f in with_gold) / max(len(with_gold), 1), 4)
 
     # Tầng 2: classification, mức Disclosure và mức Standard
@@ -130,18 +136,18 @@ def main():
     # Phân tích lỗi: lỗi nằm ở tầng nào?
     with open(F_ERRORS, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["sample_id", "error_type", "gri_code", "gold_labels", "predicted_labels", "retrieved_labels",
+        w.writerow(["sample_id", "error_type", "gri_code", "gold_labels", "predicted_labels", "candidate_labels",
                     "uncertain_labels", "target_text"])
         for r in finals:
             for l in r["FN"]:
                 kind = "prefilter_miss" if r["source"] == "prefilter" else \
-                       "retrieval_miss" if l not in r["retrieved_labels"] else \
+                       "retrieval_miss" if l not in r["candidate_labels"] else \
                        "llm_uncertain" if l in r["uncertain_labels"] else "llm_miss"
-                w.writerow([r["sample_id"], kind, l, r["gold_labels"], r["predicted_labels"], r["retrieved_labels"],
+                w.writerow([r["sample_id"], kind, l, r["gold_labels"], r["predicted_labels"], r["candidate_labels"],
                             r["uncertain_labels"], r["target_text"][:300]])
             for l in r["FP"]:
                 w.writerow([r["sample_id"], "false_positive", l, r["gold_labels"], r["predicted_labels"],
-                            r["retrieved_labels"], r["uncertain_labels"], r["target_text"][:300]])
+                            r["candidate_labels"], r["uncertain_labels"], r["target_text"][:300]])
 
     for k in ["retrieval", "classification_disclosure", "classification_standard", "environmental_detection",
               "abstain_rate", "validation_issues"]:

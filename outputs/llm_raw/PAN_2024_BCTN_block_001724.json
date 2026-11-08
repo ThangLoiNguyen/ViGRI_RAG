@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001724",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Định hướng triển khai các quy định pháp lý liên quan đến môi trường - xã hội cho các đơn vị thành viên (quy định EPR, Luật môi trường 2025...)"],
+      "reason": "虽然提到了环境法规，但没有具体说明是否违反或处罚情况，因此无法确定是否符合GRI 307-1的标准。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "尽管提到了环境法规，但没有具体说明是否违反或处罚情况，因此无法确定是否符合GRI 307-1的标准。"
+}

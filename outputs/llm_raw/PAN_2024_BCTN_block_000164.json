@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000164",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tổng Giám đốc Tập đoàn dự COP28, ký kết thỏa thuận vốn xanh với Ngân hàng Standard Chartered Việt Nam."],
+      "reason": "Tổng Giám đốc dự COP28 và ký kết thỏa thuận vốn xanh với ngân hàng, đây là hành động cụ thể liên quan đến giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

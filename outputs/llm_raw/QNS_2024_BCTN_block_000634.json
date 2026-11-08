@@ -1,0 +1,37 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000634",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["tuân thủ các Tiêu chuẩn: ISO 9001, ISO 14001, ISO 22000, HACCP, FSSC 22000, Halal và của các công cụ quản lý: 5S, MFCA, BSC&KPI, Lean-Six Sigma,... Thực hiện công tác đánh giá nội bộ và bên ngoài một cách chặt chẽ, phù hợp phục vụ cho hoạt động SX-KD của Công ty."],
+      "reason": "TARGET đề cập đến việc tuân thủ các tiêu chuẩn quản lý môi trường, có thể liên quan đến việc không tuân thủ quy định môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

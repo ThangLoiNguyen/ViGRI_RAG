@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000722",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["PAN đã và đang nghiên cứu nhiều phương pháp nuôi trồng theo hướng hiện đại nhằm cải thiện ở mức tốt nhất môi trường nuôi, giảm thiểu tỷ lệ phát sinh bệnh và chết trong quá trình nuôi."],
+      "reason": "TARGET đề cập đến việc cải thiện môi trường nuôi trồng, giảm thiểu bệnh và chết, phù hợp với tiêu chuẩn quản lý tác động liên quan đến xả nước thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001040",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["nhân viên của Tập đoàn PAN nhận thức và có hành vi phù hợp đối với chiến lược phát triển bền vững của công ty, bao gồm khía cạnh phát triển kinh tế, bảo vệ môi trường, an toàn và an sinh xã hội từ đó thể hiện ý thức trách nhiệm xã hội với tinh thần tự nguyện, chân thành"],
+      "reason": "TARGET đề cập đến việc nhân viên có hành vi bảo vệ môi trường, phù hợp với GRI 302-4 về giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001885",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Triển khai hệ thống quản lý môi trường theo hướng chủ động phòng ngừa, lồng ghép kiểm soát môi trường trong hoạt động sản xuất tại các nhà máy"],
+      "reason": "TARGET đề cập đến việc triển khai hệ thống quản lý môi trường, phù hợp với tiêu chí giảm tiêu thụ năng lượng thông qua các biện pháp quản lý hiệu quả."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

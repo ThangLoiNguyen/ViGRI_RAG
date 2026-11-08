@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002541",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Imexpharm cam kết giảm thiểu tác động và thúc đẩy phát triển bền vững. Năm 2024, công ty triển khai trồng 500 cây xanh dọc tuyến đường Vành đai 2, cải thiện cảnh quan và chất lượng không khí, cùng chiến dịch thu gom rác tại bãi biển Nha Trang, lan tỏa ý thức bảo vệ môi trường đến cộng đồng."],
+      "reason": "CAMKẾT giảm thiểu tác động môi trường và triển khai các hoạt động như trồng cây xanh, thu gom rác, lan tỏa ý thức bảo vệ môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

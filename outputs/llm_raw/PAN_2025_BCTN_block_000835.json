@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000835",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đào tạo thực hành các tiêu chuẩn chất lượng, an toàn thực phẩm, môi trường - xã hội: BRC, ISO22000, FSSC, HACCP, GAP, ASC, BSCI, SEDEX,…"],
+      "reason": "Các tiêu chuẩn được đào tạo liên quan đến quản lý chất lượng và an toàn thực phẩm, môi trường - xã hội, trong đó có BRC, ISO22000, FSSC, HACCP, GAP, ASC, BSCI, SEDEX, thể hiện các biện pháp tiết kiệm năng lượng và hiệu quả năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000676",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 303-1",
+      "gri_code": "GRI 303-2",
       "decision": "YES",
       "confidence": 0.9,
-      "evidence": ["" SOURCES OF AGRICULTURAL WASTEWATER ARE TREATED TO MEET THE STANDARDS SPECIFIED BY CURRENT REGULATIONS BEFORE BEING DISCHARGED INTO THE ENVIRONMENT THROUGH THE COMPLETE BIOGAS SYSTEM AND BIOLOGICAL AND CHEMICAL TREATMENT SYSTEMS FOR AGRICULTURAL UNITS."],
-      "reason": "TARGET explicitly mentions the treatment of agricultural wastewater to meet environmental standards, which aligns with the definition of GRI 303-1."
+      "evidence": ["nguồn nước thải chăn nuôi được xử lý đạt tiêu chuẩn quy định hiện hành trước khi đưa ra ngoài môi trường"],
+      "reason": "TARGET mô tả việc xử lý nước thải chăn nuôi đạt tiêu chuẩn quy định, phù hợp với tiêu chuẩn của GRI 303-2."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 303-2",
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 306-2",
       "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 307-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 303-4",
-      "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

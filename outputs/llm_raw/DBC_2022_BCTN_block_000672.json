@@ -1,30 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000672",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.8,
-      "evidence": ["- Áp dụng nhiều phương pháp nhằm giảm thiểu ảnh hưởng của ô nhiễm tiếng ồn và bụi tới khu vực xung quanh, bảo vệ sức khỏe cho công nhân trực tiếp sản xuất."],
-      "reason": "TARGET đề cập đến việc áp dụng nhiều phương pháp để giảm thiểu ô nhiễm tiếng ồn và bụi, phù hợp với GRI 306-2 về quản lý tác động đáng kể liên quan đến chất thải."
+      "evidence": ["Áp dụng nhiều phương pháp nhằm giảm thiểu ảnh hưởng của ô nhiễm tiếng ồn và bụi tới khu vực xung quanh, bảo vệ sức khỏe cho công nhân trực tiếp sản xuất"],
+      "reason": "TARGET đề cập đến việc áp dụng nhiều phương pháp để giảm thiểu ô nhiễm tiếng ồn và bụi, phù hợp với GRI 302-4 về giảm tiêu thụ năng lượng, mặc dù không đề cập trực tiếp đến năng lượng."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 306-4",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 302-4",
-      "decision": "NO"
-    },
-    {
       "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

@@ -1,0 +1,29 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000801",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 1,
+      "reason": "câu nói về biến động giá nguyên liệu, chi phí năng lượng và vận hành, không liên quan đến môi trường cụ thể"
+    },
+    {
+      "id": "S2",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 1,
+      "reason": "câu nói về biến động giá nguyên liệu, chi phí năng lượng và vận hành, không liên quan đến môi trường cụ thể"
+    },
+    {
+      "id": "S3",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 1,
+      "reason": "câu nói về tối ưu hóa chuỗi cung ứng và hiệu quả vận hành, không liên quan đến môi trường cụ thể"
+    }
+  ]
+}

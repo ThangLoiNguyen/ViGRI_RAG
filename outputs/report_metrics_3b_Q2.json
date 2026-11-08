@@ -1,0 +1,24 @@
+{
+  "min_blocks": 1,
+  "documents": [
+    "DBC_2021_BCTN",
+    "DBC_2022_BCTN",
+    "DBC_2025_BCTN"
+  ],
+  "rag_llm": {
+    "P": 0.6296,
+    "R": 0.68,
+    "F1": 0.6538,
+    "TP": 17,
+    "FP": 10,
+    "FN": 8
+  },
+  "baseline_tfidf_lr": {
+    "P": 0.9524,
+    "R": 0.8,
+    "F1": 0.8696,
+    "TP": 20,
+    "FP": 1,
+    "FN": 5
+  }
+}

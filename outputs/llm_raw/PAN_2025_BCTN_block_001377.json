@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_001377",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": [""],"reason": "TARGET đề cập đến việc phối hợp với Ban điều hành để bám sát diễn biến thị trường và đề ra các phương án kinh doanh phù hợp nhằm hạn chế các rủi ro môi trường, kinh tế, luật pháp, rủi ro đặc thù ngành và các rủi ro khác, đây là hoạt động quản lý rủi ro môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

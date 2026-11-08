@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001681",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Bên cạnh mục tiêu tối đa hóa giá trị cho cổ đông, Imexpharm chú trọng cân bằng lợi ích của các bên liên quan như người lao động, khách hàng, đối tác, cộng đồng và môi trường. Công ty tích hợp các yếu tố Môi trường - Xã hội - Quản trị (ESG) vào chiến lược phát triển dài hạn, hướng đến tăng trưởng bền vững, nâng cao chuẩn mực quản trị và đóng góp tích cực cho ngành dược và cộng đồng."],
+      "reason": "TARGET đề cập đến việc tích hợp ESG vào chiến lược phát triển, trong đó có giảm tiêu thụ năng lượng, phù hợp với GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

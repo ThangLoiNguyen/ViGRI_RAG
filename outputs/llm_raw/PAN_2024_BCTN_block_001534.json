@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001534",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Những nỗ lực này khẳng định cam kết của Tập đoàn PAN trong việc phát triển bền vững, đảm bảo lợi ích cho cộng đồng, người lao động và môi trường."],
+      "reason": "TARGET đề cập đến các nỗ lực cụ thể nhằm phát triển bền vững và bảo vệ môi trường, phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

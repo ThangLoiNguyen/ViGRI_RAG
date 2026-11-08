@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001244",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Không chỉ đảm bảo sự tuân thủ các quy định về bảo vệ môi trường, các nhà máy và cơ sở sản xuất của Tập đoàn PAN còn triển khai nhiều hoạt động nâng cấp, đầu tư mới qua đó đảm bảo các yếu tố môi trường đầu ra ngày càng tốt hơn."],
+      "reason": "TARGET đề cập đến việc tuân thủ các quy định về bảo vệ môi trường, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

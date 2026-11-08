@@ -6,7 +6,7 @@
   "topic": "Materials",
   "title_en": "Materials used by weight or volume",
   "title_vi": "Nguyên vật liệu sử dụng theo khối lượng hoặc thể tích",
-  "description": "Tổng khối lượng hoặc thể tích nguyên vật liệu dùng để sản xuất và đóng gói sản phẩm, dịch vụ chính, tách theo vật liệu tái tạo và không tái tạo.",
+  "description": "Tổng khối lượng hoặc thể tích nguyên vật liệu dùng để sản xuất và đóng gói sản phẩm chính, tách theo vật liệu tái tạo và không tái tạo. Bao gồm cả NGUYÊN LIỆU CHÍNH của ngành (sữa tươi nguyên liệu, nông sản, thức ăn chăn nuôi, gỗ, bông...) khi có nêu khối lượng/thể tích.",
   "reporting_requirements": [
    "Khối lượng/thể tích nguyên vật liệu không tái tạo",
    "Khối lượng/thể tích nguyên vật liệu tái tạo"
@@ -23,12 +23,19 @@
    "nhựa",
    "bao bì",
    "khối lượng nguyên liệu",
-   "materials used"
+   "materials used",
+   "sữa tươi nguyên liệu",
+   "tấn nguyên liệu",
+   "nông sản",
+   "thức ăn chăn nuôi",
+   "nguyên liệu chính",
+   "m3 gỗ"
   ],
   "exclusion_notes": [
    "Nếu nói về nguyên liệu tái chế đưa vào sản xuất thì dùng GRI 301-2",
    "Nếu chỉ nói về chất thải phát sinh từ nguyên liệu thì dùng GRI 306",
-   "Chỉ liệt kê tên sản phẩm, không có thông tin về lượng hoặc loại nguyên liệu tiêu thụ thì không gán"
+   "Chỉ liệt kê tên sản phẩm, không có thông tin về lượng hoặc loại nguyên liệu tiêu thụ thì không gán",
+   "Chỉ nói về GIÁ, chi phí nguyên liệu mà không có khối lượng sử dụng thì không gán (là nội dung kinh doanh)"
   ]
  },
  {
@@ -563,7 +570,7 @@
   "topic": "Emissions",
   "title_en": "Reduction of GHG emissions",
   "title_vi": "Giảm phát thải khí nhà kính",
-  "description": "Lượng phát thải KNK giảm được nhờ sáng kiến; mục tiêu, cam kết giảm phát thải, net zero, trung hòa carbon.",
+  "description": "Lượng phát thải KNK đã giảm được nhờ các sáng kiến ĐÃ triển khai (chuyển đổi nhiên liệu, năng lượng tái tạo, cải tiến công nghệ...), kèm kết quả hoặc số liệu giảm.",
   "reporting_requirements": [
    "Lượng phát thải giảm được (tCO2e)",
    "Khí và phạm vi liên quan",
@@ -572,14 +579,11 @@
   "inclusion_cues": [
    "giảm phát thải",
    "trung hòa carbon",
-   "net zero",
-   "phát thải ròng bằng 0",
    "chuyển đổi xanh",
    "năng lượng tái tạo thay thế",
    "xe điện",
    "giảm khí nhà kính",
-   "tín chỉ carbon",
-   "lộ trình giảm phát thải"
+   "tín chỉ carbon"
   ],
   "exclusion_notes": [
    "Tiết kiệm năng lượng không nói tới phát thải thuộc GRI 302-4",

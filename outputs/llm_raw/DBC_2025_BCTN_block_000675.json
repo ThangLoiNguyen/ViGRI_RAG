@@ -1,34 +1,22 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000675",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 306-4",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
-      "confidence": 0.9,
+      "confidence": 0.8,
       "evidence": ["giúp cải thiện độ phì nhiêu của đất, tăng cường sức đề kháng cho cây trồng và giảm thiểu tác động tiêu cực đến môi trường"],
-      "reason": "Mô hình sản xuất tuần hoàn không chất thải và phát triển bền vững liên quan đến việc tái chế và sử dụng hiệu quả chất thải."
+      "reason": "TARGET đề cập đến việc giảm tác động tiêu cực đến môi trường thông qua việc cải thiện độ phì nhiêu của đất và tăng cường sức đề kháng cho cây trồng, phù hợp với tiêu chuẩn của GRI 302-4."
     }
   ],
   "rejected_candidates": [
-    {
-      "gri_code": "GRI 307-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 302-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 302-4",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 303-1",
-      "decision": "NO"
-    }
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 307-1", "decision": "NO"},
+    {"gri_code": "GRI 305-5", "decision": "NO"},
+    {"gri_code": "GRI 306-2", "decision": "NO"}
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

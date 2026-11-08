@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001910",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "UNCERTAIN",
+      "confidence": 0.6,
+      "evidence": ["Quản trị công nợ và dòng tiền trong bối cảnh triển khai dự án đầu tư"],
+      "reason": "虽然提到了现金流管理，但没有具体提到减少温室气体排放的具体措施或结果。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有具体提到减少温室气体排放的具体措施或结果，因此无法确定是否符合GRI 305-5的要求。"
+}

@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002941",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Công ty tiếp tục duy trì và phát huy hiệu quả các giải pháp tiết kiệm năng lượng trong năm 2025. Các nhà máy được vận hành với hệ thống HVAC hiện đại, kết hợp ứng dụng công nghệ CIP/SIP trong quá trình làm sạch và tiệt trùng, góp phần nâng cao hiệu quả sử dụng năng lượng trong sản xuất."],
+      "reason": "TARGET đề cập đến việc duy trì và phát huy các giải pháp tiết kiệm năng lượng, cụ thể là hệ thống HVAC hiện đại và công nghệ CIP/SIP, thuộc GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

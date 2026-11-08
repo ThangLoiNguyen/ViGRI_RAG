@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000645",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 305-5",
+      "gri_code": "GRI 302-4",
       "decision": "YES",
       "confidence": 0.8,
-      "evidence": ["Nhận thức được tầm quan trọng của công tác giảm lượng phát thải khí nhà kính toàn cầu cũng như hiểu rõ mức độ ảnh hưởng đến sự phát triển kinh do - xã hội của đất nước, Tập đoàn luôn tích cực nghiên cứu và đưa ra các giải pháp nhằm tiết kiệm"],
-      "reason": "TARGET đề cập đến việc nghiên cứu và đưa ra các giải pháp nhằm tiết kiệm năng lượng, giảm phát thải khí nhà kính, phù hợp với GRI 305-5."
+      "evidence": ["Nhận thức được tầm quan trọng của công tác giảm lượng phát thải khí nhà kính toàn cầu cũng như hiểu rõ mức độ ảnh hưởng đến sự phát triển kinh tế - xã hội của đất nước, Tập đoàn luôn tích cực nghiên cứu và đưa ra các giải pháp nhằm tiết kiệm"],
+      "reason": "TARGET đề cập đến việc nghiên cứu và đưa ra các giải pháp nhằm tiết kiệm năng lượng, phù hợp với GRI 302-4."
     }
   ],
   "rejected_candidates": [
-    {
-      "gri_code": "GRI 307-1",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 306-1",
-      "decision": "NO"
-    },
     {
       "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 308-2",
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

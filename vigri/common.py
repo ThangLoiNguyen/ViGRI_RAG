@@ -99,3 +99,23 @@ def char_ngrams(s, n=3):
 
 def jaccard(a, b):
     return len(a & b) / len(a | b) if a and b else 0.0
+
+
+CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
+GENERAL_HINTS = ["chung chung", "tuyên bố chung", "cam kết", "định hướng", "mục tiêu dài hạn", "không cụ thể",
+                 "general", "commitment"]
+
+
+def clean_reason(text):
+    """Lý do của LLM phải là tiếng Việt. Model Qwen đôi khi viết tiếng Trung -> ẩn đi.
+    Trả về (lý do đã làm sạch, True nếu đã bị ẩn)."""
+    text = str(text or "").strip()
+    if CJK_RE.search(text):
+        return "(model viết lý do bằng tiếng Trung - đã ẩn)", True
+    return text, False
+
+
+def reason_says_general(text):
+    """Lý do tự nói câu là chung chung/cam kết -> mâu thuẫn nếu nhãn lại là mã hoặc nhánh GRI."""
+    t = norm_text(text)
+    return any(h in t for h in GENERAL_HINTS)

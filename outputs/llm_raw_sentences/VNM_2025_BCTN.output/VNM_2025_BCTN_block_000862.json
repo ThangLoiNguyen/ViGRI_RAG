@@ -1,0 +1,29 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000862",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này chỉ nói về doanh thu và lợi nhuận của các hoạt động xã hội và môi trường Driftwood, không liên quan đến nội dung cụ thể của các mã GRI môi trường."
+    },
+    {
+      "id": "S2",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này chỉ nói về hoạt động kinh doanh ổn định và tăng trưởng của Angkormilk, không liên quan đến nội dung cụ thể của các mã GRI môi trường."
+    },
+    {
+      "id": "S3",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này chỉ nói về việc mở rộng sản phẩm và kênh phân phối của Liên doanh JVL, không liên quan đến nội dung cụ thể của các mã GRI môi trường."
+    }
+  ]
+}

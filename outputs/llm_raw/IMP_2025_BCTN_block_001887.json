@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001887",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tăng cường quản lý và xử lý chất thải rắn, hợp tác với các đơn vị xử lý và tái chế chuyên nghiệp nhằm giảm thiểu phát thải và tối ưu vòng đời chất thải"],
+      "reason": "TARGET đề cập đến việc quản lý và xử lý chất thải rắn, bao gồm việc hợp tác với các đơn vị xử lý và tái chế, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

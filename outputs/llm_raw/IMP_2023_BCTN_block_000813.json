@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_000813",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Imexpharm tập trung đầu tư vào các tiêu chuẩn tiên tiến, đáp ứng các tiêu chuẩn an toàn sức khỏe nghiêm ngặt cho nhân viên sản xuất làm việc trong nhà máy, đồng thời giảm thiểu tác động đến môi trường."],
+      "reason": "TARGET đề cập đến việc tuân thủ các tiêu chuẩn an toàn sức khỏe và giảm tác động môi trường, phù hợp với GRI 307-1 về không tuân thủ luật và quy định về môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

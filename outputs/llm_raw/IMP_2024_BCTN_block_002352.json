@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002352",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Cam kết đóng góp vào mục tiêu đạt mức phát thải khí ròng bằng "  ],
+      "reason": "CAM KẾT ĐÓNG GÓP VÀO MỤC TIÊU ĐẠT MỨC PHÁT THẢI KHÍ RÒNG BẰNG "    },{"gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["Cam kết đóng góp vào mục tiêu đạt mức phát thải khí ròng bằng "  ],
+      "reason": "KHÔNG CÓ SÁNG KIẾN HOẶC KẾ QUẢ GIẢM TIÊU THỤ NĂNG LƯỢNG"}
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

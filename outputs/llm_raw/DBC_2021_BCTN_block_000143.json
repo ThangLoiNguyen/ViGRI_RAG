@@ -1,27 +1,26 @@
-```json
 {
   "sample_id": "DBC_2021_BCTN_block_000143",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 308-2",
+      "gri_code": "GRI 302-1",
       "decision": "YES",
-      "confidence": 0.8,
-      "evidence": ["Phòng thí nghiệm đạt Tiêu chuẩn quốc gia VILAS được trang bị đầy đủ hệ thống máy móc, thiết bị hiện đại cùng đội ngũ kỹ sư giàu kinh nghiệm đảm bảo phân tích và kiểm soát tốt các chỉ tiêu kỹ thuật, dinh dưỡng của nguyên liệu và thức ăn chăn nuôi."],
-      "reason": "Phòng thí nghiệm đạt tiêu chuẩn quốc gia và trang bị đầy đủ thiết bị hiện đại cho thấy có các biện pháp xử lý tác động môi trường trong chuỗi cung ứng."
+      "confidence": 0.9,
+      "evidence": ["Hệ thống dây chuyền công nghệ tự động hóa, được điều khiển bằng phần mềm PLC. Đặc biệt, Phòng thí nghiệm đạt Tiêu chuẩn quốc gia VILAS được trang bị đầy đủ hệ thống máy móc, thiết bị hiện đại cùng đội ngũ kỹ sư giàu kinh nghiệm đảm bảo phân tích và kiểm soát tốt các chỉ tiêu kỹ thuật, dinh dưỡng của nguyên liệu và thức ăn chăn nuôi."],
+      "reason": "Mô tả về hệ thống máy móc, thiết bị hiện đại và quy trình kiểm soát kỹ thuật, dinh dưỡng của nguyên liệu và thức ăn chăn nuôi, phù hợp với tiêu chuẩn GRI 302-1 về tiêu thụ năng lượng trong nội bộ tổ chức."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
       "decision": "NO"
     },
     {
       "gri_code": "GRI 303-2",
-      "decision": "NO"
-    },
-    {
-      "gri_code": "GRI 307-1",
       "decision": "NO"
     },
     {
@@ -31,4 +30,3 @@
   ],
   "abstain": false
 }
-```

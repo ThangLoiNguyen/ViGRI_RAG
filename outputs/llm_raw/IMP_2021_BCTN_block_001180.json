@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2021_BCTN_block_001180",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["• Thực hiện hồ sơ xác nhận hoàn thành các công trình xử lý chất thải của nhà máy sau khi nâng cấp, bổ sung thêm nhà máy TPCN. • Làm thủ tục xin cấp lại giấy phép xả thải nước thải vào nguồn nước khi đã hết hạn và được UBND tỉnh Đồng Tháp cấp lại ngày 27/5/2021."],
+      "reason": "TARGET đề cập đến việc hoàn thành hồ sơ xác nhận công trình xử lý chất thải và xin cấp lại giấy phép xả thải nước thải, phù hợp với tiêu chuẩn tối thiểu về chất lượng nước thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

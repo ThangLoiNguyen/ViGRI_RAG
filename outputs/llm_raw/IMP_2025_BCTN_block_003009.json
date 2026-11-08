@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_003009",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["231.297,32 kg"],
+      "reason": "TARGET cung cấp số liệu về lượng bao bì quy đổi trách nhiệm tái chế, thuộc loại năng lượng tiêu thụ trong nội bộ tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

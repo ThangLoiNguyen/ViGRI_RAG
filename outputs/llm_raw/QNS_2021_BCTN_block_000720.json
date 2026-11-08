@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000720",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Vỏ lon bia : 11,8 triệu cái"],
+      "reason": "TARGET cung cấp số liệu về nguyên vật liệu sử dụng, cụ thể là vỏ lon bia, phù hợp với GRI 301-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

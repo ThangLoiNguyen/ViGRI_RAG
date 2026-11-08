@@ -1,0 +1,9 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000109",
+  "sentences": [
+    {"id": "S1", "level": "ENV", "gri_code": null, "decision": "YES", "confidence": 0.9, "reason": "nói chung về phát triển bền vững và cam kết thực hiện chương trình Net Zero 2050"},
+    {"id": "S2", "level": "DISCLOSURE", "gri_code": "GRI 305-5", "decision": "YES", "confidence": 0.95, "reason": "cam kết thực hiện chương trình Net Zero 2050 với lộ trình cụ thể"},
+    {"id": "S3", "level": "STANDARD", "gri_code": "GRI 301", "decision": "YES", "confidence": 0.9, "reason": "nói về cam kết trung hòa carbon theo chuẩn PAS 2060:2014"},
+    {"id": "S4", "level": "ENV", "gri_code": null, "decision": "YES", "confidence": 0.9, "reason": "nói chung về việc thực thi chiến lược phát triển bền vững"}
+  ]
+}

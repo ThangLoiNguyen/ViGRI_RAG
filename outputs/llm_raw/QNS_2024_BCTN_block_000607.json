@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000607",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Một số nguyên vật liệu được sử dụng để sản xuất và đóng gói sản phẩm"],
+      "reason": "TARGET cung cấp thông tin về nguyên vật liệu được sử dụng, phù hợp với tiêu chí của GRI 301-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

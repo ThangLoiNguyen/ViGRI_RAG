@@ -1,0 +1,37 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001126",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tăng cường sử dụng các loại nhiên liệu ít ô nhiễm môi trường hơn như gas, nhiên liệu tái chế (củi, trấu, vỏ hạt…), năng lượng mặt trời thay cho nhiên liệu hóa thạch, nhiên liệu có khả năng gây ô nhiễm lớn như than"],
+      "reason": "TARGET đề cập đến việc sử dụng các loại nhiên liệu thay thế, bao gồm nhiên liệu tái tạo như gas và năng lượng mặt trời, phù hợp với tiêu chuẩn của GRI 302-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

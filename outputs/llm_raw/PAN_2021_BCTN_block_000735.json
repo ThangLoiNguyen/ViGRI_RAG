@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000735",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Chất thải rắn, nước thải, khí thải là những nguồn tác nhân có thể gây ô nhiễm nếu không được xử lý, ảnh hưởng ngược lại tới chính hoạt động sản xuất của công ty."],
+      "reason": "TARGET đề cập đến quản lý chất thải rắn, nước thải và khí thải, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

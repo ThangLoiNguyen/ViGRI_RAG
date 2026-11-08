@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000774",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Rủi ro thời tiết và biến đổi khí hậu"],
+      "reason": "TARGET đề cập đến rủi ro biến đổi khí hậu, đây là một phần của phát thải khí nhà kính và các biện pháp giảm phát thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

@@ -31,14 +31,46 @@ def text_of(r):
 
 
 class Features:
+    """TF-IDF từ + ký tự. float32 và giới hạn số đặc trưng để vừa RAM máy laptop (khi Ollama chạy cùng lúc)."""
     def fit(self, texts):
-        self.vecs = [TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=1, sublinear_tf=True),
+        self.vecs = [TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=2, sublinear_tf=True,
+                                     max_features=60_000, dtype=np.float32),
                      TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True,
-                                     max_features=200_000)]
+                                     max_features=80_000, dtype=np.float32)]
         return hstack([v.fit_transform(texts) for v in self.vecs]).tocsr()
 
     def transform(self, texts):
         return hstack([v.transform(texts) for v in self.vecs]).tocsr()
+
+
+def fit_baseline(train, min_count=2):
+    """Huấn luyện tầng A (môi trường?) và tầng B (disclosure, one-vs-rest). Trả về dict model."""
+    fa = Features()
+    Xa = fa.fit([text_of(r) for r in train])
+    clf_a = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000).fit(
+        Xa, [int(r["is_environmental"]) for r in train])
+    env_train = [r for r in train if r["labels"]]
+    counts = Counter(l for r in env_train for l in r["labels"])
+    classes = sorted(l for l, c in counts.items() if c >= min_count)
+    mlb = MultiLabelBinarizer(classes=classes)
+    Y = mlb.fit_transform([[l for l in r["labels"] if l in classes] for r in env_train])
+    fb = Features()
+    Xb = fb.fit([text_of(r) for r in env_train])
+    clf_b = OneVsRestClassifier(LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)).fit(Xb, Y)
+    return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b, "classes": classes}
+
+
+def predict_baseline(model, records, batch=256):
+    """Trả về (p_env [n], P [n x n_classes]) cho các record có target_text/section_title/subsection_title."""
+    texts = [text_of(r) for r in records]
+    if not texts:
+        return np.zeros(0), np.zeros((0, len(model["classes"])))
+    p_env, P = [], []
+    for i in range(0, len(texts), batch):            # theo lô để không cần nhiều RAM một lúc
+        chunk = texts[i:i + batch]
+        p_env.append(model["clf_a"].predict_proba(model["fa"].transform(chunk))[:, 1])
+        P.append(model["clf_b"].predict_proba(model["fb"].transform(chunk)))
+    return np.concatenate(p_env), np.vstack(P)
 
 
 def main():
@@ -55,23 +87,9 @@ def main():
               "hoặc dùng --augment.")
         return
 
-    # Tầng A
-    fa = Features()
-    Xa = fa.fit([text_of(r) for r in train])
-    clf_a = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000).fit(
-        Xa, [int(r["is_environmental"]) for r in train])
-    p_env = clf_a.predict_proba(fa.transform([text_of(r) for r in test]))[:, 1]
-
-    # Tầng B
-    env_train = [r for r in train if r["labels"]]
-    counts = Counter(l for r in env_train for l in r["labels"])
-    classes = sorted(l for l, c in counts.items() if c >= a.min_count)
-    mlb = MultiLabelBinarizer(classes=classes)
-    Y = mlb.fit_transform([[l for l in r["labels"] if l in classes] for r in env_train])
-    fb = Features()
-    Xb = fb.fit([text_of(r) for r in env_train])
-    clf_b = OneVsRestClassifier(LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)).fit(Xb, Y)
-    P = clf_b.predict_proba(fb.transform([text_of(r) for r in test]))
+    model = fit_baseline(train, a.min_count)
+    p_env, P = predict_baseline(model, test)
+    classes = model["classes"]
 
     preds = []
     for r, pe, row in zip(test, p_env, P):
@@ -104,7 +122,7 @@ def main():
             "recall": round(float(sum(g and pe >= t for g, pe in kept) / max(sum(g for g, _ in kept), 1)), 4),
             "kept_ratio": round(float(sum(pe >= t for _, pe in kept) / len(kept)), 4)}
     metrics = {
-        "n_train": len(train), "n_train_env_labeled": len(env_train), "n_test": len(test),
+        "n_train": len(train), "n_train_env_labeled": sum(bool(r["labels"]) for r in train), "n_test": len(test),
         "classes": classes,
         "environmental_detection": dict(zip(["P", "R", "F1"], prf(tp, fp, fn))),
         "env_recall_at_threshold": env_recall_at,

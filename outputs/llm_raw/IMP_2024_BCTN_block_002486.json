@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002486",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Năm 2024, công ty đã hoàn tất việc thay thế 100% hệ thống chiếu sáng tại nhà máy và văn phòng bằng đèn LED hiện đại, giúp tiết kiệm chi phí năng lượng, nâng cao hiệu quả hoạt động và bảo vệ môi trường"],
+      "reason": "TARGET đề cập đến việc thay thế hệ thống chiếu sáng bằng đèn LED, giúp tiết kiệm năng lượng, phù hợp với tiêu chí của GRI 302-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

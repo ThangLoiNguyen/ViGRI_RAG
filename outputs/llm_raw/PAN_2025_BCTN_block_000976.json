@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000976",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["tổng khối lượng chất thải phát sinh, phân theo thành phần (nguy hại, không nguy hại, sinh hoạt...)", "tấn chất thải, khối lượng chất thải, chất thải rắn, chất thải nguy hại (kg), chất thải sinh hoạt, waste generated"],
+      "reason": "TARGET đề cập đến việc tổ chức các lớp tập huấn kỹ thuật canh tác và sử dụng thuốc bảo vệ thực vật, nhưng không cung cấp số liệu cụ thể về khối lượng chất thải phát sinh."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

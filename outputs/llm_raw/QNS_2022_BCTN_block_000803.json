@@ -1,0 +1,22 @@
+{
+  "sample_id": "QNS_2022_BCTN_block_000803",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Hoàn thiện và điều chỉnh cơ cấu tổ chức, quản lý để nâng cao hiệu quả hoạt động của mô hình quản lý. QNS tiếp tục duy trì và củng cố các hệ thống quản lý chất lượng, an toàn thực phẩm, môi trường phù hợp với yêu cầu của các Tiêu chuẩn: ISO 9001, ISO 14001, ISO 22000, HACCP, FSSC 22000, Halal và của các công cụ quản lý: 5S, MFCA, BSC&KPI, Lean-Six Sigma,... Thực hiện công tác đánh giá nội bộ và bên ngoài một cách chặt chẽ, phù hợp phục vụ cho hoạt động SX-KD của Công ty."],
+      "reason": "虽然文档提到了ISO 14001等环境管理体系，但没有具体提到任何违反环境法规的情况。"
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 305-7", "decision": "NO"},
+    {"gri_code": "GRI 301-2", "decision": "NO"},
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 306-2", "decision": "NO"}
+  ],
+  "abstain": true,
+  "abstain_reason": "文档中没有具体提到任何违反环境法规的情况，也没有具体提到任何关于能源消耗、水排放、废弃物管理等的具体数据或措施。"
+}

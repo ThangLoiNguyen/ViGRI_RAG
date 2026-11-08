@@ -1,21 +1,33 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000208",
-  "is_environmental": false,
-  "predicted_labels": [],
-  "rejected_candidates": [
-    {"gri_code": "GRI 305-7", "decision": "NO"},
-    {"gri_code": "GRI 302-1", "decision": "NO"},
-    {"gri_code": "GRI 301-2", "decision": "NO"},
-    {"gri_code": "GRI 305-5", "decision": "NO"},
-    {"gri_code": "GRI 303-1", "decision": "NO"}
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Địa chỉ: Cụm CN Lạc Vệ, Tiên Du, Bắc Ninh"],
+      "reason": "地 址 仅 提 供 了 公 司 的 位 置 信 息 ， 没 有 提 及 水 处 理 或 水 排 放 相 关 的 内 容 。"
+    }
   ],
-  "abstain": false,
-  "abstain_reason": ""
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "地 址 信 息 未 提 及 与 水 处 理 或 水 排 放 相 关 的 具 体 内 容 ， 因 此 无 法 确 定 其 是否 属 于 GRI 303-2。"
 }
-```
-
-Explanation:
-- The target text "Địa chỉ: Cụm CN Lạc Vệ, Tiên Du, Bắc Ninh" is simply a location address and does not provide any information related to environmental disclosures such as emissions, energy consumption, recycled materials, greenhouse gas emissions, or water resource interactions.
-- None of the provided GRI candidate labels are supported by the evidence in the target text.
-- Therefore, no labels are predicted, and the abstain flag is set to false as there is clear evidence that the target text does not pertain to any of the given GRI labels.

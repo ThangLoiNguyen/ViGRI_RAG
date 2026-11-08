@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2024_BCTN_block_000742",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["kinh tế tuần hoàn, sử dụng năng lượng tái tạo và công nghệ thân thiện với môi trường"],
+      "reason": "TARGET đề cập đến việc sử dụng năng lượng tái tạo và công nghệ thân thiện với môi trường, đây là một biện pháp giảm tiêu thụ năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

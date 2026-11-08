@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000601",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 304-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Trồng rừng: 1 triệu cây xanh"],
+      "reason": "Hoạt động trồng rừng được mô tả là một cách để bảo vệ hoặc phục hồi sinh cảnh, phù hợp với định nghĩa của GRI 304-3."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

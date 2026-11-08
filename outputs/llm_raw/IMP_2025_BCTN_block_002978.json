@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002978",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hệ thống xử lý nước thải tại các nhà máy được xây dựng và vận hành theo tiêu chuẩn châu Âu, bảo đảm nước thải sau xử lý đạt quy chuẩn kỹ thuật trước khi thải vào hệ thống khu công nghiệp"],
+      "reason": "TARGET đề cập đến việc xây dựng và vận hành hệ thống xử lý nước thải theo tiêu chuẩn châu Âu, đảm bảo nước thải đạt quy chuẩn kỹ thuật trước khi thải ra môi trường, phù hợp với tiêu chuẩn GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

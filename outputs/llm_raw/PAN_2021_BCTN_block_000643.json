@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_000643",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Áp dụng công nghệ hiện đại; Kết hợp an toàn, thân thiện với môi trường và con người là giải pháp của chúng tôi"],
+      "reason": "TARGET đề cập đến việc áp dụng công nghệ hiện đại và kết hợp an toàn, thân thiện với môi trường, phù hợp với tiêu chí của GRI 302-4 về giảm tiêu thụ năng lượng thông qua các biện pháp cụ thể."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001482",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["HĐQT đánh giá việc bền bỉ cân bằng giữa tăng trưởng kinh tế, bảo vệ môi trường và trách nhiệm xã hội trong năm 2025 đã tạo nền tảng vững chắc cho hành trình phát triển bền vững của Imexpharm trong các giai đoạn tiếp theo."],
+      "reason": "TARGET đề cập đến việc cân bằng giữa tăng trưởng kinh tế, bảo vệ môi trường và trách nhiệm xã hội, đây là một phần của tuân thủ pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

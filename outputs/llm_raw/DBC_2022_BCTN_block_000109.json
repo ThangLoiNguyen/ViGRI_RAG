@@ -1,19 +1,18 @@
-```json
 {
   "sample_id": "DBC_2022_BCTN_block_000109",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 308-2",
+      "gri_code": "GRI 306-2",
       "decision": "YES",
       "confidence": 0.8,
-      "evidence": ["tác động môi trường tiêu cực phát hiện và hành động đã thực hiện"],
-      "reason": "Nhà máy đề cập đến việc nâng cấp trang thiết bị và cải tiến chất lượng sản phẩm, đây có thể liên quan đến việc kiểm soát và giảm tác động môi trường trong chuỗi cung ứng."
+      "evidence": ["Hệ thống quản lý theo tiêu chuẩn ISO 9001, 22.000 giúp Nhà máy ổn định về sản lượng, nâng cao chất lượng, giảm giá thành. Dây chuyền thiết bị tự động, được nhập khẩu đồng bộ từ các nước có nền sản xuất thức ăn chăn nuôi phát triển như Mỹ, EU, Đài Loan... Nhà máy đang tiếp tục nâng cấp trang thiết bị hiện đại, đầu tư chất xám, không ngừng cải tiến để nâng cao chất lượng sản phẩm."],
+      "reason": "Nội dung đề cập đến việc nâng cấp trang thiết bị và cải tiến chất lượng sản phẩm, phù hợp với quản lý chất thải và phân loại, thu gom chất thải."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 306-2",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
@@ -21,19 +20,13 @@
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 305-7",
+      "gri_code": "GRI 303-1",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-5",
+      "gri_code": "GRI 307-1",
       "decision": "NO"
     }
   ],
   "abstain": false
 }
-```
-
-### Explanation:
-- **GRI 308-2**: The text mentions the improvement and modernization of equipment, which can be related to the reduction of negative environmental impacts in the supply chain and actions taken.
-- **Rejected Candidates**: The other candidates do not have strong evidence in the provided text.
-- **Abstain**: False, as there is a clear candidate that fits the disclosure.

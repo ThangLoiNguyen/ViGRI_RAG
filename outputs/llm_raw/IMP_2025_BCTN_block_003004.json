@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_003004",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Việc tuân thủ quy định về tái chế bao bì thể hiện cam kết của Imexpharm trong việc kiểm soát vòng đời sản phẩm, giảm thiểu tác động môi trường và từng bước hướng tới mô hình kinh tế tuần hoàn phù hợp với đặc thù ngành dược."],
+      "reason": "TARGET đề cập đến việc tuân thủ quy định về tái chế bao bì, thể hiện cam kết trong việc giảm thiểu tác động môi trường, phù hợp với GRI 305-4 về cường độ phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

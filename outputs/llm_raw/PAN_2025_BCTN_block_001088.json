@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_001088",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["các chương trình đào tạo kỹ thuật và chuyển giao công nghệ được triển khai sâu rộng, góp phần nâng cao năng lực sản xuất và khả năng thích ứng trước biến đổi khí hậu"],
+      "reason": "TARGET đề cập đến việc triển khai các chương trình đào tạo kỹ thuật và chuyển giao công nghệ, đây là các sáng kiến đã được triển khai nhằm giảm phát thải khí nhà kính."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

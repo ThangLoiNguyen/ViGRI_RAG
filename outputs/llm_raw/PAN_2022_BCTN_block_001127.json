@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001127",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Kiểm soát tốt tác động môi trường, đa dạng sinh học tại các vùng nuôi thủy sản và trồng trọt. Với kinh nghiệm xây dựng các vùng nguyên liệu đạt tiêu chuẩn Global GAP, ASC, tiêu chuẩn hữu cơ... cùng với các giải pháp sử dụng dịch vụ và sản phẩm thuốc bảo vệ thực vật an toàn, hiệu quả, Tập đoàn PAN tiếp tục đảm bảo vừa sản xuất nông nghiệp, vừa bảo vệ môi trường."],
+      "reason": "TARGET đề cập đến việc kiểm soát tác động môi trường và đa dạng sinh học, phù hợp với GRI 306-2 về quản lý tác động đáng kể liên quan đến chất thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

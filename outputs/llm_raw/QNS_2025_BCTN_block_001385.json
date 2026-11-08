@@ -1,0 +1,36 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_001385",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Đầu tư hệ thống kho đường kết hợp với năng lượng điện mặt trời áp mái tại Gia Lai."],
+      "reason": "TARGET đề cập đến việc đầu tư hệ thống năng lượng điện mặt trời áp mái, thuộc tiêu chí tiêu thụ năng lượng trong nội bộ tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

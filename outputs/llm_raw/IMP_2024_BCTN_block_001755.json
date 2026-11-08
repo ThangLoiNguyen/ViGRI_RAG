@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001755",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["hệ thống xử lý nước thải hiện đại tại các nhà máy, đảm bảo nước thải đầu ra đáp ứng tiêu chuẩn môi trường"],
+      "reason": "TARGET đề cập đến việc xử lý nước thải và đảm bảo chất lượng nước thải đầu ra, phù hợp với tiêu chuẩn GRI 303-2."
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["tiêu thụ năng lượng cao, làm gia tăng lượng khí CO₂ thải ra môi trường"],
+      "reason": "TARGET chỉ đề cập đến tiêu thụ năng lượng cao nhưng không cung cấp thông tin cụ thể về việc giảm tiêu thụ năng lượng, nên quyết định là UNCERTAIN."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

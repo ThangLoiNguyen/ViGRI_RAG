@@ -1,0 +1,37 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000866",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này nói về số liệu đào tạo nhân tài, không liên quan đến môi trường."
+    },
+    {
+      "id": "S2",
+      "level": "ENV",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này nói về văn hóa học tập và gắn kết con người, thuộc định hướng phát triển bền vững."
+    },
+    {
+      "id": "S3",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này chỉ nói về các chương trình nhân tài trẻ, không có thông tin cụ thể về môi trường."
+    },
+    {
+      "id": "S4",
+      "level": "ENV",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này nói về việc được bình chọn là doanh nghiệp được yêu thích nhất, phản ánh môi trường làm việc và giá trị bền vững."
+    }
+  ]
+}

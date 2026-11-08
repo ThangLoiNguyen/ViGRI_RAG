@@ -1,0 +1,29 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_001106",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["chất thải nguy hại tiếp tục giảm mạnh từ 79.390kg năm 2024 xuống còn 62.953kg trong năm 2025, tương đương mức giảm khoảng 21%"],
+      "reason": "TARGET đề cập đến việc giảm khối lượng chất thải nguy hại, phù hợp với GRI 306-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

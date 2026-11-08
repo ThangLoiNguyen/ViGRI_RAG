@@ -1,0 +1,36 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001413",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["93,9% tỷ lệ rác thải tái chế trên tổng phát sinh rác thải toàn Tập đoàn năm 2024"],
+      "reason": "TARGET đề cập đến tỷ lệ rác thải tái chế, phù hợp với định nghĩa của GRI 301-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

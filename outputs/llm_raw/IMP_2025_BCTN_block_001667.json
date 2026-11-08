@@ -1,0 +1,16 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001667",
+  "is_environmental": false,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO",
+      "confidence": 0.9,
+      "evidence": ["Cập nhật kịp thời đầy đủ các thông tin về quản trị công ty, nhân sự cấp cao, giao dịch với bên liên quan;"],
+      "reason": "TARGET không đề cập đến bất kỳ vi phạm pháp luật môi trường nào, chỉ nói về việc cập nhật thông tin quản trị công ty."
+    }
+  ],
+  "rejected_candidates": [],
+  "abstain": false,
+  "abstain_reason": ""
+}

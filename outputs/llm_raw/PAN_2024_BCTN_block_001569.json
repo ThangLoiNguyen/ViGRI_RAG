@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001569",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Việc loại bỏ hoàn toàn than đá và chuyển đổi sang sử dụng năng lượng sinh khối, điện mặt trời không chỉ giúp tối ưu hóa chi phí vận hành mà còn góp phần hiện thực hóa mục tiêu Net Zero vào năm 2050"],
+      "reason": "TARGET đề cập đến việc giảm phát thải khí nhà kính thông qua việc chuyển đổi nhiên liệu, phù hợp với GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

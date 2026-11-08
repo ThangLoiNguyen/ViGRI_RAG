@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000765",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 308-2",
+      "gri_code": "GRI 303-1",
       "decision": "YES",
       "confidence": 0.8,
-      "evidence": ["Tác động môi trường tiêu cực phát hiện và hành động đã thực hiện."],
-      "reason": "Đoạn văn đề cập đến việc Tập đoàn chú trọng thực hiện trách nhiệm đối với môi trường, xã hội và cộng đồng, và tích hợp các yếu tố phát triển bền vững vào hoạt động quản trị và sản xuất kinh doanh, tương ứng với GRI 308-2."
+      "evidence": ["tương tác với nước như một nguồn tài nguyên chung"],
+      "reason": "TARGET đề cập đến việc tương tác với nước như một nguồn tài nguyên chung, phù hợp với GRI 303-1."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 305-5",
+      "gri_code": "GRI 302-4",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 308-1",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 305-1",
+      "gri_code": "GRI 305-4",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

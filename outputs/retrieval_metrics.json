@@ -3,25 +3,25 @@
   "split": "test",
   "by_query_type": {
     "Q1": {
-      "Recall@1": 0.2643,
-      "Recall@3": 0.6257,
-      "Recall@5": 0.7957,
-      "MRR": 0.571,
-      "n_eval": 35
+      "Recall@1": 0.3564,
+      "Recall@3": 0.6571,
+      "Recall@5": 0.7608,
+      "MRR": 0.5856,
+      "n_eval": 225
     },
     "Q2": {
-      "Recall@1": 0.2357,
-      "Recall@3": 0.52,
-      "Recall@5": 0.7529,
-      "MRR": 0.5338,
-      "n_eval": 35
+      "Recall@1": 0.3609,
+      "Recall@3": 0.6666,
+      "Recall@5": 0.7456,
+      "MRR": 0.5747,
+      "n_eval": 225
     },
     "Q3": {
-      "Recall@1": 0.2214,
-      "Recall@3": 0.5857,
-      "Recall@5": 0.7129,
-      "MRR": 0.5576,
-      "n_eval": 35
+      "Recall@1": 0.2516,
+      "Recall@3": 0.5445,
+      "Recall@5": 0.6601,
+      "MRR": 0.4597,
+      "n_eval": 225
     }
   }
 }

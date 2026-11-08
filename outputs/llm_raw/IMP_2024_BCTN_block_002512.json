@@ -1,0 +1,36 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002512",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hệ thống xử lý nước thải tại các nhà máy đáp ứng đầy đủ các tiêu chí bảo vệ môi trường, được xây dựng theo tiêu chuẩn châu Âu, đảm bảo nước thải sau xử lý an toàn trước khi thải vào hệ thống khu công nghiệp."],
+      "reason": "TARGET đề cập đến hệ thống xử lý nước thải đáp ứng tiêu chí bảo vệ môi trường, phù hợp với GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

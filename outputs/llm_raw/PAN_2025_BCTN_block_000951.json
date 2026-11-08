@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000951",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Nuôi tôm thẻ chân trắng trên vùng nước ngọt", "áp dụng hệ thống tái tuần hoàn nước"],
+      "reason": "TARGET đề cập đến việc sử dụng nước ngọt và hệ thống tái tuần hoàn nước, phù hợp với GRI 303-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

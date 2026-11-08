@@ -1,0 +1,21 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000105",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này nói về trải nghiệm người dùng và chiến dịch tái định vị thương hiệu, không liên quan đến nội dung môi trường cụ thể."
+    },
+    {
+      "id": "S2",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "Câu này chỉ là minh chứng về xếp hạng thương hiệu, không liên quan đến nội dung môi trường cụ thể."
+    }
+  ]
+}

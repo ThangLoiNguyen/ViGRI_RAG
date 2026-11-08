@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002966",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Nguồn nước sử dụng trong hoạt động sản xuất của Imexpharm chủ yếu là nguồn nước thủy cục từ các nhà cung cấp địa phương, được kiểm định chất lượng nghiêm ngặt trước khi đưa vào sản xuất"],
+      "reason": "TARGET đề cập đến nguồn nước được sử dụng trong hoạt động sản xuất, phù hợp với tiêu chuẩn GRI 303-3 về lượng nước khai thác/lấy vào."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

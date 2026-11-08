@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000937",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 304-3",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Trồng rừng đặc dụng tại khu bảo tồn đất ngập nước Láng Sen với tổng số cây trồng là 340.000 cây tràm trên diện tích 17ha."],
+      "reason": "Dự án trồng rừng đặc dụng tại khu bảo tồn đất ngập nước Láng Sen phù hợp với tiêu chuẩn của GRI 304-3, sinh cảnh được bảo vệ hoặc phục hồi."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 304-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

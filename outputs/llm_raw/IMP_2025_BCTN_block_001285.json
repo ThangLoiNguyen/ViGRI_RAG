@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001285",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Ban Tổng Giám đốc nhận định rằng việc không ghi nhận sự cố môi trường nghiêm trọng, cùng với hệ thống quan trắc và giám sát định kỳ được duy trì ổn định, là nền tảng quan trọng để Công ty tiếp tục triển khai các sáng kiến giảm phát thải và nâng cao hiệu quả môi trường trong trung và dài hạn"],
+      "reason": "TARGET đề cập đến việc duy trì hệ thống quan trắc và giám sát định kỳ, đây là một phần của việc không vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_001048",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Vỏ lon bia : 31,5 triệu cái"],
+      "reason": "TARGET cung cấp số liệu về lượng vỏ lon bia được sử dụng, phù hợp với GRI 301-1 về nguyên vật liệu sử dụng theo khối lượng hoặc thể tích."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "g_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

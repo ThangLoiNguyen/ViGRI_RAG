@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001264",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Tuân thủ và thực hiện cao hơn quy định nhà nước về các vấn đề môi trường, lao động, xã hội của doanh nghiệp."],
+      "reason": "文段提到遵守国家关于环境、劳动和社会问题的规定，这符合GRI 307-1关于环境法律法规遵守情况的定义。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000713",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["các đơn vị trực thuộc Công ty còn đầu tư thiết bị để kiểm soát các thông số môi trường như pH, nhiệt độ, lưu lượng, COD, BOD, nhiệt độ, coliform, clo dư, các chỉ tiêu kim loại nặng,.... để kiểm soát, chủ động xử lý nguồn nước thải đảm, bảo các quy chuẩn môi trường theo quy định trước khi đấu nối vào hệ thống xử lý nước thải của Khu công nghiệp"],
+      "reason": "TARGET đã cung cấp thông tin về việc đầu tư thiết bị kiểm soát các thông số môi trường và đảm bảo các quy chuẩn môi trường trước khi đấu nối vào hệ thống xử lý nước thải, phù hợp với tiêu chuẩn GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001322",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["giảm thiểu tác động đến môi trường và hạn chế tình trạng kháng kháng sinh - một vấn đề cấp bách của y tế toàn cầu"],
+      "reason": "TARGET đề cập đến việc giảm phát thải thông qua ứng dụng công nghệ Enzymatic, phù hợp với GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

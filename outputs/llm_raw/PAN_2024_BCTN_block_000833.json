@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000833",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Các loại chất thải rắn, lỏng hay khí thải mà công ty thải ra môi trường đều được kiểm tra đảm bảo đáp ứng các QCVN. Tuân thủ quy định của nhà nước và quy trình nội bộ để kiểm soát ô nhiễm ra bên ngoài, ví dụ như thu gom tái chế bao bì, xử lý chất thải từ nông dược hoặc bã thuốc khử trùng..."],
+      "reason": "TARGET đề cập đến việc kiểm tra và đảm bảo chất thải rắn, lỏng, khí thải đáp ứng QCVN, phù hợp với GRI 303-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

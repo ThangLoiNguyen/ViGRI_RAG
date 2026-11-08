@@ -1,0 +1,32 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_002509",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Công nghệ này sử dụng nhiệt độ cực cao để tiêu hủy hoàn toàn chất thải, kể cả chất thải nguy hại, mà không để lại dư lượng, đồng thời giảm đáng kể phát thải khí nhà kính so với các phương pháp truyền thống"],
+      "reason": "TARGET đề cập đến việc sử dụng công nghệ đồng xử lý (co-processing) để tiêu hủy chất thải, bao gồm cả chất thải nguy hại, và giảm phát thải khí nhà kính, phù hợp với GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

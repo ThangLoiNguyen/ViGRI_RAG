@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001891",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Phòng SHE thực hiện giám sát, đào tạo và nâng cao nhận thức về an toàn - sức khỏe - môi trường, củng cố văn hóa sản xuất bền vững trong toàn hệ thống"],
+      "reason": "TARGET đề cập đến việc nâng cao nhận thức và củng cố văn hóa sản xuất bền vững, phù hợp với GRI 302-4 về giảm tiêu thụ năng lượng thông qua các biện pháp quản lý và đào tạo."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

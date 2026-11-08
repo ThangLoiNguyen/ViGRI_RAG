@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2022_BCTN_block_001325",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["tiểu ban Phát triển bền vững, cơ quan trực thuộc Hội đồng quản trị cũng tiếp tục vai trò định hướng, truyền đạt chủ trương tới từng bộ phận trong Tập đoàn, từng ban lãnh đạo công ty thành viên để nhất quán chiến lược phát triển bền vững. Trong giai đoạn tiếp theo, tiểu ban cần thúc đẩy thêm nhiều hoạt động nhằm đem lại những kết quả cụ thể đóng góp cho sự ổn định của công ty, giá trị cho môi trường cộng đồng, trở thành điểm tựa duy trì sự ổn định và tăng trưởng trong giai đoạn tiềm ẩn nhiều nguy cơ, biến động"],
+      "reason": "Tiểu ban Phát triển bền vững được đề cập có vai trò định hướng và truyền đạt chủ trương, trong đó có thể bao gồm việc sàng lọc nhà cung cấp theo tiêu chí môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

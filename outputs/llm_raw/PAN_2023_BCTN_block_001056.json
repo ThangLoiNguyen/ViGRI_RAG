@@ -1,0 +1,21 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_001056",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["chương trình cũng hỗ trợ tài chính cho các dự án như phát triển dây chuyền sản xuất hạt điều, thúc đẩy sản phẩm nuôi trồng thủy sản có giá trị gia tăng, và tăng thu nhập cho nông dân trồng lúa"],
+      "reason": "TARGET đề cập đến việc hỗ trợ các dự án phát triển bền vững, trong đó có phát triển dây chuyền sản xuất hạt điều và tăng thu nhập cho nông dân, đây là hoạt động liên quan đến quản lý chất thải được chuyển hướng khỏi xử lý tiêu hủy."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 306-3", "decision": "NO"},
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 303-2", "decision": "NO"},
+    {"gri_code": "GRI 305-5", "decision": "NO"},
+    {"gri_code": "GRI 306-2", "decision": "NO"}
+  ],
+  "abstain": false
+}

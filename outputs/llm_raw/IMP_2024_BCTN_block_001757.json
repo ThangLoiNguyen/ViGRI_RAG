@@ -1,0 +1,39 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_001757",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Hệ thống xử lý không khí hiện đại cũng được triển khai nhằm tối ưu hóa tiêu thụ năng lượng và nâng cao hiệu suất sản xuất."],
+      "reason": "Hệ thống xử lý không khí được triển khai nhằm tối ưu hóa tiêu thụ năng lượng, thuộc tiêu chí GRI 302-4."
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "YES",
+      "confidence": 0.85,
+      "evidence": ["Công ty đầu tư hệ thống xử lý nước thải hiện đại tại các nhà máy, đảm bảo nước thải đầu ra đáp ứng tiêu chuẩn môi trường."],
+      "reason": "Hệ thống xử lý nước thải hiện đại được đầu tư, đảm bảo nước thải đầu ra đáp ứng tiêu chuẩn môi trường, thuộc tiêu chí GRI 303-2."
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "YES",
+      "confidence": 0.85,
+      "evidence": ["Công ty hợp tác với đơn vị tái chế để xử lý chất thải rắn bằng công nghệ hiện đại, góp phần giảm thiểu lượng phát thải khí nhà kính so với phương pháp truyền thống."],
+      "reason": "Công ty hợp tác với đơn vị tái chế để xử lý chất thải rắn, thuộc tiêu chí GRI 306-2."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

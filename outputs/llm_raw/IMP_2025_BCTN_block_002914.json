@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_002914",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Imexpharm duy trì hệ thống giám sát và quan trắc môi trường định kỳ theo đúng quy định pháp luật, đồng thời tăng cường kiểm soát nội bộ nhằm kịp thời phát hiện và xử lý các nguy cơ phát sinh, bảo đảm hoạt động sản xuất đáp ứng đầy đủ yêu cầu về bảo vệ môi trường."],
+      "reason": "TARGET đề cập đến việc duy trì hệ thống giám sát và quan trắc môi trường theo quy định pháp luật, đồng thời tăng cường kiểm soát nội bộ để phát hiện và xử lý các nguy cơ phát sinh, đây là hoạt động nhằm đảm bảo không vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

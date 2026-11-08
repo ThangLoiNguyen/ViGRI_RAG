@@ -1,0 +1,29 @@
+{
+  "block_id": "VNM_2025_BCTN_block_000787",
+  "sentences": [
+    {
+      "id": "S1",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "câu nói về nhu cầu tiêu dùng và xu hướng thị trường, không liên quan đến nội dung cụ thể về môi trường"
+    },
+    {
+      "id": "S2",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "câu nói về ưu tiên sản phẩm cho sức khỏe, không liên quan đến nội dung cụ thể về môi trường"
+    },
+    {
+      "id": "S3",
+      "level": "NONE",
+      "gri_code": null,
+      "decision": "YES",
+      "confidence": 0.9,
+      "reason": "câu nói về đổi mới sản phẩm, bao bì và thông điệp, không liên quan đến nội dung cụ thể về môi trường"
+    }
+  ]
+}

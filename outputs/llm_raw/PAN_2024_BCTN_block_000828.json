@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000828",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-2",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["ngừa ô nhiễm từ bên ngoài như hệ thống"],
+      "reason": "TARGET đề cập đến hệ thống ngăn ngừa ô nhiễm từ bên ngoài, phù hợp với tiêu chuẩn GRI 302-2 về tiêu thụ năng lượng bên ngoài tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

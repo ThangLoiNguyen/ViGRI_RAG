@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000889",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["nhân viên của Tập đoàn PAN nhận thức và có hành vi phù hợp đối với chiến lược phát triển bền vững của công ty, bao gồm khía cạnh phát triển kinh tế, bảo vệ môi trường, an toàn và an sinh xã hội từ đó thể hiện ý thức trách nhiệm xã hội với tinh thần tự nguyện, chân thành."],
+      "reason": "虽然提到了环境保护，但没有具体说明是否违反了环境法律法规，也没有具体的罚款或处罚信息。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "尽管提到了环境保护，但没有具体说明是否违反了环境法律法规，也没有具体的罚款或处罚信息，因此无法确定是否符合GRI 307-1的标准。"
+}

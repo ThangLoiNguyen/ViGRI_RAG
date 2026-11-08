@@ -1,34 +1,33 @@
-```json
 {
   "sample_id": "DBC_2025_BCTN_block_000059",
   "is_environmental": true,
   "predicted_labels": [
     {
-      "gri_code": "GRI 305-5",
+      "gri_code": "GRI 305-4",
       "decision": "YES",
-      "confidence": 0.9,
-      "evidence": ["Tầm nhìn của DABACO không chỉ dừng lại trong phạm vi quốc gia, mà còn mở rộng ra khu vực, từng bước khẳng định vị thế thương hiệu Việt trên bản đồ nông nghiệp - thực phẩm toàn cầu."],
-      "reason": "Tài liệu đề cập đến việc xây dựng một nền nông nghiệp hiện đại, thông minh và bền vững, với công nghệ sinh học đóng vai trò trung tâm, tương ứng với GRI 305-5 về giảm phát thải khí nhà kính."
+      "confidence": 0.8,
+      "evidence": ["Tỷ số phát thải KNK trên một đơn vị đo như doanh thu, sản phẩm, m2"],
+      "reason": "Tầm nhìn của DABACO đề cập đến việc xây dựng nền nông nghiệp hiện đại, thông minh và bền vững, nơi công nghệ sinh học đóng vai trò trung tâm trong việc tối ưu sản xuất, nâng cao chất lượng và bảo vệ môi trường. Điều này gợi ý về việc có thể có tỷ số phát thải KNK được tính toán."
     }
   ],
   "rejected_candidates": [
     {
-      "gri_code": "GRI 306-4",
+      "gri_code": "GRI 302-4",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 307-1",
+      "gri_code": "GRI 305-5",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 308-2",
+      "gri_code": "GRI 303-2",
       "decision": "NO"
     },
     {
-      "gri_code": "GRI 302-1",
+      "gri_code": "GRI 303-1",
       "decision": "NO"
     }
   ],
-  "abstain": false
+  "abstain": false,
+  "abstain_reason": ""
 }
-```

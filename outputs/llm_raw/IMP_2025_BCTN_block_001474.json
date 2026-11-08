@@ -1,0 +1,37 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001474",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Năm 2025, HĐQT đã định hướng và đánh giá cao khi Ban Điều hành Imexpharm triển khai công tác môi trường theo chủ trương quản trị rủi ro chủ động, được tích hợp xuyên suốt trong chiến lược vận hành và phát triển dài hạn."],
+      "reason": "Câu văn chung chung về việc HĐQT đánh giá cao công tác môi trường, không có cụ thể về việc tuân thủ hay vi phạm pháp luật môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về số liệu, kết quả, hoặc biện pháp/hoạt động cụ thể liên quan đến các mã GRI khác."
+}

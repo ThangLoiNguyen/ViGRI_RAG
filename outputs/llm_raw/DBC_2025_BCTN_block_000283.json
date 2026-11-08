@@ -1,0 +1,33 @@
+{
+  "sample_id": "DBC_2025_BCTN_block_000283",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO",
+      "confidence": 0,
+      "evidence": [],
+      "reason": "TARGET không nói về phát thải khí nhà kính đã giảm hay các biện pháp giảm phát thải."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "TARGET không cung cấp thông tin cụ thể về phát thải khí nhà kính, lượng nước khai thác, nguyên vật liệu sử dụng, năng lượng tiêu thụ hay nước thải, do đó không đủ thông tin để gán nhãn."
+}

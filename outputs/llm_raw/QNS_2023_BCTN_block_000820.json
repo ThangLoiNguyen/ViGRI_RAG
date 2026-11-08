@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000820",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Hội đồng Quản trị, Ban Tổng Giám đốc và hệ thống điều hành Công ty đã hoàn thành tốt chức năng, nhiệm vụ trong năm 2023. Với những định hướng đúng đắn và quyết định điều hành kịp thời đã đưa Công ty vượt qua nhiều khó khăn trước những biến động kinh tế - xã hội phức tạp, dịch bệnh, biến đổi khí hậu trong năm 2023; tổ chức điều hành hoạt động sản xuất kinh doanh và tài chính đạt hiệu quả."],
+      "reason": "TARGET đề cập đến việc tổ chức điều hành hoạt động sản xuất kinh doanh và tài chính, có thể liên quan đến việc tuân thủ pháp luật môi trường, nhưng không cung cấp thông tin cụ thể về vi phạm."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

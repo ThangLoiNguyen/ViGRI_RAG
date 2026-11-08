@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2021_BCTN_block_001596",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Xác định và xây dựng chiến lược đối với những vấn đề liên quan đến trách nhiệm xã hội (các vấn đề về quản trị Công ty, tác động tới môi trường và xã hội) có khả năng ảnh hưởng tới hoạt động kinh doanh, hình ảnh cũng như uy tín của Công ty"],
+      "reason": "TARGET đề cập đến việc xây dựng chiến lược liên quan đến trách nhiệm xã hội, trong đó có tác động đến môi trường và xã hội, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

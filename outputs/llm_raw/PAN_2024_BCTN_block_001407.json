@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001407",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Ban Chỉ đạo Phát triển bền vững Tập đoàn PAN đã thể hiện rõ vai trò dẫn dắt, định hướng hoạt động phát triển bền vững của Tập đoàn"],
+      "reason": "TARGET đề cập đến việc thành lập Ban Chỉ đạo Phát triển bền vững, thể hiện rõ vai trò dẫn dắt trong hoạt động tiết kiệm năng lượng và hiệu quả năng lượng."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

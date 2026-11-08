@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_000829",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["đóng mở cống lấy nước, thiết lập vùng"],
+      "reason": "TARGET đề cập đến việc đóng mở cống lấy nước, đây là hoạt động liên quan đến lượng nước khai thác/lấy vào."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

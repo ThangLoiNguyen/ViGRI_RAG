@@ -1,0 +1,37 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_001190",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["giảm phát thải và phát triển chuỗi giá trị nông nghiệp - thực phẩm có trách nhiệm với môi trường"],
+      "reason": "TARGET đề cập đến việc giảm phát thải, phù hợp với định nghĩa của GRI 305-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

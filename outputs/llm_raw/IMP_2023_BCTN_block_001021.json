@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2023_BCTN_block_001021",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Imexpharm cũng áp dụng cách tiếp cận các tiêu chuẩn của hướng dẫn lập Báo cáo Phát triển Bền vững - Tổ chức Sáng kiến Báo cáo toàn cầu (Global Reporting Initiative - GRI) để đánh giá thực tiễn hoạt động của mình theo tiêu chuẩn GRI liên quan."],
+      "reason": "Công ty áp dụng tiêu chuẩn GRI liên quan, trong đó có thể bao gồm việc tuân thủ pháp luật môi trường, phù hợp với GRI 307-1."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": null
+}

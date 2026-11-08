@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000936",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 306-4",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Quy trình tái chế 100% bùn thải và nước thải sản xuất của nhà máy Bibica miền Tây để làm phân bón và nước để nuôi trồng với khối lượng bùn tái chế: 14kg/ngày và khối lượng nước tái chế (sau xử lý) 42m3/ ngày"],
+      "reason": "TARGET cung cấp thông tin về việc tái chế bùn thải và nước thải, phù hợp với GRI 306-4."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

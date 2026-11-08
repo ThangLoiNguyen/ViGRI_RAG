@@ -1,0 +1,37 @@
+{
+  "sample_id": "QNS_2023_BCTN_block_000499",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Năm 2023 Nhà máy Điện sinh khối đã có sự tăng trưởng vượt trội so với năm 2022."],
+      "reason": "TARGET đề cập đến sự tăng trưởng của Nhà máy trong năm 2023, gợi ý về việc tiêu thụ năng lượng trong nội bộ tổ chức."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

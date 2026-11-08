@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2025_BCTN_block_001021",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO",
+      "confidence": 0,
+      "evidence": [],
+      "reason": "CAM KẾT TUÂN THỦ LUẬT MÔI TRƯỜNG CHUNG CHUNG, KHÔNG CÓ VI PHẠM"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "CAM KẾT TUÂN THỦ LUẬT MÔI TRƯỜNG CHUNG CHUNG, KHÔNG CÓ VI PHẠM VÀ KHÔNG CÓ BIỆN PHÁP HOẠT ĐỘNG CỤ THỂ LIÊN QUAN ĐẾN MÔI TRƯỜNG"
+}

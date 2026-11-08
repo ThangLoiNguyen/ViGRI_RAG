@@ -14,5 +14,5 @@ outputs/annotation/run.log
 models/
 ~$*.xlsx
 data/processed/
-outputs/augment_cache/
-*.zip
+outputs/retrieval_results.jsonl
+*.prompt.txt

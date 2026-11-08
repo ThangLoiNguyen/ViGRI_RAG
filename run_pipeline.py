@@ -34,7 +34,7 @@ def run(step, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="claude-cli", help="claude-cli | anthropic | openai | ollama | manual")
+    ap.add_argument("--backend", default="ollama", help="claude-cli | anthropic | openai | ollama | manual")
     ap.add_argument("--model", default=None)
     ap.add_argument("--augment", action="store_true", help="dùng dữ liệu tăng cường cho nhãn ít mẫu (sinh mới nếu chưa có)")
     ap.add_argument("--jsonl", nargs="*", default=None,
@@ -51,6 +51,10 @@ def main():
                     help="all: toàn bộ test (có lọc tầng A); env: chỉ mẫu môi trường + n mẫu âm; none: bỏ qua LLM")
     ap.add_argument("--prefilter", type=float, default=0.7, help="ngưỡng p_env tầng A khi --llm-scope all")
     ap.add_argument("--n-neg", type=int, default=20)
+    ap.add_argument("--query-type", default="Q1", choices=["Q1", "Q2", "Q3"],
+                    help="candidate cho LLM lấy từ query nào (chọn query có Recall@5 cao nhất ở D4)")
+    ap.add_argument("--fuse-baseline", type=int, default=3,
+                    help="thêm tối đa n nhãn baseline vào candidate của LLM (0 = chỉ retriever)")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     llm = ["--backend", a.backend] + (["--model", a.model] if a.model else [])
@@ -70,10 +74,13 @@ def main():
     run("D3 knowledge base", ["vigri.d3_kb"])
     run("D4 retriever", ["vigri.d4_retrieve", "--backend", a.retriever, "--model", a.embed_model])
     run("D4 baseline TF-IDF + LR", ["vigri.d4_baseline"])
+    d5_opts = ["--query-type", a.query_type, "--fuse-baseline", str(a.fuse_baseline)]
     if a.llm_scope == "all":
-        run("D5 LLM", ["vigri.d5_classify", "--all", "--prefilter", str(a.prefilter), "--workers", str(a.workers), *llm])
+        run("D5 LLM", ["vigri.d5_classify", "--all", "--prefilter", str(a.prefilter), "--workers", str(a.workers),
+                       *d5_opts, *llm])
     elif a.llm_scope == "env":
-        run("D5 LLM", ["vigri.d5_classify", "--env-only", "--n-neg", str(a.n_neg), "--workers", str(a.workers), *llm])
+        run("D5 LLM", ["vigri.d5_classify", "--env-only", "--n-neg", str(a.n_neg), "--workers", str(a.workers),
+                       *d5_opts, *llm])
     if a.llm_scope != "none":
         run("Đánh giá", ["vigri.evaluate"])
         run("Ma trận báo cáo × disclosure", ["vigri.d5_report"])

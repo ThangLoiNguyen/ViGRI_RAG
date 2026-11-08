@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_000214",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 308-1",
+      "decision": "UNCERTAIN",
+      "confidence": 0.5,
+      "evidence": ["Tuân thủ các thông lệ và chuẩn mực quốc tế - qua đó tối đa hóa giá trị cho cổ đông và cộng đồng"],
+      "reason": "虽然提到了遵守国际标准，但没有具体说明在新供应商筛选中使用了环境标准。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有足够的信息来确定是否符合GRI 308-1的条件，因为没有具体说明在新供应商筛选中使用了环境标准。"
+}

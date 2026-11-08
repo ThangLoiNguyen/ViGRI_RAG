@@ -1,0 +1,21 @@
+{
+  "sample_id": "PAN_2025_BCTN_block_000652",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["VFC tiếp tục duy trì vị thế số 1 với khoảng 60% thị phần khử trùng toàn quốc. Dù thị trường này đã bão hòa, nhưng việc là đơn vị duy nhất sở hữu các công nghệ khử trùng tiên tiến (như J-System, SIROCIRC) giúp VFC giữ vững nguồn thu ổn định và biên lợi nhuận cao, đóng vai trò bảo chứng cho nông sản Việt Nam thâm nhập các thị trường khắt khe như Úc hay Mỹ."],
+      "reason": "VFC đã xác định động lực tăng trưởng tương lai dựa trên các công nghệ khử trùng tiên tiến, thể hiện sự tuân thủ và áp dụng các quy định về môi trường."
+    }
+  ],
+  "rejected_candidates": [
+    {"gri_code": "GRI 302-4", "decision": "NO"},
+    {"gri_code": "GRI 303-1", "decision": "NO"},
+    {"gri_code": "GRI 306-3", "decision": "NO"},
+    {"gri_code": "GRI 308-1", "decision": "NO"},
+    {"gri_code": "GRI 306-2", "decision": "NO"}
+  ],
+  "abstain": false
+}

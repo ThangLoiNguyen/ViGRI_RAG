@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2025_BCTN_block_001392",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["ESG tiếp tục được tích hợp vào vận hành, từ minh bạch thông tin, hoạt động quan hệ nhà đầu tư, quản trị nhân sự công bằng đến tối ưu hóa nguồn lực và giảm lãng phí."],
+      "reason": "文段中提到了“ESG继续被整合到运营中，包括透明信息、投资者关系活动、公平的人力资源管理、资源优化和减少浪费”，这暗示了可能存在未披露的环境违规行为，符合GRI 307-1的定义。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "IMP_2024_BCTN_block_000978",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-7",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Triển khai mô hình quản trị rủi ro toàn diện (ERM) để nhận diện và kiểm soát rủi ro chiến lược, vận hành, tài chính và môi trường, đảm bảo hoạt động liên tục"],
+      "reason": "Mô hình quản trị rủi ro toàn diện bao gồm kiểm soát rủi ro môi trường, phù hợp với GRI 305-7 về quản lý khí thải đáng kể khác."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

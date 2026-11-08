@@ -1,0 +1,32 @@
+{
+  "sample_id": "PAN_2024_BCTN_block_001411",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["Tập đoàn PAN, với tầm nhìn trở thành một doanh nghiệp nông nghiệp hàng đầu, đã đặt ra mục tiêu Net Zero vào năm 2050. Để hiện thực hóa mục tiêu này, PAN đã và đang triển khai nhiều giải pháp toàn diện, từ việc áp dụng các giải pháp nông nghiệp bền vững, giảm thiểu sử dụng nhiên liệu hóa thạch trong sản xuất, đến việc đầu tư vào năng lượng tái tạo và nâng cao hiệu quả sử"],
+      "reason": "TARGET đề cập đến việc giảm phát thải thông qua việc áp dụng các giải pháp bền vững và đầu tư vào năng lượng tái tạo, phù hợp với tiêu chuẩn của GRI 305-5."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "PAN_2023_BCTN_block_000126",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 303-1",
+      "decision": "YES",
+      "confidence": 0.9,
+      "evidence": ["tương tác với nước như một nguồn tài nguyên chung"],
+      "reason": "TARGET đề cập đến việc sử dụng hạt giống có khả năng chống chịu sâu bệnh và thích nghi với điều kiện biến đổi khí hậu, liên quan đến quản lý nước trong từng vùng sinh thái."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-5",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

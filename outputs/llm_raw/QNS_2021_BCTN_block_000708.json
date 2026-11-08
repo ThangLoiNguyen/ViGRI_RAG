@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000708",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "YES",
+      "confidence": 0.8,
+      "evidence": ["Bảo đảm trách nhiệm với môi trường, xã hội và cộng đồng chính là bảo đảm cho sự phát triển bền vững."],
+      "reason": "CAMKẾT về tuân thủ pháp luật môi trường được đề cập trong văn bản."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 306-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-3",
+      "decision": "NO"
+    }
+  ],
+  "abstain": false,
+  "abstain_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "QNS_2021_BCTN_block_000701",
+  "is_environmental": true,
+  "predicted_labels": [
+    {
+      "gri_code": "GRI 302-4",
+      "decision": "UNCERTAIN",
+      "confidence": 0.7,
+      "evidence": ["Công ty xây dựng chiến lược, kế hoạch phát triển sản xuất - kinh doanh gắn liền các cam kết và chính sách về bảo vệ môi trường với những định hướng và việc làm cụ thể sau:"],
+      "reason": "虽然提到了具体的环保措施和计划，但没有提供具体的节能减排数据或结果。"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "gri_code": "GRI 305-4",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 303-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 301-2",
+      "decision": "NO"
+    },
+    {
+      "gri_code": "GRI 307-1",
+      "decision": "NO"
+    }
+  ],
+  "abstain": true,
+  "abstain_reason": "没有提供具体的节能减排数据或结果，不足以确定是否符合GRI 302-4标准。"
+}
