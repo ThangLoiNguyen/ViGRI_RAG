@@ -1,9 +1,0 @@
-{
-  "block_id": "VNM_2025_BCTN_block_000825",
-  "sentences": [
-    {"id": "S1", "level": "ENV", "gri_code": null, "decision": "YES", "confidence": 0.9, "reason": "cam kết về phát triển bền vững"},
-    {"id": "S2", "level": "NONE", "gri_code": null, "decision": "YES", "confidence": 0.9, "reason": "câu nói về số liệu kinh doanh"},
-    {"id": "S3", "level": "STANDARD", "gri_code": "GRI 301", "decision": "YES", "confidence": 0.9, "reason": "hệ thống trang trại vận hành theo tiêu chuẩn quốc tế"},
-    {"id": "S4", "level": "DISCLOSURE", "gri_code": "GRI 305-5", "decision": "YES", "confidence": 0.9, "reason": "công bố chỉ số phát thải khí nhà kính và biện pháp cải thiện"}
-  ]
-}

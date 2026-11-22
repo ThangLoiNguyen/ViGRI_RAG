@@ -1,18 +1,20 @@
-"""Kiểm thử các quy tắc cốt lõi của pipeline (chạy: pytest -q)."""
-from vigri.common import is_substring, parse_disclosures, parse_evidence, to_standard
-from vigri.d4_retrieve import TfidfBackend, build_query, retrieve, retrieval_metrics
-from vigri.d5_classify import validate_output
-from vigri.evaluate import multilabel_scores
+"""Kiểm thử các quy tắc cốt lõi và luồng gán nhãn file Excel (chạy: pytest -q)."""
+import json
+import re
+import unicodedata
 
-REC = {"sample_id": "X_2025_1", "document_id": "X_2025_AR", "page": 1, "content_type": "paragraph",
-       "section_title": "Thông tin chung", "subsection_title": "Sử dụng nước",
-       "previous_text": "Phát thải KNK (tấn CO2/1 tỷ đồng doanh thu)",
-       "target_text": "An Cường sử dụng nguồn nước cấp do Ban quản lý Khu công nghiệp cung cấp.",
-       "next_text": "Hệ thống đạt ISO 14001.", "labels": ["GRI 303-3"]}
-CANDS = [{"gri_code": "GRI 303-3"}, {"gri_code": "GRI 303-1"}]
+import pandas as pd
+from openpyxl import load_workbook
+
+from vigri.common import is_substring, parse_disclosures, parse_evidence, read_jsonl, to_standard, write_jsonl
+
+TARGET = "An Cường sử dụng nguồn nước cấp do Ban quản lý Khu công nghiệp cung cấp."
+BLOCK_COLS = ["document_id", "block_id", "reading_order", "page", "content_type", "chapter", "section", "subsection",
+              "heading", "text", "table_json", "is_environmental", "gri_standard", "gri_disclosure", "evidence",
+              "needs_review", "note"]
 
 
-# ---- D2: parse nhãn & evidence
+# ---- đọc nhãn & evidence
 def test_parse_disclosures_dedup_and_order():
     assert parse_disclosures("GRI 303-3; GRI 303-1; GRI 303-3") == ["GRI 303-3", "GRI 303-1"]
     assert parse_disclosures(None) == []
@@ -27,97 +29,22 @@ def test_to_standard():
     assert to_standard("GRI 302-4") == "GRI 302"
 
 
-# ---- mục 9.1: evidence ⊆ target
 def test_evidence_substring_normalizes_space_and_case():
-    assert is_substring("NGUỒN  nước cấp", REC["target_text"])
-    assert not is_substring("nước ngầm", REC["target_text"])
-    assert not is_substring("", REC["target_text"])
+    assert is_substring("NGUỒN  nước cấp", TARGET)
+    assert not is_substring("nước ngầm", TARGET)
+    assert not is_substring("", TARGET)
 
 
-# ---- mục 4: query có tag, Q1/Q2/Q3
-def test_build_query_tags():
-    assert "[SECTION]" not in build_query(REC, "Q1") and "[TARGET]" in build_query(REC, "Q1")
-    q2 = build_query(REC, "Q2")
-    assert "[SECTION]" in q2 and "[PREVIOUS]" not in q2
-    q3 = build_query(REC, "Q3")
-    assert all(t in q3 for t in ["[SECTION]", "[PREVIOUS]", "[TARGET]", "[NEXT]"])
+def test_jsonl_gz_roundtrip(tmp_path):
+    rows = [{"sample_id": "A", "target_text": "Nước thải được xử lý đạt QCVN."}, {"sample_id": "B", "labels": []}]
+    for name in ("x.jsonl", "x.jsonl.gz"):
+        write_jsonl(tmp_path / name, rows)
+        assert read_jsonl(tmp_path / name) == rows
+    assert (tmp_path / "x.jsonl.gz").read_bytes()[:2] == b"\x1f\x8b"          # đúng là file gzip
 
 
-# ---- mục 7.1: điểm nhãn = max điểm chunk
-def test_retrieve_aggregates_max_over_chunks():
-    kb = [{"knowledge_id": "A_STD", "knowledge_type": "standard", "gri_code": "GRI 303-3",
-           "title_vi": "Lượng nước khai thác", "title_en": "Water withdrawal", "description": "nước cấp, nước ngầm",
-           "reporting_requirements": ["Tổng nước khai thác"], "inclusion_cues": ["nước cấp", "khu công nghiệp"]},
-          {"knowledge_id": "B_STD", "knowledge_type": "standard", "gri_code": "GRI 302-1",
-           "title_vi": "Tiêu thụ năng lượng", "title_en": "Energy", "description": "điện kWh",
-           "reporting_requirements": ["Tổng năng lượng"], "inclusion_cues": ["điện tiêu thụ"]},
-          {"knowledge_id": "B_NEG", "knowledge_type": "hard_negative", "gri_code": "GRI 302-1",
-           "text": REC["target_text"]}]
-    res = retrieve([REC], kb, "Q1", 2, TfidfBackend())[0]
-    assert res["candidates"][0]["gri_code"] == "GRI 303-3"
-    assert all(c["knowledge_id"] != "B_NEG" for c in res["candidates"])  # hard negative không cộng điểm
-    m = retrieval_metrics([res], {REC["sample_id"]: REC["labels"]})
-    assert m["Recall@1"] == 1.0 and m["MRR"] == 1.0
-
-
-# ---- mục 8, 9: hậu kiểm output LLM
-def test_validate_drops_out_of_candidate_labels():
-    out = {"predicted_labels": [{"gri_code": "GRI 305-1", "decision": "YES", "evidence": ["nước cấp"]}]}
-    res = validate_output(out, REC, CANDS)
-    assert res["final_labels"] == [] and "out_of_candidates:GRI 305-1" in res["validation_issues"]
-
-
-def test_validate_demotes_yes_without_valid_evidence():
-    out = {"predicted_labels": [{"gri_code": "GRI 303-3", "decision": "YES", "evidence": ["bịa ra"]}]}
-    res = validate_output(out, REC, CANDS)
-    assert res["final_labels"] == []
-    assert res["predicted_labels"][0]["decision"] == "UNCERTAIN"
-    assert any(i.startswith("evidence_not_in_target") for i in res["validation_issues"])
-
-
-def test_validate_keeps_valid_yes_and_fixes_abstain():
-    out = {"abstain": True, "predicted_labels": [
-        {"gri_code": "GRI 303-3", "decision": "YES", "evidence": ["nguồn nước cấp"]},
-        {"gri_code": "GRI 303-1", "decision": "UNCERTAIN", "evidence": []}]}
-    res = validate_output(out, REC, CANDS)
-    assert res["final_labels"] == ["GRI 303-3"]
-    assert res["abstain"] is False and "abstain_but_has_yes" in res["validation_issues"]
-
-
-def test_validate_empty_is_abstain():
-    res = validate_output({"predicted_labels": [], "abstain": True}, REC, CANDS)
-    assert res["abstain"] and res["final_labels"] == []
-
-
-# ---- đánh giá đa nhãn (mục 16)
-def test_multilabel_scores_example_from_doc():
-    s, _ = multilabel_scores([({"GRI_X", "GRI_Y"}, {"GRI_X", "GRI_Y"})])
-    assert (s["TP"], s["FP"], s["FN"]) == (2, 0, 0) and s["micro_F1"] == 1.0
-    s, _ = multilabel_scores([({"A", "B"}, {"A"}), (set(), {"C"})])
-    assert (s["TP"], s["FP"], s["FN"]) == (1, 1, 1)
-
-
-# ---- D2: nhập JSONL có sẵn của nhóm
-def test_load_external_jsonl(tmp_path):
-    import json
-    from vigri.d2_dataset import load_external_jsonl
-    f = tmp_path / "d2.jsonl"
-    rows = [{"block_id": "TNG_2025_AR_p3_b2", "text": "Câu sau.", "gri_disclosure": "", "is_environmental": False},
-            {"block_id": "TNG_2025_AR_p3_b1", "text": "Điện tiêu thụ 5 triệu kWh.", "gri_disclosure": "GRI 302-1",
-             "is_environmental": True, "evidence": "Điện tiêu thụ 5 triệu kWh", "section": "Năng lượng"}]
-    f.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
-    recs = {r["sample_id"]: r for r in load_external_jsonl(f)}
-    a, b = recs["TNG_2025_AR_p3_b1"], recs["TNG_2025_AR_p3_b2"]
-    assert a["labels"] == ["GRI 302-1"] and a["page"] == 3 and a["company_id"] == "TNG"
-    assert a["evidence"] == {"GRI 302-1": ["Điện tiêu thụ 5 triệu kWh"]} and a["section_title"] == "Năng lượng"
-    assert a["next_text"] == "Câu sau." and b["previous_text"] == "Điện tiêu thụ 5 triệu kWh."
-    assert b["labels"] == [] and not b["is_environmental"]
-
-
-# ---- D2: đọc sheet Blocks (định dạng gán nhãn hiện tại)
+# ---- D2: đọc sheet Blocks (định dạng gán nhãn của nhóm)
 def test_blocks_to_records():
-    import unicodedata
-    import pandas as pd
     from vigri.d2_dataset import blocks_to_records
     nfd = unicodedata.normalize("NFD", "Công ty sử dụng nguồn nước cấp của KCN.")   # OCR không ở dạng NFC
     df = pd.DataFrame([
@@ -151,7 +78,22 @@ def test_blocks_to_records():
     assert g["needs_review"] and t["content_type"] == "table" and "Nước (m3) | 120" in t["target_text"]
 
 
-# ---- Cải tiến ①: kết hợp candidate retriever + baseline
+# ---- D4: điểm nhãn = max điểm chunk; hard negative không được index
+def test_retrieve_aggregates_max_over_chunks():
+    from vigri.d4_retrieve import retrieve
+    kb = [{"knowledge_id": "A_STD", "knowledge_type": "standard", "gri_code": "GRI 303-3",
+           "title_vi": "Lượng nước khai thác", "title_en": "Water withdrawal", "description": "nước cấp, nước ngầm",
+           "reporting_requirements": ["Tổng nước khai thác"], "inclusion_cues": ["nước cấp", "khu công nghiệp"]},
+          {"knowledge_id": "B_STD", "knowledge_type": "standard", "gri_code": "GRI 302-1",
+           "title_vi": "Tiêu thụ năng lượng", "title_en": "Energy", "description": "điện kWh",
+           "reporting_requirements": ["Tổng năng lượng"], "inclusion_cues": ["điện tiêu thụ"]},
+          {"knowledge_id": "B_NEG", "knowledge_type": "hard_negative", "gri_code": "GRI 302-1", "text": TARGET}]
+    res = retrieve([{"sample_id": "X", "target_text": TARGET}], kb, 2)[0]
+    assert res["candidates"][0]["gri_code"] == "GRI 303-3"
+    assert all(c["knowledge_id"] != "B_NEG" for c in res["candidates"])
+
+
+# ---- D5: kết hợp candidate retriever + baseline
 def test_fuse_candidates_order_and_limit():
     from vigri.d5_classify import fuse_candidates
     retr = [{"gri_code": "GRI 306-2", "rank": 1}, {"gri_code": "GRI 302-4", "rank": 2}, {"gri_code": "GRI 301-1", "rank": 3}]
@@ -164,83 +106,49 @@ def test_fuse_candidates_order_and_limit():
     assert [c["gri_code"] for c in fuse_candidates(retr, None)] == [c["gri_code"] for c in retr]
 
 
-# ---- Cải tiến ②: prompt có ví dụ môi trường chung, ví dụ giống TARGET nhất, danh sách mã được phép
-def test_build_prompt_has_conventions():
-    from vigri.d5_classify import build_prompt, nearest
-    card = {"gri_code": "GRI 303-3", "title_en": "Water withdrawal", "title_vi": "Nước khai thác",
-            "description": "d", "reporting_requirements": ["r"], "inclusion_cues": ["nước cấp"], "exclusion_notes": []}
+def test_nearest_picks_most_similar_example():
+    from vigri.d5_classify import nearest
     ex_near = {"knowledge_id": "E1", "text": "Công ty sử dụng nguồn nước cấp của khu công nghiệp."}
     ex_far = {"knowledge_id": "E2", "text": "Doanh thu năm 2024 tăng mạnh nhờ xuất khẩu."}
-    gen = {"knowledge_id": "G1", "text": "Công ty luôn tuân thủ các quy định bảo vệ môi trường."}
-    kb = {"cards": {"GRI 303-3": card}, "examples": {"GRI 303-3": [ex_far, ex_near]}, "hardneg": {}, "general": [gen]}
-    assert nearest(REC["target_text"], [ex_far, ex_near], 1) == [ex_near]
-    p = build_prompt(REC, [{"gri_code": "GRI 303-3"}], kb)
-    assert "VÍ DỤ MÔI TRƯỜNG CHUNG" in p and gen["text"] in p
-    assert f"Ví dụ đã gán GRI 303-3: {ex_near['text']}" in p
-    assert "DANH SÁCH MÃ ĐƯỢC PHÉP: GRI 303-3." in p
-    assert REC["target_text"] in p and "QUY TẮC GÁN NHÃN" in p
+    assert nearest(TARGET, [ex_far, ex_near], 1) == [ex_near]
+    assert nearest(TARGET, [], 3) == []
 
 
-# ---- Gán nhãn file Excel mới theo câu (vigri.label_excel)
-def test_split_sentences_vietnamese():
-    from vigri.label_excel import split_sentences
-    t = ("Năm 2025, Công ty củng cố vùng nguyên liệu bền vững. Nhà máy tại TP. Hồ Chí Minh tiêu thụ 18,2 triệu kWh, "
-         "tăng 1.5% so với năm trước. Chỉ số phát thải khí nhà kính giảm 7% so với năm 2024.")
-    s = split_sentences(t)
-    assert len(s) == 3 and s[1].startswith("Nhà máy tại TP. Hồ Chí Minh") and "1.5%" in s[1]
-    assert split_sentences("• Kiểm soát chất thải rắn;\n• Tiết kiệm điện năng tại các nhà máy.") == \
-        ["Kiểm soát chất thải rắn;", "Tiết kiệm điện năng tại các nhà máy."]
-    assert split_sentences("Ngắn. Đây là một câu đủ dài để đứng riêng một mình.") == \
-        ["Ngắn. Đây là một câu đủ dài để đứng riêng một mình."]
-
-
-def test_validate_sentence_levels():
-    from vigri.label_excel import validate_sentence
+# ---- hậu kiểm nhãn mức block (vigri.label_excel)
+def test_validate_block_levels():
+    from vigri.label_excel import validate_block
     std = {f"GRI 30{i}" for i in range(1, 9)}
-    ok = validate_sentence({"level": "DISCLOSURE", "gri_code": "GRI 302-1", "confidence": 0.9}, {"GRI 302-1"}, std)
-    assert ok[:2] == ("DISCLOSURE", "GRI 302-1") and not ok[5]
-    out = validate_sentence({"level": "DISCLOSURE", "gri_code": "GRI 305-1"}, {"GRI 302-1"}, std)
-    assert out[:2] == ("STANDARD", "GRI 305") and "ngoài candidate" in out[5][0]   # hạ về mức nhánh + cần duyệt
-    assert validate_sentence({"level": "STANDARD", "gri_code": "GRI 301"}, set(), std)[:2] == ("STANDARD", "GRI 301")
-    assert validate_sentence({"level": "ENV", "gri_code": "GRI 305-5"}, set(), std)[:2] == ("ENV", None)
-    assert validate_sentence({"level": "NONE"}, set(), std)[:2] == ("NONE", None)
-
-
-def test_sentences_roundtrip_to_records():
-    import pandas as pd
-    from vigri.d2_dataset import sentences_to_records
-    df = pd.DataFrame([
-        {"document_id": "VNM_2025_BCTN", "block_id": "B1", "sentence_id": "B1_s02", "page": 5, "chapter": "PTBV",
-         "section": "Phát thải", "subsection": None, "content_type": "text", "text": "Phát thải giảm 7%.",
-         "is_environmental": True, "label_level": "DISCLOSURE", "gri_standard": "GRI 305",
-         "gri_disclosure": "GRI 305-5", "evidence": "GRI 305-5: «Phát thải giảm 7%.»", "needs_review": False, "note": ""},
-        {"document_id": "VNM_2025_BCTN", "block_id": "B1", "sentence_id": "B1_s01", "page": 5, "chapter": "PTBV",
-         "section": "Phát thải", "subsection": None, "content_type": "text", "text": "Vinamilk cam kết Net Zero.",
-         "is_environmental": True, "label_level": "ENV", "gri_standard": "", "gri_disclosure": "",
-         "evidence": "ENV: «Vinamilk cam kết Net Zero.»", "needs_review": True, "note": ""}])
-    r = {x["sample_id"]: x for x in sentences_to_records(df)}
-    assert r["B1_s02"]["labels"] == ["GRI 305-5"] and r["B1_s02"]["previous_text"] == "Vinamilk cam kết Net Zero."
-    assert r["B1_s01"]["labels"] == [] and r["B1_s01"]["is_environmental"] and r["B1_s01"]["needs_review"]
-    assert r["B1_s02"]["company_id"] == "VNM" and r["B1_s02"]["granularity"] == "sentence"
+    ok = validate_block({"level": "DISCLOSURE", "gri_codes": ["GRI 302-1", "GRI 303-2"], "confidence": 0.9},
+                        {"GRI 302-1", "GRI 303-2"}, std)
+    assert ok[:2] == ("DISCLOSURE", ["GRI 302-1", "GRI 303-2"]) and not ok[5]            # nhiều mã cho một block
+    out = validate_block({"level": "DISCLOSURE", "gri_codes": ["GRI 305-1"]}, {"GRI 302-1"}, std)
+    assert out[:2] == ("STANDARD", ["GRI 305"]) and "ngoài candidate" in out[5][0]       # hạ về mức nhánh + cần duyệt
+    mix = validate_block({"level": "DISCLOSURE", "gri_codes": ["GRI 302", "GRI 302-1", "GRI 306"]}, {"GRI 302-1"}, std)
+    assert mix[:2] == ("DISCLOSURE", ["GRI 302-1", "GRI 306"])                           # nhánh đã có mã con thì bỏ
+    assert validate_block({"level": "STANDARD", "gri_codes": "GRI 301"}, set(), std)[:2] == ("STANDARD", ["GRI 301"])
+    assert validate_block({"level": "ENV", "gri_codes": ["GRI 305-5"]}, set(), std)[:2] == ("ENV", [])
+    assert validate_block({"level": "NONE"}, set(), std)[:2] == ("NONE", [])
+    empty = validate_block({"level": "DISCLOSURE", "gri_codes": []}, set(), std)
+    assert empty[:2] == ("ENV", []) and empty[5]
 
 
 # ---- Lý do của LLM phải là tiếng Việt; lý do "chung chung" mà gán mã -> cần duyệt
 def test_reason_language_and_contradiction():
     from vigri.common import clean_reason
-    from vigri.label_excel import validate_sentence
+    from vigri.label_excel import validate_block
     assert clean_reason("提到可持续发展，属于通用声明。") == ("(model viết lý do bằng tiếng Trung - đã ẩn)", True)
     assert clean_reason("Câu nêu số liệu điện tiêu thụ") == ("Câu nêu số liệu điện tiêu thụ", False)
     std = {f"GRI 30{i}" for i in range(1, 9)}
-    out = validate_sentence({"level": "STANDARD", "gri_code": "GRI 301", "reason": "提到ESG"}, set(), std)
+    out = validate_block({"level": "STANDARD", "gri_codes": ["GRI 301"], "reason": "提到ESG"}, set(), std)
     assert out[4].startswith("(model viết lý do bằng tiếng Trung") and "lý do không phải tiếng Việt" in out[5]
-    out = validate_sentence({"level": "STANDARD", "gri_code": "GRI 301",
-                             "reason": "Câu chỉ là tuyên bố chung về phát triển bền vững"}, set(), std)
+    out = validate_block({"level": "STANDARD", "gri_codes": ["GRI 301"],
+                          "reason": "Đoạn chỉ là tuyên bố chung về phát triển bền vững"}, set(), std)
     assert any("chung chung" in i for i in out[5])
 
 
-# ---- Câu gán nhánh/mã phải có từ khóa của nhánh đó
+# ---- luật cây quyết định (vigri.rules)
 def test_topic_mismatch():
-    from vigri.label_excel import topic_mismatch
+    from vigri.rules import topic_mismatch
     assert topic_mismatch("Vinamilk có nhà máy được chứng nhận trung hòa carbon theo PAS 2060.", "GRI 301")
     assert not topic_mismatch("Vinamilk có nhà máy được chứng nhận trung hòa carbon theo PAS 2060.", "GRI 305-5")
     assert topic_mismatch("Nhà máy vận hành theo tiêu chuẩn quốc tế về chất lượng, an toàn thực phẩm.", "GRI 301")
@@ -248,9 +156,17 @@ def test_topic_mismatch():
     assert not topic_mismatch("Câu bất kỳ", None)
 
 
-# ---- Luật hậu kiểm: cam kết/mục tiêu -> ENV; nguyên liệu có khối lượng -> gợi ý 301-1
+def test_topic_mismatch_fragments_and_context():
+    from vigri.rules import topic_mismatch
+    assert not topic_mismatch("209.559", "GRI 302-1")                       # mảnh số từ bảng: không kết luận
+    assert not topic_mismatch("Tổng lượng khí thiên nhiên sử dụng để sản xuất đạt 541,63 triệu Nm3 trong năm.", "GRI 302-1")
+    assert not topic_mismatch("Hệ thống được vận hành ổn định và truyền dữ liệu liên tục về Sở theo quy định.",
+                              "GRI 305-7", "Quản lý khí thải ống khói")      # từ khóa nằm ở tiêu đề mục
+    assert topic_mismatch("Tập đoàn tuân thủ các quy định và tổ chức họp cổ đông thường niên đúng hạn.", "GRI 301-1")
+
+
 def test_commitment_and_material_rules():
-    from vigri.label_excel import is_commitment, mentions_material_quantity
+    from vigri.rules import is_commitment, mentions_material_quantity
     assert is_commitment("Vinamilk cam kết thực hiện chương trình Net Zero 2050 với lộ trình cụ thể.")
     assert is_commitment("Công ty đặt mục tiêu cắt giảm 15% phát thải khí nhà kính vào 2027.")
     assert not is_commitment("Nhà máy được chứng nhận trung hòa carbon theo chuẩn PAS 2060:2014.")
@@ -260,16 +176,103 @@ def test_commitment_and_material_rules():
     assert not mentions_material_quantity("Doanh thu đạt 60.000 tỷ đồng.")
 
 
-# ---- Luồng block (D5): áp luật cây quyết định lên evidence
-def test_d5_rules_on_evidence():
-    rec = {**REC, "target_text": "Tập đoàn luôn tuân thủ các quy định pháp luật về bảo vệ môi trường. "
-                                 "Năm 2022, nhà máy tiêu thụ 19 triệu kWh điện."}
-    cands = [{"gri_code": "GRI 307-1"}, {"gri_code": "GRI 302-1"}, {"gri_code": "GRI 301-1"}]
-    out = {"predicted_labels": [
-        {"gri_code": "GRI 307-1", "decision": "YES", "evidence": ["Tập đoàn luôn tuân thủ các quy định pháp luật về bảo vệ môi trường"]},
-        {"gri_code": "GRI 302-1", "decision": "YES", "evidence": ["nhà máy tiêu thụ 19 triệu kWh điện"]},
-        {"gri_code": "GRI 301-1", "decision": "YES", "evidence": ["nhà máy tiêu thụ 19 triệu kWh điện"]}]}
-    res = validate_output(out, rec, cands)
-    assert res["final_labels"] == ["GRI 302-1"]                       # 307-1: khẳng định chung; 301-1: sai nhánh
-    assert "evidence_is_commitment_only:GRI 307-1" in res["validation_issues"]
-    assert "topic_mismatch:GRI 301-1" in res["validation_issues"]
+# ---- gán nhãn cả block bằng LLM (LLM được giả lập)
+def test_label_block_whole_block(monkeypatch):
+    import vigri.label_excel as le
+    calls = []
+
+    def fake_call(prompt, cache_path, model, prompt_path=None, json_mode=False):
+        calls.append(prompt)
+        if len(calls) == 1:                    # lượt đầu: model trả JSON hỏng -> phải hỏi lại một lần
+            return "xin lỗi, tôi không chắc"
+        return json.dumps({"level": "DISCLOSURE", "gri_codes": ["GRI 302-1", "GRI 303-2"], "decision": "YES",
+                           "confidence": 0.9, "reason": "đoạn nêu số liệu điện và xử lý nước thải"})
+    monkeypatch.setattr(le, "cached_call", fake_call)
+    std = {f"GRI 30{i}" for i in range(1, 9)}
+    cards = {c: {"gri_code": c, "title_vi": "t", "description": "d", "inclusion_cues": [], "exclusion_notes": []}
+             for c in ["GRI 302-1", "GRI 303-2"]}
+    know = {"kb": {"cards": cards, "examples": {}, "general": []}, "valid_standards": std}
+    text = ("Năm 2024 nhà máy tiêu thụ 18,2 triệu kWh điện. "
+            "Nước thải được xử lý đạt QCVN 40:2011/BTNMT trước khi xả ra môi trường.")
+    r = {"sample_id": "B", "block_id": "B", "document_id": "X", "page": 1, "chapter": "", "section_title": "",
+         "subsection_title": "", "content_type": "paragraph", "target_text": text, "_p_env": 0.9, "_scores": {},
+         "_cands": [{"gri_code": "GRI 302-1"}, {"gri_code": "GRI 303-2"}]}
+    b = {"sample_id": "B", "document_id": "X", "page": 1, "target_text": text}
+    out = le.label_block(b, r, know, cache_dir="/tmp/_unused")
+    assert len(calls) == 2 and calls[0] == calls[1] and text in calls[0]   # cả đoạn trong MỘT prompt, hỏi lại 1 lần
+    assert not re.search(r"^S\d+: ", calls[0], re.M)                       # không chia câu
+    assert out["source"] == "llm:gemma4:e2b" and out["label_level"] == "DISCLOSURE"
+    assert out["gri_disclosure"] == "GRI 302-1; GRI 303-2" and out["gri_standard"] == "GRI 302; GRI 303"
+    assert out["text"] == text
+
+
+# ---- toàn bộ luồng của app, không cần LLM: Excel -> lọc -> candidate -> nhãn -> Excel kết quả
+def _block_row(doc, i, text, env=None, disc=None):
+    return {"document_id": doc, "block_id": f"{doc}_block_{i:06d}", "reading_order": i, "page": 1 + i // 4,
+            "content_type": "text", "chapter": "Phát triển bền vững", "section": "Môi trường", "subsection": None,
+            "heading": None, "text": text, "table_json": None, "is_environmental": env,
+            "gri_standard": disc.split("-")[0] if disc else None, "gri_disclosure": disc, "evidence": None,
+            "needs_review": None, "note": None}
+
+
+ENERGY = ["Tổng lượng điện tiêu thụ năm {y} đạt {n} triệu kWh tại các nhà máy.",
+          "Điện năng tiêu thụ của nhà máy trong năm {y} là {n} triệu kWh."]
+WATER = ["Lượng nước khai thác năm {y} đạt {n} nghìn m3 từ nguồn nước cấp của khu công nghiệp.",
+         "Nhà máy sử dụng {n} nghìn m3 nước cấp trong năm {y}."]
+OTHER = ["Doanh thu thuần năm {y} đạt {n} tỷ đồng, lợi nhuận sau thuế tăng so với năm trước.",
+         "Đại hội đồng cổ đông thường niên năm {y} đã thông qua phương án chia cổ tức {n}%."]
+
+
+def test_label_excel_end_to_end_without_llm(tmp_path, monkeypatch):
+    import vigri.label_excel as le
+    from vigri.d2_dataset import blocks_to_records
+
+    rows, i = [], 0
+    for y in (2021, 2022, 2023):
+        for n in (12, 15):
+            for tpl, env, disc in [(t, True, "GRI 302-1") for t in ENERGY] + [(t, True, "GRI 303-3") for t in WATER] \
+                    + [(t, False, None) for t in OTHER]:
+                rows.append(_block_row(f"AAA_{y}_BCTN", i, tpl.format(y=y, n=n), env, disc))
+                i += 1
+    pool = blocks_to_records(pd.DataFrame(rows, columns=BLOCK_COLS), "pool.xlsx")
+    f_samples = tmp_path / "samples.jsonl.gz"
+    write_jsonl(f_samples, pool)
+    monkeypatch.setattr(le, "F_SAMPLES", f_samples)
+
+    new = [_block_row("NEW_2024_BCTN", 1, "Tổng lượng điện tiêu thụ năm 2024 đạt 18 triệu kWh tại các nhà máy."),
+           _block_row("NEW_2024_BCTN", 2, "Doanh thu thuần năm 2024 đạt 900 tỷ đồng, lợi nhuận sau thuế tăng."),
+           _block_row("NEW_2024_BCTN", 3, "Nhà máy sử dụng 40 nghìn m3 nước cấp trong năm 2024.")]
+    src = tmp_path / "NEW_2024_BCTN.xlsx"
+    with pd.ExcelWriter(src) as w:
+        pd.DataFrame([{"Key": "document_id", "Value": "NEW_2024_BCTN"}]).to_excel(w, sheet_name="Document", index=False)
+        pd.DataFrame(new, columns=BLOCK_COLS).to_excel(w, sheet_name="Blocks", index=False)
+
+    blocks = le.read_blocks(src, src.name)
+    know = le.prepare_knowledge({b["document_id"] for b in blocks}, cache_dir=tmp_path / "cache")
+    assert know["pool_size"] == len(pool) and "GRI 302-1" in know["model"]["classes"]
+    assert len(list((tmp_path / "cache").glob("knowledge_*.pkl"))) == 1
+    again = le.prepare_knowledge({"OTHER_2024_BCTN"}, cache_dir=tmp_path / "cache")  # id không có trong pool -> cùng cache
+    assert again["cards"] == know["cards"] and len(list((tmp_path / "cache").glob("knowledge_*.pkl"))) == 1
+    kept = le.filter_blocks(blocks, know, 0.3)
+    by_block = le.prepare_blocks(kept, know)
+    labels = [le.label_block(b, by_block[b["sample_id"]], know, use_llm=False) for b in kept]
+    assert {b["sample_id"] for b in kept} >= {"NEW_2024_BCTN_block_000001", "NEW_2024_BCTN_block_000003"}
+    assert all(r["source"] == "baseline" for r in labels)
+
+    f_blocks, f_details = le.save_excel(src, src.name, blocks, pd.DataFrame(labels), "baseline", len(kept),
+                                        tmp_path / "out")
+    wb = load_workbook(f_blocks)
+    assert wb.sheetnames == ["Document", "Blocks"]                          # giữ nguyên các sheet của file gốc
+    ws = wb["Blocks"]
+    header = [c.value for c in ws[1]]
+    got = {ws.cell(row=k, column=header.index("block_id") + 1).value:
+           ws.cell(row=k, column=header.index("is_environmental") + 1).value for k in range(2, ws.max_row + 1)}
+    assert set(got) == {b["block_id"] for b in new} and all(v is not None for v in got.values())
+    assert got["NEW_2024_BCTN_block_000001"] is True
+    assert load_workbook(f_details).sheetnames == ["Labels", "Summary", "Info"]
+
+    # Chạy thử 1 block: block qua lọc nhưng chưa gán phải để trống, không được ghi FALSE
+    out = le.block_labels(blocks, pd.DataFrame(labels[:1]), "baseline")
+    skipped = [b["sample_id"] for b in kept[1:]]
+    assert skipped and all(out[s]["is_environmental"] is None for s in skipped)
+    assert all(out[b["sample_id"]]["is_environmental"] is False for b in blocks if not b["_env"])

@@ -1,9 +1,0 @@
-{
-  "block_id": "VNM_2025_BCTN_block_000827",
-  "sentences": [
-    {"id": "S1", "level": "NONE", "gri_code": null, "decision": "YES", "confidence": 1, "reason": "câu không liên quan đến nội dung cụ thể về môi trường"},
-    {"id": "S2", "level": "STANDARD", "gri_code": "GRI 301", "decision": "YES", "confidence": 1, "reason": "câu nói về các tiêu chuẩn quốc tế về môi trường"},
-    {"id": "S3", "level": "NONE", "gri_code": null, "decision": "YES", "confidence": 1, "reason": "câu chỉ nói về chi phí sản xuất, không liên quan đến môi trường cụ thể"},
-    {"id": "S4", "level": "ENV", "gri_code": null, "decision": "YES", "confidence": 1, "reason": "câu nói chung về các chuẩn mực ESG, thuộc môi trường chung"}
-  ]
-}

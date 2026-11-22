@@ -1,4 +1,4 @@
-"""Luật hậu kiểm theo quy ước gán nhãn (cây quyết định), dùng chung cho gán theo câu và gán theo block.
+"""Luật hậu kiểm theo quy ước gán nhãn của nhóm (cây quyết định), dùng cho nhãn LLM ở mức block.
 
 Cây quyết định:
   B0 chi phí, giá cả, thị trường -> NONE | B1 không về môi trường -> NONE
@@ -11,25 +11,48 @@ from vigri.common import norm_text, to_standard
 
 # Từ khóa chủ đề của từng nhánh: câu gán nhánh/mã nào phải chứa ít nhất một từ khóa của nhánh đó
 STANDARD_TOPIC_WORDS = {
-    "GRI 301": ["nguyên vật liệu", "nguyên liệu", "vật liệu", "bao bì", "tái chế", "gỗ", "sợi", "giấy", "nhựa",
-                "đóng gói", "material"],
-    "GRI 302": ["năng lượng", "điện", "kwh", "mwh", "nhiên liệu", "dầu", "than", "gas", "khí đốt", "sinh khối",
-                "mặt trời", "energy"],
-    "GRI 303": ["nước", "water"],
-    "GRI 304": ["đa dạng sinh học", "sinh cảnh", "rừng", "cây xanh", "trồng cây", "bảo tồn", "hệ sinh thái",
-                "động vật hoang dã", "biodiversity"],
-    "GRI 305": ["phát thải", "khí nhà kính", "knk", "co2", "carbon", "các-bon", "khí thải", "net zero",
-                "trung hòa", "bụi", "nox", "sox", "emission"],
-    "GRI 306": ["chất thải", "rác", "phế liệu", "phế phẩm", "bùn", "tái chế", "waste"],
-    "GRI 307": ["pháp luật", "quy định", "tuân thủ", "vi phạm", "xử phạt", "giấy phép", "qcvn", "compliance"],
-    "GRI 308": ["nhà cung cấp", "chuỗi cung ứng", "đối tác cung ứng", "supplier"],
+    "GRI 301": ["khí thiên nhiên", "nm3", "phế liệu", "nguyên vật liệu", "nguyên liệu", "vật liệu", "vật tư", "bao bì", "tái chế", "tái sử dụng", "gỗ", "sợi",
+                "bông", "vải", "giấy", "nhựa", "đóng gói", "thức ăn", "mía", "đường", "sữa", "đậu", "ngô", "lúa",
+                "gạo", "cà phê", "chè", "tôm", "cá", "thủy sản", "con giống", "phân bón", "hóa chất", "nông sản",
+                "thép", "phôi", "quặng", "xi măng", "clinker", "tấn", "khối lượng", "material"],
+    "GRI 302": ["khí thiên nhiên", "nm3", "nồi hơi", "đốt than", "năng lượng", "điện", "kwh", "mwh", "gwh", "nhiên liệu", "dầu", "xăng", "than", "gas", "khí đốt",
+                "lpg", "cng", "sinh khối", "bã mía", "trấu", "củi", "mặt trời", "lò hơi", "hơi nước", "biến tần",
+                "led", "tiết kiệm", "energy"],
+    "GRI 303": ["m3", "nước", "water"],
+    "GRI 304": ["đa dạng sinh học", "sinh cảnh", "rừng", "cây", "bảo tồn", "hệ sinh thái", "sinh thái", "động vật",
+                "thực vật", "san hô", "ngập mặn", "biodiversity"],
+    "GRI 305": ["ống khói", "khói", "nồi hơi", "đốt than", "quan trắc tự động", "htqt", "phát thải", "khí nhà kính", "knk", "co2", "carbon", "các-bon", "khí thải", "net zero", "trung hòa",
+                "bụi", "nox", "sox", "mùi", "không khí", "biogas", "emission"],
+    "GRI 306": ["chất thải", "rác", "phế liệu", "phế phẩm", "phụ phẩm", "bùn", "tro", "xỉ", "tái chế", "thu gom",
+                "xử lý", "chôn lấp", "waste"],
+    "GRI 307": ["pháp luật", "quy định", "tuân thủ", "vi phạm", "xử phạt", "phạt", "giấy phép", "qcvn", "đánh giá tác động",
+                "đtm", "thanh tra", "kiểm tra", "compliance"],
+    "GRI 308": ["nhà cung cấp", "nhà cung ứng", "chuỗi cung ứng", "đối tác", "đại lý", "nông hộ", "supplier"],
 }
 
 
-def topic_mismatch(text, code):
-    """True nếu câu không chứa từ khóa nào của nhánh GRI được gán (dấu hiệu gán bừa)."""
-    words = STANDARD_TOPIC_WORDS.get(to_standard(code)) if code else None
-    return bool(words) and not any(w in norm_text(text) for w in words)
+_TOPIC_RE = {}
+
+
+def _topic_re(std):
+    """Regex so khớp NGUYÊN TỪ (tránh "cá" khớp vào "các", "rác" khớp vào "trác")."""
+    if std not in _TOPIC_RE:
+        words = sorted(STANDARD_TOPIC_WORDS[std], key=len, reverse=True)
+        _TOPIC_RE[std] = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, words)) + r")(?!\w)")
+    return _TOPIC_RE[std]
+
+
+def topic_mismatch(text, code, context=""):
+    """True nếu câu (và ngữ cảnh mục/tiêu đề) không chứa từ khóa nào của nhánh GRI được gán.
+    Câu quá ngắn hoặc chủ yếu là số (mảnh vụn từ bảng) -> không đủ thông tin để kết luận -> False."""
+    std = to_standard(code) if code else None
+    if std not in STANDARD_TOPIC_WORDS:
+        return False
+    t = norm_text(text)
+    letters = sum(c.isalpha() for c in t)
+    if len(t) < 50 or letters < 0.5 * len(t):
+        return False
+    return not _topic_re(std).search(t + " " + norm_text(context))
 
 
 # Câu cam kết / mục tiêu tương lai (quy ước: -> ENV) và dấu hiệu kết quả đã đạt
@@ -59,5 +82,3 @@ def is_commitment(text):
 
 def mentions_material_quantity(text):
     return bool(MATERIAL_QTY_RE.search(norm_text(text)))
-
-

@@ -1,49 +1,39 @@
-"""Hàm dùng chung cho pipeline ViGRI-RAG (D2 -> D5).
-
-Cấu trúc file theo mục 11 của "Đề xuất định dạng dữ liệu ViGRI-RAG".
-"""
+"""Hàm dùng chung của VEGA: đường dẫn, đọc/ghi JSONL, đọc nhãn GRI, chuẩn hóa văn bản."""
+import gzip
 import json
 import re
 import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
+RAW = ROOT / "data" / "raw"                          # Excel đã gán nhãn của nhóm (sheet Blocks)
 PROC = ROOT / "data" / "processed"
 KB = ROOT / "kb"
 OUT = ROOT / "outputs"
 
-# Mục 11: tên file chuẩn
-F_SAMPLES = PROC / "samples.jsonl"
-F_TRAIN, F_VAL, F_TEST = PROC / "train.jsonl", PROC / "validation.jsonl", PROC / "test.jsonl"
-F_STANDARDS = KB / "gri_env_standards.json"          # nguồn viết tay (normative)
-F_KNOWLEDGE = KB / "gri_knowledge.jsonl"
-F_RETRIEVAL = OUT / "retrieval_results.jsonl"
-F_PRED = OUT / "predictions.jsonl"
-F_FINAL = OUT / "final_records.jsonl"
-F_METRICS = OUT / "metrics.json"
-F_PER_LABEL = OUT / "per_label_metrics.csv"
-F_ERRORS = OUT / "error_analysis.csv"
+F_SAMPLES = PROC / "samples.jsonl.gz"                # mọi block đã gán nhãn, dựng từ data/raw (vigri.d2_dataset)
+F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
 
 DISCLOSURE_RE = re.compile(r"GRI\s*(30[1-8])-(\d+)")
-STANDARD_RE = re.compile(r"GRI\s*(30[1-8])(?!-\d)")
+
+
+def _open_text(path, mode):
+    """File .gz được nén/giải nén tự động."""
+    if str(path).endswith(".gz"):
+        return gzip.open(path, mode + "t", encoding="utf-8")
+    return open(path, mode, encoding="utf-8")
 
 
 def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
+    with _open_text(path, "r") as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
 def write_jsonl(path, rows):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with _open_text(path, "w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-
-
-def write_json(path, obj):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def parse_disclosures(cell):
@@ -87,7 +77,7 @@ def norm_text(s):
 
 
 def is_substring(evidence, target):
-    """Mục 9.1: Evidence ⊆ TargetText."""
+    """Evidence ⊆ TargetText: bằng chứng phải nằm nguyên văn trong đoạn."""
     e = norm_text(evidence).rstrip(".…").strip()
     return bool(e) and e in norm_text(target)
 
@@ -107,7 +97,7 @@ GENERAL_HINTS = ["chung chung", "tuyên bố chung", "cam kết", "định hư�
 
 
 def clean_reason(text):
-    """Lý do của LLM phải là tiếng Việt. Model Qwen đôi khi viết tiếng Trung -> ẩn đi.
+    """Lý do của LLM phải là tiếng Việt. Model nhỏ đôi khi viết tiếng Trung -> ẩn đi.
     Trả về (lý do đã làm sạch, True nếu đã bị ẩn)."""
     text = str(text or "").strip()
     if CJK_RE.search(text):

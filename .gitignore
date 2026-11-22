@@ -1,18 +1,20 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-.env
 .pytest_cache/
-outputs/prompts/
-outputs/annotate_cache/*/*/*.prompt.txt
-outputs/augment_cache/*.prompt.txt
-outputs/*.log
-outputs/annotation/run.log
-*.bin
-*.safetensors
-models/
+.env
+
+# Kết quả chạy (app và dòng lệnh tự tạo lại)
+outputs/
+
+# Dữ liệu không dùng trong luồng gán nhãn
+data/processed/*.jsonl
+data/val/
+data/test/
+
+# Khác
+.claude/
+static/
 ~$*.xlsx
-data/processed/
-outputs/retrieval_results.jsonl
-*.prompt.txt
