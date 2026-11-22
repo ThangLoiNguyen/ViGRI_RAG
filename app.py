@@ -51,14 +51,6 @@ if ollama_err:
     st.sidebar.warning(ollama_err)
 else:
     st.sidebar.success(f"Ollama đang chạy · {model}")
-st.sidebar.markdown("""
-**Luồng xử lý**
-1. Đọc sheet `Blocks` của file Excel
-2. Lọc block môi trường (TF-IDF + LR, ngưỡng p_env, từ khóa)
-3. Chọn candidate: retriever TF-IDF + baseline
-4. LLM gán nhãn cả block theo cây quyết định
-5. Hậu kiểm, đánh dấu block cần duyệt ⚠
-""")
 
 # ---------------------------------------------------------------- gán nhãn cả file Excel theo block
 st.title("Gán nhãn GRI cho file Excel")
