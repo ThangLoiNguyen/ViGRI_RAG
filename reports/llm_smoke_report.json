@@ -17,14 +17,14 @@
       "f1": 1.0
     },
     "multilabel": {
-      "micro_precision": 0.5714285714285714,
-      "micro_recall": 0.36363636363636365,
-      "micro_f1": 0.4444444444444444,
+      "micro_precision": 0.7777777777777778,
+      "micro_recall": 0.6363636363636364,
+      "micro_f1": 0.7,
       "exact_match": 0.6666666666666666
     },
     "latency": {
-      "total_seconds": 238.17822527885437,
-      "mean_seconds_per_call": 59.54455631971359
+      "total_seconds": 246.53803062438965,
+      "mean_seconds_per_call": 61.63450765609741
     },
     "review_rate": 0.16666666666666666,
     "details": [
@@ -43,7 +43,9 @@
         ],
         "predicted_level": "DISCLOSURE",
         "predicted_labels": [
+          "GRI 303-1",
           "GRI 303-2",
+          "GRI 302-1",
           "GRI 305-5"
         ],
         "candidate_codes": [
@@ -53,13 +55,14 @@
           "GRI 306-2",
           "GRI 301-2",
           "GRI 303-2",
-          "GRI 305-5"
+          "GRI 305-5",
+          "GRI 302-1"
         ],
         "confidence": 1.0,
         "needs_review": true,
-        "review_reason": "mã GRI 302-1 ngoài candidate; thiếu evidence nguyên văn cho GRI 302; dùng trích xuất fallback; đoạn không có từ khóa của nhánh GRI 305",
-        "evidence": "GRI 303-2: «100% nước thải sau sản xuất được xử lý và tận dụng để giải nhiệt máy móc, tưới cây, nuôi cá.» | «Hệ thống xử lý nước thải đạt Quy chuẩn Việt Nam 40:2011/BTNMT»\nGRI 305-5: «~1 triệu tấn bã mía được đưa vào tái sản xuất, tạo ra nguồn điện phục vụ cho tiêu thụ nội bộ và phát vào lưới điện quốc gia, đồng thời giảm thiểu tối đa chất thải ra môi trường»\nGRI 302: «NĂNG LƯỢNG SẠCH & BỀN VỮNG; THÍCH ỨNG VỚI KHÍ HẬU VÀ MÔI TRƯỜNG BỀN VỮNG.TTC BIÊN HÒA: • ~103 triệu KWh tổng sản lượng Điện thương phẩm phát vào lưới điện quốc gia; • ~1 triệu tấn bã mía được đưa vào tái sản xuất, tạo ra nguồn điện phục vụ cho tiêu thụ nội bộ và phát vào lưới điện quốc gia, đồng thời giảm thiểu tối đa chất thải ra môi trường; • ~25 trạm điện mặt trời với tổng công suất lắp đặt ~21,46 Mwp phục vụ cho các nhà máy và văn phòng của TTC Biên Hoà..»",
-        "latency_seconds": 91.69849729537964
+        "review_reason": "đoạn không có từ khóa của nhánh GRI 305",
+        "evidence": "GRI 303-1: «~1,6 triệu lít nước tinh khiết Miaqua từ quá trình bốc hơi nước mía trong quá trình luyện Đường»\nGRI 303-2: «100% nước thải sau sản xuất được xử lý và tận dụng để giải nhiệt máy móc, tưới cây, nuôi cá.» | «Hệ thống xử lý nước thải đạt Quy chuẩn Việt Nam 40:2011/BTNMT»\nGRI 302-1: «~103 triệu KWh tổng sản lượng Điện thương phẩm phát vào lưới điện quốc gia»\nGRI 305-5: «~1 triệu tấn bã mía được đưa vào tái sản xuất, tạo ra nguồn điện phục vụ cho tiêu thụ nội bộ và phát vào lưới điện quốc gia, đồng thời giảm thiểu tối đa chất thải ra môi trường» | «~25 trạm điện mặt trời với tổng công suất lắp đặt ~21,46 Mwp phục vụ cho các nhà máy và văn phòng của TTC Biên Hoà»",
+        "latency_seconds": 81.55227494239807
       },
       {
         "sample_id": "SBT_2023_BCTN_block_006470",
@@ -73,24 +76,25 @@
         ],
         "predicted_level": "DISCLOSURE",
         "predicted_labels": [
+          "GRI 301-1",
           "GRI 302-1",
           "GRI 302-3",
           "GRI 302-4",
-          "GRI 305-2",
           "GRI 305-5"
         ],
         "candidate_codes": [
           "GRI 302-1",
-          "GRI 302-3",
           "GRI 302-4",
+          "GRI 305-5",
+          "GRI 302-3",
           "GRI 305-2",
-          "GRI 305-5"
+          "GRI 301-1"
         ],
         "confidence": 1.0,
         "needs_review": false,
         "review_reason": "",
-        "evidence": "GRI 302-1: «Niên độ 20232024 sản lượng tiêu thụ của Công ty tiếp tục ghi nhận tăng đạt trên 1 triệu tấn Đường, nhu cầu sử dụng điện phục vụ sản suất ngày càng tăng»\nGRI 302-3: «từ 37,98 Kwh/Tấn mía xuống 37,19 Kwh/Tấn mía»\nGRI 302-4: «với tinh thần tiết kiệm, giảm tiêu hao năng lượng»\nGRI 305-2: «tiết giảm 4% tiêu hao điện so với NĐ trước»\nGRI 305-5: «giảm phát thải khí nhà kính»",
-        "latency_seconds": 57.3420729637146
+        "evidence": "GRI 301-1: «sản lượng tiêu thụ của Công ty tiếp tục ghi nhận tăng đạt trên 1 triệu tấn Đường»\nGRI 302-1: «nhu cầu sử dụng điện phục vụ sản suất ngày càng tăng»\nGRI 302-3: «từ 37,98 Kwh/Tấn mía xuống 37,19 Kwh/Tấn mía»\nGRI 302-4: «Công ty đã tiết giảm 4% tiêu hao điện so với NĐ trước, từ 37,98 Kwh/Tấn mía xuống 37,19 Kwh/Tấn mía»\nGRI 305-5: «giảm phát thải khí nhà kính»",
+        "latency_seconds": 63.44146537780762
       },
       {
         "sample_id": "MPC_2021_BCTN_block_000018",
@@ -104,13 +108,16 @@
           "GRI 306-2",
           "GRI 306-1",
           "GRI 301-1",
-          "GRI 302-4"
+          "GRI 302-4",
+          "GRI 303-2",
+          "GRI 302-1",
+          "GRI 303-1"
         ],
         "confidence": 0.95,
         "needs_review": false,
         "review_reason": "",
         "evidence": "ENV: «Chiến lược tiếp theo trong kế hoạch 5 năm giai đoạn 2021 - 2025, Minh Phú với tầm nhìn phát triển chuỗi giá trị tôm hướng đến kinh tế tuần hoàn, kinh tế xanh trên nền tảng số.»",
-        "latency_seconds": 46.53386950492859
+        "latency_seconds": 57.6590690612793
       },
       {
         "sample_id": "MPC_2021_BCTN_block_000020",
@@ -121,16 +128,19 @@
         "predicted_labels": [],
         "candidate_codes": [
           "GRI 302-1",
-          "GRI 308-1",
           "GRI 303-1",
+          "GRI 305-5",
+          "GRI 308-1",
           "GRI 305-1",
-          "GRI 305-5"
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 301-1"
         ],
-        "confidence": 0.95,
+        "confidence": 1.0,
         "needs_review": false,
         "review_reason": "",
         "evidence": "ENV: «Tôi tin rằng, Minh Phú sẽ tiếp tục tạo ra giá trị to lớn hơn cho cộng đồng, góp phần phát triển bền vững và to lớn cho ngành thủy sản nói riêng và kinh tế Việt Nam nói chung.»",
-        "latency_seconds": 42.60378551483154
+        "latency_seconds": 43.88522124290466
       },
       {
         "sample_id": "MPC_2021_BCTN_block_000006",

@@ -18,6 +18,7 @@ F_TEST = PROC / "test.jsonl.gz"
 F_SPLIT_MANIFEST = PROC / "split_manifest.json"
 F_DATA_QUALITY_REPORT = PROC / "data_quality_report.json"
 F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
+F_TAXONOMY_AUDIT = ROOT / "reports" / "taxonomy_audit.json"
 
 DISCLOSURE_RE = re.compile(r"GRI\s*(30[1-8])-(\d+)")
 

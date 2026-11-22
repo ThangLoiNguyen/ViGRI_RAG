@@ -9,7 +9,7 @@ File Excel (sheet Blocks)
    │  1. Lọc block môi trường: TF-IDF + Logistic Regression (p_env ≥ 0.4) hoặc có từ khóa môi trường
    ▼
 Block môi trường
-   │  2. Chọn candidate: retriever TF-IDF trên thẻ kiến thức GRI (top 5) + tối đa 3 mã từ baseline (tối đa 7 mã)
+   │  2. Chọn candidate: retriever TF-IDF trên thẻ kiến thức GRI (top 5) + tối đa 3 mã từ baseline (tối đa 7 mã; ngưỡng baseline 0,05 chọn trên validation)
    ▼
    │  3. LLM Gemma (gemma4:e2b, chạy local qua Ollama) gán nhãn cả block theo cây quyết định:
    │     DISCLOSURE (mã GRI 30x-y) | STANDARD (nhánh GRI 30x) | ENV (môi trường chung) | NONE
@@ -38,6 +38,7 @@ split cố định theo doanh nghiệp để các báo cáo cùng công ty khôn
 | `vigri/d5_classify.py` | Gộp candidate retriever + baseline, chọn ví dụ few-shot giống block nhất |
 | `vigri/evaluate.py` | Benchmark filter, multi-label baseline và candidate recall; tune threshold chỉ trên validation |
 | `vigri/evaluate_llm.py` | Smoke/evaluation full RAG + Ollama trên test company-held-out, có cache |
+| `vigri/taxonomy_audit.py` | Audit nhãn KB, support train/validation/test và phân biệt supervised/few-shot/zero-shot |
 | `vigri/rules.py` | Luật hậu kiểm theo cây quyết định (cam kết → ENV, từ khóa của nhánh) |
 | `vigri/llm.py` | Gọi Ollama, cache câu trả lời theo prompt + model |
 | `kb/gri_env_standards.json` | Thẻ chuẩn GRI 301–308 (diễn giải từ GRI Standards) |
@@ -48,6 +49,7 @@ split cố định theo doanh nghiệp để các báo cáo cùng công ty khôn
 | `data/processed/split_manifest.json` | Seed, assignment và phân bố nhãn từng split |
 | `data/processed/data_quality_report.json` | Lỗi evidence/target và thống kê chất lượng |
 | `reports/baseline_report.json` | Kết quả benchmark đầy đủ, gồm per-label metrics |
+| `reports/taxonomy_audit.json` | Coverage 32 nhãn, nhãn hiếm/0 mẫu và cảnh báo taxonomy từ data hiện có |
 | `examples/` | 2 file Excel để chạy thử; knowledge pool tự loại cùng `document_id` nếu có trong `data/raw` |
 | `tests/` | Kiểm thử (`pytest`) |
 
@@ -112,6 +114,7 @@ python -m vigri.d2_split --seed 42 --trials 10000
 
 ```powershell
 python -m vigri.evaluate
+python -m vigri.taxonomy_audit --strict
 ```
 
 **Smoke/evaluation full RAG + Gemma** (cần `ollama serve` và `gemma4:e2b`):

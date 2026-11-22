@@ -194,6 +194,11 @@ def main():
     valid = {c["gri_code"] for c in json.loads(F_STANDARDS.read_text(encoding="utf-8"))}
     issues = validate(records, valid)
     write_jsonl(F_SAMPLES, records)
+    confidence_occurrences = Counter(
+        str(level).upper()
+        for r in records
+        for level in (r.get("label_confidence") or {}).values()
+    )
     quality = {
         "records": len(records), "source_files_with_records": len({r["source_file"] for r in records}),
         "documents": len({r["document_id"] for r in records}),
@@ -201,6 +206,7 @@ def main():
         "disclosure_records": sum(bool(r["labels"]) for r in records),
         "label_occurrences": sum(len(r["labels"]) for r in records),
         "needs_review": sum(bool(r.get("needs_review")) for r in records),
+        "confidence_occurrences": dict(confidence_occurrences),
         "issue_counts": dict(Counter(i["type"] for i in issues)), "issues": issues,
     }
     F_DATA_QUALITY_REPORT.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")

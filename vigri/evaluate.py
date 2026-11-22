@@ -7,8 +7,9 @@ import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import (fbeta_score, precision_recall_fscore_support,
-                             precision_score, recall_score)
+from sklearn.metrics import (fbeta_score, hamming_loss, jaccard_score,
+                             precision_recall_fscore_support, precision_score,
+                             recall_score)
 from sklearn.preprocessing import MultiLabelBinarizer
 
 from vigri.common import F_TEST, F_TRAIN, F_VALIDATION, ROOT, read_jsonl
@@ -16,6 +17,8 @@ from vigri.d3_kb import build_cards
 from vigri.d4_baseline import fit_baseline, predict_baseline
 from vigri.d4_retrieve import retrieve
 from vigri.d5_classify import fuse_candidates
+
+CANDIDATE_BASELINE_MIN_SCORE = 0.05  # khóa sau grid search trên validation
 
 
 def _binary_metrics(y, pred):
@@ -38,6 +41,7 @@ def tune_label_threshold(y, probabilities):
 
 def multilabel_metrics(y, pred, classes):
     p, r, f1, support = precision_recall_fscore_support(y, pred, average=None, zero_division=0)
+    labeled = np.any(y, axis=1)
     return {
         "micro_precision": float(precision_score(y, pred, average="micro", zero_division=0)),
         "micro_recall": float(recall_score(y, pred, average="micro", zero_division=0)),
@@ -45,6 +49,11 @@ def multilabel_metrics(y, pred, classes):
         "macro_f1": float(fbeta_score(y, pred, beta=1, average="macro", zero_division=0)),
         "macro_f1_supported": float(np.mean(f1[support > 0])) if np.any(support > 0) else 0.0,
         "exact_match": float(np.mean(np.all(y == pred, axis=1))),
+        "exact_match_disclosure_blocks": float(np.mean(np.all(y[labeled] == pred[labeled], axis=1)))
+        if np.any(labeled) else 0.0,
+        "disclosure_blocks": int(np.sum(labeled)),
+        "hamming_loss": float(hamming_loss(y, pred)),
+        "samples_jaccard": float(jaccard_score(y, pred, average="samples", zero_division=0)),
         "per_label": {c: {"precision": float(p[i]), "recall": float(r[i]), "f1": float(f1[i]),
                            "support": int(support[i])} for i, c in enumerate(classes)},
     }
@@ -58,16 +67,31 @@ def candidate_metrics(records, cards, model, top_k=5):
     retr = retrieve(labeled, cards, top_k)
     _, probs = predict_baseline(model, labeled)
     hit_r = hit_f = total = all_r = all_f = 0
+    per_label = {c: {"support": 0, "retriever_hits": 0, "fused_hits": 0} for c in model["classes"]}
+    candidate_sizes = []
     for row, rr, pr in zip(labeled, retr, probs):
         truth = set(row["labels"])
         rcodes = {c["gri_code"] for c in rr["candidates"]}
         scores = {c: float(v) for c, v in zip(model["classes"], pr)}
-        fcodes = {c["gri_code"] for c in fuse_candidates(rr["candidates"], scores)[:7]}
+        fcodes = {c["gri_code"] for c in fuse_candidates(
+            rr["candidates"], scores, min_score=CANDIDATE_BASELINE_MIN_SCORE)[:7]}
+        candidate_sizes.append(len(fcodes))
         hit_r += len(truth & rcodes); hit_f += len(truth & fcodes); total += len(truth)
         all_r += truth <= rcodes; all_f += truth <= fcodes
-    return {"records": len(labeled), "retriever_label_recall": hit_r / total,
+        for code in truth:
+            stat = per_label.setdefault(code, {"support": 0, "retriever_hits": 0, "fused_hits": 0})
+            stat["support"] += 1
+            stat["retriever_hits"] += code in rcodes
+            stat["fused_hits"] += code in fcodes
+    for stat in per_label.values():
+        n = stat["support"]
+        stat["retriever_recall"] = stat["retriever_hits"] / n if n else None
+        stat["fused_recall"] = stat["fused_hits"] / n if n else None
+    return {"records": len(labeled), "retriever_k": top_k, "fused_max_candidates": 7,
+            "mean_fused_candidates": float(np.mean(candidate_sizes)),
+            "retriever_label_recall": hit_r / total,
             "fused_label_recall": hit_f / total, "retriever_all_labels": all_r / len(labeled),
-            "fused_all_labels": all_f / len(labeled)}
+            "fused_all_labels": all_f / len(labeled), "per_label": dict(sorted(per_label.items()))}
 
 
 def evaluate(train, validation, test, standards):
@@ -101,7 +125,10 @@ def evaluate(train, validation, test, standards):
     report = {
         "protocol": {"training_records": len(train), "validation_records": len(validation),
                      "test_records": len(test), "group_overlap": overlap,
-                     "thresholds_selected_on": "validation", "test_used_for_tuning": False},
+                     "thresholds_selected_on": "validation", "test_used_for_tuning": False,
+                     "candidate_policy": {"retriever_k": 5, "max_candidates": 7,
+                                          "baseline_min_score": CANDIDATE_BASELINE_MIN_SCORE,
+                                          "selected_on": "validation"}},
         "thresholds": {"environmental": env_threshold, "disclosure": label_threshold},
         "validation": {
             "environment_filter": _binary_metrics(val_env_y, val_env_p >= env_threshold),
@@ -113,7 +140,10 @@ def evaluate(train, validation, test, standards):
             "multilabel_on_true_environmental": multilabel_metrics(test_y, test_p[test_idx] >= label_threshold, classes),
             "candidate": candidate_metrics(test, cards, model),
         },
-        "model": {"classes": classes, "knowledge_cards": len(cards), **model["training_stats"]},
+        "model": {"classes": classes, "knowledge_cards": len(cards), **model["training_stats"],
+                  "taxonomy_labels": len(standards),
+                  "zero_shot_only_labels": sorted({s["gri_code"] for s in standards} - set(classes)),
+                  "data_policy": "existing_data_only_no_synthetic_samples"},
     }
     return report
 

@@ -104,6 +104,36 @@ def test_company_group_split_is_disjoint_and_deterministic():
     assert sum(map(len, a.values())) == len(rows)
 
 
+def test_taxonomy_audit_distinguishes_zero_shot_and_supervised():
+    from vigri.taxonomy_audit import audit, support_tier
+    standards = [
+        {"gri_code": "GRI 301-1", "standard": "GRI 301", "version": "GRI 301: Materials 2016",
+         "topic": "Materials", "title_en": "Materials", "title_vi": "Vật liệu", "description": "d",
+         "reporting_requirements": [], "inclusion_cues": [], "exclusion_notes": []},
+        {"gri_code": "GRI 301-3", "standard": "GRI 301", "version": "GRI 301: Materials 2016",
+         "topic": "Materials", "title_en": "Reclaimed", "title_vi": "Thu hồi", "description": "d",
+         "reporting_requirements": [], "inclusion_cues": [], "exclusion_notes": []},
+    ]
+    row = {"labels": ["GRI 301-1"], "company_id": "A", "document_id": "A_2024",
+           "label_confidence": {"GRI 301-1": "HIGH"}}
+    report = audit(standards, [row, row], {"train": [row, row], "validation": [], "test": []})
+    assert report["labels"]["GRI 301-1"]["baseline_mode"] == "supervised"
+    assert report["labels"]["GRI 301-3"]["rag_mode"] == "normative_zero_shot"
+    assert report["lists"]["zero_positive"] == ["GRI 301-3"]
+    assert support_tier(0) == "zero_shot_only" and support_tier(50) == "supported"
+
+
+def test_multilabel_metrics_report_honest_disclosure_subset():
+    import numpy as np
+    from vigri.evaluate import multilabel_metrics
+    y = np.asarray([[0, 0], [1, 0], [0, 1]])
+    pred = np.asarray([[0, 0], [1, 0], [0, 0]])
+    m = multilabel_metrics(y, pred, ["A", "B"])
+    assert m["exact_match"] == 2 / 3
+    assert m["exact_match_disclosure_blocks"] == 0.5
+    assert m["disclosure_blocks"] == 2 and m["hamming_loss"] == 1 / 6
+
+
 # ---- D4: điểm nhãn = max điểm chunk; hard negative không được index
 def test_retrieve_aggregates_max_over_chunks():
     from vigri.d4_retrieve import retrieve
@@ -219,7 +249,8 @@ def test_label_block_whole_block(monkeypatch):
     std = {f"GRI 30{i}" for i in range(1, 9)}
     cards = {c: {"gri_code": c, "title_vi": "t", "description": "d", "inclusion_cues": [], "exclusion_notes": []}
              for c in ["GRI 302-1", "GRI 303-2"]}
-    know = {"kb": {"cards": cards, "examples": {}, "general": []}, "valid_standards": std}
+    know = {"kb": {"cards": cards, "examples": {}, "general": []}, "valid_standards": std,
+            "zero_shot_codes": {"GRI 303-2"}}
     text = ("Năm 2024 nhà máy tiêu thụ 18,2 triệu kWh điện. "
             "Nước thải được xử lý đạt QCVN 40:2011/BTNMT trước khi xả ra môi trường.")
     r = {"sample_id": "B", "block_id": "B", "document_id": "X", "page": 1, "chapter": "", "section_title": "",
@@ -233,6 +264,7 @@ def test_label_block_whole_block(monkeypatch):
     assert out["gri_disclosure"] == "GRI 302-1; GRI 303-2" and out["gri_standard"] == "GRI 302; GRI 303"
     assert out["text"] == text
     assert "18,2 triệu kWh điện" in out["evidence"] and "Nước thải được xử lý" in out["evidence"]
+    assert out["needs_review"] and "nhãn zero-shot" in out["review_reason"]
 
 
 # ---- toàn bộ luồng của app, không cần LLM: Excel -> lọc -> candidate -> nhãn -> Excel kết quả

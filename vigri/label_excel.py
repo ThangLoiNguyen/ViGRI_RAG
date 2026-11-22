@@ -53,6 +53,7 @@ from vigri.rules import is_commitment, mentions_material_quantity, topic_mismatc
 LABEL_COLS = ["is_environmental", "gri_standard", "gri_disclosure", "evidence", "needs_review", "note"]
 LEVELS = {"DISCLOSURE", "STANDARD", "ENV", "NONE"}
 MAX_BLOCK_CANDIDATES = 7
+BASELINE_CANDIDATE_MIN_SCORE = 0.05  # chọn trên validation: tăng recall@7, test không tham gia
 LOW_CONFIDENCE = 0.6
 ENV_DECISION_THRESHOLD = 0.4       # chọn trên validation company-held-out
 DISCLOSURE_THRESHOLD = 0.6
@@ -229,7 +230,7 @@ def read_blocks(source, name=""):
     return blocks
 
 
-KNOWLEDGE_VERSION = 3  # model có trọng số + few-shot đa dạng/evidence/hard-negative
+KNOWLEDGE_VERSION = 4  # thêm support metadata và cờ review bắt buộc cho nhãn zero-shot
 
 
 def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
@@ -254,8 +255,11 @@ def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
     pool = [r for r in records if r["document_id"] not in exclude]
     standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
     cards = build_cards(standards, pool)
+    observed_counts = Counter(code for r in pool for code in r["labels"])
+    zero_shot_codes = {s["gri_code"] for s in standards if observed_counts[s["gri_code"]] == 0}
     know = {"pool_size": len(pool), "cards": cards, "kb": kb_from_cards(cards), "model": fit_baseline(pool),
-            "valid_standards": {s["standard"] for s in standards}}
+            "valid_standards": {s["standard"] for s in standards},
+            "label_support": dict(observed_counts), "zero_shot_codes": zero_shot_codes}
     try:
         f_cache.parent.mkdir(parents=True, exist_ok=True)
         tmp = f_cache.with_suffix(".tmp")
@@ -295,7 +299,8 @@ def prepare_blocks(kept, know, fuse_baseline=3):
     for r, pe, prob in zip(rows, s_env, s_P):
         r["_p_env"] = float(pe)
         r["_scores"] = {c: float(v) for c, v in zip(know["model"]["classes"], prob)}
-        r["_cands"] = fuse_candidates(retr[r["sample_id"]], r["_scores"], fuse_baseline)
+        r["_cands"] = fuse_candidates(retr[r["sample_id"]], r["_scores"], fuse_baseline,
+                                         min_score=BASELINE_CANDIDATE_MIN_SCORE)
     return {r["block_id"]: r for r in rows}
 
 
@@ -408,6 +413,10 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         issues.append(q)
     env = lvl != "NONE"
     discl = [c for c in codes if "-" in c]
+    zero_shot_selected = sorted(set(discl) & set(know.get("zero_shot_codes", ())))
+    if zero_shot_selected:
+        issues.append("nhãn zero-shot không có positive sample trong knowledge pool: "
+                      + ", ".join(zero_shot_selected))
     return {
         "document_id": r["document_id"], "block_id": r["block_id"], "page": r["page"], "chapter": r["chapter"],
         "section": r["section_title"], "subsection": r["subsection_title"], "content_type": r["content_type"],
