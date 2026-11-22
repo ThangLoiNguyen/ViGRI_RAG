@@ -15,6 +15,7 @@ import streamlit as st
 from vigri.common import F_SAMPLES, OUT
 from vigri.label_excel import (filter_blocks, label_block, prepare_blocks, prepare_knowledge, read_blocks,
                                save_excel)
+from vigri.label_excel import ENV_DECISION_THRESHOLD
 from vigri.llm import DEFAULT_MODEL, check_ollama
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -63,7 +64,7 @@ use_llm = o1.toggle("Dùng LLM (chính xác hơn, chậm hơn)", value=True,
                     help="Tắt: chỉ dùng baseline TF-IDF + LR, không cần Ollama, vài giây là xong.")
 max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 100,
                              help="Mỗi block là một lần gọi LLM. Muốn chạy thử nhanh thì đặt 20.")
-thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, 0.3, 0.05)
+thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, ENV_DECISION_THRESHOLD, 0.05)
 
 if up is not None and st.button("▶ Gán nhãn file", type="primary"):
     if use_llm and ollama_err:

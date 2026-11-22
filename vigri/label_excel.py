@@ -40,8 +40,8 @@ import pandas as pd
 from openpyxl import load_workbook
 from openpyxl.styles import Alignment, PatternFill
 
-from vigri.common import (F_SAMPLES, F_STANDARDS, OUT, clean_reason, norm_text, parse_disclosures, read_jsonl,
-                          reason_says_general, to_standard)
+from vigri.common import (F_SAMPLES, F_STANDARDS, OUT, clean_reason, is_substring, norm_text, parse_disclosures,
+                          read_jsonl, reason_says_general, to_standard)
 from vigri.d2_dataset import blocks_to_records
 from vigri.d3_kb import build_cards
 from vigri.d4_baseline import fit_baseline, predict_baseline
@@ -54,6 +54,9 @@ LABEL_COLS = ["is_environmental", "gri_standard", "gri_disclosure", "evidence", 
 LEVELS = {"DISCLOSURE", "STANDARD", "ENV", "NONE"}
 MAX_BLOCK_CANDIDATES = 7
 LOW_CONFIDENCE = 0.6
+ENV_DECISION_THRESHOLD = 0.4       # chọn trên validation company-held-out
+DISCLOSURE_THRESHOLD = 0.6
+STANDARD_THRESHOLD = 0.35
 MAX_BLOCK_CHARS = 3000     # cắt block quá dài trong prompt (model nhỏ như gemma4:e2b)
 VI_CHARS = set("ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ")
 ENV_KEYWORDS = ["môi trường", "phát thải", "khí nhà kính", "co2", "carbon", "net zero", "năng lượng", "điện năng",
@@ -82,6 +85,7 @@ BLOCK_SCHEMA = """{
   "block_id": "<block_id>",
   "level": "DISCLOSURE" | "STANDARD" | "ENV" | "NONE",
   "gri_codes": ["GRI 30x-y", "GRI 30x", ...]  (DISCLOSURE/STANDARD: một hoặc nhiều mã; ENV, NONE: []),
+  "evidence": {"GRI 30x-y": ["<trích dẫn nguyên văn từ target>"], "ENV": ["<trích dẫn>"]},
   "decision": "YES" | "UNCERTAIN", "confidence": <0..1>, "reason": "<lý do ngắn bằng TIẾNG VIỆT>"
 }"""
 
@@ -100,6 +104,8 @@ B3. Có -> Thuộc nhánh nào?
 B4. Có khớp đúng yêu cầu của một mã trong nhánh không?
       Có -> mã "GRI 30x-y".   Không -> chỉ nhánh "GRI 30x".
 Một đoạn có thể công bố NHIỀU nội dung: liệt kê ĐỦ các mã/nhánh mà đoạn thực sự công bố trong "gri_codes".
+Với mỗi mã, evidence phải là một hoặc nhiều trích dẫn NGUYÊN VĂN, liên tục và thực sự nằm trong đoạn target.
+Không chép cả đoạn nếu chỉ một câu là bằng chứng. ENV dùng khóa "ENV"; NONE dùng evidence rỗng.
 level = mức cao nhất: DISCLOSURE nếu có ít nhất một mã "GRI 30x-y"; STANDARD nếu chỉ có nhánh "GRI 30x";
 ENV (môi trường chung, gri_codes = []) | NONE (gri_codes = []).
 
@@ -138,6 +144,10 @@ def build_block_prompt(block, candidates, kb, prev_text=""):
                   f"  Không gán khi: {'; '.join(card['exclusion_notes'][:3]) or '-'}"]
         for ex in nearest(block["target_text"], kb["examples"].get(c, []), 1):
             lines.append(f"  Ví dụ đã gán: {ex['text'][:250]}")
+            if ex.get("evidence"):
+                lines.append(f"  Evidence ví dụ: {' | '.join(ex['evidence'])[:300]}")
+        for neg in nearest(block["target_text"], kb.get("hardneg", {}).get(c, []), 1):
+            lines.append(f"  Phản ví dụ KHÔNG gán {c}: {neg['text'][:220]}")
     lines += ["", f"MÃ DISCLOSURE ĐƯỢC PHÉP: {', '.join(candidates) or '-'}. "
                   f"Nhánh (chỉ GRI 30x) được dùng GRI 301 đến GRI 308.",
               "", "OUTPUT:", "Trả về DUY NHẤT JSON đúng schema:",
@@ -219,18 +229,20 @@ def read_blocks(source, name=""):
     return blocks
 
 
-KNOWLEDGE_VERSION = 1  # tăng khi đổi cách dựng kiến thức để bỏ cache cũ
+KNOWLEDGE_VERSION = 3  # model có trọng số + few-shot đa dạng/evidence/hard-negative
 
 
-def prepare_knowledge(exclude_doc_ids=(), cache_dir=None):
+def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
     """KB + baseline + retriever từ toàn bộ dữ liệu đã gán (bỏ các tài liệu trong exclude_doc_ids).
     Dựng lần đầu mất khoảng 2 phút; kết quả được lưu trong outputs/cache/ nên các lần sau chỉ mất vài giây."""
-    if not F_SAMPLES.exists():
-        raise FileNotFoundError(f"Không thấy {F_SAMPLES}. Dựng lại từ data/raw bằng: python -m vigri.d2_dataset")
-    records = [r for r in read_jsonl(F_SAMPLES) if r.get("is_environmental") is not None]
+    samples_path = Path(samples_path or F_SAMPLES)
+    if not samples_path.exists():
+        raise FileNotFoundError(f"Không thấy {samples_path}. Dựng lại từ data/raw bằng: python -m vigri.d2_dataset")
+    records = [r for r in read_jsonl(samples_path) if r.get("is_environmental") is not None]
     exclude = set(exclude_doc_ids) & {r["document_id"] for r in records}
-    fs, fk = F_SAMPLES.stat(), F_STANDARDS.stat()
-    key = json.dumps([KNOWLEDGE_VERSION, fs.st_size, fs.st_mtime_ns, fk.st_size, fk.st_mtime_ns, sorted(exclude)])
+    fs, fk = samples_path.stat(), F_STANDARDS.stat()
+    key = json.dumps([KNOWLEDGE_VERSION, str(samples_path.resolve()), fs.st_size, fs.st_mtime_ns,
+                      fk.st_size, fk.st_mtime_ns, sorted(exclude)])
     f_cache = Path(cache_dir or OUT / "cache") / f"knowledge_{hashlib.sha1(key.encode()).hexdigest()[:16]}.pkl"
     if f_cache.exists():
         try:
@@ -273,7 +285,8 @@ def prepare_blocks(kept, know, fuse_baseline=3):
     trả {block_id: bản ghi block}."""
     rows = [{**{x: b[x] for x in ["document_id", "page", "chapter", "section_title", "subsection_title",
                                   "content_type", "target_text"]},
-             "sample_id": b["sample_id"], "block_id": b["sample_id"], "previous_text": "", "next_text": ""}
+             "sample_id": b["sample_id"], "block_id": b["sample_id"], "previous_text": b.get("_prev", ""),
+             "next_text": ""}
             for b in kept]
     if not rows:
         return {}
@@ -287,14 +300,52 @@ def prepare_blocks(kept, know, fuse_baseline=3):
 
 
 def baseline_label(r):
-    top = max(r["_scores"].items(), key=lambda x: x[1]) if r["_scores"] else (None, 0.0)
-    if r["_p_env"] < 0.5:
+    ranked = sorted(r["_scores"].items(), key=lambda x: -x[1])
+    top = ranked[0] if ranked else (None, 0.0)
+    if r["_p_env"] < ENV_DECISION_THRESHOLD:
         return "NONE", [], "YES", 1 - r["_p_env"], "baseline", []
-    if top[1] >= 0.5:
-        return "DISCLOSURE", [top[0]], "YES", top[1], "baseline", []
-    if top[1] >= 0.3:
+    disclosures = [code for code, score in ranked if score >= DISCLOSURE_THRESHOLD]
+    if disclosures:
+        return "DISCLOSURE", disclosures, "YES", min(r["_scores"][c] for c in disclosures), "baseline", []
+    if top[1] >= STANDARD_THRESHOLD:
         return "STANDARD", [to_standard(top[0])], "UNCERTAIN", top[1], "baseline", []
     return "ENV", [], "UNCERTAIN", r["_p_env"], "baseline", []
+
+
+def _evidence_candidates(text):
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text or "") if s.strip()]
+    return parts or ([text.strip()] if text and text.strip() else [])
+
+
+def best_evidence(text, code, kb):
+    """Fallback extractive: chọn câu nguyên văn khớp cue của nhãn, không tự sinh."""
+    cards = kb.get("cards", {})
+    relevant = [card for c, card in cards.items() if c == code or to_standard(c) == to_standard(code)]
+    cues = [norm_text(x) for card in relevant for x in card.get("inclusion_cues", [])]
+    parts = _evidence_candidates(text)
+    if not parts:
+        return []
+    def score(sentence):
+        s = norm_text(sentence)
+        return sum(2 for cue in cues if cue and cue in s) + int(bool(re.search(r"\d", sentence)))
+    return [max(parts, key=score)]
+
+
+def extract_evidence(item, text, codes, kb, level):
+    """Chỉ nhận trích dẫn nằm nguyên văn trong target; thiếu thì fallback extractive."""
+    raw = item.get("evidence") if isinstance(item, dict) else {}
+    raw = raw if isinstance(raw, dict) else {}
+    targets = codes if codes else (["ENV"] if level == "ENV" else [])
+    out, issues = {}, []
+    for code in targets:
+        spans = raw.get(code, [])
+        spans = [spans] if isinstance(spans, str) else spans if isinstance(spans, list) else []
+        valid = [str(s).strip() for s in spans if isinstance(s, str) and is_substring(s, text)]
+        if not valid:
+            valid = best_evidence(text, code, kb)
+            issues.append(f"thiếu evidence nguyên văn cho {code}; dùng trích xuất fallback")
+        out[code] = valid
+    return out, issues
 
 
 def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
@@ -331,6 +382,9 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         source = f"llm:{model}"
     issues = list(issues)
     text = r["target_text"]
+    evidence_map, evidence_issues = extract_evidence(it or {}, text, codes, know["kb"], lvl)
+    if source.startswith("llm"):
+        issues.extend(evidence_issues)
     if dec == "UNCERTAIN":
         issues.append("model không chắc chắn")
     if conf < LOW_CONFIDENCE:
@@ -359,7 +413,8 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         "section": r["section_title"], "subsection": r["subsection_title"], "content_type": r["content_type"],
         "text": text, "is_environmental": env, "label_level": lvl, "gri_codes": "; ".join(codes),
         "gri_standard": "; ".join(dict.fromkeys(map(to_standard, codes))), "gri_disclosure": "; ".join(discl),
-        "evidence": "\n".join(f"{c}: «{text[:300]}»" for c in codes) or (f"ENV: «{text[:300]}»" if env else ""),
+        "evidence": "\n".join(f"{c}: " + " | ".join(f"«{s}»" for s in spans)
+                              for c, spans in evidence_map.items()),
         "confidence": round(conf, 2), "source": source, "reason": why,
         "candidates": "; ".join(c["gri_code"] for c in r["_cands"]),
         "needs_review": bool(issues), "review_reason": "; ".join(dict.fromkeys(issues)), "note": "",
@@ -473,7 +528,8 @@ def main():
     ap.add_argument("excel")
     ap.add_argument("--model", default=DEFAULT_MODEL, help=f"model Ollama (mặc định {DEFAULT_MODEL})")
     ap.add_argument("--no-llm", action="store_true", help="chỉ dùng baseline, không gọi LLM")
-    ap.add_argument("--env-threshold", type=float, default=0.3, help="ngưỡng p_env để block được gửi LLM gán nhãn")
+    ap.add_argument("--env-threshold", type=float, default=ENV_DECISION_THRESHOLD,
+                    help="ngưỡng p_env để block được gửi LLM gán nhãn")
     ap.add_argument("--max-blocks", type=int, default=None, help="chỉ xử lý n block môi trường đầu (chạy thử)")
     ap.add_argument("--out-dir", default=str(OUT / "labeled"), help="thư mục lưu Excel kết quả")
     a = ap.parse_args()

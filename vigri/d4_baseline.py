@@ -11,12 +11,41 @@ import numpy as np
 from scipy.sparse import hstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.multiclass import OneVsRestClassifier
 from sklearn.preprocessing import MultiLabelBinarizer
+
+CONFIDENCE_WEIGHT = {"HIGH": 1.0, "MEDIUM": 0.65, "LOW": 0.35}
 
 
 def text_of(r):
     return f"{r['section_title']} {r['subsection_title']} . {r['target_text']}"
+
+
+def record_weight(r):
+    """Trọng số chất lượng: giữ sample review nhưng giảm ảnh hưởng nhãn tạm."""
+    conf = r.get("label_confidence") or {}
+    if conf:
+        return float(np.mean([CONFIDENCE_WEIGHT.get(str(v).upper(), 0.5) for v in conf.values()]))
+    if r.get("needs_review"):
+        return 0.45
+    return 1.0
+
+
+class WeightedOneVsRest:
+    """OvR cho phép trọng số positive riêng theo confidence của từng disclosure."""
+    def fit(self, X, Y, records, classes):
+        self.estimators_ = []
+        for j, code in enumerate(classes):
+            weights = np.ones(len(records), dtype=np.float32)
+            for i, r in enumerate(records):
+                if Y[i, j]:
+                    level = (r.get("label_confidence") or {}).get(code)
+                    weights[i] = CONFIDENCE_WEIGHT.get(str(level).upper(), record_weight(r))
+            clf = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)
+            self.estimators_.append(clf.fit(X, Y[:, j], sample_weight=weights))
+        return self
+
+    def predict_proba(self, X):
+        return np.column_stack([clf.predict_proba(X)[:, 1] for clf in self.estimators_])
 
 
 class Features:
@@ -37,7 +66,8 @@ def fit_baseline(records, min_count=2):
     fa = Features()
     Xa = fa.fit([text_of(r) for r in records])
     clf_a = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000).fit(
-        Xa, [int(r["is_environmental"]) for r in records])
+        Xa, [int(r["is_environmental"]) for r in records],
+        sample_weight=np.asarray([record_weight(r) for r in records]))
     env_recs = [r for r in records if r["labels"]]
     counts = Counter(l for r in env_recs for l in r["labels"])
     classes = sorted(l for l, c in counts.items() if c >= min_count)
@@ -45,8 +75,9 @@ def fit_baseline(records, min_count=2):
     Y = mlb.fit_transform([[l for l in r["labels"] if l in classes] for r in env_recs])
     fb = Features()
     Xb = fb.fit([text_of(r) for r in env_recs])
-    clf_b = OneVsRestClassifier(LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)).fit(Xb, Y)
-    return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b, "classes": classes}
+    clf_b = WeightedOneVsRest().fit(Xb, Y, env_recs, classes)
+    return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b, "classes": classes,
+            "training_stats": {"records": len(records), "disclosure_records": len(env_recs)}}
 
 
 def predict_baseline(model, records, batch=256):

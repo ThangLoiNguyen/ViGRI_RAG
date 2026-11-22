@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from vigri.common import (F_SAMPLES, F_STANDARDS, RAW, is_substring, parse_disclosures, parse_evidence,
-                          parse_standards, write_jsonl)
+from vigri.common import (F_DATA_QUALITY_REPORT, F_SAMPLES, F_STANDARDS, RAW, is_substring, parse_disclosures,
+                          parse_evidence, parse_standards, write_jsonl)
 
 
 def clean(v):
@@ -28,6 +28,40 @@ def to_bool(v):
 
 
 HEADING_RE = re.compile(r"^(heading|section_header|title)", re.I)
+DOCUMENT_ID_ALIASES = ("o", "doc_id", "document")
+
+
+def normalize_columns(df, fname=""):
+    """Chuẩn hóa lỗi schema nhỏ như VNM_2025: cột `o` thực chất là document_id.
+
+    Chỉ đổi tên alias khi giá trị không rỗng và phù hợp với tiền tố block_id; nếu
+    không đủ bằng chứng thì báo lỗi thay vì âm thầm đoán schema.
+    """
+    if "document_id" in df:
+        return df
+    for alias in DOCUMENT_ID_ALIASES:
+        if alias not in df:
+            continue
+        vals = df[alias].dropna().astype(str).str.strip()
+        block_ids = df.loc[vals.index, "block_id"].fillna("").astype(str) if "block_id" in df else None
+        if len(vals) and block_ids is not None and all(b.startswith(v + "_block_") for v, b in zip(vals, block_ids)):
+            return df.rename(columns={alias: "document_id"})
+    raise ValueError(f"{fname or 'Blocks'}: thiếu cột document_id và không có alias an toàn")
+
+
+def parse_label_confidence(note, labels):
+    """Lấy HIGH/MEDIUM/LOW theo từng disclosure từ cột note của bộ V3."""
+    if not isinstance(note, str):
+        return {}
+    m = re.search(r"confidence_per_label\s*=\s*(\{.*?\})", note)
+    if m:
+        try:
+            raw = json.loads(m.group(1))
+            return {c: str(raw[c]).upper() for c in labels if c in raw}
+        except (TypeError, ValueError, json.JSONDecodeError):
+            pass
+    m = re.search(r"\bconfidence\s*=\s*(HIGH|MEDIUM|LOW)\b", note, re.I)
+    return {c: m.group(1).upper() for c in labels} if m else {}
 
 
 def parse_evidence_blocks(cell):
@@ -55,7 +89,7 @@ def blocks_to_records(df, fname="", labeled_only=True):
     """Đọc sheet Blocks (6 cột nhãn sau table_json: is_environmental, gri_standard, gri_disclosure,
     evidence, needs_review, note). Bỏ dòng tiêu đề và dòng is_environmental để trống (chưa gán).
     previous/next_text lấy từ block nội dung liền kề theo reading_order."""
-    df = df.copy()
+    df = normalize_columns(df.copy(), fname)
     tj = df["table_json"] if "table_json" in df else [None] * len(df)
     df["_text"] = [clean(t) or table_json_to_text(j) for t, j in zip(df["text"], tj)]
     df = df[~df["content_type"].astype(str).str.match(HEADING_RE)]
@@ -70,6 +104,7 @@ def blocks_to_records(df, fname="", labeled_only=True):
                 continue
             labels = parse_disclosures(r.get("gri_disclosure"))
             stds = parse_standards(r.get("gri_standard"))
+            label_confidence = parse_label_confidence(clean(r.get("note")), labels)
             if env is None:
                 labels, stds = [], []
             ctype = "table" if str(r["content_type"]).startswith("table") else "paragraph"
@@ -86,6 +121,7 @@ def blocks_to_records(df, fname="", labeled_only=True):
                 "is_environmental": (bool(env) or bool(labels)) if env is not None else None,
                 "labels": labels,
                 "labels_standard": sorted({l.split("-")[0] for l in labels} | set(stds)),
+                "label_confidence": label_confidence,
                 "evidence": parse_evidence_blocks(r.get("evidence")),
                 "subsection_title": clean(r.get("subsection")) or (heading if not heading.replace(".0", "").isdigit() else ""),
                 "previous_text": rows[i - 1]["_text"] if i > 0 else "",
@@ -158,6 +194,16 @@ def main():
     valid = {c["gri_code"] for c in json.loads(F_STANDARDS.read_text(encoding="utf-8"))}
     issues = validate(records, valid)
     write_jsonl(F_SAMPLES, records)
+    quality = {
+        "records": len(records), "source_files_with_records": len({r["source_file"] for r in records}),
+        "documents": len({r["document_id"] for r in records}),
+        "environmental": sum(bool(r["is_environmental"]) for r in records),
+        "disclosure_records": sum(bool(r["labels"]) for r in records),
+        "label_occurrences": sum(len(r["labels"]) for r in records),
+        "needs_review": sum(bool(r.get("needs_review")) for r in records),
+        "issue_counts": dict(Counter(i["type"] for i in issues)), "issues": issues,
+    }
+    F_DATA_QUALITY_REPORT.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(records)} block từ {len({r['source_file'] for r in records})} file -> {F_SAMPLES}")
     print(f"  môi trường: {sum(r['is_environmental'] for r in records)} | có mã disclosure: "
           f"{sum(bool(r['labels']) for r in records)}")

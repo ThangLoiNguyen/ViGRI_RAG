@@ -6,7 +6,7 @@ Gán nhãn công bố môi trường **GRI 301–308** cho báo cáo thường n
 
 ```
 File Excel (sheet Blocks)
-   │  1. Lọc block môi trường: TF-IDF + Logistic Regression (p_env ≥ 0.3) hoặc có từ khóa môi trường
+   │  1. Lọc block môi trường: TF-IDF + Logistic Regression (p_env ≥ 0.4) hoặc có từ khóa môi trường
    ▼
 Block môi trường
    │  2. Chọn candidate: retriever TF-IDF trên thẻ kiến thức GRI (top 5) + tối đa 3 mã từ baseline (tối đa 7 mã)
@@ -19,8 +19,10 @@ Block môi trường
 File Excel đã gán nhãn + file chi tiết từng block
 ```
 
-Kiến thức (thẻ GRI, ví dụ đã gán nhãn, baseline) được dựng từ 99 báo cáo do nhóm gán nhãn tay
-(`data/raw`), bỏ qua các block thuộc chính báo cáo đang được gán nhãn.
+Kiến thức production được dựng từ toàn bộ 113 workbook V3 trong `data/raw`
+(112 workbook có block nội dung; `DQC_2024` chỉ có tiêu đề). Khi gán một file đã có trong
+corpus, các block cùng `document_id` bị loại khỏi knowledge pool. Benchmark nghiên cứu dùng
+split cố định theo doanh nghiệp để các báo cáo cùng công ty không rò rỉ qua các split.
 
 ## Cấu trúc
 
@@ -29,16 +31,24 @@ Kiến thức (thẻ GRI, ví dụ đã gán nhãn, baseline) được dựng t�
 | `app.py` | Giao diện Streamlit: tải file Excel lên, xem kết quả, tải file đã gán nhãn về |
 | `vigri/label_excel.py` | Luồng gán nhãn một file Excel (dùng chung cho app và dòng lệnh), prompt, hậu kiểm, xuất Excel |
 | `vigri/d2_dataset.py` | Đọc sheet `Blocks` thành bản ghi block; dựng `data/processed/samples.jsonl.gz` từ `data/raw` |
+| `vigri/d2_split.py` | Chia train/validation/test theo doanh nghiệp và ghi manifest tái lập |
 | `vigri/d3_kb.py` | Thẻ kiến thức: chuẩn GRI, ví dụ đã gán, hard negative, ví dụ "môi trường chung" |
 | `vigri/d4_baseline.py` | Baseline TF-IDF + Logistic Regression: p_env (môi trường?) và điểm từng mã GRI |
 | `vigri/d4_retrieve.py` | Retriever TF-IDF: điểm mã GRI = điểm cao nhất trong các chunk của mã |
 | `vigri/d5_classify.py` | Gộp candidate retriever + baseline, chọn ví dụ few-shot giống block nhất |
+| `vigri/evaluate.py` | Benchmark filter, multi-label baseline và candidate recall; tune threshold chỉ trên validation |
+| `vigri/evaluate_llm.py` | Smoke/evaluation full RAG + Ollama trên test company-held-out, có cache |
 | `vigri/rules.py` | Luật hậu kiểm theo cây quyết định (cam kết → ENV, từ khóa của nhánh) |
 | `vigri/llm.py` | Gọi Ollama, cache câu trả lời theo prompt + model |
 | `kb/gri_env_standards.json` | Thẻ chuẩn GRI 301–308 (diễn giải từ GRI Standards) |
-| `data/raw/` | 100 file Excel đã gán nhãn tay của nhóm (`DQC_2024` chỉ có một dòng tiêu đề nên không góp block nào) |
+| `data/raw/` | 113 workbook V3, giữ nhãn, evidence, confidence và `needs_review` |
+| `data/qa/` | Manifest, confidence, review queue và quality report đi kèm bộ V3 |
 | `data/processed/samples.jsonl.gz` | Các block đã gán nhãn, dựng từ `data/raw` |
-| `examples/` | 2 file Excel chưa gán nhãn để chạy thử (MPC 2024, HPG 2023; không có trong `data/raw`) |
+| `data/processed/{train,validation,test}.jsonl.gz` | Split company-held-out dùng cho benchmark |
+| `data/processed/split_manifest.json` | Seed, assignment và phân bố nhãn từng split |
+| `data/processed/data_quality_report.json` | Lỗi evidence/target và thống kê chất lượng |
+| `reports/baseline_report.json` | Kết quả benchmark đầy đủ, gồm per-label metrics |
+| `examples/` | 2 file Excel để chạy thử; knowledge pool tự loại cùng `document_id` nếu có trong `data/raw` |
 | `tests/` | Kiểm thử (`pytest`) |
 
 ## Cài đặt
@@ -95,7 +105,23 @@ python -m vigri.label_excel examples\MPC_2024_BCTN.xlsx --no-llm         # chỉ
 
 ```powershell
 python -m vigri.d2_dataset
+python -m vigri.d2_split --seed 42 --trials 10000
 ```
+
+**Đánh giá không rò rỉ** (không gọi LLM, threshold chọn trên validation):
+
+```powershell
+python -m vigri.evaluate
+```
+
+**Smoke/evaluation full RAG + Gemma** (cần `ollama serve` và `gemma4:e2b`):
+
+```powershell
+python -m vigri.evaluate_llm --per-standard 1 --n-env 2 --n-negative 2
+```
+
+Response được cache trong `outputs/llm_eval/`; có thể tăng `--per-standard`, `--n-env`,
+`--n-negative` để chạy mẫu lớn hơn mà không gọi lại các prompt đã cache.
 
 **Kiểm thử:**
 
@@ -110,3 +136,5 @@ pytest -q
   thay đổi. Xóa thư mục `outputs/` để chạy lại từ đầu.
 - Ollama chạy ở địa chỉ khác `http://localhost:11434` thì đặt biến môi trường `OLLAMA_URL`.
 - Nhãn là gợi ý của model; các block có cờ `needs_review` cần người kiểm tra lại.
+- Bộ V3 là nhãn assistant-guided theo rule, không phải gold label đã được chuyên gia độc lập
+  phê duyệt. Baseline dùng confidence làm trọng số và RAG ưu tiên ví dụ đa dạng/high-confidence.

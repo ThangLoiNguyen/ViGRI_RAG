@@ -78,6 +78,32 @@ def test_blocks_to_records():
     assert g["needs_review"] and t["content_type"] == "table" and "Nước (m3) | 120" in t["target_text"]
 
 
+def test_schema_alias_and_label_confidence():
+    from vigri.d2_dataset import blocks_to_records
+    row = _block_row("VNM_2025_BCTN", 1, "Tổng điện tiêu thụ là 12 MWh.", True, "GRI 302-1")
+    row["o"] = row.pop("document_id")
+    row["needs_review"] = True
+    row["note"] = 'confidence_per_label={"GRI 302-1":"HIGH"}'
+    rec = blocks_to_records(pd.DataFrame([row]))[0]
+    assert rec["document_id"] == "VNM_2025_BCTN"
+    assert rec["label_confidence"] == {"GRI 302-1": "HIGH"} and rec["needs_review"]
+
+
+def test_company_group_split_is_disjoint_and_deterministic():
+    from vigri.d2_split import split_records
+    rows = []
+    for company in "ABCDEFGHIJ":
+        for year in (2023, 2024):
+            rows.append({"company_id": company, "document_id": f"{company}_{year}", "sample_id": f"{company}_{year}",
+                         "is_environmental": company < "F", "labels": ["GRI 302-1"] if company < "F" else []})
+    a, assign_a = split_records(rows, seed=7, trials=50)
+    b, assign_b = split_records(rows, seed=7, trials=50)
+    assert assign_a == assign_b
+    groups = [{r["company_id"] for r in a[s]} for s in ("train", "validation", "test")]
+    assert not groups[0] & groups[1] and not groups[0] & groups[2] and not groups[1] & groups[2]
+    assert sum(map(len, a.values())) == len(rows)
+
+
 # ---- D4: điểm nhãn = max điểm chunk; hard negative không được index
 def test_retrieve_aggregates_max_over_chunks():
     from vigri.d4_retrieve import retrieve
@@ -185,7 +211,9 @@ def test_label_block_whole_block(monkeypatch):
         calls.append(prompt)
         if len(calls) == 1:                    # lượt đầu: model trả JSON hỏng -> phải hỏi lại một lần
             return "xin lỗi, tôi không chắc"
-        return json.dumps({"level": "DISCLOSURE", "gri_codes": ["GRI 302-1", "GRI 303-2"], "decision": "YES",
+        return json.dumps({"level": "DISCLOSURE", "gri_codes": ["GRI 302-1", "GRI 303-2"],
+                           "evidence": {"GRI 302-1": ["18,2 triệu kWh điện"],
+                                        "GRI 303-2": ["Nước thải được xử lý đạt QCVN 40:2011/BTNMT"]}, "decision": "YES",
                            "confidence": 0.9, "reason": "đoạn nêu số liệu điện và xử lý nước thải"})
     monkeypatch.setattr(le, "cached_call", fake_call)
     std = {f"GRI 30{i}" for i in range(1, 9)}
@@ -204,6 +232,7 @@ def test_label_block_whole_block(monkeypatch):
     assert out["source"] == "llm:gemma4:e2b" and out["label_level"] == "DISCLOSURE"
     assert out["gri_disclosure"] == "GRI 302-1; GRI 303-2" and out["gri_standard"] == "GRI 302; GRI 303"
     assert out["text"] == text
+    assert "18,2 triệu kWh điện" in out["evidence"] and "Nước thải được xử lý" in out["evidence"]
 
 
 # ---- toàn bộ luồng của app, không cần LLM: Excel -> lọc -> candidate -> nhãn -> Excel kết quả

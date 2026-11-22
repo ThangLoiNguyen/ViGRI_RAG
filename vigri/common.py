@@ -12,6 +12,11 @@ KB = ROOT / "kb"
 OUT = ROOT / "outputs"
 
 F_SAMPLES = PROC / "samples.jsonl.gz"                # mọi block đã gán nhãn, dựng từ data/raw (vigri.d2_dataset)
+F_TRAIN = PROC / "train.jsonl.gz"                    # split theo doanh nghiệp, không trùng group
+F_VALIDATION = PROC / "validation.jsonl.gz"
+F_TEST = PROC / "test.jsonl.gz"
+F_SPLIT_MANIFEST = PROC / "split_manifest.json"
+F_DATA_QUALITY_REPORT = PROC / "data_quality_report.json"
 F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
 
 DISCLOSURE_RE = re.compile(r"GRI\s*(30[1-8])-(\d+)")
