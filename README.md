@@ -72,7 +72,8 @@ streamlit run app.py
 Mở http://localhost:8501, tải lên một file trong `examples/`, bấm **Gán nhãn file**. Lần chạy đầu tiên mất khoảng
 2–3 phút để dựng kiến thức (lưu vào `outputs/cache/`); các lần sau, kể cả khi mở lại app, chỉ mất vài giây.
 Mỗi block môi trường là một lần gọi LLM (khoảng 30–60 giây trên laptop không có GPU), nên muốn chạy thử nhanh
-thì đặt "Số block môi trường tối đa" là 10–20; các block qua lọc nhưng chưa chạy tới sẽ để trống nhãn.
+thì giảm "Số block môi trường tối đa" (mặc định 100; đặt 0 để chạy tất cả); các block qua lọc nhưng chưa
+chạy tới sẽ để trống nhãn.
 Kết quả hiển thị theo từng block và tải về được hai file Excel:
 
 - `<tên>.gri_labeled.xlsx`: bản sao file gốc, sheet `Blocks` có thêm 6 cột `is_environmental`, `gri_standard`,

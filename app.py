@@ -69,7 +69,7 @@ up = st.file_uploader("File Excel", type=["xlsx"], label_visibility="collapsed")
 o1, o2, o3 = st.columns(3)
 use_llm = o1.toggle("Dùng LLM (chính xác hơn, chậm hơn)", value=True,
                     help="Tắt: chỉ dùng baseline TF-IDF + LR, không cần Ollama, vài giây là xong.")
-max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 0,
+max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 100,
                              help="Mỗi block là một lần gọi LLM. Muốn chạy thử nhanh thì đặt 20.")
 thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, 0.3, 0.05)
 
