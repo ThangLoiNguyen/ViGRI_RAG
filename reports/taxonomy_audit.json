@@ -103,16 +103,16 @@
       "version": "GRI 301: Materials 2016",
       "title_en": "Materials used by weight or volume",
       "title_vi": "Nguyên vật liệu sử dụng theo khối lượng hoặc thể tích",
-      "total_occurrences": 157,
+      "total_occurrences": 149,
       "companies": 20,
-      "documents": 55,
+      "documents": 52,
       "confidence": {
-        "HIGH": 44,
-        "MEDIUM": 113
+        "HIGH": 43,
+        "MEDIUM": 106
       },
       "split_occurrences": {
-        "train": 63,
-        "validation": 23,
+        "train": 59,
+        "validation": 19,
         "test": 71
       },
       "support_tier": "supported",
@@ -168,16 +168,16 @@
       "version": "GRI 302: Energy 2016",
       "title_en": "Energy consumption within the organization",
       "title_vi": "Tiêu thụ năng lượng trong nội bộ tổ chức",
-      "total_occurrences": 1072,
+      "total_occurrences": 1058,
       "companies": 24,
-      "documents": 102,
+      "documents": 99,
       "confidence": {
-        "HIGH": 77,
-        "MEDIUM": 995
+        "HIGH": 76,
+        "MEDIUM": 982
       },
       "split_occurrences": {
-        "train": 649,
-        "validation": 157,
+        "train": 642,
+        "validation": 150,
         "test": 266
       },
       "support_tier": "supported",
@@ -234,16 +234,16 @@
       "version": "GRI 302: Energy 2016",
       "title_en": "Reduction of energy consumption",
       "title_vi": "Giảm tiêu thụ năng lượng",
-      "total_occurrences": 235,
+      "total_occurrences": 229,
       "companies": 23,
-      "documents": 86,
+      "documents": 83,
       "confidence": {
-        "HIGH": 23,
-        "MEDIUM": 212
+        "HIGH": 22,
+        "MEDIUM": 207
       },
       "split_occurrences": {
-        "train": 136,
-        "validation": 57,
+        "train": 135,
+        "validation": 52,
         "test": 42
       },
       "support_tier": "supported",
@@ -277,15 +277,15 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Interactions with water as a shared resource",
       "title_vi": "Tương tác với nước như một nguồn tài nguyên chung",
-      "total_occurrences": 286,
+      "total_occurrences": 284,
       "companies": 22,
-      "documents": 87,
+      "documents": 85,
       "confidence": {
-        "MEDIUM": 286
+        "MEDIUM": 284
       },
       "split_occurrences": {
-        "train": 149,
-        "validation": 38,
+        "train": 148,
+        "validation": 37,
         "test": 99
       },
       "support_tier": "supported",
@@ -299,16 +299,16 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Management of water discharge-related impacts",
       "title_vi": "Quản lý tác động liên quan đến xả nước thải",
-      "total_occurrences": 646,
+      "total_occurrences": 637,
       "companies": 24,
-      "documents": 102,
+      "documents": 99,
       "confidence": {
-        "HIGH": 210,
-        "MEDIUM": 436
+        "HIGH": 207,
+        "MEDIUM": 430
       },
       "split_occurrences": {
-        "train": 350,
-        "validation": 106,
+        "train": 346,
+        "validation": 101,
         "test": 190
       },
       "support_tier": "supported",
@@ -473,15 +473,15 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Direct (Scope 1) GHG emissions",
       "title_vi": "Phát thải khí nhà kính trực tiếp (Phạm vi 1)",
-      "total_occurrences": 81,
-      "companies": 13,
-      "documents": 32,
+      "total_occurrences": 80,
+      "companies": 12,
+      "documents": 31,
       "confidence": {
         "HIGH": 1,
-        "MEDIUM": 80
+        "MEDIUM": 79
       },
       "split_occurrences": {
-        "train": 33,
+        "train": 32,
         "validation": 16,
         "test": 32
       },
@@ -607,16 +607,16 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Nitrogen oxides (NOx), sulfur oxides (SOx), and other significant air emissions",
       "title_vi": "NOx, SOx và các khí thải đáng kể khác",
-      "total_occurrences": 87,
+      "total_occurrences": 86,
       "companies": 16,
-      "documents": 40,
+      "documents": 39,
       "confidence": {
         "HIGH": 5,
-        "MEDIUM": 82
+        "MEDIUM": 81
       },
       "split_occurrences": {
         "train": 37,
-        "validation": 17,
+        "validation": 16,
         "test": 33
       },
       "support_tier": "supported",
@@ -630,15 +630,15 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Waste generation and significant waste-related impacts",
       "title_vi": "Phát sinh chất thải và tác động đáng kể liên quan đến chất thải",
-      "total_occurrences": 250,
+      "total_occurrences": 247,
       "companies": 22,
-      "documents": 86,
+      "documents": 84,
       "confidence": {
-        "MEDIUM": 250
+        "MEDIUM": 247
       },
       "split_occurrences": {
-        "train": 128,
-        "validation": 36,
+        "train": 127,
+        "validation": 34,
         "test": 86
       },
       "support_tier": "supported",
@@ -652,16 +652,16 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Management of significant waste-related impacts",
       "title_vi": "Quản lý tác động đáng kể liên quan đến chất thải",
-      "total_occurrences": 620,
+      "total_occurrences": 614,
       "companies": 24,
-      "documents": 102,
+      "documents": 99,
       "confidence": {
-        "HIGH": 68,
-        "MEDIUM": 552
+        "HIGH": 67,
+        "MEDIUM": 547
       },
       "split_occurrences": {
-        "train": 298,
-        "validation": 84,
+        "train": 297,
+        "validation": 79,
         "test": 238
       },
       "support_tier": "supported",

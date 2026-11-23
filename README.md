@@ -110,6 +110,12 @@ python -m vigri.d2_dataset
 python -m vigri.d2_split --seed 42 --trials 10000
 ```
 
+Thư mục `test_file/` hiện giữ ba báo cáo chỉ dùng để kiểm thử giao diện:
+`CMX_2021_BCTN`, `DBC_2022_BCTN`, `HPG_2025_BCTN`. Ba file này không nằm trong
+`data/raw`, vì vậy không được đọc vào `samples.jsonl.gz` hay model giao diện. Các báo cáo
+năm khác của cùng doanh nghiệp vẫn thuộc tập huấn luyện; do đó đây là document-held-out
+phục vụ smoke test giao diện, không phải company-held-out benchmark.
+
 **Đánh giá không rò rỉ** (không gọi LLM, threshold chọn trên validation):
 
 ```powershell

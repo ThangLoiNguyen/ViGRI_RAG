@@ -23,7 +23,7 @@
 7. Hard negative và evidence của ví dụ được đưa thật sự vào prompt.
 8. LLM schema yêu cầu evidence nguyên văn theo từng nhãn; evidence không hợp lệ bị
    thay bằng extractive fallback và đánh dấu review, không còn dùng 300 ký tự đầu block.
-9. Baseline-only hỗ trợ multi-label; threshold validation: environmental 0,4, disclosure 0,6.
+9. Baseline-only hỗ trợ multi-label; threshold validation sau lần huấn luyện lại: environmental 0,4, disclosure 0,65.
 10. Thêm evaluation cho filter, multi-label, per-label và candidate recall.
 
 ## Split cố định

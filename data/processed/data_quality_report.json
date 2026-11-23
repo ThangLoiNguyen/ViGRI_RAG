@@ -1,17 +1,17 @@
 {
-  "records": 142691,
-  "source_files_with_records": 112,
-  "documents": 112,
-  "environmental": 11496,
-  "disclosure_records": 2924,
-  "label_occurrences": 3986,
-  "needs_review": 11245,
+  "records": 140740,
+  "source_files_with_records": 109,
+  "documents": 109,
+  "environmental": 11372,
+  "disclosure_records": 2883,
+  "label_occurrences": 3936,
+  "needs_review": 11125,
   "confidence_occurrences": {
-    "MEDIUM": 3514,
-    "HIGH": 472
+    "MEDIUM": 3471,
+    "HIGH": 465
   },
   "issue_counts": {
-    "target_over_5_sentences": 546,
+    "target_over_5_sentences": 531,
     "evidence_not_in_target": 10
   },
   "issues": [
@@ -126,16 +126,6 @@
       "detail": 7
     },
     {
-      "sample_id": "CMX_2021_BCTN_block_000151",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "CMX_2021_BCTN_block_000316",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
       "sample_id": "CMX_2022_BCTN_block_000258",
       "type": "target_over_5_sentences",
       "detail": 8
@@ -244,11 +234,6 @@
       "sample_id": "CMX_2025_BCTN_block_000846",
       "type": "target_over_5_sentences",
       "detail": 7
-    },
-    {
-      "sample_id": "DBC_2022_BCTN_block_000784",
-      "type": "target_over_5_sentences",
-      "detail": 6
     },
     {
       "sample_id": "DBC_2023_BCTN_block_000507",
@@ -564,66 +549,6 @@
       "sample_id": "HPG_2024_BCTN_block_000631",
       "type": "target_over_5_sentences",
       "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000035",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000363",
-      "type": "target_over_5_sentences",
-      "detail": 8
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000367",
-      "type": "target_over_5_sentences",
-      "detail": 7
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000533",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000548",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000549",
-      "type": "target_over_5_sentences",
-      "detail": 10
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000550",
-      "type": "target_over_5_sentences",
-      "detail": 7
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000666",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000668",
-      "type": "target_over_5_sentences",
-      "detail": 8
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000945",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_000981",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "HPG_2025_BCTN_block_001291",
-      "type": "target_over_5_sentences",
-      "detail": 7
     },
     {
       "sample_id": "IMP_2021_BCTN_block_000018",
