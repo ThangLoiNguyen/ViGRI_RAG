@@ -7,12 +7,13 @@ bằng Gemma (gemma4:e2b qua Ollama), hiển thị kết quả và cho tải v�
 """
 import html
 import io
+import json
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from vigri.common import F_SAMPLES, OUT
+from vigri.common import F_SAMPLES, F_STANDARDS, OUT
 from vigri.label_excel import (filter_blocks, label_block, prepare_blocks, prepare_knowledge, read_blocks,
                                save_excel)
 from vigri.label_excel import ENV_DECISION_THRESHOLD
@@ -46,6 +47,8 @@ def block_html(r):
 # ---------------------------------------------------------------- sidebar
 st.sidebar.title("🌿 VEGA")
 st.sidebar.caption("Gán nhãn công bố môi trường GRI 301–308 trong báo cáo thường niên tiếng Việt")
+active_codes = [row["gri_code"] for row in json.loads(F_STANDARDS.read_text(encoding="utf-8"))]
+st.sidebar.caption(f"Taxonomy runtime: {len(active_codes)} mã · GRI 308-2 là zero-shot bắt buộc duyệt")
 model = st.sidebar.text_input("Model Ollama", value=DEFAULT_MODEL).strip() or DEFAULT_MODEL
 ollama_err = check_ollama(model)
 if ollama_err:
@@ -80,6 +83,9 @@ if up is not None and st.button("▶ Gán nhãn file", type="primary"):
                          F_SAMPLES.stat().st_mtime if F_SAMPLES.exists() else 0)
     except FileNotFoundError as e:
         st.error(str(e))
+        st.stop()
+    except ValueError as e:
+        st.error(f"Dữ liệu/taxonomy không hợp lệ: {e}")
         st.stop()
     except MemoryError:
         st.error("Máy hết RAM khi dựng kiến thức. Hãy đóng bớt ứng dụng khác, tắt app (Ctrl+C) "

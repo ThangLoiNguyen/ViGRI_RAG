@@ -193,7 +193,6 @@ def main():
         print(f"⚠ {len(dup)} block_id trùng giữa các file (vd {dup[:3]}): kiểm tra file nào bị chép hai lần")
     valid = {c["gri_code"] for c in json.loads(F_STANDARDS.read_text(encoding="utf-8"))}
     issues = validate(records, valid)
-    write_jsonl(F_SAMPLES, records)
     confidence_occurrences = Counter(
         str(level).upper()
         for r in records
@@ -210,6 +209,11 @@ def main():
         "issue_counts": dict(Counter(i["type"] for i in issues)), "issues": issues,
     }
     F_DATA_QUALITY_REPORT.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
+    fatal = [i for i in issues if i["type"] == "invalid_label"]
+    if fatal:
+        codes = sorted({i["detail"] for i in fatal})
+        raise SystemExit(f"✗ Dừng dựng corpus: có nhãn ngoài taxonomy runtime: {codes}. Xem {F_DATA_QUALITY_REPORT}")
+    write_jsonl(F_SAMPLES, records)
     print(f"{len(records)} block từ {len({r['source_file'] for r in records})} file -> {F_SAMPLES}")
     print(f"  môi trường: {sum(r['is_environmental'] for r in records)} | có mã disclosure: "
           f"{sum(bool(r['labels']) for r in records)}")

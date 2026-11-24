@@ -1,5 +1,7 @@
 {
   "DPM_2024_BCTN_gan_nhan_GRI.xlsx": {
+    "taxonomy_labels": 24,
+    "outside_profile_candidates": [],
     "labeled_gold_blocks": 1195,
     "gold_environmental": 174,
     "filtered": 312,
@@ -11,13 +13,11 @@
     "label_micro_f1": 0.7407407407407407,
     "predicted_rows": 312,
     "needs_review": 275,
-    "max_confidence": 0.89,
-    "output_files": [
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\DPM_2024_BCTN_gan_nhan_GRI.gri_labeled.xlsx",
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\DPM_2024_BCTN_gan_nhan_GRI.gri_details.xlsx"
-    ]
+    "max_confidence": 0.89
   },
   "TLG_2021_BCTN_gan_nhan_GRI.xlsx": {
+    "taxonomy_labels": 24,
+    "outside_profile_candidates": [],
     "labeled_gold_blocks": 1007,
     "gold_environmental": 45,
     "filtered": 65,
@@ -29,13 +29,11 @@
     "label_micro_f1": 0.6341463414634146,
     "predicted_rows": 65,
     "needs_review": 36,
-    "max_confidence": 0.89,
-    "output_files": [
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\TLG_2021_BCTN_gan_nhan_GRI.gri_labeled.xlsx",
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\TLG_2021_BCTN_gan_nhan_GRI.gri_details.xlsx"
-    ]
+    "max_confidence": 0.89
   },
   "VGT_2023_BCTN_gan_nhan_GRI.xlsx": {
+    "taxonomy_labels": 24,
+    "outside_profile_candidates": [],
     "labeled_gold_blocks": 454,
     "gold_environmental": 41,
     "filtered": 57,
@@ -47,10 +45,6 @@
     "label_micro_f1": 0.7428571428571429,
     "predicted_rows": 57,
     "needs_review": 40,
-    "max_confidence": 0.89,
-    "output_files": [
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\VGT_2023_BCTN_gan_nhan_GRI.gri_labeled.xlsx",
-      "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\outputs\\labeled\\VGT_2023_BCTN_gan_nhan_GRI.gri_details.xlsx"
-    ]
+    "max_confidence": 0.89
   }
 }

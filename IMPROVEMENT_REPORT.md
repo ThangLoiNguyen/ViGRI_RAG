@@ -14,7 +14,8 @@ thiếu positive cho nhiều mã và confidence chưa được calibration trên
 - Corpus: 140.029 block đã gán từ 109/110 workbook; `DQC_2024` không có block gán nhãn.
 - Split company-held-out: train 100.658, validation 17.929, test 21.442 block.
 - 10.938 block môi trường; 1.969 block có disclosure; 2.478 lượt nhãn.
-- Thư viện người dùng bổ sung thông tin cho 24/32 mã; 8 mã còn lại giữ taxonomy JSON hiện có.
+- Taxonomy runtime đã khóa đúng 24 mã theo workbook. 32 mã đầy đủ chỉ còn là tài liệu tham khảo,
+  không tham gia classifier, retriever, prompt hay hậu kiểm.
 
 Lưu ý: ba file smoke test chỉ document-held-out. Các năm khác của cùng doanh nghiệp vẫn có thể ở corpus,
 vì vậy kết quả ba file này không thay thế benchmark company-held-out.
@@ -29,8 +30,8 @@ Benchmark company-held-out (ngưỡng chỉ chọn trên validation):
 | Multi-label micro precision / recall / F1 | 0,5205 / 0,5225 / 0,5215 |
 | Macro-F1 (23 nhãn có support) | 0,3631 |
 | Exact match trên block disclosure | 0,4645 |
-| Candidate label recall@7 | 0,9588 |
-| Candidate chứa đủ mọi gold label | 0,9502 |
+| Candidate label recall@7 | 0,9569 |
+| Candidate chứa đủ mọi gold label | 0,9479 |
 
 Kết quả baseline trên ba file giao diện có nhãn gốc:
 
@@ -44,8 +45,8 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 
 1. **Confidence bị hiểu sai.** Giá trị trước đây là số LLM tự khai báo hoặc output LR chưa calibrate, không phải
    xác suất đúng. Báo cáo cũ có 0,95–1 trong khi test micro-F1 chỉ 0,5215.
-2. **9/32 mã không có positive sample:** GRI 302-2, 302-5, 304-1, 304-3, 304-4, 305-4, 305-6, 305-7,
-   308-2. Các mã này chỉ có thể zero-shot; không thể đánh giá supervised từ bộ hiện tại.
+2. **1/24 mã không có positive sample:** `GRI 308-2`. Mã này chỉ có thể zero-shot, luôn bắt buộc human review
+   và không được tuyên bố là đã supervised training.
 3. **Mất metadata chất lượng.** Bộ workbook mới không có `note`, `confidence_per_label`, `needs_review`;
    toàn bộ 140.029 record đang có confidence rỗng và `needs_review=false`. Sample weighting vì thế dùng fallback.
 4. **DPM false positive cao.** Recall 0,9713 nhưng precision 0,5633; các cụm “môi trường kinh doanh/làm việc” và
@@ -53,12 +54,14 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 5. **Nhãn hiếm yếu.** Nhiều mã có F1 bằng 0 hoặc support rất nhỏ; macro-F1 0,3631 thấp hơn nhiều micro-F1.
 6. **Chất lượng block:** 539 paragraph dài hơn 5 câu; một evidence không nằm trong target tại
    `VCS_2025_BCTN_block_002855` (GRI 306-4).
-7. **LLM có lỗi JSON/latency:** 1/6 call đầu trả JSON lỗi và phải retry; thời gian call đó 187,2 giây,
-   trung bình toàn smoke test 80,8 giây/call. Retry giúp không crash nhưng UX còn chậm và khó dự báo.
+7. **LLM từng có lỗi JSON/latency:** smoke trước khi khóa taxonomy ghi nhận 1/6 call phải retry và trung bình
+   80,8 giây/call. Đây vẫn là rủi ro vận hành cần theo dõi; báo cáo hiện tại dùng cache theo prompt hash.
 
 ## Thay đổi đã áp dụng
 
-- Đồng bộ 24 mã từ `Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` vào taxonomy mà vẫn giữ cue/yêu cầu chi tiết sẵn có.
+- Khóa `gri_env_standards.json` đúng 24 mã runtime; tách 32 mã tham khảo sang `gri_all_standards.json`.
+- Classifier, cards, retriever, candidate, prompt, validation và hậu kiểm cùng dùng một label space 24 mã.
+- Mã disclosure ngoài profile bị loại và ghi lỗi, không còn bị hạ âm thầm xuống mức nhánh.
 - Tune lại threshold trên validation: environment 0,50; disclosure 0,70.
 - Không cho các từ mơ hồ `môi trường`, `xanh`, `bền vững` tự override bộ lọc.
 - Tách `raw_confidence` và `confidence` vận hành. Điểm vận hành kết hợp LLM/LR, agreement, evidence; cắm trần
@@ -71,23 +74,26 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
    hai annotator + adjudication. Không calibration trên test hay trên nhãn do chính model sinh.
 2. **Calibrate theo nhiệm vụ:** Platt/isotonic cho environment; per-label hoặc nhóm-label calibration cho
    disclosure. Báo Brier score, ECE, reliability diagram và coverage-risk, không chỉ F1.
-3. **Bổ sung positive có chủ đích** cho 9 mã zero-shot và các nhãn support thấp; nếu không tìm được positive,
-   thu hẹp taxonomy công bố thay vì tuyên bố mô hình hỗ trợ đủ 32 mã.
+3. **Bổ sung positive có chủ đích** cho `GRI 308-2` và các nhãn support thấp; cho đến lúc đó phải hiển thị
+   `GRI 308-2 — zero-shot, cần chuyên gia xác nhận`.
 4. **Huấn luyện hard negative** cho “môi trường kinh doanh/làm việc”, ESG xã hội, chi phí nguyên liệu/năng lượng,
    nội dung mục lục và mảnh bảng. DPM là nguồn error-analysis ưu tiên.
 5. **Classifier phân cấp:** environment → standard 301–308 → disclosure trong nhánh; dùng threshold riêng từng
    nhãn và class-weight/focal loss. Đây là bước có khả năng tăng macro-F1 hơn việc mở rộng retriever.
-6. **Giữ candidate retriever hiện tại** vì recall@7 ≈ 0,959; tập trung reranker/cross-encoder và quyết định cuối.
+6. **Giữ candidate retriever hiện tại** vì recall@7 ≈ 0,957; tập trung reranker/cross-encoder và quyết định cuối.
+   Việc khóa 24 mã làm recall giảm nhẹ 0,19 điểm phần trăm do IDF/ranking thay đổi, đổi lại loại hoàn toàn
+   nguy cơ candidate ngoài phạm vi.
 7. **Khôi phục provenance chất lượng** (`annotator`, `needs_review`, confidence/consensus) trong workbook nguồn;
    không mặc định mọi nhãn là sạch.
 
 ## Xác minh kỹ thuật
 
 - `pytest -q`: 21 passed.
-- Taxonomy audit strict: chạy thành công, không có mã ngoài taxonomy; cảnh báo 9 mã zero-positive.
+- Taxonomy audit strict: 24 mã runtime, 23 mã supervised, chỉ `GRI 308-2` zero-positive.
+- Production knowledge: 948 cards, đúng 24 card-code; kiểm tra không có card/candidate ngoài profile.
 - Streamlit AppTest: render không exception; có uploader/toggle và cảnh báo Ollama đúng trạng thái.
 - HTTP health của Streamlit: 200 `ok` tại port kiểm thử 8511.
-- Smoke Gemma trên 7 mẫu company-held-out (6 LLM call): environment F1 1,0; multi-label micro-F1 0,667;
-  exact match 0,286; review rate 0,571. Mẫu quá nhỏ, chỉ có giá trị chẩn đoán.
+- Smoke taxonomy mới trên 2 mẫu company-held-out (1 ENV call, 1 negative): environment F1 1,0,
+  không có disclosure để tính multi-label. Response là cache hit đúng prompt hash; chỉ xác nhận luồng không lỗi.
 - Báo cáo máy đọc: `reports/baseline_report.json`, `reports/taxonomy_audit.json`,
   `reports/test_file_baseline_report.json`.

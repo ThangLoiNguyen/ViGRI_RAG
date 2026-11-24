@@ -75,9 +75,12 @@ def evaluate(rows, know, model, env_threshold):
                         "evidence": pred["evidence"] if pred else "", "latency_seconds": latencies.get(r["sample_id"], 0)})
     ep, er, ef, _ = precision_recall_fscore_support(truth_env, pred_env, average="binary", zero_division=0)
     classes = sorted({c for labels in truth_labels + pred_labels for c in labels})
-    mlb = MultiLabelBinarizer(classes=classes)
-    y = mlb.fit_transform(truth_labels); yp = mlb.transform(pred_labels)
-    mp, mr, mf, _ = precision_recall_fscore_support(y, yp, average="micro", zero_division=0)
+    if classes:
+        mlb = MultiLabelBinarizer(classes=classes)
+        y = mlb.fit_transform(truth_labels); yp = mlb.transform(pred_labels)
+        mp, mr, mf, _ = precision_recall_fscore_support(y, yp, average="micro", zero_division=0)
+    else:
+        mp = mr = mf = 0.0
     return {"sample_size": len(rows), "llm_calls": len(kept),
             "environment": {"precision": ep, "recall": er, "f1": ef},
             "multilabel": {"micro_precision": mp, "micro_recall": mr, "micro_f1": mf,
@@ -104,6 +107,7 @@ def main():
     know = prepare_knowledge(cache_dir=OUT / "cache_eval", samples_path=F_TRAIN)
     report = {"protocol": {"model": a.model, "knowledge_source": str(F_TRAIN),
                             "sample_strategy": "branch-stratified + ENV + negative",
+                            "cache_policy": "prompt hash + model; latency là wall-time và có thể là cache hit",
                             "per_standard": a.per_standard, "n_env": a.n_env,
                             "n_negative": a.n_negative, "env_threshold": a.env_threshold},
               "result": evaluate(rows, know, a.model, a.env_threshold)}

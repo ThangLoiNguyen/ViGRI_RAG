@@ -134,6 +134,15 @@ def test_multilabel_metrics_report_honest_disclosure_subset():
     assert m["disclosure_blocks"] == 2 and m["hamming_loss"] == 1 / 6
 
 
+def test_llm_evaluator_handles_sample_without_disclosures(monkeypatch):
+    import vigri.evaluate_llm as ev
+    monkeypatch.setattr(ev, "filter_blocks", lambda blocks, know, threshold: [])
+    rows = [{"sample_id": "N", "document_id": "A", "is_environmental": False, "labels": []}]
+    report = ev.evaluate(rows, {}, "fake", 0.5)
+    assert report["multilabel"]["micro_f1"] == 0.0
+    assert report["multilabel"]["exact_match"] == 1.0
+
+
 # ---- D4: điểm nhãn = max điểm chunk; hard negative không được index
 def test_retrieve_aggregates_max_over_chunks():
     from vigri.d4_retrieve import retrieve
@@ -186,6 +195,24 @@ def test_validate_block_levels():
     assert validate_block({"level": "NONE"}, set(), std)[:2] == ("NONE", [])
     empty = validate_block({"level": "DISCLOSURE", "gri_codes": []}, set(), std)
     assert empty[:2] == ("ENV", []) and empty[5]
+    profile = {"GRI 302-1", "GRI 303-2"}
+    outside = validate_block({"level": "DISCLOSURE", "gri_codes": ["GRI 305-4"]},
+                             {"GRI 305-4"}, std, profile)
+    assert outside[:2] == ("ENV", [])
+    assert any("ngoài taxonomy ViGRI 24 mã" in issue for issue in outside[5])
+
+
+def test_runtime_taxonomy_matches_24_code_library():
+    from pathlib import Path
+    from vigri.common import F_ALL_STANDARDS, F_STANDARDS
+    runtime = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    reference = json.loads(F_ALL_STANDARDS.read_text(encoding="utf-8"))
+    library = Path("kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx")
+    frames = [pd.read_excel(library, sheet_name=name) for name in ("Thu_vien_19_ma", "Bo_sung_5_ma")]
+    active = list(dict.fromkeys(pd.concat(frames).iloc[:, 0].astype(str).str.strip()))
+    assert len(active) == len(set(active)) == 24
+    assert [row["gri_code"] for row in runtime] == active
+    assert len(reference) == 32 and set(active) < {row["gri_code"] for row in reference}
 
 
 def test_operational_confidence_is_conservative():
@@ -261,6 +288,7 @@ def test_label_block_whole_block(monkeypatch):
     cards = {c: {"gri_code": c, "title_vi": "t", "description": "d", "inclusion_cues": [], "exclusion_notes": []}
              for c in ["GRI 302-1", "GRI 303-2"]}
     know = {"kb": {"cards": cards, "examples": {}, "general": []}, "valid_standards": std,
+            "valid_codes": set(cards),
             "zero_shot_codes": {"GRI 303-2"}}
     text = ("Năm 2024 nhà máy tiêu thụ 18,2 triệu kWh điện. "
             "Nước thải được xử lý đạt QCVN 40:2011/BTNMT trước khi xả ra môi trường.")

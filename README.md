@@ -42,16 +42,17 @@ split cố định theo doanh nghiệp để các báo cáo cùng công ty khôn
 | `vigri/taxonomy_audit.py` | Audit nhãn KB, support train/validation/test và phân biệt supervised/few-shot/zero-shot |
 | `vigri/rules.py` | Luật hậu kiểm theo cây quyết định (cam kết → ENV, từ khóa của nhánh) |
 | `vigri/llm.py` | Gọi Ollama, cache câu trả lời theo prompt + model |
-| `kb/gri_env_standards.json` | Thẻ chuẩn GRI 301–308 (diễn giải từ GRI Standards) |
+| `kb/gri_env_standards.json` | Taxonomy runtime đúng 24 mã được phép retrieve/predict |
+| `kb/gri_all_standards.json` | 32 mã tham khảo; không được app dùng để dự đoán |
 | `data/raw/` | 110 workbook gán nhãn mới nhất dùng dựng corpus/model |
 | `test_file/` | 3 workbook chọn ngẫu nhiên có seed, tuyệt đối không đưa vào corpus |
-| `kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` | Thư viện bổ sung cho 24/32 mã; đồng bộ bằng `python -m vigri.sync_gri_library` |
+| `kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` | Nguồn sự thật của profile 24 mã; đồng bộ bằng `python -m vigri.sync_gri_library` |
 | `data/processed/samples.jsonl.gz` | Các block đã gán nhãn, dựng từ `data/raw` |
 | `data/processed/{train,validation,test}.jsonl.gz` | Split company-held-out dùng cho benchmark |
 | `data/processed/split_manifest.json` | Seed, assignment và phân bố nhãn từng split |
 | `data/processed/data_quality_report.json` | Lỗi evidence/target và thống kê chất lượng |
 | `reports/baseline_report.json` | Kết quả benchmark đầy đủ, gồm per-label metrics |
-| `reports/taxonomy_audit.json` | Coverage 32 nhãn, nhãn hiếm/0 mẫu và cảnh báo taxonomy từ data hiện có |
+| `reports/taxonomy_audit.json` | Coverage 24 nhãn runtime, nhãn hiếm/zero-shot và cảnh báo taxonomy |
 | `examples/` | 2 file Excel để chạy thử; knowledge pool tự loại cùng `document_id` nếu có trong `data/raw` |
 | `tests/` | Kiểm thử (`pytest`) |
 

@@ -1,7 +1,7 @@
-"""Hợp nhất thư viện nhãn Excel do nhóm cung cấp vào taxonomy JSON của app.
+"""Hợp nhất thư viện Excel và khóa taxonomy runtime đúng 24 mã của dự án.
 
-Giữ nguyên cue/yêu cầu chi tiết hiện có; cập nhật mô tả, phiên bản, tên tiếng Anh
-và bổ sung lưu ý chống gán nhầm + URL cho các mã có trong workbook.
+`gri_all_standards.json` giữ taxonomy tham khảo đầy đủ. `gri_env_standards.json`
+chỉ chứa các mã có trong workbook và là label space duy nhất của runtime.
 """
 import argparse
 import json
@@ -9,12 +9,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from vigri.common import F_STANDARDS
+from vigri.common import F_ALL_STANDARDS, F_STANDARDS
 
 
-def sync(library_path, output_path=F_STANDARDS):
-    library_path, output_path = Path(library_path), Path(output_path)
-    taxonomy = json.loads(output_path.read_text(encoding="utf-8"))
+def sync(library_path, output_path=F_STANDARDS, reference_path=F_ALL_STANDARDS):
+    library_path, output_path, reference_path = map(Path, (library_path, output_path, reference_path))
+    source = reference_path if reference_path.exists() else output_path
+    taxonomy = json.loads(source.read_text(encoding="utf-8"))
     by_code = {row["gri_code"]: row for row in taxonomy}
     frames = [pd.read_excel(library_path, sheet_name=name) for name in ("Thu_vien_19_ma", "Bo_sung_5_ma")]
     merged = pd.concat(frames, ignore_index=True)
@@ -34,7 +35,11 @@ def sync(library_path, output_path=F_STANDARDS):
         row["library_source_url"] = str(source_url).strip()
         row["library_source_file"] = library_path.name
         updated.append(code)
-    output_path.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if len(updated) != 24 or len(set(updated)) != 24:
+        raise ValueError(f"Profile ViGRI phải có đúng 24 mã duy nhất, nhận được {len(set(updated))}")
+    runtime = [by_code[code] for code in updated]
+    reference_path.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    output_path.write_text(json.dumps(runtime, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return updated
 
 
@@ -42,9 +47,10 @@ def main():
     ap = argparse.ArgumentParser(description="Đồng bộ workbook thư viện nhãn vào kb/gri_env_standards.json")
     ap.add_argument("library", nargs="?", default="kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx")
     ap.add_argument("--output", default=str(F_STANDARDS))
+    ap.add_argument("--reference", default=str(F_ALL_STANDARDS))
     args = ap.parse_args()
-    updated = sync(args.library, args.output)
-    print(f"Đã cập nhật {len(updated)} mã: {', '.join(updated)}")
+    updated = sync(args.library, args.output, args.reference)
+    print(f"Đã khóa runtime {len(updated)} mã: {', '.join(updated)}")
 
 
 if __name__ == "__main__":

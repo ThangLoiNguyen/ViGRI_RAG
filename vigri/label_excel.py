@@ -166,7 +166,7 @@ def block_candidates(cand_lists):
     return [c for c, _ in sorted(score.items(), key=lambda x: -x[1])][:MAX_BLOCK_CANDIDATES]
 
 
-def validate_block(item, allowed, valid_standards):
+def validate_block(item, allowed, valid_standards, valid_codes=None):
     """Chuẩn hóa nhãn một block; trả về (level, codes, decision, confidence, reason, issues).
     codes: mã "GRI 30x-y" và nhánh "GRI 30x" (nhánh đã có mã con thì bỏ)."""
     issues = []
@@ -178,11 +178,14 @@ def validate_block(item, allowed, valid_standards):
         found = parse_disclosures(c)
         std = re.findall(r"GRI\s*(30[1-8])", c)
         if found:
-            if found[0] in allowed:
-                discl.append(found[0])
+            code = found[0]
+            if valid_codes is not None and code not in valid_codes:
+                issues.append(f"mã {code} ngoài taxonomy ViGRI 24 mã")
+            elif code in allowed:
+                discl.append(code)
             else:
-                issues.append(f"mã {found[0]} ngoài candidate")
-                stds.append(to_standard(found[0]))           # hạ về mức nhánh
+                issues.append(f"mã {code} ngoài candidate")
+                stds.append(to_standard(code))           # mã active nhưng ngoài candidate: hạ về mức nhánh
         elif std:
             if f"GRI {std[0]}" in valid_standards:
                 stds.append(f"GRI {std[0]}")
@@ -231,7 +234,7 @@ def read_blocks(source, name=""):
     return blocks
 
 
-KNOWLEDGE_VERSION = 4  # thêm support metadata và cờ review bắt buộc cho nhãn zero-shot
+KNOWLEDGE_VERSION = 5  # khóa label space theo taxonomy runtime 24 mã
 
 
 def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
@@ -255,11 +258,16 @@ def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
 
     pool = [r for r in records if r["document_id"] not in exclude]
     standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    active_codes = {s["gri_code"] for s in standards}
+    outside = sorted({code for r in pool for code in r.get("labels", [])} - active_codes)
+    if outside:
+        raise ValueError(f"Corpus có nhãn ngoài taxonomy ViGRI runtime: {outside}")
     cards = build_cards(standards, pool)
     observed_counts = Counter(code for r in pool for code in r["labels"])
     zero_shot_codes = {s["gri_code"] for s in standards if observed_counts[s["gri_code"]] == 0}
     know = {"pool_size": len(pool), "cards": cards, "kb": kb_from_cards(cards), "model": fit_baseline(pool),
             "valid_standards": {s["standard"] for s in standards},
+            "valid_codes": active_codes,
             "label_support": dict(observed_counts), "zero_shot_codes": zero_shot_codes}
     try:
         f_cache.parent.mkdir(parents=True, exist_ok=True)
@@ -422,7 +430,8 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         why, dec, issues, source = "LLM không trả kết quả -> dùng baseline", "UNCERTAIN", \
             ["LLM không trả kết quả block này"], "baseline"
     else:
-        lvl, codes, dec, conf, why, issues = validate_block(it, set(cands), know["valid_standards"])
+        lvl, codes, dec, conf, why, issues = validate_block(
+            it, set(cands), know["valid_standards"], know["valid_codes"])
         source = f"llm:{model}"
     issues = list(issues)
     text = r["target_text"]
