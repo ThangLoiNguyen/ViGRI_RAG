@@ -48,7 +48,9 @@ from vigri.d4_baseline import fit_baseline, predict_baseline
 from vigri.d4_retrieve import retrieve
 from vigri.d5_classify import fuse_candidates, kb_from_cards, nearest
 from vigri.llm import DEFAULT_MODEL, cached_call, check_ollama, extract_json
-from vigri.rules import is_commitment, mentions_material_quantity, topic_mismatch
+from vigri.rules import (business_only_non_environmental, disclosure_requirements_met,
+                         has_environmental_measurement, is_commitment, mentions_material_quantity,
+                         topic_mismatch, topic_supported)
 
 LABEL_COLS = ["is_environmental", "gri_standard", "gri_disclosure", "evidence", "needs_review", "note"]
 LEVELS = {"DISCLOSURE", "STANDARD", "ENV", "NONE"}
@@ -58,13 +60,27 @@ LOW_CONFIDENCE = 0.6
 MAX_UNCALIBRATED_CONFIDENCE = 0.89
 ENV_DECISION_THRESHOLD = 0.5       # tune lại trên validation company-held-out của bộ dữ liệu 2026-11-24
 DISCLOSURE_THRESHOLD = 0.70        # tune lại trên validation; test không tham gia chọn ngưỡng
+ADDITIONAL_DISCLOSURE_THRESHOLD = 0.85  # phục hồi tối đa 1 mã bị LLM bỏ sót; precision-first
 STANDARD_THRESHOLD = 0.35
 MAX_BLOCK_CHARS = 3000     # cắt block quá dài trong prompt (model nhỏ như gemma4:e2b)
 VI_CHARS = set("ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ")
-ENV_KEYWORDS = ["môi trường", "phát thải", "khí nhà kính", "co2", "carbon", "net zero", "năng lượng", "điện năng",
+ENV_KEYWORDS = ["môi trường", "biến đổi khí hậu", "thiên tai", "phát thải", "khí nhà kính", "co2", "carbon", "net zero", "năng lượng", "điện năng",
+                "tiết kiệm điện", "tiết kiệm năng lượng",
                 "kwh", "điện mặt trời", "nhiên liệu", "nước thải", "nguồn nước", "sử dụng nước", "chất thải",
                 "rác thải", "tái chế", "nguyên vật liệu", "bao bì", "đa dạng sinh học", "trồng cây", "trồng rừng",
                 "khí thải", "iso 14001", "xanh", "bền vững"]
+
+# Các block này thường là nhãn điều hướng/heading bị OCR gắn nhầm thành list_item hoặc text.
+# Chúng cung cấp context cho block sau, nhưng không đủ bằng chứng để nhận disclosure.
+GENERIC_HEADING_RE = re.compile(
+    r"^(?:các?\s+)?(?:vấn đề|nội dung|khía cạnh|chủ đề|hoạt động)\s+(?:về|liên quan đến)\s+"
+    r"(?P<topic>môi trường|xã hội|quản trị|esg)$|"
+    r"^(?P<generic>hệ thống quản trị(?: tích hợp)?|phát triển bền vững|môi trường|xã hội|quản trị)$",
+    re.I,
+)
+# Theo guideline/dữ liệu silver hiện tại, heading "Phát triển bền vững" được giữ ở mức
+# ENV (không disclosure). Các heading xã hội/quản trị vẫn là NONE.
+ENV_HEADING_TOPICS = {"môi trường", "phát triển bền vững"}
 
 
 def text_quality(text):
@@ -80,6 +96,28 @@ def text_quality(text):
     if vi_ratio < 0.05:
         return "văn bản nghi mất dấu tiếng Việt"
     return None
+
+
+def deterministic_short_block_level(block):
+    """Trả ``(level, reason)`` cho mảnh OCR/semantic heading chắc chắn, ngược lại ``(None, None)``.
+
+    Không áp luật này cho table đã linearize vì một ô số ngắn vẫn có thể mang nghĩa khi
+    đi cùng header trong cùng target. Chỉ loại numeric fragment đứng độc lập và một tập
+    heading chung có mẫu rõ ràng; không dùng ngưỡng số từ rộng để tránh mất recall.
+    """
+    text = str(block.get("target_text") or "").strip()
+    if not text or block.get("content_type") == "table":
+        return None, None
+    compact = re.sub(r"\s+", " ", text)
+    if len(compact) <= 40 and not any(c.isalpha() for c in compact):
+        return "NONE", "mảnh OCR chỉ có số/ký hiệu, không đủ nội dung để gán nhãn"
+    match = GENERIC_HEADING_RE.fullmatch(norm_text(compact))
+    if not match:
+        return None, None
+    topic = match.group("topic") or match.group("generic") or ""
+    if topic in ENV_HEADING_TOPICS:
+        return "ENV", "semantic heading về môi trường; chỉ dùng làm context, không gán disclosure"
+    return "NONE", "semantic heading chung/ngoài môi trường; không phải block công bố"
 
 
 # ---------------------------------------------------------------- prompt mức block
@@ -107,6 +145,8 @@ B4. Có khớp đúng yêu cầu của một mã trong nhánh không?
       Có -> mã "GRI 30x-y".   Không -> chỉ nhánh "GRI 30x".
 Một đoạn có thể công bố NHIỀU nội dung: liệt kê ĐỦ các mã/nhánh mà đoạn thực sự công bố trong "gri_codes".
 Với mỗi mã, evidence phải là một hoặc nhiều trích dẫn NGUYÊN VĂN, liên tục và thực sự nằm trong đoạn target.
+TUYỆT ĐỐI không dùng câu chữ từ NGỮ CẢNH, VÍ DỤ, CANDIDATE hoặc Evidence ví dụ làm evidence cho target.
+Nếu target quá ngắn hoặc không chứa bằng chứng cho mã thì không được suy diễn từ ví dụ; trả ENV hoặc NONE.
 Không chép cả đoạn nếu chỉ một câu là bằng chứng. ENV dùng khóa "ENV"; NONE dùng evidence rỗng.
 level = mức cao nhất: DISCLOSURE nếu có ít nhất một mã "GRI 30x-y"; STANDARD nếu chỉ có nhánh "GRI 30x";
 ENV (môi trường chung, gri_codes = []) | NONE (gri_codes = []).
@@ -150,7 +190,9 @@ def build_block_prompt(block, candidates, kb, prev_text=""):
                 lines.append(f"  Evidence ví dụ: {' | '.join(ex['evidence'])[:300]}")
         for neg in nearest(block["target_text"], kb.get("hardneg", {}).get(c, []), 1):
             lines.append(f"  Phản ví dụ KHÔNG gán {c}: {neg['text'][:220]}")
-    lines += ["", f"MÃ DISCLOSURE ĐƯỢC PHÉP: {', '.join(candidates) or '-'}. "
+    lines += ["", "NHẮC LẠI: chỉ nội dung dưới mục ĐOẠN VĂN CẦN GÁN NHÃN được dùng làm bằng chứng; "
+                   "không sao chép nội dung ví dụ hoặc candidate.",
+              f"MÃ DISCLOSURE ĐƯỢC PHÉP: {', '.join(candidates) or '-'}. "
                   f"Nhánh (chỉ GRI 30x) được dùng GRI 301 đến GRI 308.",
               "", "OUTPUT:", "Trả về DUY NHẤT JSON đúng schema:",
               BLOCK_SCHEMA.replace("<block_id>", block["sample_id"])]
@@ -287,10 +329,19 @@ def filter_blocks(blocks, know, env_threshold=ENV_DECISION_THRESHOLD):
     for b, pe in zip(blocks, p_env):
         kw = [k for k in ENV_KEYWORDS if k in norm_text(b["target_text"])]
         b["_p_env"], b["_keywords"], b["_quality"] = float(pe), kw, text_quality(b["target_text"])
+        forced_level, forced_reason = deterministic_short_block_level(b)
+        if not forced_level and business_only_non_environmental(b["target_text"]):
+            forced_level, forced_reason = "NONE", "B0: ngữ cảnh kinh doanh, không có bằng chứng môi trường"
+        b["_forced_level"], b["_forced_reason"] = forced_level, forced_reason
+        if forced_level:
+            b["_env"] = forced_level != "NONE"
+            if b["_env"]:
+                kept.append(b)
+            continue
         # Các từ đơn "môi trường", "xanh", "bền vững" xuất hiện dày trong ngữ cảnh
         # kinh doanh/nơi làm việc; không đủ mạnh để override xác suất của bộ lọc.
         strong_kw = [k for k in kw if k not in ("môi trường", "xanh", "bền vững")]
-        b["_env"] = bool(pe >= env_threshold or strong_kw)
+        b["_env"] = bool(pe >= env_threshold or strong_kw or has_environmental_measurement(b["target_text"]))
         if b["_env"]:
             kept.append(b)
     return kept
@@ -364,27 +415,91 @@ def operational_confidence(level, codes, raw_confidence, record, source, decisio
     return round(max(score, 0.01), 2), round(raw, 2)
 
 
+def review_priority(score, needs_review=False, zero_shot=False):
+    """Chuyển score chưa calibration thành chính sách duyệt dễ hiểu.
+
+    Không gọi đây là xác suất. Zero-shot, cảnh báo hậu kiểm hoặc score
+    dưới 0,60 luôn phải được chuyên gia duyệt.
+    """
+    if zero_shot or needs_review or float(score) < LOW_CONFIDENCE:
+        return "Cao"
+    if float(score) < 0.80:
+        return "Trung bình"
+    return "Thấp"
+
+
 def _evidence_candidates(text):
     parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text or "") if s.strip()]
     return parts or ([text.strip()] if text and text.strip() else [])
 
 
-def best_evidence(text, code, kb):
-    """Fallback extractive: chọn câu nguyên văn khớp cue của nhãn, không tự sinh."""
+def _card_cues(kb, code):
+    """Cue của disclosure hoặc toàn bộ disclosure trong cùng nhánh STANDARD."""
     cards = kb.get("cards", {})
-    relevant = [card for c, card in cards.items() if c == code or to_standard(c) == to_standard(code)]
-    cues = [norm_text(x) for card in relevant for x in card.get("inclusion_cues", [])]
+    relevant = [card for c, card in cards.items() if c == code or ("-" not in code and to_standard(c) == code)]
+    return [norm_text(x) for card in relevant for x in card.get("inclusion_cues", []) if norm_text(x)]
+
+
+def _cue_matches(text, cue):
+    """Khớp cue theo cụm hoặc theo tập token để chịu được đảo trật tự từ tiếng Việt.
+
+    Chỉ cho fuzzy match khi có ít nhất hai token nội dung và yêu cầu tối thiểu 2/3 token;
+    nhờ đó ``phế liệu được tái sử dụng`` khớp ``tái sử dụng phế liệu`` nhưng một từ
+    chung như ``môi trường`` không đủ để chứng minh một disclosure cụ thể.
+    """
+    t, c = norm_text(text), norm_text(cue)
+    if not c:
+        return False
+    if c in t:
+        return True
+    stop = {"và", "hoặc", "các", "của", "trong", "theo", "được", "về", "cho", "tại"}
+    cue_tokens = {x for x in re.findall(r"\w+", c) if x not in stop and len(x) > 1}
+    if len(cue_tokens) < 2:
+        return False
+    text_tokens = set(re.findall(r"\w+", t))
+    hits = len(cue_tokens & text_tokens)
+    return hits >= 2 and hits / len(cue_tokens) >= 2 / 3
+
+
+def evidence_supported(text, code, kb):
+    """Evidence nguyên văn phải có cue của mã hoặc ít nhất tín hiệu của đúng nhánh.
+
+    Nhánh là hàng rào tối thiểu cho evidence do LLM trích chính xác từ target. Riêng
+    fallback tự động trong ``best_evidence`` vẫn bắt buộc cue cụ thể để không biến mọi
+    câu về nước thành bằng chứng cho một disclosure nước bất kỳ.
+    """
+    t = norm_text(text)
+    cues = _card_cues(kb, code)
+    return any(_cue_matches(t, cue) for cue in cues) or topic_supported(text, code)
+
+
+def target_environmental_signal(text):
+    """Tín hiệu môi trường nằm trong target, không dùng section/chapter để tự nâng nhãn."""
+    t = norm_text(text)
+    direct = [k for k in ENV_KEYWORDS if k not in ("xanh", "bền vững")]
+    return any(k in t for k in direct) or any(topic_supported(text, f"GRI 30{i}") for i in range(1, 9))
+
+
+def best_evidence(text, code, kb, allow_topic=False):
+    """Fallback extractive chỉ trả câu có tín hiệu thật; tuyệt đối không trả câu score=0.
+
+    Baseline không sinh evidence nên được phép trích câu có tín hiệu đúng nhánh. LLM đã
+    được yêu cầu trả evidence; nếu vi phạm schema thì fallback phải khắt khe hơn và cần
+    cue disclosure cụ thể.
+    """
+    cues = _card_cues(kb, code)
     parts = _evidence_candidates(text)
     if not parts:
         return []
     def score(sentence):
-        s = norm_text(sentence)
-        return sum(2 for cue in cues if cue and cue in s) + int(bool(re.search(r"\d", sentence)))
-    return [max(parts, key=score)]
+        cue_score = sum(2 for cue in cues if _cue_matches(sentence, cue))
+        return cue_score or int((allow_topic or not cues) and topic_supported(sentence, code))
+    best = max(parts, key=score)
+    return [best] if score(best) > 0 else []
 
 
-def extract_evidence(item, text, codes, kb, level):
-    """Chỉ nhận trích dẫn nằm nguyên văn trong target; thiếu thì fallback extractive."""
+def extract_evidence(item, text, codes, kb, level, allow_topic_fallback=False):
+    """Chỉ nhận trích dẫn nằm trong target và có tín hiệu cho nhãn; thiếu thì fallback an toàn."""
     raw = item.get("evidence") if isinstance(item, dict) else {}
     raw = raw if isinstance(raw, dict) else {}
     targets = codes if codes else (["ENV"] if level == "ENV" else [])
@@ -392,11 +507,18 @@ def extract_evidence(item, text, codes, kb, level):
     for code in targets:
         spans = raw.get(code, [])
         spans = [spans] if isinstance(spans, str) else spans if isinstance(spans, list) else []
-        valid = [str(s).strip() for s in spans if isinstance(s, str) and is_substring(s, text)]
+        exact = [str(s).strip() for s in spans if isinstance(s, str) and is_substring(s, text)]
+        valid = [s for s in exact if code == "ENV" or evidence_supported(s, code, kb)]
+        if exact and not valid:
+            issues.append(f"evidence nguyên văn không chứng minh {code}")
         if not valid:
-            valid = best_evidence(text, code, kb)
-            issues.append(f"thiếu evidence nguyên văn cho {code}; dùng trích xuất fallback")
-        out[code] = valid
+            valid = best_evidence(text, code, kb, allow_topic=allow_topic_fallback)
+            if valid:
+                issues.append(f"thiếu evidence hợp lệ cho {code}; dùng trích xuất fallback")
+            else:
+                issues.append(f"không có evidence hợp lệ trong target cho {code}")
+        if valid:
+            out[code] = valid
     return out, issues
 
 
@@ -405,6 +527,22 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
     if not r:
         return None
     model = model or DEFAULT_MODEL
+    forced_level = b.get("_forced_level")
+    if forced_level:
+        forced_env = forced_level == "ENV"
+        forced_text = r["target_text"]
+        return {
+            "document_id": r["document_id"], "block_id": r["block_id"], "page": r["page"], "chapter": r["chapter"],
+            "section": r["section_title"], "subsection": r["subsection_title"], "content_type": r["content_type"],
+            "text": forced_text, "is_environmental": forced_env, "label_level": forced_level, "gri_codes": "",
+            "gri_standard": "", "gri_disclosure": "",
+            "evidence": f"ENV: «{forced_text}»" if forced_env else "",
+            "confidence": MAX_UNCALIBRATED_CONFIDENCE, "raw_confidence": None,
+            "confidence_method": "deterministic_guard_v1", "source": "deterministic_guard",
+            "review_priority": "Thấp",
+            "reason": b.get("_forced_reason") or "luật bảo vệ block ngắn",
+            "candidates": "", "needs_review": False, "review_reason": "", "note": "",
+        }
     it, cands = None, []
     if use_llm:
         cands = block_candidates([r["_cands"]])
@@ -435,20 +573,106 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         source = f"llm:{model}"
     issues = list(issues)
     text = r["target_text"]
-    evidence_map, evidence_issues = extract_evidence(it or {}, text, codes, know["kb"], lvl)
+    evidence_map, evidence_issues = extract_evidence(
+        it or {}, text, codes, know["kb"], lvl, allow_topic_fallback=not source.startswith("llm"))
     if source.startswith("llm"):
         issues.extend(evidence_issues)
+    if codes:
+        supported = [code for code in codes if code in evidence_map]
+        dropped = [code for code in codes if code not in evidence_map]
+        if dropped:
+            issues.append("đã loại nhãn không có evidence hợp lệ: " + ", ".join(dropped))
+        if supported:
+            codes = supported
+            evidence_map = {code: evidence_map[code] for code in codes}
+            lvl = "DISCLOSURE" if any("-" in code for code in codes) else "STANDARD"
+        else:
+            branches = list(dict.fromkeys(to_standard(code) for code in dropped
+                                          if evidence_supported(text, to_standard(code), know["kb"])))
+            if branches:
+                lvl, codes = "STANDARD", branches
+                evidence_map = {code: best_evidence(text, code, know["kb"], allow_topic=True) for code in codes}
+                evidence_map = {code: spans for code, spans in evidence_map.items() if spans}
+                issues.append("đã hạ về nhánh GRI vì target không đủ bằng chứng disclosure")
+            elif target_environmental_signal(text):
+                lvl, codes, evidence_map = "ENV", [], {"ENV": [text]}
+                issues.append("đã hạ về ENV vì target chỉ có tín hiệu môi trường chung")
+            else:
+                lvl, codes, evidence_map = "NONE", [], {}
+                issues.append("đã hạ về NONE vì target không có bằng chứng môi trường")
+    # Evidence đúng chủ đề chưa có nghĩa là đủ yêu cầu disclosure.
+    # Ví dụ: "221 tấn CO2" không xác định Scope 1/2; giá nguyên liệu
+    # không phải khối lượng GRI 301-1.
+    if codes and source.startswith("llm"):
+        rejected = []
+        for code in list(codes):
+            if "-" not in code:
+                continue
+            ok, requirement_reason = disclosure_requirements_met(text, code)
+            if not ok:
+                rejected.append(code)
+                evidence_map.pop(code, None)
+                issues.append(f"đã loại {code}: {requirement_reason}")
+        if rejected:
+            codes = [code for code in codes if code not in rejected]
+            if codes:
+                lvl = "DISCLOSURE" if any("-" in code for code in codes) else "STANDARD"
+            elif business_only_non_environmental(text):
+                lvl, evidence_map = "NONE", {}
+            elif target_environmental_signal(text):
+                branches = list(dict.fromkeys(to_standard(code) for code in rejected
+                                              if topic_supported(text, code)))
+                if branches:
+                    lvl, codes = "STANDARD", branches
+                    evidence_map = {code: best_evidence(text, code, know["kb"], allow_topic=True)
+                                    for code in codes}
+                    evidence_map = {code: spans for code, spans in evidence_map.items() if spans}
+                else:
+                    lvl, codes, evidence_map = "ENV", [], {"ENV": [text]}
+            else:
+                lvl, codes, evidence_map = "NONE", [], {}
+    elif lvl == "ENV" and not target_environmental_signal(text):
+        lvl, evidence_map = "NONE", {}
+        issues.append("đã hạ ENV về NONE vì tín hiệu môi trường chỉ đến từ context/model")
+    top = max(r["_scores"].items(), key=lambda x: x[1]) if r["_scores"] else (None, 0.0)
+    if source.startswith("llm") and lvl in ("ENV", "STANDARD") and top[0] in set(cands) and \
+            top[1] >= DISCLOSURE_THRESHOLD:
+        promoted_evidence = best_evidence(text, top[0], know["kb"])
+        requirements_ok, _ = disclosure_requirements_met(text, top[0])
+        if promoted_evidence and requirements_ok:
+            codes = [c for c in codes if to_standard(c) != to_standard(top[0])] + [top[0]]
+            lvl = "DISCLOSURE"
+            evidence_map.pop("ENV", None)
+            evidence_map[top[0]] = promoted_evidence
+            issues = [i for i in issues if i != "không có evidence hợp lệ trong target cho ENV"]
+            issues.append(f"đã nâng {top[0]} từ baseline mạnh ({top[1]:.2f}) và cue nguyên văn; cần duyệt")
+    # LLM có thể gán đúng một disclosure nhưng bỏ sót nhánh thứ hai.
+    # Chỉ phục hồi DUY NHẤT top-1 baseline khi điểm rất mạnh, khác nhánh,
+    # có evidence trong target và vượt cổng yêu cầu disclosure.
+    selected_branches = {to_standard(c) for c in codes}
+    if source.startswith("llm") and lvl == "DISCLOSURE" and top[0] in set(cands) and \
+            top[1] >= ADDITIONAL_DISCLOSURE_THRESHOLD and to_standard(top[0]) not in selected_branches:
+        recovered_evidence = best_evidence(text, top[0], know["kb"])
+        requirements_ok, _ = disclosure_requirements_met(text, top[0])
+        if recovered_evidence and requirements_ok:
+            codes.append(top[0])
+            evidence_map[top[0]] = recovered_evidence
+            issues.append(f"đã bổ sung {top[0]} bị LLM bỏ sót từ baseline rất mạnh "
+                          f"({top[1]:.2f}); cần duyệt")
     if dec == "UNCERTAIN":
         issues.append("model không chắc chắn")
     if conf < LOW_CONFIDENCE:
         issues.append(f"độ tin cậy thô thấp ({conf:.2f})")
-    top = max(r["_scores"].items(), key=lambda x: x[1]) if r["_scores"] else (None, 0.0)
     if source.startswith("llm") and top[1] >= 0.7 and r["_p_env"] >= 0.5 and \
             to_standard(top[0]) not in {to_standard(c) for c in codes}:
         issues.append(f"baseline nghiêng về {top[0]} ({top[1]:.2f})")
     if source.startswith("llm") and codes and is_commitment(text):
         issues.append(f"đã tự hạ {', '.join(codes)} về ENV: đoạn là cam kết/mục tiêu, chưa có kết quả")
-        lvl, codes = "ENV", []
+        lvl, codes, evidence_map = "ENV", [], {"ENV": [text]}
+    if business_only_non_environmental(text):
+        if lvl != "NONE":
+            issues.append("đã hạ về NONE theo B0: chỉ là ngữ cảnh giá/chi phí/thị trường/chuỗi cung ứng")
+        lvl, codes, evidence_map = "NONE", [], {}
     if lvl in ("NONE", "ENV") and mentions_material_quantity(text):
         issues.append("có thể là GRI 301-1 (nguyên liệu có nêu khối lượng)")
     ctx = f"{r.get('section_title', '')} {r.get('subsection_title', '')}"
@@ -469,6 +693,10 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         lvl, codes, conf, r, source, dec, bool(evidence_map), issues)
     if calibrated_conf < LOW_CONFIDENCE:
         issues.append(f"điểm tin cậy vận hành thấp ({calibrated_conf:.2f})")
+    final_issues = list(dict.fromkeys(issues))
+    post_actions = [i for i in final_issues if i.startswith("đã ")]
+    final_reason = why + ((" | Hậu kiểm: " + "; ".join(post_actions)) if post_actions else "")
+    priority = review_priority(calibrated_conf, bool(final_issues), bool(zero_shot_selected))
     return {
         "document_id": r["document_id"], "block_id": r["block_id"], "page": r["page"], "chapter": r["chapter"],
         "section": r["section_title"], "subsection": r["subsection_title"], "content_type": r["content_type"],
@@ -477,9 +705,10 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         "evidence": "\n".join(f"{c}: " + " | ".join(f"«{s}»" for s in spans)
                               for c, spans in evidence_map.items()),
         "confidence": calibrated_conf, "raw_confidence": raw_conf,
-        "confidence_method": "operational_uncalibrated_v1", "source": source, "reason": why,
+        "confidence_method": "operational_uncalibrated_v1", "source": source, "reason": final_reason,
+        "review_priority": priority,
         "candidates": "; ".join(c["gri_code"] for c in r["_cands"]),
-        "needs_review": bool(issues), "review_reason": "; ".join(dict.fromkeys(issues)), "note": "",
+        "needs_review": bool(final_issues), "review_reason": "; ".join(final_issues), "note": "",
     }
 
 

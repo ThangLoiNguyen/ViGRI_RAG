@@ -216,7 +216,7 @@ def test_runtime_taxonomy_matches_24_code_library():
 
 
 def test_operational_confidence_is_conservative():
-    from vigri.label_excel import operational_confidence
+    from vigri.label_excel import operational_confidence, review_priority
     record = {"_p_env": 0.92, "_scores": {"GRI 302-1": 0.76, "GRI 305-1": 0.12}}
     score, raw = operational_confidence("DISCLOSURE", ["GRI 302-1"], 1.0, record, "llm:x", "YES", True, [])
     assert raw == 1.0 and 0.0 < score <= 0.89
@@ -224,6 +224,154 @@ def test_operational_confidence_is_conservative():
                                         ["baseline không đồng thuận"])
     uncertain, _ = operational_confidence("ENV", [], 0.95, record, "llm:x", "UNCERTAIN", True, [])
     assert flagged <= 0.59 and uncertain <= 0.49
+    assert review_priority(0.89) == "Thấp"
+    assert review_priority(0.71) == "Trung bình"
+    assert review_priority(0.59) == "Cao"
+    assert review_priority(0.89, needs_review=True) == "Cao"
+    assert review_priority(0.89, zero_shot=True) == "Cao"
+
+
+def test_tlg_short_block_guard_regressions():
+    """Các semantic heading/OCR fragment đã gây false positive trên giao diện TLG 2021."""
+    from vigri.label_excel import deterministic_short_block_level
+
+    cases = [
+        ("Hệ thống quản trị tích hợp", "list_item", "NONE"),
+        ("Các vấn đề về môi trường", "list_item", "ENV"),
+        ("Phát triển bền vững", "text", "ENV"),
+        ("Các vấn đề về xã hội", "list_item", "NONE"),
+        ("221", "text", "NONE"),
+    ]
+    for text, block_type, expected in cases:
+        got, reason = deterministic_short_block_level(
+            {"target_text": text, "content_type": "paragraph", "block_type": block_type})
+        assert got == expected and reason
+
+    # Một block ngắn nhưng có kết quả định lượng thật không được chặn.
+    assert deterministic_short_block_level(
+        {"target_text": "Đã giảm 12% điện năng.", "content_type": "paragraph", "block_type": "list_item"}) == (None, None)
+    # Table linearized được giữ vì số phải được hiểu cùng header trong target.
+    assert deterministic_short_block_level(
+        {"target_text": "Nước thải | 221", "content_type": "table", "block_type": "table"}) == (None, None)
+
+
+def test_evidence_gate_downgrades_hallucinated_tlg_labels(monkeypatch, tmp_path):
+    import vigri.label_excel as le
+
+    cards = {
+        "GRI 303-2": {"gri_code": "GRI 303-2", "title_vi": "Nước thải", "description": "d",
+                      "inclusion_cues": ["xử lý nước thải", "qcvn nước thải"], "exclusion_notes": []},
+        "GRI 304-2": {"gri_code": "GRI 304-2", "title_vi": "Đa dạng sinh học", "description": "d",
+                      "inclusion_cues": ["đa dạng sinh học", "bảo tồn"], "exclusion_notes": []},
+        "GRI 307-1": {"gri_code": "GRI 307-1", "title_vi": "Tuân thủ môi trường", "description": "d",
+                      "inclusion_cues": ["xử phạt về môi trường", "vi phạm pháp luật môi trường"],
+                      "exclusion_notes": []},
+    }
+    know = {"kb": {"cards": cards, "examples": {}, "hardneg": {}, "general": []},
+            "valid_standards": {f"GRI 30{i}" for i in range(1, 9)}, "valid_codes": set(cards),
+            "zero_shot_codes": set()}
+    cases = [
+        ("Các vấn đề về môi trường", "DISCLOSURE", ["GRI 303-2"],
+         {"GRI 303-2": ["Nước thải được xử lý đạt quy chuẩn."]}, "ENV"),
+        ("Các vấn đề về xã hội", "DISCLOSURE", ["GRI 304-2"],
+         {"GRI 304-2": ["Công ty tham gia trồng rừng và bảo tồn đa dạng sinh học."]}, "NONE"),
+        ("221", "STANDARD", ["GRI 307"],
+         {"GRI 307": ["Công ty không bị xử phạt về môi trường."]}, "NONE"),
+    ]
+    outputs = iter(cases)
+
+    def fake_call(prompt, cache_path, model, prompt_path=None, json_mode=False):
+        text, level, codes, evidence, _ = next(outputs)
+        assert text in prompt
+        return json.dumps({"level": level, "gri_codes": codes, "evidence": evidence,
+                           "decision": "YES", "confidence": 1.0, "reason": "lý do do model sinh"})
+
+    monkeypatch.setattr(le, "cached_call", fake_call)
+    for i, (text, _, _, _, expected) in enumerate(cases):
+        candidates = [{"gri_code": code} for code in cards]
+        r = {"sample_id": f"TLG_{i}", "block_id": f"TLG_{i}", "document_id": "TLG_2021_BCTN", "page": 5,
+             "chapter": "", "section_title": "", "subsection_title": "", "content_type": "paragraph",
+             "target_text": text, "_p_env": 0.95, "_scores": {code: 0.1 for code in cards}, "_cands": candidates}
+        b = {"sample_id": f"TLG_{i}", "document_id": "TLG_2021_BCTN", "page": 5, "target_text": text}
+        out = le.label_block(b, r, know, cache_dir=tmp_path / f"case_{i}")
+        assert out["label_level"] == expected
+        assert not out["gri_codes"]
+        assert "đã loại nhãn không có evidence hợp lệ" in out["review_reason"]
+        assert out["confidence"] <= 0.59
+
+
+def test_evidence_cue_matching_tolerates_word_order_without_accepting_generic_text():
+    from vigri.label_excel import evidence_supported
+
+    kb = {"cards": {
+        "GRI 306-4": {"inclusion_cues": ["tái sử dụng phế liệu"]},
+        "GRI 307-1": {"inclusion_cues": ["tuân thủ quy định môi trường"]},
+    }}
+    assert evidence_supported("Lượng nhựa phế liệu được tái sử dụng trong năm", "GRI 306-4", kb)
+    assert evidence_supported("Công ty tuân thủ tất cả quy định về bảo vệ môi trường", "GRI 307-1", kb)
+    assert not evidence_supported("Các vấn đề về môi trường", "GRI 307-1", kb)
+    assert not evidence_supported("221", "GRI 306-4", kb)
+
+
+def test_strong_baseline_and_target_cue_can_recover_inconsistent_llm_env(monkeypatch, tmp_path):
+    import vigri.label_excel as le
+
+    text = "Công ty áp dụng hệ thống xử lý nước thải đúng quy chuẩn trước khi xả ra môi trường."
+    card = {"gri_code": "GRI 303-2", "title_vi": "Nước thải", "description": "d",
+            "inclusion_cues": ["hệ thống xử lý nước thải"], "exclusion_notes": []}
+    know = {"kb": {"cards": {"GRI 303-2": card}, "examples": {}, "hardneg": {}, "general": []},
+            "valid_standards": {f"GRI 30{i}" for i in range(1, 9)}, "valid_codes": {"GRI 303-2"},
+            "zero_shot_codes": set()}
+
+    def fake_call(*args, **kwargs):
+        # Lỗi thực tế của Gemma: level ENV nhưng lại trả nhánh và evidence của nhánh.
+        return json.dumps({"level": "ENV", "gri_codes": ["GRI 303"],
+                           "evidence": {"GRI 303": ["hệ thống xử lý nước thải đúng quy chuẩn"]},
+                           "decision": "YES", "confidence": 0.95, "reason": "không có số liệu nên ENV"})
+
+    monkeypatch.setattr(le, "cached_call", fake_call)
+    r = {"sample_id": "B", "block_id": "B", "document_id": "X", "page": 1, "chapter": "",
+         "section_title": "", "subsection_title": "", "content_type": "paragraph", "target_text": text,
+         "_p_env": 0.99, "_scores": {"GRI 303-2": 0.95}, "_cands": [{"gri_code": "GRI 303-2"}]}
+    b = {"sample_id": "B", "document_id": "X", "page": 1, "target_text": text}
+    out = le.label_block(b, r, know, cache_dir=tmp_path)
+    assert out["label_level"] == "DISCLOSURE" and out["gri_disclosure"] == "GRI 303-2"
+    assert "hệ thống xử lý nước thải" in out["evidence"]
+    assert out["needs_review"] and "baseline mạnh" in out["review_reason"]
+    assert out["confidence"] <= 0.59
+
+
+def test_very_strong_baseline_recovers_one_missing_disclosure_branch(monkeypatch, tmp_path):
+    import vigri.label_excel as le
+
+    text = ("Theo dõi định mức sử dụng nước và triển khai tiết kiệm điện; "
+            "sử dụng nước tuần hoàn trong sản xuất.")
+    cards = {
+        "GRI 302-4": {"gri_code": "GRI 302-4", "title_vi": "Giảm năng lượng", "description": "d",
+                      "inclusion_cues": ["tiết kiệm điện"], "exclusion_notes": []},
+        "GRI 303-1": {"gri_code": "GRI 303-1", "title_vi": "Quản lý nước", "description": "d",
+                      "inclusion_cues": ["theo dõi định mức sử dụng nước", "nước tuần hoàn"],
+                      "exclusion_notes": []},
+    }
+    know = {"kb": {"cards": cards, "examples": {}, "hardneg": {}, "general": []},
+            "valid_standards": {f"GRI 30{i}" for i in range(1, 9)}, "valid_codes": set(cards),
+            "zero_shot_codes": set()}
+
+    monkeypatch.setattr(le, "cached_call", lambda *args, **kwargs: json.dumps({
+        "level": "DISCLOSURE", "gri_codes": ["GRI 302-4"],
+        "evidence": {"GRI 302-4": ["triển khai tiết kiệm điện"]},
+        "decision": "YES", "confidence": 0.95, "reason": "Có biện pháp tiết kiệm điện"
+    }))
+    r = {"sample_id": "W", "block_id": "W", "document_id": "X", "page": 1, "chapter": "",
+         "section_title": "", "subsection_title": "", "content_type": "paragraph", "target_text": text,
+         "_p_env": 0.99, "_scores": {"GRI 303-1": 0.94, "GRI 302-4": 0.60},
+         "_cands": [{"gri_code": "GRI 303-1"}, {"gri_code": "GRI 302-4"}]}
+    b = {"sample_id": "W", "document_id": "X", "page": 1, "target_text": text}
+    out = le.label_block(b, r, know, cache_dir=tmp_path)
+
+    assert set(out["gri_disclosure"].split("; ")) == {"GRI 302-4", "GRI 303-1"}
+    assert "đã bổ sung GRI 303-1" in out["review_reason"]
+    assert "Hậu kiểm" in out["reason"] and out["review_priority"] == "Cao"
 
 
 # ---- Lý do của LLM phải là tiếng Việt; lý do "chung chung" mà gán mã -> cần duyệt
@@ -268,6 +416,72 @@ def test_commitment_and_material_rules():
     assert not is_commitment("Năm 2025, Công ty đã hoàn thành kế hoạch giảm 5% điện năng tiêu thụ.")
     assert mentions_material_quantity("Cung cấp khoảng 410.000 tấn sữa tươi nguyên liệu cho các nhà máy.")
     assert not mentions_material_quantity("Doanh thu đạt 60.000 tỷ đồng.")
+
+
+def test_precision_first_disclosure_requirements():
+    from vigri.rules import disclosure_requirements_met
+
+    accepted = [
+        ("Nước (m3): 41.435", "GRI 303-3"),
+        ("Dầu DO (lít): 800", "GRI 302-1"),
+        ("Tổng lượng điện tiêu thụ là 8.050.570 kWh.", "GRI 302-1"),
+        ("Hệ thống giúp tiết kiệm 3% lượng điện tiêu thụ từ lưới điện.", "GRI 302-1"),
+        ("Hệ thống giúp giảm khoảng 221 tấn CO2 thải ra môi trường.", "GRI 305-5"),
+        ("Nhựa phế liệu được tái sử dụng 461.794 kg, chiếm 15%.", "GRI 306-4"),
+        ("Nước thải được xử lý đạt QCVN trước khi xả.", "GRI 303-2"),
+    ]
+    rejected = [
+        ("221 tấn CO2/năm", "GRI 305-1"),
+        ("221 tấn CO2/năm", "GRI 305-2"),
+        ("Giá nguyên liệu chiếm 70% giá thành.", "GRI 301-1"),
+        ("Lắp đèn LED để tiết kiệm điện.", "GRI 302-1"),
+        ("Theo dõi và khoán định mức sử dụng nước.", "GRI 303-5"),
+        ("Chủ động nguồn nguyên liệu khi chuỗi cung ứng đứt gãy.", "GRI 308-1"),
+    ]
+    for text, code in accepted:
+        assert disclosure_requirements_met(text, code)[0], (text, code)
+    for text, code in rejected:
+        assert not disclosure_requirements_met(text, code)[0], (text, code)
+
+
+def test_filter_guards_business_context_and_keeps_short_measurements():
+    from vigri.rules import business_only_non_environmental, has_environmental_measurement
+
+    assert business_only_non_environmental(
+        "Giá nguyên vật liệu tăng mạnh, ảnh hưởng đến giá thành sản xuất.")
+    assert business_only_non_environmental(
+        "Công ty giảm tồn kho và chủ động nguyên liệu khi chuỗi cung ứng đứt gãy.")
+    assert not business_only_non_environmental(
+        "Công ty tái sử dụng 461.794 kg nhựa phế liệu để giảm chất thải.")
+    assert has_environmental_measurement("Nước (m3): 41.435")
+    assert has_environmental_measurement("Dầu DO (lít): 800")
+    assert not has_environmental_measurement("Giá nguyên liệu tăng 15%.")
+
+
+def test_llm_disclosure_gate_downgrades_ambiguous_co2_scope(monkeypatch, tmp_path):
+    import vigri.label_excel as le
+
+    text = "221 tấn CO2/năm"
+    card = {"gri_code": "GRI 305-2", "title_vi": "Phát thải Scope 2", "description": "d",
+            "inclusion_cues": ["CO2", "phát thải"], "exclusion_notes": []}
+    know = {"kb": {"cards": {"GRI 305-2": card}, "examples": {}, "hardneg": {}, "general": []},
+            "valid_standards": {f"GRI 30{i}" for i in range(1, 9)}, "valid_codes": {"GRI 305-2"},
+            "zero_shot_codes": set()}
+
+    monkeypatch.setattr(le, "cached_call", lambda *args, **kwargs: json.dumps({
+        "level": "DISCLOSURE", "gri_codes": ["GRI 305-2"],
+        "evidence": {"GRI 305-2": [text]}, "decision": "YES", "confidence": 1.0,
+        "reason": "Bằng chứng có số liệu CO2"
+    }))
+    r = {"sample_id": "CO2", "block_id": "CO2", "document_id": "X", "page": 1, "chapter": "",
+         "section_title": "", "subsection_title": "", "content_type": "paragraph", "target_text": text,
+         "_p_env": 0.99, "_scores": {"GRI 305-2": 0.4}, "_cands": [{"gri_code": "GRI 305-2"}]}
+    b = {"sample_id": "CO2", "document_id": "X", "page": 1, "target_text": text}
+    out = le.label_block(b, r, know, cache_dir=tmp_path)
+
+    assert out["label_level"] == "STANDARD"
+    assert out["gri_codes"] == "GRI 305" and not out["gri_disclosure"]
+    assert "đã loại GRI 305-2" in out["review_reason"]
 
 
 # ---- gán nhãn cả block bằng LLM (LLM được giả lập)

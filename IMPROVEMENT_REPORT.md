@@ -37,9 +37,9 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 
 | File | Env P/R/F1 | Label micro-F1 | Cần duyệt |
 |---|---|---:|---:|
-| DPM_2024 | 0,5633 / 0,9713 / 0,7131 | 0,7407 | 275/312 |
-| TLG_2021 | 0,8163 / 0,8889 / 0,8511 | 0,6341 | 36/65 |
-| VGT_2023 | 0,7037 / 0,9268 / 0,8000 | 0,7429 | 40/57 |
+| DPM_2024 | 0,7353 / 0,8621 / 0,7937 | 0,7547 | 271/308 |
+| TLG_2021 | 1,0000 / 0,7556 / 0,8608 | 0,6667 | 35/59 |
+| VGT_2023 | 0,8222 / 0,9024 / 0,8605 | 0,7429 | 38/56 |
 
 ## Lỗi và rủi ro đã xác định
 
@@ -66,7 +66,39 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 - Không cho các từ mơ hồ `môi trường`, `xanh`, `bền vững` tự override bộ lọc.
 - Tách `raw_confidence` và `confidence` vận hành. Điểm vận hành kết hợp LLM/LR, agreement, evidence; cắm trần
   0,89, tối đa 0,59 khi có cảnh báo và 0,49 khi model trả `UNCERTAIN`.
-- UI ghi rõ confidence chưa hiệu chuẩn; output chi tiết lưu cả phương pháp tính.
+- UI chỉ hiển thị điểm tin cậy vận hành; đã ẩn `raw_confidence` và cách tính để tránh
+  người dùng hiểu nhầm. Hai trường audit vẫn được giữ trong file chi tiết, không dùng làm xác suất đúng.
+- Thêm deterministic guard cho semantic heading và OCR fragment: numeric-only block bị loại; heading môi trường/
+  phát triển bền vững chỉ được giữ ở mức ENV; heading xã hội/quản trị không được gửi LLM.
+- Evidence gate bắt buộc trích dẫn phải nằm trong target và có tín hiệu đúng nhánh/cue. Evidence từ few-shot example
+  không còn được fallback thành chính target; nhãn không có bằng chứng bị loại hoặc hạ xuống STANDARD/ENV/NONE.
+- Prompt nhắc lại hai lần rằng context, candidate và example không phải evidence của target.
+- Khi LLM trả level mâu thuẫn (ví dụ `ENV` nhưng target có cue disclosure), hệ thống chỉ phục hồi disclosure nếu
+  baseline đạt ngưỡng 0,70, mã nằm trong candidate và có cue nguyên văn; kết quả phục hồi luôn bắt buộc duyệt.
+- Audit guard trên 140.029 block: 7.061 block được xử lý quyết định, không block nào có gold disclosure bị chặn;
+  chỉ còn một bất đồng ENV/NONE ở một heading `Môi trường` trong silver label.
+- Thêm cổng yêu cầu riêng cho 24 disclosure. Ví dụ: GRI 301-1 phải có khối lượng/thể tích;
+  GRI 305-1/2/3 phải có phạm vi/nguồn phát thải; GRI 303-5 phải có lượng/tỷ lệ nước;
+  GRI 308 phải nêu rõ tiêu chí hoặc tác động môi trường của nhà cung cấp.
+- Thêm B0 guard cho giá/chi phí nguyên liệu, năng suất, tồn kho và đứt gãy chuỗi cung ứng
+  không có bằng chứng môi trường; đồng thời giữ các dòng đo ngắn như `Nước (m3)` và `Dầu DO (lít)`.
+- Giao diện mặc định `max_blocks=0` (chạy tất cả); nếu người dùng giới hạn, app hiển thị cảnh báo
+  rằng kết quả chưa đầy đủ và không được dùng để đánh giá recall.
+
+Replay trên TLG 2021: tầng lọc tăng từ P/R/F1 `0,6563/0,9333/0,7706` lên
+`0,7627/1,0000/0,8654`. Replay cổng disclosure trên 50 output LLM cũ tăng micro-precision
+từ `0,3514` lên `0,6667` và micro-F1 từ `0,4727` lên `0,6667`; đây là replay hậu kiểm,
+không phải benchmark LLM mới toàn bộ 59 block.
+
+Hậu kiểm bổ sung ngày 24/11/2026:
+
+- Giao diện đổi tên điểm thành **Mức tin cậy sau hậu kiểm (không phải xác suất)** và bổ sung
+  **Ưu tiên duyệt: Cao/Trung bình/Thấp**. Zero-shot, mọi cảnh báo hoặc điểm dưới 0,60 luôn ở mức Cao.
+- Cho phép phục hồi tối đa một disclosure bị LLM bỏ sót khi baseline đạt ít nhất 0,85, thuộc một nhánh chưa được chọn,
+  có evidence nguyên văn và vượt cổng yêu cầu riêng của mã. Mọi trường hợp phục hồi đều bắt buộc duyệt và có audit trace.
+- Lý do cuối cùng nay ghi cả kết luận hậu kiểm, tránh tình trạng lý do của LLM mâu thuẫn với nhãn sau rule.
+- Replay đầy đủ 59 block môi trường của TLG đạt disclosure precision/recall/micro-F1 `0,7600/0,7600/0,7600`;
+  environment P/R/F1 `1,0000/0,8222/0,9024`. Đây vẫn chỉ là một tài liệu, chưa phải ước lượng tổng quát.
 
 ## Ưu tiên cải thiện
 
@@ -88,10 +120,10 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 
 ## Xác minh kỹ thuật
 
-- `pytest -q`: 21 passed.
+- `pytest -q`: 31 passed.
 - Taxonomy audit strict: 24 mã runtime, 23 mã supervised, chỉ `GRI 308-2` zero-positive.
 - Production knowledge: 948 cards, đúng 24 card-code; kiểm tra không có card/candidate ngoài profile.
-- Streamlit AppTest: render không exception; có uploader/toggle và cảnh báo Ollama đúng trạng thái.
+- Streamlit AppTest: render không exception; `Số block môi trường tối đa` mặc định bằng 0.
 - HTTP health của Streamlit: 200 `ok` tại port kiểm thử 8511.
 - Smoke taxonomy mới trên 2 mẫu company-held-out (1 ENV call, 1 negative): environment F1 1,0,
   không có disclosure để tính multi-label. Response là cache hit đúng prompt hash; chỉ xác nhận luồng không lỗi.

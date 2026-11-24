@@ -65,8 +65,8 @@ up = st.file_uploader("File Excel", type=["xlsx"], label_visibility="collapsed")
 o1, o2, o3 = st.columns(3)
 use_llm = o1.toggle("Dùng LLM (chính xác hơn, chậm hơn)", value=True,
                     help="Tắt: chỉ dùng baseline TF-IDF + LR, không cần Ollama, vài giây là xong.")
-max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 100,
-                             help="Mỗi block là một lần gọi LLM. Muốn chạy thử nhanh thì đặt 20.")
+max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 0,
+                             help="Mặc định 0 để không bỏ sót block ở cuối tài liệu. Chỉ đặt giới hạn khi chạy thử.")
 thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, ENV_DECISION_THRESHOLD, 0.05)
 
 if up is not None and st.button("▶ Gán nhãn file", type="primary"):
@@ -113,8 +113,8 @@ res = st.session_state.get("file_result")
 if res:
     df = pd.DataFrame(res["rows"])
     st.subheader(f"Kết quả: {res['name']}")
-    st.caption(f"Gán bởi {res['who']}. 'Tin cậy vận hành' là điểm thận trọng chưa hiệu chuẩn trên gold set, "
-               "không phải xác suất đúng; các block ⚠ cần người duyệt.")
+    st.caption(f"Gán bởi {res['who']}. 'Mức tin cậy sau hậu kiểm' chỉ dùng để xếp hạng rủi ro, "
+               "không phải xác suất đúng; hãy duyệt các block có ưu tiên Cao hoặc ký hiệu ⚠.")
     d1, d2, _ = st.columns([1, 1, 2])
     for col, f, text in zip((d1, d2), res["files"], ("⬇ File Excel đã gán nhãn", "⬇ Chi tiết từng block")):
         if Path(f).exists():
@@ -122,6 +122,10 @@ if res:
     if df.empty:
         st.info("Không có block nào qua bước lọc môi trường.")
     else:
+        if "review_priority" not in df:
+            df["review_priority"] = df.apply(
+                lambda x: "Cao" if bool(x.get("needs_review")) or float(x.get("confidence", 0)) < 0.60
+                else "Trung bình" if float(x.get("confidence", 0)) < 0.80 else "Thấp", axis=1)
         m = st.columns(5)
         m[0].metric("Block nội dung", res["n_blocks"])
         m[1].metric("Block qua lọc môi trường", res["n_env"])
@@ -129,8 +133,8 @@ if res:
         m[3].metric("Block có mã GRI", int((df["label_level"] == "DISCLOSURE").sum()))
         m[4].metric("Block cần duyệt ⚠", int(df["needs_review"].sum()))
         if res["n_kept"] < res["n_env"]:
-            st.caption(f"Chạy thử: đã gán {res['n_kept']}/{res['n_env']} block qua lọc; "
-                       "các block còn lại để trống nhãn trong file Excel.")
+            st.warning(f"Kết quả chưa đầy đủ: mới gán {res['n_kept']}/{res['n_env']} block qua lọc. "
+                       "Các block còn lại để trống nhãn; không dùng lượt chạy này để đánh giá recall.")
         st.markdown(" ".join(f"<span style='background:{c};color:#1a202c;padding:2px 8px;border-radius:4px'>"
                              f"{name}</span>" for c, name in LEVEL_STYLE.values())
                     + " <span style='opacity:0.75'>không liên quan</span>", unsafe_allow_html=True)
@@ -164,13 +168,11 @@ if res:
                             + (f" · **{', '.join(r['_codes'])}**" if r["_codes"] else ""))
                 st.markdown(block_html(r), unsafe_allow_html=True)
                 with st.expander("Chi tiết nhãn"):
-                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "raw_confidence",
-                                                    "confidence_method", "reason",
+                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "review_priority", "reason",
                                                     "review_reason", "candidates"]].rename(columns={
                                      "label_level": "Mức", "gri_codes": "Mã / nhánh",
-                                     "confidence": "Tin cậy vận hành (chưa hiệu chuẩn)",
-                                     "raw_confidence": "Confidence thô của model",
-                                     "confidence_method": "Cách tính confidence",
+                                     "confidence": "Mức tin cậy sau hậu kiểm (không phải xác suất)",
+                                     "review_priority": "Ưu tiên duyệt",
                                      "reason": "Lý do", "review_reason": "Cần duyệt vì",
                                      "candidates": "Candidate"}), hide_index=True, width="stretch")
             shown += 1
