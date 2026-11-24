@@ -188,6 +188,17 @@ def test_validate_block_levels():
     assert empty[:2] == ("ENV", []) and empty[5]
 
 
+def test_operational_confidence_is_conservative():
+    from vigri.label_excel import operational_confidence
+    record = {"_p_env": 0.92, "_scores": {"GRI 302-1": 0.76, "GRI 305-1": 0.12}}
+    score, raw = operational_confidence("DISCLOSURE", ["GRI 302-1"], 1.0, record, "llm:x", "YES", True, [])
+    assert raw == 1.0 and 0.0 < score <= 0.89
+    flagged, _ = operational_confidence("DISCLOSURE", ["GRI 302-1"], 1.0, record, "llm:x", "YES", True,
+                                        ["baseline không đồng thuận"])
+    uncertain, _ = operational_confidence("ENV", [], 0.95, record, "llm:x", "UNCERTAIN", True, [])
+    assert flagged <= 0.59 and uncertain <= 0.49
+
+
 # ---- Lý do của LLM phải là tiếng Việt; lý do "chung chung" mà gán mã -> cần duyệt
 def test_reason_language_and_contradiction():
     from vigri.common import clean_reason
@@ -265,6 +276,7 @@ def test_label_block_whole_block(monkeypatch):
     assert out["text"] == text
     assert "18,2 triệu kWh điện" in out["evidence"] and "Nước thải được xử lý" in out["evidence"]
     assert out["needs_review"] and "nhãn zero-shot" in out["review_reason"]
+    assert out["confidence"] < 0.6 and "điểm tin cậy vận hành thấp" in out["review_reason"]
 
 
 # ---- toàn bộ luồng của app, không cần LLM: Excel -> lọc -> candidate -> nhãn -> Excel kết quả

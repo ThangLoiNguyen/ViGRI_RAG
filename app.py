@@ -107,7 +107,8 @@ res = st.session_state.get("file_result")
 if res:
     df = pd.DataFrame(res["rows"])
     st.subheader(f"Kết quả: {res['name']}")
-    st.caption(f"Gán bởi {res['who']}. Nhãn là gợi ý của model, các block ⚠ cần người duyệt.")
+    st.caption(f"Gán bởi {res['who']}. 'Tin cậy vận hành' là điểm thận trọng chưa hiệu chuẩn trên gold set, "
+               "không phải xác suất đúng; các block ⚠ cần người duyệt.")
     d1, d2, _ = st.columns([1, 1, 2])
     for col, f, text in zip((d1, d2), res["files"], ("⬇ File Excel đã gán nhãn", "⬇ Chi tiết từng block")):
         if Path(f).exists():
@@ -157,9 +158,13 @@ if res:
                             + (f" · **{', '.join(r['_codes'])}**" if r["_codes"] else ""))
                 st.markdown(block_html(r), unsafe_allow_html=True)
                 with st.expander("Chi tiết nhãn"):
-                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "reason",
+                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "raw_confidence",
+                                                    "confidence_method", "reason",
                                                     "review_reason", "candidates"]].rename(columns={
-                                     "label_level": "Mức", "gri_codes": "Mã / nhánh", "confidence": "Tin cậy",
+                                     "label_level": "Mức", "gri_codes": "Mã / nhánh",
+                                     "confidence": "Tin cậy vận hành (chưa hiệu chuẩn)",
+                                     "raw_confidence": "Confidence thô của model",
+                                     "confidence_method": "Cách tính confidence",
                                      "reason": "Lý do", "review_reason": "Cần duyệt vì",
                                      "candidates": "Candidate"}), hide_index=True, width="stretch")
             shown += 1

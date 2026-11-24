@@ -19,8 +19,9 @@ Block môi trường
 File Excel đã gán nhãn + file chi tiết từng block
 ```
 
-Kiến thức production được dựng từ toàn bộ 113 workbook V3 trong `data/raw`
-(112 workbook có block nội dung; `DQC_2024` chỉ có tiêu đề). Khi gán một file đã có trong
+Kiến thức production được dựng từ 110 workbook mới nhất trong `data/raw`
+(109 workbook có block nội dung; `DQC_2024` không có block được gán). Ba workbook khác được giữ ngoài
+corpus trong `test_file/` để smoke test giao diện. Khi gán một file đã có trong
 corpus, các block cùng `document_id` bị loại khỏi knowledge pool. Benchmark nghiên cứu dùng
 split cố định theo doanh nghiệp để các báo cáo cùng công ty không rò rỉ qua các split.
 
@@ -42,8 +43,9 @@ split cố định theo doanh nghiệp để các báo cáo cùng công ty khôn
 | `vigri/rules.py` | Luật hậu kiểm theo cây quyết định (cam kết → ENV, từ khóa của nhánh) |
 | `vigri/llm.py` | Gọi Ollama, cache câu trả lời theo prompt + model |
 | `kb/gri_env_standards.json` | Thẻ chuẩn GRI 301–308 (diễn giải từ GRI Standards) |
-| `data/raw/` | 113 workbook V3, giữ nhãn, evidence, confidence và `needs_review` |
-| `data/qa/` | Manifest, confidence, review queue và quality report đi kèm bộ V3 |
+| `data/raw/` | 110 workbook gán nhãn mới nhất dùng dựng corpus/model |
+| `test_file/` | 3 workbook chọn ngẫu nhiên có seed, tuyệt đối không đưa vào corpus |
+| `kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` | Thư viện bổ sung cho 24/32 mã; đồng bộ bằng `python -m vigri.sync_gri_library` |
 | `data/processed/samples.jsonl.gz` | Các block đã gán nhãn, dựng từ `data/raw` |
 | `data/processed/{train,validation,test}.jsonl.gz` | Split company-held-out dùng cho benchmark |
 | `data/processed/split_manifest.json` | Seed, assignment và phân bố nhãn từng split |
@@ -110,8 +112,8 @@ python -m vigri.d2_dataset
 python -m vigri.d2_split --seed 42 --trials 10000
 ```
 
-Thư mục `test_file/` hiện giữ ba báo cáo chỉ dùng để kiểm thử giao diện:
-`CMX_2021_BCTN`, `DBC_2022_BCTN`, `HPG_2025_BCTN`. Ba file này không nằm trong
+Thư mục `test_file/` hiện giữ ba báo cáo được chọn ngẫu nhiên với seed `20261124` chỉ dùng để kiểm thử giao diện:
+`DPM_2024_BCTN`, `TLG_2021_BCTN`, `VGT_2023_BCTN`. Ba file này không nằm trong
 `data/raw`, vì vậy không được đọc vào `samples.jsonl.gz` hay model giao diện. Các báo cáo
 năm khác của cùng doanh nghiệp vẫn thuộc tập huấn luyện; do đó đây là document-held-out
 phục vụ smoke test giao diện, không phải company-held-out benchmark.
@@ -145,5 +147,7 @@ pytest -q
   thay đổi. Xóa thư mục `outputs/` để chạy lại từ đầu.
 - Ollama chạy ở địa chỉ khác `http://localhost:11434` thì đặt biến môi trường `OLLAMA_URL`.
 - Nhãn là gợi ý của model; các block có cờ `needs_review` cần người kiểm tra lại.
-- Bộ V3 là nhãn assistant-guided theo rule, không phải gold label đã được chuyên gia độc lập
-  phê duyệt. Baseline dùng confidence làm trọng số và RAG ưu tiên ví dụ đa dạng/high-confidence.
+- Bộ nhãn hiện tại chưa phải gold label được chuyên gia độc lập phê duyệt. Workbook mới không có
+  `confidence_per_label` hay `needs_review`, vì vậy sample weighting theo confidence hiện không hoạt động.
+- Cột `confidence` trong file chi tiết là **điểm vận hành chưa hiệu chuẩn**, không phải xác suất dự đoán đúng.
+  `raw_confidence` giữ số thô từ model để audit; điểm vận hành luôn dưới 0,90 và bị hạ khi hậu kiểm có cảnh báo.

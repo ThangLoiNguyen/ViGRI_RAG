@@ -4,167 +4,226 @@
     "knowledge_source": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\train.jsonl.gz",
     "sample_strategy": "branch-stratified + ENV + negative",
     "per_standard": 1,
-    "n_env": 2,
-    "n_negative": 2,
-    "env_threshold": 0.4
+    "n_env": 1,
+    "n_negative": 1,
+      "env_threshold": 0.5,
+      "latency_measurement": "first uncached run; report regenerated from cache after confidence review-flag fix"
   },
   "result": {
-    "sample_size": 6,
-    "llm_calls": 4,
+    "sample_size": 7,
+    "llm_calls": 6,
     "environment": {
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
     },
     "multilabel": {
-      "micro_precision": 0.7777777777777778,
-      "micro_recall": 0.6363636363636364,
-      "micro_f1": 0.7,
-      "exact_match": 0.6666666666666666
+      "micro_precision": 0.6428571428571429,
+      "micro_recall": 0.6923076923076923,
+      "micro_f1": 0.6666666666666666,
+      "exact_match": 0.2857142857142857
     },
     "latency": {
-      "total_seconds": 246.53803062438965,
-      "mean_seconds_per_call": 61.63450765609741
+      "total_seconds": 485.0373685359955,
+      "mean_seconds_per_call": 80.83956142266591
     },
-    "review_rate": 0.16666666666666666,
+    "review_rate": 0.5714285714285714,
     "details": [
       {
-        "sample_id": "SBT_2021_BCTN_block_003886",
-        "document_id": "SBT_2021_BCTN",
+        "sample_id": "STK_2022_BCTN_block_000542",
+        "document_id": "STK_2022_BCTN",
         "truth_environmental": true,
         "truth_labels": [
-          "GRI 302-1",
-          "GRI 303-1",
+          "GRI 301-2",
           "GRI 303-2",
-          "GRI 304-2",
           "GRI 306-1",
-          "GRI 306-2",
-          "GRI 308-2"
+          "GRI 306-2"
         ],
         "predicted_level": "DISCLOSURE",
         "predicted_labels": [
-          "GRI 303-1",
+          "GRI 301-2",
+          "GRI 302-4",
           "GRI 303-2",
-          "GRI 302-1",
-          "GRI 305-5"
+          "GRI 306-1",
+          "GRI 306-2"
         ],
         "candidate_codes": [
-          "GRI 303-1",
-          "GRI 304-2",
           "GRI 306-1",
           "GRI 306-2",
           "GRI 301-2",
           "GRI 303-2",
-          "GRI 305-5",
-          "GRI 302-1"
+          "GRI 306-3",
+          "GRI 303-1",
+          "GRI 302-4"
         ],
-        "confidence": 1.0,
+        "confidence": 0.57,
+        "raw_confidence": 1.0,
+        "confidence_method": "operational_uncalibrated_v1",
         "needs_review": true,
-        "review_reason": "đoạn không có từ khóa của nhánh GRI 305",
-        "evidence": "GRI 303-1: «~1,6 triệu lít nước tinh khiết Miaqua từ quá trình bốc hơi nước mía trong quá trình luyện Đường»\nGRI 303-2: «100% nước thải sau sản xuất được xử lý và tận dụng để giải nhiệt máy móc, tưới cây, nuôi cá.» | «Hệ thống xử lý nước thải đạt Quy chuẩn Việt Nam 40:2011/BTNMT»\nGRI 302-1: «~103 triệu KWh tổng sản lượng Điện thương phẩm phát vào lưới điện quốc gia»\nGRI 305-5: «~1 triệu tấn bã mía được đưa vào tái sản xuất, tạo ra nguồn điện phục vụ cho tiêu thụ nội bộ và phát vào lưới điện quốc gia, đồng thời giảm thiểu tối đa chất thải ra môi trường» | «~25 trạm điện mặt trời với tổng công suất lắp đặt ~21,46 Mwp phục vụ cho các nhà máy và văn phòng của TTC Biên Hoà»",
-        "latency_seconds": 81.55227494239807
+        "review_reason": "điểm tin cậy vận hành thấp (0.57)",
+        "evidence": "GRI 301-2: «STK đã thực hiện nghiên cứu phát triển các loại sản phẩm mới như sợi Recycled (sử dụng Recycled PET chip được tái chế từ các chai nhựa polyester để giảm thiểu khai thác dầu mỏ), sợi màu (giảm lượng nước sử dụng và không dùng đến các hóa chất độc hại) và phối hợp với đơn vị cung ứng để nâng cao chất lượng sản phẩm ống giấy POY để có thể tái sử dụng lại nhiều lần (qua đó hạn chế việc khai thác rừng).»\nGRI 302-4: «Công ty đang vận hành hệ thống điện mặt trời áp mái với công suất 10,5MWp, giúp tiết kiệm lượng tiêu thụ điện năng, giảm khí thải CO 2 .»\nGRI 303-2: «Đối với nước thải: có hệ thống thu gom nước thải để xử lý trước khi đưa vào mạng lưới xử lý nước thải của Khu công nghiệp.»\nGRI 306-1: «Đối với chất thải độc hại và không độc hại: phân loại và thu gom tập trung tại nơi quy định cho từng loại chất thải.»\nGRI 306-2: «Trong quá trình sản xuất và hoạt động của Công ty có thể gây ra tác động đến môi trường như các chất thải rắn và lỏng, khí thải, nước thải, tiếng ồn và bụi»",
+        "latency_seconds": 187.2
       },
       {
-        "sample_id": "SBT_2023_BCTN_block_006470",
-        "document_id": "SBT_2023_BCTN",
+        "sample_id": "IMP_2024_BCTN_block_001181",
+        "document_id": "IMP_2024_BCTN",
         "truth_environmental": true,
         "truth_labels": [
-          "GRI 301-1",
-          "GRI 302-1",
-          "GRI 302-3",
-          "GRI 305-5"
+          "GRI 305-1",
+          "GRI 306-2",
+          "GRI 307-1"
         ],
         "predicted_level": "DISCLOSURE",
         "predicted_labels": [
-          "GRI 301-1",
-          "GRI 302-1",
-          "GRI 302-3",
-          "GRI 302-4",
-          "GRI 305-5"
-        ],
-        "candidate_codes": [
-          "GRI 302-1",
-          "GRI 302-4",
-          "GRI 305-5",
-          "GRI 302-3",
-          "GRI 305-2",
-          "GRI 301-1"
-        ],
-        "confidence": 1.0,
-        "needs_review": false,
-        "review_reason": "",
-        "evidence": "GRI 301-1: «sản lượng tiêu thụ của Công ty tiếp tục ghi nhận tăng đạt trên 1 triệu tấn Đường»\nGRI 302-1: «nhu cầu sử dụng điện phục vụ sản suất ngày càng tăng»\nGRI 302-3: «từ 37,98 Kwh/Tấn mía xuống 37,19 Kwh/Tấn mía»\nGRI 302-4: «Công ty đã tiết giảm 4% tiêu hao điện so với NĐ trước, từ 37,98 Kwh/Tấn mía xuống 37,19 Kwh/Tấn mía»\nGRI 305-5: «giảm phát thải khí nhà kính»",
-        "latency_seconds": 63.44146537780762
-      },
-      {
-        "sample_id": "MPC_2021_BCTN_block_000018",
-        "document_id": "MPC_2021_BCTN",
-        "truth_environmental": true,
-        "truth_labels": [],
-        "predicted_level": "ENV",
-        "predicted_labels": [],
-        "candidate_codes": [
-          "GRI 305-5",
-          "GRI 306-2",
-          "GRI 306-1",
-          "GRI 301-1",
-          "GRI 302-4",
-          "GRI 303-2",
-          "GRI 302-1",
-          "GRI 303-1"
-        ],
-        "confidence": 0.95,
-        "needs_review": false,
-        "review_reason": "",
-        "evidence": "ENV: «Chiến lược tiếp theo trong kế hoạch 5 năm giai đoạn 2021 - 2025, Minh Phú với tầm nhìn phát triển chuỗi giá trị tôm hướng đến kinh tế tuần hoàn, kinh tế xanh trên nền tảng số.»",
-        "latency_seconds": 57.6590690612793
-      },
-      {
-        "sample_id": "MPC_2021_BCTN_block_000020",
-        "document_id": "MPC_2021_BCTN",
-        "truth_environmental": true,
-        "truth_labels": [],
-        "predicted_level": "ENV",
-        "predicted_labels": [],
-        "candidate_codes": [
-          "GRI 302-1",
-          "GRI 303-1",
-          "GRI 305-5",
-          "GRI 308-1",
           "GRI 305-1",
-          "GRI 303-2",
-          "GRI 306-2",
-          "GRI 301-1"
+          "GRI 307-1",
+          "GRI 306-3"
         ],
-        "confidence": 1.0,
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 305-3",
+          "GRI 305-1",
+          "GRI 306-3",
+          "GRI 301-2",
+          "GRI 303-2",
+          "GRI 307-1",
+          "GRI 308-1"
+        ],
+        "confidence": 0.53,
+        "raw_confidence": 0.95,
+        "confidence_method": "operational_uncalibrated_v1",
+        "needs_review": true,
+        "review_reason": "mã GRI 302-4 ngoài candidate; lý do nói đoạn là chung chung/cam kết nhưng nhãn lại là mã hoặc nhánh GRI; thiếu evidence nguyên văn cho GRI 302; dùng trích xuất fallback; điểm tin cậy vận hành thấp (0.53)",
+        "evidence": "GRI 305-1: «giúp phát thải khí nhà kính trực tiếp (Scope 1) duy trì ở mức kiểm soát»\nGRI 307-1: «không có vi phạm nào về môi trường trong năm 2024»\nGRI 306-3: «hệ thống xử lý khí thải và chất thải tiếp tục được vận hành nghiêm ngặt»\nGRI 302: «Bên cạnh đó, hệ thống xử lý khí thải và chất thải tiếp tục được vận hành nghiêm ngặt, đảm bảo các tiêu chuẩn môi trường quốc tế, giúp phát thải khí nhà kính trực tiếp (Scope 1) duy trì ở mức kiểm soát và không có vi phạm nào về môi trường trong năm 2024.»",
+        "latency_seconds": 65.3
+      },
+      {
+        "sample_id": "STK_2025_BCTN_block_001869",
+        "document_id": "STK_2025_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 301-2",
+          "GRI 302-4",
+          "GRI 306-2"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 301-2",
+          "GRI 305-2",
+          "GRI 305-5",
+          "GRI 302-1",
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 301-3",
+          "GRI 305-2",
+          "GRI 303-2",
+          "GRI 301-2",
+          "GRI 305-5",
+          "GRI 302-1",
+          "GRI 302-4"
+        ],
+        "confidence": 0.58,
+        "raw_confidence": 1.0,
+        "confidence_method": "operational_uncalibrated_v1",
+        "needs_review": true,
+        "review_reason": "điểm tin cậy vận hành thấp (0.58)",
+        "evidence": "GRI 301-2: «Từ năm 2016, STK đã bắt đầu sử dụng nguyên liệu tái chế trong sản xuất sợi, đánh dấu bước chuyển quan trọng hướng tới các sản phẩm thân thiện với môi trường.»\nGRI 305-2: «Đến năm 2020, Công ty tiếp tục đầu tư hệ thống điện mặt trời áp mái tại hai nhà máy Củ Chi và Trảng Bàng, góp phần gia tăng tỷ lệ sử dụng năng lượng tái tạo và giảm phát thải khí nhà kính.»\nGRI 305-5: «góp phần gia tăng tỷ lệ sử dụng năng lượng tái tạo và giảm phát thải khí nhà kính.»\nGRI 302-1: «chuyển đổi xe nâng hàng từ sử dụng dầu DO sang xe nâng điện từ năm 2017 nhằm giảm phát thải và nâng cao hiệu quả sử dụng năng lượng.»\nGRI 306-2: «đầu tư dây chuyền tái chế sợi phế nhằm thúc đẩy mô hình kinh tế tuần hoàn trong sản xuất»",
+        "latency_seconds": 63.5
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_001660",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 306-2",
+          "GRI 308-1"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 307-1",
+          "GRI 306-1",
+          "GRI 306-3",
+          "GRI 308-1",
+          "GRI 305-1"
+        ],
+        "confidence": 0.76,
+        "raw_confidence": 0.95,
+        "confidence_method": "operational_uncalibrated_v1",
         "needs_review": false,
         "review_reason": "",
-        "evidence": "ENV: «Tôi tin rằng, Minh Phú sẽ tiếp tục tạo ra giá trị to lớn hơn cho cộng đồng, góp phần phát triển bền vững và to lớn cho ngành thủy sản nói riêng và kinh tế Việt Nam nói chung.»",
-        "latency_seconds": 43.88522124290466
+        "evidence": "GRI 306-2: «Định kỳ, BSR kiểm tra trực tiếp công tác xử lý chất thải tại cơ sở của nhà thầu nhằm đảm bảo việc xử lý chất thải thầu đúng quy định và bảo vệ môi trường.»",
+        "latency_seconds": 59.3
       },
       {
-        "sample_id": "MPC_2021_BCTN_block_000006",
-        "document_id": "MPC_2021_BCTN",
-        "truth_environmental": false,
-        "truth_labels": [],
-        "predicted_level": "NONE",
+        "sample_id": "BSR_2024_BCTN_block_001761",
+        "document_id": "BSR_2024_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 304-2"
+        ],
+        "predicted_level": "ENV",
         "predicted_labels": [],
-        "candidate_codes": [],
-        "confidence": null,
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 307-1",
+          "GRI 308-2",
+          "GRI 304-1",
+          "GRI 308-1",
+          "GRI 303-2",
+          "GRI 302-1",
+          "GRI 306-1"
+        ],
+        "confidence": 0.44,
+        "raw_confidence": 0.95,
+        "confidence_method": "operational_uncalibrated_v1",
+        "needs_review": true,
+        "review_reason": "thiếu evidence nguyên văn cho ENV; dùng trích xuất fallback; điểm tin cậy vận hành thấp (0.44)",
+        "evidence": "ENV: «Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng»",
+        "latency_seconds": 53.7
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000114",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [],
+        "predicted_level": "ENV",
+        "predicted_labels": [],
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 304-2",
+          "GRI 303-2",
+          "GRI 305-2",
+          "GRI 307-1",
+          "GRI 301-3",
+          "GRI 302-1",
+          "GRI 306-2"
+        ],
+        "confidence": 0.83,
+        "raw_confidence": 0.95,
+        "confidence_method": "operational_uncalibrated_v1",
         "needs_review": false,
-        "review_reason": "filtered_as_none",
-        "evidence": "",
-        "latency_seconds": 0
+        "review_reason": "",
+        "evidence": "ENV: «Báo cáo Phát triển bền vững»",
+        "latency_seconds": 56.0
       },
       {
-        "sample_id": "MPC_2021_BCTN_block_000007",
-        "document_id": "MPC_2021_BCTN",
+        "sample_id": "BSR_2022_BCTN_block_000002",
+        "document_id": "BSR_2022_BCTN",
         "truth_environmental": false,
         "truth_labels": [],
         "predicted_level": "NONE",
         "predicted_labels": [],
         "candidate_codes": [],
         "confidence": null,
+        "raw_confidence": null,
+        "confidence_method": null,
         "needs_review": false,
         "review_reason": "filtered_as_none",
         "evidence": "",

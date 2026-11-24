@@ -11,9 +11,9 @@
   },
   "summary": {
     "kb_labels": 32,
-    "observed_labels": 24,
-    "zero_positive_labels": 8,
-    "baseline_not_trainable_labels": 8,
+    "observed_labels": 23,
+    "zero_positive_labels": 9,
+    "baseline_not_trainable_labels": 9,
     "labels_without_validation_support": 9,
     "labels_without_test_support": 9,
     "unknown_observed_labels": []
@@ -30,46 +30,48 @@
   },
   "lists": {
     "zero_positive": [
-      "GRI 301-3",
       "GRI 302-2",
       "GRI 302-5",
+      "GRI 304-1",
       "GRI 304-3",
       "GRI 304-4",
+      "GRI 305-4",
       "GRI 305-6",
-      "GRI 306-5",
-      "GRI 307-1"
+      "GRI 305-7",
+      "GRI 308-2"
     ],
     "not_trainable_from_train": [
-      "GRI 301-3",
       "GRI 302-2",
       "GRI 302-5",
+      "GRI 304-1",
       "GRI 304-3",
       "GRI 304-4",
+      "GRI 305-4",
       "GRI 305-6",
-      "GRI 306-5",
-      "GRI 307-1"
+      "GRI 305-7",
+      "GRI 308-2"
     ],
     "missing_validation_support": [
-      "GRI 301-3",
       "GRI 302-2",
       "GRI 302-5",
       "GRI 304-1",
       "GRI 304-3",
       "GRI 304-4",
+      "GRI 305-4",
       "GRI 305-6",
-      "GRI 306-5",
-      "GRI 307-1"
+      "GRI 305-7",
+      "GRI 308-2"
     ],
     "missing_test_support": [
-      "GRI 301-3",
       "GRI 302-2",
       "GRI 302-5",
       "GRI 304-1",
       "GRI 304-3",
       "GRI 304-4",
+      "GRI 305-4",
       "GRI 305-6",
-      "GRI 306-5",
-      "GRI 307-1"
+      "GRI 305-7",
+      "GRI 308-2"
     ]
   },
   "issues": [
@@ -77,24 +79,17 @@
       "severity": "warning",
       "type": "zero_positive_labels",
       "codes": [
-        "GRI 301-3",
         "GRI 302-2",
         "GRI 302-5",
+        "GRI 304-1",
         "GRI 304-3",
         "GRI 304-4",
+        "GRI 305-4",
         "GRI 305-6",
-        "GRI 306-5",
-        "GRI 307-1"
+        "GRI 305-7",
+        "GRI 308-2"
       ],
       "effect": "Chỉ có thể zero-shot qua thẻ chuẩn; không có supervised/few-shot evidence."
-    },
-    {
-      "severity": "warning",
-      "type": "taxonomy_owner_decision_required",
-      "codes": [
-        "GRI 307-1"
-      ],
-      "effect": "Mã có trong KB nhưng không xuất hiện trong corpus; giữ zero-shot và bắt buộc human review."
     }
   ],
   "labels": {
@@ -103,19 +98,18 @@
       "version": "GRI 301: Materials 2016",
       "title_en": "Materials used by weight or volume",
       "title_vi": "Nguyên vật liệu sử dụng theo khối lượng hoặc thể tích",
-      "total_occurrences": 149,
-      "companies": 20,
-      "documents": 52,
+      "total_occurrences": 23,
+      "companies": 6,
+      "documents": 13,
       "confidence": {
-        "HIGH": 43,
-        "MEDIUM": 106
+        "UNSPECIFIED": 23
       },
       "split_occurrences": {
-        "train": 59,
-        "validation": 19,
-        "test": 71
+        "train": 17,
+        "validation": 3,
+        "test": 3
       },
-      "support_tier": "supported",
+      "support_tier": "limited",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -126,16 +120,16 @@
       "version": "GRI 301: Materials 2016",
       "title_en": "Recycled input materials used",
       "title_vi": "Nguyên vật liệu đầu vào tái chế được sử dụng",
-      "total_occurrences": 66,
-      "companies": 11,
-      "documents": 30,
+      "total_occurrences": 70,
+      "companies": 13,
+      "documents": 27,
       "confidence": {
-        "MEDIUM": 66
+        "UNSPECIFIED": 70
       },
       "split_occurrences": {
-        "train": 46,
-        "validation": 8,
-        "test": 12
+        "train": 26,
+        "validation": 5,
+        "test": 39
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -148,37 +142,38 @@
       "version": "GRI 301: Materials 2016",
       "title_en": "Reclaimed products and their packaging materials",
       "title_vi": "Sản phẩm và vật liệu đóng gói được thu hồi",
-      "total_occurrences": 0,
-      "companies": 0,
-      "documents": 0,
-      "confidence": {},
-      "split_occurrences": {
-        "train": 0,
-        "validation": 0,
-        "test": 0
+      "total_occurrences": 12,
+      "companies": 5,
+      "documents": 9,
+      "confidence": {
+        "UNSPECIFIED": 12
       },
-      "support_tier": "zero_shot_only",
-      "baseline_mode": "not_trainable_from_current_train",
-      "rag_mode": "normative_zero_shot",
-      "has_validation_support": false,
-      "has_test_support": false
+      "split_occurrences": {
+        "train": 7,
+        "validation": 2,
+        "test": 3
+      },
+      "support_tier": "limited",
+      "baseline_mode": "supervised",
+      "rag_mode": "few_shot",
+      "has_validation_support": true,
+      "has_test_support": true
     },
     "GRI 302-1": {
       "standard": "GRI 302",
       "version": "GRI 302: Energy 2016",
       "title_en": "Energy consumption within the organization",
       "title_vi": "Tiêu thụ năng lượng trong nội bộ tổ chức",
-      "total_occurrences": 1058,
-      "companies": 24,
-      "documents": 99,
+      "total_occurrences": 289,
+      "companies": 22,
+      "documents": 79,
       "confidence": {
-        "HIGH": 76,
-        "MEDIUM": 982
+        "UNSPECIFIED": 289
       },
       "split_occurrences": {
-        "train": 642,
-        "validation": 150,
-        "test": 266
+        "train": 195,
+        "validation": 42,
+        "test": 52
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -211,19 +206,18 @@
       "version": "GRI 302: Energy 2016",
       "title_en": "Energy intensity",
       "title_vi": "Cường độ năng lượng",
-      "total_occurrences": 13,
-      "companies": 5,
-      "documents": 10,
+      "total_occurrences": 44,
+      "companies": 12,
+      "documents": 24,
       "confidence": {
-        "HIGH": 6,
-        "MEDIUM": 7
+        "UNSPECIFIED": 44
       },
       "split_occurrences": {
-        "train": 4,
-        "validation": 4,
-        "test": 5
+        "train": 30,
+        "validation": 5,
+        "test": 9
       },
-      "support_tier": "limited",
+      "support_tier": "minimum_practical",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -234,17 +228,16 @@
       "version": "GRI 302: Energy 2016",
       "title_en": "Reduction of energy consumption",
       "title_vi": "Giảm tiêu thụ năng lượng",
-      "total_occurrences": 229,
-      "companies": 23,
-      "documents": 83,
+      "total_occurrences": 111,
+      "companies": 20,
+      "documents": 52,
       "confidence": {
-        "HIGH": 22,
-        "MEDIUM": 207
+        "UNSPECIFIED": 111
       },
       "split_occurrences": {
-        "train": 135,
-        "validation": 52,
-        "test": 42
+        "train": 77,
+        "validation": 15,
+        "test": 19
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -277,16 +270,16 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Interactions with water as a shared resource",
       "title_vi": "Tương tác với nước như một nguồn tài nguyên chung",
-      "total_occurrences": 284,
-      "companies": 22,
-      "documents": 85,
+      "total_occurrences": 185,
+      "companies": 20,
+      "documents": 68,
       "confidence": {
-        "MEDIUM": 284
+        "UNSPECIFIED": 185
       },
       "split_occurrences": {
-        "train": 148,
+        "train": 129,
         "validation": 37,
-        "test": 99
+        "test": 19
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -299,17 +292,16 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Management of water discharge-related impacts",
       "title_vi": "Quản lý tác động liên quan đến xả nước thải",
-      "total_occurrences": 637,
-      "companies": 24,
-      "documents": 99,
+      "total_occurrences": 486,
+      "companies": 23,
+      "documents": 91,
       "confidence": {
-        "HIGH": 207,
-        "MEDIUM": 430
+        "UNSPECIFIED": 486
       },
       "split_occurrences": {
-        "train": 346,
-        "validation": 101,
-        "test": 190
+        "train": 330,
+        "validation": 70,
+        "test": 86
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -322,17 +314,16 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Water withdrawal",
       "title_vi": "Lượng nước khai thác/lấy vào",
-      "total_occurrences": 56,
-      "companies": 12,
-      "documents": 31,
+      "total_occurrences": 73,
+      "companies": 17,
+      "documents": 43,
       "confidence": {
-        "HIGH": 3,
-        "MEDIUM": 53
+        "UNSPECIFIED": 73
       },
       "split_occurrences": {
-        "train": 26,
-        "validation": 7,
-        "test": 23
+        "train": 46,
+        "validation": 10,
+        "test": 17
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -345,16 +336,16 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Water discharge",
       "title_vi": "Lượng nước thải xả ra",
-      "total_occurrences": 12,
+      "total_occurrences": 27,
       "companies": 7,
-      "documents": 11,
+      "documents": 20,
       "confidence": {
-        "MEDIUM": 12
+        "UNSPECIFIED": 27
       },
       "split_occurrences": {
-        "train": 5,
-        "validation": 3,
-        "test": 4
+        "train": 18,
+        "validation": 2,
+        "test": 7
       },
       "support_tier": "limited",
       "baseline_mode": "supervised",
@@ -367,18 +358,18 @@
       "version": "GRI 303: Water and Effluents 2018",
       "title_en": "Water consumption",
       "title_vi": "Lượng nước tiêu thụ",
-      "total_occurrences": 13,
-      "companies": 8,
-      "documents": 13,
+      "total_occurrences": 51,
+      "companies": 9,
+      "documents": 23,
       "confidence": {
-        "MEDIUM": 13
+        "UNSPECIFIED": 51
       },
       "split_occurrences": {
-        "train": 10,
-        "validation": 1,
-        "test": 2
+        "train": 27,
+        "validation": 8,
+        "test": 16
       },
-      "support_tier": "limited",
+      "support_tier": "supported",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -389,38 +380,36 @@
       "version": "GRI 304: Biodiversity 2016",
       "title_en": "Operational sites owned, leased, managed in, or adjacent to, protected areas and areas of high biodiversity value outside protected areas",
       "title_vi": "Cơ sở hoạt động nằm trong hoặc gần khu bảo tồn và khu có giá trị đa dạng sinh học cao",
-      "total_occurrences": 3,
-      "companies": 1,
-      "documents": 2,
-      "confidence": {
-        "MEDIUM": 3
-      },
+      "total_occurrences": 0,
+      "companies": 0,
+      "documents": 0,
+      "confidence": {},
       "split_occurrences": {
-        "train": 3,
+        "train": 0,
         "validation": 0,
         "test": 0
       },
-      "support_tier": "very_rare",
-      "baseline_mode": "supervised",
-      "rag_mode": "few_shot",
+      "support_tier": "zero_shot_only",
+      "baseline_mode": "not_trainable_from_current_train",
+      "rag_mode": "normative_zero_shot",
       "has_validation_support": false,
       "has_test_support": false
     },
     "GRI 304-2": {
       "standard": "GRI 304",
-      "version": "GRI 304: Biodiversity 2016",
-      "title_en": "Significant impacts of activities, products and services on biodiversity",
+      "version": "GRI 304: Biodiversity 2016 (legacy)",
+      "title_en": "Significant impacts of activities, products, and services on biodiversity",
       "title_vi": "Tác động đáng kể của hoạt động, sản phẩm, dịch vụ đến đa dạng sinh học",
-      "total_occurrences": 55,
-      "companies": 13,
-      "documents": 25,
+      "total_occurrences": 57,
+      "companies": 11,
+      "documents": 22,
       "confidence": {
-        "MEDIUM": 55
+        "UNSPECIFIED": 57
       },
       "split_occurrences": {
-        "train": 26,
-        "validation": 2,
-        "test": 27
+        "train": 45,
+        "validation": 6,
+        "test": 6
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -473,17 +462,16 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Direct (Scope 1) GHG emissions",
       "title_vi": "Phát thải khí nhà kính trực tiếp (Phạm vi 1)",
-      "total_occurrences": 80,
-      "companies": 12,
+      "total_occurrences": 127,
+      "companies": 15,
       "documents": 31,
       "confidence": {
-        "HIGH": 1,
-        "MEDIUM": 79
+        "UNSPECIFIED": 127
       },
       "split_occurrences": {
-        "train": 32,
-        "validation": 16,
-        "test": 32
+        "train": 63,
+        "validation": 36,
+        "test": 28
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -496,19 +484,18 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Energy indirect (Scope 2) GHG emissions",
       "title_vi": "Phát thải khí nhà kính gián tiếp từ năng lượng (Phạm vi 2)",
-      "total_occurrences": 24,
-      "companies": 8,
-      "documents": 18,
+      "total_occurrences": 76,
+      "companies": 12,
+      "documents": 24,
       "confidence": {
-        "HIGH": 1,
-        "MEDIUM": 23
+        "UNSPECIFIED": 76
       },
       "split_occurrences": {
-        "train": 11,
-        "validation": 2,
-        "test": 11
+        "train": 29,
+        "validation": 22,
+        "test": 25
       },
-      "support_tier": "limited",
+      "support_tier": "supported",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -519,18 +506,18 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Other indirect (Scope 3) GHG emissions",
       "title_vi": "Phát thải khí nhà kính gián tiếp khác (Phạm vi 3)",
-      "total_occurrences": 4,
-      "companies": 4,
-      "documents": 4,
+      "total_occurrences": 20,
+      "companies": 7,
+      "documents": 9,
       "confidence": {
-        "MEDIUM": 4
+        "UNSPECIFIED": 20
       },
       "split_occurrences": {
-        "train": 2,
+        "train": 17,
         "validation": 1,
-        "test": 1
+        "test": 2
       },
-      "support_tier": "very_rare",
+      "support_tier": "limited",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -541,40 +528,36 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "GHG emissions intensity",
       "title_vi": "Cường độ phát thải khí nhà kính",
-      "total_occurrences": 23,
-      "companies": 9,
-      "documents": 15,
-      "confidence": {
-        "HIGH": 5,
-        "MEDIUM": 18
-      },
+      "total_occurrences": 0,
+      "companies": 0,
+      "documents": 0,
+      "confidence": {},
       "split_occurrences": {
-        "train": 9,
-        "validation": 3,
-        "test": 11
+        "train": 0,
+        "validation": 0,
+        "test": 0
       },
-      "support_tier": "limited",
-      "baseline_mode": "supervised",
-      "rag_mode": "few_shot",
-      "has_validation_support": true,
-      "has_test_support": true
+      "support_tier": "zero_shot_only",
+      "baseline_mode": "not_trainable_from_current_train",
+      "rag_mode": "normative_zero_shot",
+      "has_validation_support": false,
+      "has_test_support": false
     },
     "GRI 305-5": {
       "standard": "GRI 305",
       "version": "GRI 305: Emissions 2016",
       "title_en": "Reduction of GHG emissions",
       "title_vi": "Giảm phát thải khí nhà kính",
-      "total_occurrences": 191,
-      "companies": 20,
-      "documents": 56,
+      "total_occurrences": 70,
+      "companies": 9,
+      "documents": 22,
       "confidence": {
-        "HIGH": 21,
-        "MEDIUM": 170
+        "UNSPECIFIED": 70
       },
       "split_occurrences": {
-        "train": 123,
-        "validation": 27,
-        "test": 41
+        "train": 17,
+        "validation": 20,
+        "test": 33
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -607,39 +590,36 @@
       "version": "GRI 305: Emissions 2016",
       "title_en": "Nitrogen oxides (NOx), sulfur oxides (SOx), and other significant air emissions",
       "title_vi": "NOx, SOx và các khí thải đáng kể khác",
-      "total_occurrences": 86,
-      "companies": 16,
-      "documents": 39,
-      "confidence": {
-        "HIGH": 5,
-        "MEDIUM": 81
-      },
+      "total_occurrences": 0,
+      "companies": 0,
+      "documents": 0,
+      "confidence": {},
       "split_occurrences": {
-        "train": 37,
-        "validation": 16,
-        "test": 33
+        "train": 0,
+        "validation": 0,
+        "test": 0
       },
-      "support_tier": "supported",
-      "baseline_mode": "supervised",
-      "rag_mode": "few_shot",
-      "has_validation_support": true,
-      "has_test_support": true
+      "support_tier": "zero_shot_only",
+      "baseline_mode": "not_trainable_from_current_train",
+      "rag_mode": "normative_zero_shot",
+      "has_validation_support": false,
+      "has_test_support": false
     },
     "GRI 306-1": {
       "standard": "GRI 306",
       "version": "GRI 306: Waste 2020",
       "title_en": "Waste generation and significant waste-related impacts",
       "title_vi": "Phát sinh chất thải và tác động đáng kể liên quan đến chất thải",
-      "total_occurrences": 247,
-      "companies": 22,
-      "documents": 84,
+      "total_occurrences": 69,
+      "companies": 18,
+      "documents": 38,
       "confidence": {
-        "MEDIUM": 247
+        "UNSPECIFIED": 69
       },
       "split_occurrences": {
-        "train": 127,
-        "validation": 34,
-        "test": 86
+        "train": 53,
+        "validation": 4,
+        "test": 12
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -652,17 +632,16 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Management of significant waste-related impacts",
       "title_vi": "Quản lý tác động đáng kể liên quan đến chất thải",
-      "total_occurrences": 614,
-      "companies": 24,
-      "documents": 99,
+      "total_occurrences": 510,
+      "companies": 23,
+      "documents": 90,
       "confidence": {
-        "HIGH": 67,
-        "MEDIUM": 547
+        "UNSPECIFIED": 510
       },
       "split_occurrences": {
-        "train": 297,
-        "validation": 79,
-        "test": 238
+        "train": 332,
+        "validation": 62,
+        "test": 116
       },
       "support_tier": "supported",
       "baseline_mode": "supervised",
@@ -675,18 +654,18 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Waste generated",
       "title_vi": "Khối lượng chất thải phát sinh",
-      "total_occurrences": 8,
-      "companies": 5,
-      "documents": 7,
+      "total_occurrences": 28,
+      "companies": 10,
+      "documents": 19,
       "confidence": {
-        "HIGH": 8
+        "UNSPECIFIED": 28
       },
       "split_occurrences": {
-        "train": 4,
-        "validation": 1,
-        "test": 3
+        "train": 23,
+        "validation": 3,
+        "test": 2
       },
-      "support_tier": "very_rare",
+      "support_tier": "limited",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -697,18 +676,18 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Waste diverted from disposal",
       "title_vi": "Chất thải được chuyển hướng khỏi xử lý tiêu hủy",
-      "total_occurrences": 4,
-      "companies": 3,
-      "documents": 4,
+      "total_occurrences": 55,
+      "companies": 13,
+      "documents": 25,
       "confidence": {
-        "MEDIUM": 4
+        "UNSPECIFIED": 55
       },
       "split_occurrences": {
-        "train": 2,
-        "validation": 1,
-        "test": 1
+        "train": 34,
+        "validation": 9,
+        "test": 12
       },
-      "support_tier": "very_rare",
+      "support_tier": "supported",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -719,58 +698,62 @@
       "version": "GRI 306: Waste 2020",
       "title_en": "Waste directed to disposal",
       "title_vi": "Chất thải được đưa đi tiêu hủy",
-      "total_occurrences": 0,
-      "companies": 0,
-      "documents": 0,
-      "confidence": {},
-      "split_occurrences": {
-        "train": 0,
-        "validation": 0,
-        "test": 0
+      "total_occurrences": 13,
+      "companies": 3,
+      "documents": 8,
+      "confidence": {
+        "UNSPECIFIED": 13
       },
-      "support_tier": "zero_shot_only",
-      "baseline_mode": "not_trainable_from_current_train",
-      "rag_mode": "normative_zero_shot",
-      "has_validation_support": false,
-      "has_test_support": false
+      "split_occurrences": {
+        "train": 9,
+        "validation": 3,
+        "test": 1
+      },
+      "support_tier": "limited",
+      "baseline_mode": "supervised",
+      "rag_mode": "few_shot",
+      "has_validation_support": true,
+      "has_test_support": true
     },
     "GRI 307-1": {
       "standard": "GRI 307",
-      "version": "GRI 307: Environmental Compliance 2016",
+      "version": "GRI 307: Environmental Compliance 2016 (legacy)",
       "title_en": "Non-compliance with environmental laws and regulations",
       "title_vi": "Không tuân thủ luật và quy định về môi trường",
-      "total_occurrences": 0,
-      "companies": 0,
-      "documents": 0,
-      "confidence": {},
-      "split_occurrences": {
-        "train": 0,
-        "validation": 0,
-        "test": 0
+      "total_occurrences": 52,
+      "companies": 14,
+      "documents": 36,
+      "confidence": {
+        "UNSPECIFIED": 52
       },
-      "support_tier": "zero_shot_only",
-      "baseline_mode": "not_trainable_from_current_train",
-      "rag_mode": "normative_zero_shot",
-      "has_validation_support": false,
-      "has_test_support": false
+      "split_occurrences": {
+        "train": 27,
+        "validation": 2,
+        "test": 23
+      },
+      "support_tier": "supported",
+      "baseline_mode": "supervised",
+      "rag_mode": "few_shot",
+      "has_validation_support": true,
+      "has_test_support": true
     },
     "GRI 308-1": {
       "standard": "GRI 308",
       "version": "GRI 308: Supplier Environmental Assessment 2016",
       "title_en": "New suppliers that were screened using environmental criteria",
       "title_vi": "Nhà cung cấp mới được sàng lọc theo tiêu chí môi trường",
-      "total_occurrences": 62,
-      "companies": 14,
-      "documents": 33,
+      "total_occurrences": 30,
+      "companies": 9,
+      "documents": 13,
       "confidence": {
-        "MEDIUM": 62
+        "UNSPECIFIED": 30
       },
       "split_occurrences": {
-        "train": 33,
+        "train": 21,
         "validation": 5,
-        "test": 24
+        "test": 4
       },
-      "support_tier": "supported",
+      "support_tier": "minimum_practical",
       "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
@@ -781,22 +764,20 @@
       "version": "GRI 308: Supplier Environmental Assessment 2016",
       "title_en": "Negative environmental impacts in the supply chain and actions taken",
       "title_vi": "Tác động môi trường tiêu cực trong chuỗi cung ứng và biện pháp xử lý",
-      "total_occurrences": 18,
-      "companies": 6,
-      "documents": 13,
-      "confidence": {
-        "MEDIUM": 18
-      },
+      "total_occurrences": 0,
+      "companies": 0,
+      "documents": 0,
+      "confidence": {},
       "split_occurrences": {
-        "train": 11,
-        "validation": 1,
-        "test": 6
+        "train": 0,
+        "validation": 0,
+        "test": 0
       },
-      "support_tier": "limited",
-      "baseline_mode": "supervised",
-      "rag_mode": "few_shot",
-      "has_validation_support": true,
-      "has_test_support": true
+      "support_tier": "zero_shot_only",
+      "baseline_mode": "not_trainable_from_current_train",
+      "rag_mode": "normative_zero_shot",
+      "has_validation_support": false,
+      "has_test_support": false
     }
   }
 }

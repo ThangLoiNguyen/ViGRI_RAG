@@ -1,161 +1,93 @@
-# Báo cáo cải tiến ViGRI-RAG
+# Báo cáo audit và đề xuất cải thiện ViGRI-RAG — 24/11/2026
 
-## Phạm vi và giao thức
+## Kết luận điều hành
 
-- Corpus production: 113 workbook V3; 112 workbook có block nội dung, `DQC_2024` không góp record.
-- Corpus chuẩn hóa: 142.691 block, 11.496 environmental, 2.924 disclosure block,
-  3.986 label occurrence và 11.245 `needs_review`.
-- Split theo `company_id`, seed 42: không có doanh nghiệp giao nhau giữa train/validation/test.
-- Threshold chỉ được chọn trên validation. Test không tham gia chọn threshold.
-- Benchmark trong báo cáo này không gọi Gemma; nó đo filter, supervised baseline và
-  candidate-generation. Cần một vòng đánh giá LLM riêng sau human review.
+Bộ dữ liệu mới đã được thay đầy đủ: 110 workbook trong corpus và 3 workbook ngoài corpus để kiểm thử app.
+Pipeline chạy được, nhưng chất lượng classifier hiện chỉ ở mức trung bình và chưa cho phép diễn giải confidence
+0,95–1 như xác suất đúng. Candidate retrieval tốt; lỗi chính nằm ở lọc môi trường, quyết định nhãn cuối, dữ liệu
+thiếu positive cho nhiều mã và confidence chưa được calibration trên gold set độc lập.
 
-## Cải tiến đã thực hiện
+## Dữ liệu và chống rò rỉ
 
-1. Đồng bộ toàn bộ 113 workbook và 7 QA artifact vào repository.
-2. Loader chuẩn hóa alias schema có kiểm chứng (`VNM_2025`: `o` -> `document_id`).
-3. Parse `confidence_per_label` HIGH/MEDIUM/LOW và giữ nguyên `needs_review`.
-4. Tạo train/validation/test company-held-out và manifest tái lập.
-5. Logistic Regression dùng sample weight theo confidence; classifier disclosure dùng trọng số
-   positive riêng theo nhãn.
-6. Few-shot không còn lấy 40 record đầu: ưu tiên confidence, evidence và round-robin
-   doanh nghiệp để tăng đa dạng.
-7. Hard negative và evidence của ví dụ được đưa thật sự vào prompt.
-8. LLM schema yêu cầu evidence nguyên văn theo từng nhãn; evidence không hợp lệ bị
-   thay bằng extractive fallback và đánh dấu review, không còn dùng 300 ký tự đầu block.
-9. Baseline-only hỗ trợ multi-label; threshold validation sau lần huấn luyện lại: environmental 0,4, disclosure 0,65.
-10. Thêm evaluation cho filter, multi-label, per-label và candidate recall.
+- Seed chọn file test giao diện: `20261124`.
+- `test_file`: `DPM_2024`, `TLG_2021`, `VGT_2023`; không file nào nằm trong `data/raw` hoặc các split.
+- Corpus: 140.029 block đã gán từ 109/110 workbook; `DQC_2024` không có block gán nhãn.
+- Split company-held-out: train 100.658, validation 17.929, test 21.442 block.
+- 10.938 block môi trường; 1.969 block có disclosure; 2.478 lượt nhãn.
+- Thư viện người dùng bổ sung thông tin cho 24/32 mã; 8 mã còn lại giữ taxonomy JSON hiện có.
 
-## Split cố định
+Lưu ý: ba file smoke test chỉ document-held-out. Các năm khác của cùng doanh nghiệp vẫn có thể ở corpus,
+vì vậy kết quả ba file này không thay thế benchmark company-held-out.
 
-| Split | Companies | Documents | Records | Environmental | Disclosure blocks | Label occurrences |
-|---|---:|---:|---:|---:|---:|---:|
-| Train | 16 | 75 | 91.593 | 6.507 | 1.584 | 2.158 |
-| Validation | 4 | 19 | 15.838 | 1.248 | 446 | 600 |
-| Test | 4 | 18 | 35.260 | 3.741 | 894 | 1.228 |
+## Kết quả định lượng
 
-Tỷ lệ record không đúng 70/15/15 tuyệt đối do ràng buộc giữ nguyên doanh nghiệp và
-phân bố kích thước doanh nghiệp rất lệch. Đây là đánh đổi chấp nhận được: chống leakage
-quan trọng hơn làm đẹp tỷ lệ block.
+Benchmark company-held-out (ngưỡng chỉ chọn trên validation):
 
-## Kết quả benchmark
+| Chỉ số test | Kết quả |
+|---|---:|
+| Environment precision / recall / F1 | 0,7466 / 0,8633 / 0,8007 |
+| Multi-label micro precision / recall / F1 | 0,5205 / 0,5225 / 0,5215 |
+| Macro-F1 (23 nhãn có support) | 0,3631 |
+| Exact match trên block disclosure | 0,4645 |
+| Candidate label recall@7 | 0,9588 |
+| Candidate chứa đủ mọi gold label | 0,9502 |
 
-| Thành phần | Validation | Test |
-|---|---:|---:|
-| Environmental precision | 0,534 | 0,587 |
-| Environmental recall | 0,888 | 0,880 |
-| Environmental F1 | 0,667 | 0,704 |
-| Environmental F2 | 0,784 | 0,800 |
-| Multi-label micro precision | 0,593 | 0,509 |
-| Multi-label micro recall | 0,657 | 0,595 |
-| Multi-label micro-F1 | 0,623 | 0,549 |
-| Multi-label macro-F1 | 0,334 | 0,289 |
-| Retriever label recall@5 | 0,782 | 0,804 |
-| Fused candidate label recall@7 | 0,947 | 0,936 |
-| Fused candidate bao phủ đủ nhãn/block | 0,935 | 0,918 |
+Kết quả baseline trên ba file giao diện có nhãn gốc:
 
-## Nhận định chuyên môn
+| File | Env P/R/F1 | Label micro-F1 | Cần duyệt |
+|---|---|---:|---:|
+| DPM_2024 | 0,5633 / 0,9713 / 0,7131 | 0,7407 | 275/312 |
+| TLG_2021 | 0,8163 / 0,8889 / 0,8511 | 0,6341 | 36/65 |
+| VGT_2023 | 0,7037 / 0,9268 / 0,8000 | 0,7429 | 40/57 |
 
-- Candidate fusion là thành phần mạnh nhất: recall@7 93,6% trên unseen companies, đủ tốt
-  để LLM làm reranker/classifier cuối. Khoảng 6,4% label thật không vào candidate vẫn là
-  trần trên của pipeline.
-- Environmental recall 88,0% có nghĩa khoảng 12% positive có thể bị chặn trước LLM. Với
-  use case gán nhãn hỗ trợ con người, nên ưu tiên recall và chấp nhận precision thấp hơn.
-- Chênh lệch micro-F1 (0,549) và macro-F1 (0,289) xác nhận long-tail nghiêm trọng. Các
-  nhãn 302-3, 303-3/4/5, 305-3/4, 306-3/4 có recall rất thấp hoặc bằng 0.
-- `GRI 305-5` có recall khá nhưng precision thấp, cho thấy confusion giữa cam kết giảm phát
-  thải và kết quả/biện pháp đã thực hiện.
-- Exact match cao bị chi phối bởi 7.732 block ENV không có disclosure, vì vậy không nên
-  dùng exact match đơn lẻ để tuyên bố chất lượng.
+## Lỗi và rủi ro đã xác định
 
-## Chất lượng dữ liệu và rủi ro còn lại
+1. **Confidence bị hiểu sai.** Giá trị trước đây là số LLM tự khai báo hoặc output LR chưa calibrate, không phải
+   xác suất đúng. Báo cáo cũ có 0,95–1 trong khi test micro-F1 chỉ 0,5215.
+2. **9/32 mã không có positive sample:** GRI 302-2, 302-5, 304-1, 304-3, 304-4, 305-4, 305-6, 305-7,
+   308-2. Các mã này chỉ có thể zero-shot; không thể đánh giá supervised từ bộ hiện tại.
+3. **Mất metadata chất lượng.** Bộ workbook mới không có `note`, `confidence_per_label`, `needs_review`;
+   toàn bộ 140.029 record đang có confidence rỗng và `needs_review=false`. Sample weighting vì thế dùng fallback.
+4. **DPM false positive cao.** Recall 0,9713 nhưng precision 0,5633; các cụm “môi trường kinh doanh/làm việc” và
+   nội dung ESG/xã hội chung dễ lọt qua filter.
+5. **Nhãn hiếm yếu.** Nhiều mã có F1 bằng 0 hoặc support rất nhỏ; macro-F1 0,3631 thấp hơn nhiều micro-F1.
+6. **Chất lượng block:** 539 paragraph dài hơn 5 câu; một evidence không nằm trong target tại
+   `VCS_2025_BCTN_block_002855` (GRI 306-4).
+7. **LLM có lỗi JSON/latency:** 1/6 call đầu trả JSON lỗi và phải retry; thời gian call đó 187,2 giây,
+   trung bình toàn smoke test 80,8 giây/call. Retry giúp không crash nhưng UX còn chậm và khó dự báo.
 
-- 3.514/3.986 label occurrence là MEDIUM, chỉ 472 HIGH; corpus chưa phải expert gold.
-- 546 paragraph dài hơn 5 câu; cần kiểm tra chunking trước khi kết luận model.
-- 10 evidence không nằm nguyên văn trong target. Chúng bị loại khỏi evidence few-shot,
-  nhưng label vẫn được giữ cho supervised baseline.
-- Chỉ 24/32 disclosure trong Knowledge Base có positive sample. Tám mã còn lại chỉ có thể
-  được xử lý zero-shot qua RAG/LLM và chưa có test support.
-- `GRI 307-1` có trong Knowledge Base/rules nhưng không có trong nhãn V3. Cần chủ sở hữu
-  taxonomy quyết định giữ GRI 307 hay ánh xạ sang GRI 2-27 trước khi công bố kết quả.
-- Đã chạy lại smoke Gemma sau tối ưu candidate trên 6 block test company-held-out:
-  2 disclosure multi-label phủ 7 nhánh, 2 ENV và 2 negative. 4 block qua filter và được
-  gọi LLM; trung bình 61,6 giây/call trên GTX 1650 Ti 4 GB. Environmental F1 = 1,0;
-  multi-label micro-precision = 0,778, recall = 0,636, micro-F1 = 0,700; exact match = 0,667.
-  Cỡ mẫu này chỉ có giá trị chẩn đoán, không đủ để công bố hiệu năng. Lỗi quan sát
-  chính là candidate thiếu nhãn thật và LLM gán thừa disclosure.
+## Thay đổi đã áp dụng
 
-## Artifact và lệnh tái lập
+- Đồng bộ 24 mã từ `Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` vào taxonomy mà vẫn giữ cue/yêu cầu chi tiết sẵn có.
+- Tune lại threshold trên validation: environment 0,50; disclosure 0,70.
+- Không cho các từ mơ hồ `môi trường`, `xanh`, `bền vững` tự override bộ lọc.
+- Tách `raw_confidence` và `confidence` vận hành. Điểm vận hành kết hợp LLM/LR, agreement, evidence; cắm trần
+  0,89, tối đa 0,59 khi có cảnh báo và 0,49 khi model trả `UNCERTAIN`.
+- UI ghi rõ confidence chưa hiệu chuẩn; output chi tiết lưu cả phương pháp tính.
 
-```powershell
-python -m vigri.d2_dataset
-python -m vigri.d2_split --seed 42 --trials 10000
-python -m vigri.evaluate
-ollama serve
-python -m vigri.evaluate_llm --per-standard 1 --n-env 2 --n-negative 2
-pytest -q
-```
+## Ưu tiên cải thiện
 
-- `data/processed/data_quality_report.json`
-- `data/processed/split_manifest.json`
-- `reports/baseline_report.json`
-- `reports/llm_smoke_report.json`
+1. **Tạo gold calibration set độc lập** tối thiểu 500–1.000 block, lấy mẫu phân tầng theo mã/công ty/năm và có
+   hai annotator + adjudication. Không calibration trên test hay trên nhãn do chính model sinh.
+2. **Calibrate theo nhiệm vụ:** Platt/isotonic cho environment; per-label hoặc nhóm-label calibration cho
+   disclosure. Báo Brier score, ECE, reliability diagram và coverage-risk, không chỉ F1.
+3. **Bổ sung positive có chủ đích** cho 9 mã zero-shot và các nhãn support thấp; nếu không tìm được positive,
+   thu hẹp taxonomy công bố thay vì tuyên bố mô hình hỗ trợ đủ 32 mã.
+4. **Huấn luyện hard negative** cho “môi trường kinh doanh/làm việc”, ESG xã hội, chi phí nguyên liệu/năng lượng,
+   nội dung mục lục và mảnh bảng. DPM là nguồn error-analysis ưu tiên.
+5. **Classifier phân cấp:** environment → standard 301–308 → disclosure trong nhánh; dùng threshold riêng từng
+   nhãn và class-weight/focal loss. Đây là bước có khả năng tăng macro-F1 hơn việc mở rộng retriever.
+6. **Giữ candidate retriever hiện tại** vì recall@7 ≈ 0,959; tập trung reranker/cross-encoder và quyết định cuối.
+7. **Khôi phục provenance chất lượng** (`annotator`, `needs_review`, confidence/consensus) trong workbook nguồn;
+   không mặc định mọi nhãn là sạch.
 
-## Cập nhật taxonomy và candidate (2026-11-23)
+## Xác minh kỹ thuật
 
-### Nguyên tắc dữ liệu
-
-- Đã đối chiếu 113 workbook nguồn với `data/raw` theo tên file và SHA-256:
-  113/113 khớp, không thiếu, không thừa, không khác nội dung.
-- Không tạo synthetic sample, không nhân bản oversampling, không tự suy diễn nhãn.
-- Dựng lại corpus cho kết quả không đổi: 142.691 block, 11.496 environmental,
-  2.924 block có disclosure, 3.986 label occurrence.
-
-### Audit taxonomy có thể tái lập
-
-Thêm `python -m vigri.taxonomy_audit --strict` và artifact
-`reports/taxonomy_audit.json`. Audit phân biệt rõ nhãn có trong KB, nhãn có positive
-trong corpus và nhãn baseline thực sự học được từ train.
-
-- 32 nhãn trong KB; 24 nhãn quan sát được; không có nhãn ngoài KB.
-- 14 nhãn có >=50 occurrence; 6 nhãn có 10-29; 4 nhãn có 1-9; 8 nhãn có 0.
-- Tám nhãn zero-shot: `301-3`, `302-2`, `302-5`, `304-3`, `304-4`, `305-6`,
-  `306-5`, `307-1`. Chúng vẫn có thẻ chuẩn cho retriever/LLM nhưng không được
-  tuyên bố là supervised. Nếu LLM chọn một trong các mã này, pipeline bắt buộc
-  gắn `needs_review`.
-- GRI 303 được khóa theo profile 2018: `303-1` interaction, `303-2` quản lý
-  tác động xả nước, `303-3` water withdrawal, `303-4` water discharge, `303-5`
-  water consumption.
-
-### Tối ưu candidate không dùng test
-
-Ngưỡng baseline bổ sung candidate được grid-search trên validation, giảm từ 0,30
-xuống 0,05; giữ retriever top-5 và tối đa 7 candidate. Test chỉ chạy sau khi khóa
-cấu hình.
-
-| Candidate metric | Trước | Sau | Chênh lệch |
-|---|---:|---:|---:|
-| Validation label recall@7 | 94,67% | 97,33% | +2,66 điểm % |
-| Validation full-label coverage/block | 93,50% | 96,41% | +2,91 điểm % |
-| Test label recall@7 | 93,57% | 97,56% | +3,99 điểm % |
-| Test full-label coverage/block | 91,83% | 96,87% | +5,04 điểm % |
-
-Số candidate trung bình trên test là 6,43/7. `GRI 303-3` candidate recall test tăng
-từ 52,17% lên 69,57%, nhưng vẫn là điểm yếu cần human review và dữ liệu thực.
-
-### Metric bổ sung
-
-`reports/baseline_report.json` nay có Hamming loss, samples-Jaccard, exact match chỉ trên
-block thực sự có disclosure và candidate recall theo từng nhãn. Trên test:
-
-- multi-label micro-F1: 0,549; macro-F1 trên nhãn có support: 0,302;
-- disclosure-only exact match: 0,474 (tránh con số 0,743 bị làm đẹp bởi block ENV rỗng nhãn);
-- Hamming loss: 0,0134; samples-Jaccard: 0,1407;
-- environmental recall: 0,880; F1: 0,704.
-
-Lệnh audit bổ sung trong quy trình tái lập:
-
-```powershell
-python -m vigri.taxonomy_audit --strict
-```
-
+- `pytest -q`: 21 passed.
+- Taxonomy audit strict: chạy thành công, không có mã ngoài taxonomy; cảnh báo 9 mã zero-positive.
+- Streamlit AppTest: render không exception; có uploader/toggle và cảnh báo Ollama đúng trạng thái.
+- HTTP health của Streamlit: 200 `ok` tại port kiểm thử 8511.
+- Smoke Gemma trên 7 mẫu company-held-out (6 LLM call): environment F1 1,0; multi-label micro-F1 0,667;
+  exact match 0,286; review rate 0,571. Mẫu quá nhỏ, chỉ có giá trị chẩn đoán.
+- Báo cáo máy đọc: `reports/baseline_report.json`, `reports/taxonomy_audit.json`,
+  `reports/test_file_baseline_report.json`.

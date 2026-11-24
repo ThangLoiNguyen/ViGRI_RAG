@@ -55,8 +55,9 @@ LEVELS = {"DISCLOSURE", "STANDARD", "ENV", "NONE"}
 MAX_BLOCK_CANDIDATES = 7
 BASELINE_CANDIDATE_MIN_SCORE = 0.05  # chọn trên validation: tăng recall@7, test không tham gia
 LOW_CONFIDENCE = 0.6
-ENV_DECISION_THRESHOLD = 0.4       # chọn trên validation company-held-out
-DISCLOSURE_THRESHOLD = 0.65       # chọn lại trên validation sau khi loại 3 file test giao diện
+MAX_UNCALIBRATED_CONFIDENCE = 0.89
+ENV_DECISION_THRESHOLD = 0.5       # tune lại trên validation company-held-out của bộ dữ liệu 2026-11-24
+DISCLOSURE_THRESHOLD = 0.70        # tune lại trên validation; test không tham gia chọn ngưỡng
 STANDARD_THRESHOLD = 0.35
 MAX_BLOCK_CHARS = 3000     # cắt block quá dài trong prompt (model nhỏ như gemma4:e2b)
 VI_CHARS = set("ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ")
@@ -271,14 +272,17 @@ def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
     return know
 
 
-def filter_blocks(blocks, know, env_threshold=0.3):
+def filter_blocks(blocks, know, env_threshold=ENV_DECISION_THRESHOLD):
     """Lọc môi trường: block có baseline p_env >= ngưỡng hoặc có từ khóa môi trường."""
     p_env, _ = predict_baseline(know["model"], blocks) if blocks else ([], None)
     kept = []
     for b, pe in zip(blocks, p_env):
         kw = [k for k in ENV_KEYWORDS if k in norm_text(b["target_text"])]
         b["_p_env"], b["_keywords"], b["_quality"] = float(pe), kw, text_quality(b["target_text"])
-        b["_env"] = bool(pe >= env_threshold or any(k not in ("xanh", "bền vững") for k in kw))
+        # Các từ đơn "môi trường", "xanh", "bền vững" xuất hiện dày trong ngữ cảnh
+        # kinh doanh/nơi làm việc; không đủ mạnh để override xác suất của bộ lọc.
+        strong_kw = [k for k in kw if k not in ("môi trường", "xanh", "bền vững")]
+        b["_env"] = bool(pe >= env_threshold or strong_kw)
         if b["_env"]:
             kept.append(b)
     return kept
@@ -315,6 +319,41 @@ def baseline_label(r):
     if top[1] >= STANDARD_THRESHOLD:
         return "STANDARD", [to_standard(top[0])], "UNCERTAIN", top[1], "baseline", []
     return "ENV", [], "UNCERTAIN", r["_p_env"], "baseline", []
+
+
+def operational_confidence(level, codes, raw_confidence, record, source, decision, has_evidence, issues):
+    """Điểm vận hành thận trọng, không giả làm xác suất đã hiệu chuẩn.
+
+    LLM confidence là tự đánh giá sinh văn bản; xác suất LR cũng chưa được calibrate trên
+    gold set độc lập. Vì vậy điểm hiển thị kết hợp hai tín hiệu, agreement/evidence, luôn
+    cắm trần dưới 0.9 và hạ mạnh khi hậu kiểm phát hiện vấn đề.
+    """
+    raw = min(max(float(raw_confidence), 0.0), 1.0)
+    scores = record.get("_scores") or {}
+    top_code, top_score = max(scores.items(), key=lambda x: x[1]) if scores else (None, 0.0)
+    p_env = min(max(float(record.get("_p_env", 0.5)), 0.0), 1.0)
+    if level == "DISCLOSURE" and codes:
+        support = min(float(scores.get(c, 0.0)) for c in codes)
+        agreement = bool(top_code and to_standard(top_code) in {to_standard(c) for c in codes})
+    elif level == "STANDARD" and codes:
+        branch = {to_standard(c) for c in codes}
+        support = max((float(v) for c, v in scores.items() if to_standard(c) in branch), default=0.0)
+        agreement = bool(top_code and to_standard(top_code) in branch)
+    elif level == "ENV":
+        support = p_env * (1.0 - top_score)
+        agreement = p_env >= ENV_DECISION_THRESHOLD and top_score < DISCLOSURE_THRESHOLD
+    else:
+        support = 1.0 - p_env
+        agreement = p_env < ENV_DECISION_THRESHOLD
+
+    # Baseline và LLM đều chưa calibrated; LLM raw chỉ chiếm 35% để tránh tự tin ảo.
+    score = 0.35 * raw + 0.45 * support + 0.10 * float(agreement) + 0.10 * float(has_evidence)
+    score = min(score, MAX_UNCALIBRATED_CONFIDENCE)
+    if str(decision).upper() == "UNCERTAIN":
+        score = min(score, 0.49)
+    if issues:
+        score = min(score, 0.59)
+    return round(max(score, 0.01), 2), round(raw, 2)
 
 
 def _evidence_candidates(text):
@@ -393,7 +432,7 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
     if dec == "UNCERTAIN":
         issues.append("model không chắc chắn")
     if conf < LOW_CONFIDENCE:
-        issues.append(f"độ tin cậy thấp ({conf:.2f})")
+        issues.append(f"độ tin cậy thô thấp ({conf:.2f})")
     top = max(r["_scores"].items(), key=lambda x: x[1]) if r["_scores"] else (None, 0.0)
     if source.startswith("llm") and top[1] >= 0.7 and r["_p_env"] >= 0.5 and \
             to_standard(top[0]) not in {to_standard(c) for c in codes}:
@@ -417,6 +456,10 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
     if zero_shot_selected:
         issues.append("nhãn zero-shot không có positive sample trong knowledge pool: "
                       + ", ".join(zero_shot_selected))
+    calibrated_conf, raw_conf = operational_confidence(
+        lvl, codes, conf, r, source, dec, bool(evidence_map), issues)
+    if calibrated_conf < LOW_CONFIDENCE:
+        issues.append(f"điểm tin cậy vận hành thấp ({calibrated_conf:.2f})")
     return {
         "document_id": r["document_id"], "block_id": r["block_id"], "page": r["page"], "chapter": r["chapter"],
         "section": r["section_title"], "subsection": r["subsection_title"], "content_type": r["content_type"],
@@ -424,7 +467,8 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None):
         "gri_standard": "; ".join(dict.fromkeys(map(to_standard, codes))), "gri_disclosure": "; ".join(discl),
         "evidence": "\n".join(f"{c}: " + " | ".join(f"«{s}»" for s in spans)
                               for c, spans in evidence_map.items()),
-        "confidence": round(conf, 2), "source": source, "reason": why,
+        "confidence": calibrated_conf, "raw_confidence": raw_conf,
+        "confidence_method": "operational_uncalibrated_v1", "source": source, "reason": why,
         "candidates": "; ".join(c["gri_code"] for c in r["_cands"]),
         "needs_review": bool(issues), "review_reason": "; ".join(dict.fromkeys(issues)), "note": "",
     }

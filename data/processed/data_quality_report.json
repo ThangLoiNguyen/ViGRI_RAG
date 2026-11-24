@@ -1,18 +1,15 @@
 {
-  "records": 140740,
+  "records": 140029,
   "source_files_with_records": 109,
   "documents": 109,
-  "environmental": 11372,
-  "disclosure_records": 2883,
-  "label_occurrences": 3936,
-  "needs_review": 11125,
-  "confidence_occurrences": {
-    "MEDIUM": 3471,
-    "HIGH": 465
-  },
+  "environmental": 10938,
+  "disclosure_records": 1969,
+  "label_occurrences": 2478,
+  "needs_review": 0,
+  "confidence_occurrences": {},
   "issue_counts": {
-    "target_over_5_sentences": 531,
-    "evidence_not_in_target": 10
+    "target_over_5_sentences": 539,
+    "evidence_not_in_target": 1
   },
   "issues": [
     {
@@ -126,6 +123,16 @@
       "detail": 7
     },
     {
+      "sample_id": "CMX_2021_BCTN_block_000151",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "CMX_2021_BCTN_block_000316",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
       "sample_id": "CMX_2022_BCTN_block_000258",
       "type": "target_over_5_sentences",
       "detail": 8
@@ -236,6 +243,11 @@
       "detail": 7
     },
     {
+      "sample_id": "DBC_2022_BCTN_block_000784",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
       "sample_id": "DBC_2023_BCTN_block_000507",
       "type": "target_over_5_sentences",
       "detail": 7
@@ -304,21 +316,6 @@
       "sample_id": "DPM_2023_BCTN_block_000305",
       "type": "target_over_5_sentences",
       "detail": 6
-    },
-    {
-      "sample_id": "DPM_2024_BCTN_block_000521",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "DPM_2024_BCTN_block_000749",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "DPM_2024_BCTN_block_001796",
-      "type": "target_over_5_sentences",
-      "detail": 7
     },
     {
       "sample_id": "DPM_2025_BCTN_block_002871",
@@ -549,6 +546,66 @@
       "sample_id": "HPG_2024_BCTN_block_000631",
       "type": "target_over_5_sentences",
       "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000035",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000363",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000367",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000533",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000548",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000549",
+      "type": "target_over_5_sentences",
+      "detail": 10
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000550",
+      "type": "target_over_5_sentences",
+      "detail": 7
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000666",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000668",
+      "type": "target_over_5_sentences",
+      "detail": 8
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000945",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_000981",
+      "type": "target_over_5_sentences",
+      "detail": 6
+    },
+    {
+      "sample_id": "HPG_2025_BCTN_block_001291",
+      "type": "target_over_5_sentences",
+      "detail": 7
     },
     {
       "sample_id": "IMP_2021_BCTN_block_000018",
@@ -1646,11 +1703,6 @@
       "detail": 9
     },
     {
-      "sample_id": "PAN_2024_BCTN_block_002404",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: (*)  Đây là hàng hóa của Cục Trồng trọt và Bảo vệ thực vật thuộc Bộ Nông nghiệp "
-    },
-    {
       "sample_id": "PAN_2024_BCTN_block_002460",
       "type": "target_over_5_sentences",
       "detail": 9
@@ -2221,11 +2273,6 @@
       "detail": 8
     },
     {
-      "sample_id": "STK_2021_BCTN_block_000852",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: = Khối lượng hạt nhựa được tái chế từ chai nhựa qua sử dụng"
-    },
-    {
       "sample_id": "STK_2021_BCTN_block_001311",
       "type": "target_over_5_sentences",
       "detail": 12
@@ -2236,24 +2283,9 @@
       "detail": 7
     },
     {
-      "sample_id": "STK_2022_BCTN_block_000207",
-      "type": "evidence_not_in_target",
-      "detail": "GRI 305-5: hóa chất độc hại. Công ty bảo vệ môi trường giảm phát thải Carbon footprint. Khá"
-    },
-    {
       "sample_id": "STK_2023_BCTN_block_000522",
       "type": "target_over_5_sentences",
       "detail": 6
-    },
-    {
-      "sample_id": "STK_2023_BCTN_block_000850",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: = Khối lượng hạt nhựa được tái chế từ sợi thứ cấp (kg)"
-    },
-    {
-      "sample_id": "STK_2023_BCTN_block_000855",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: = Khối lượng hạt nhựa được tái chế từ chai nhựa qua sử dụng"
     },
     {
       "sample_id": "STK_2024_BCTN_block_000474",
@@ -2264,16 +2296,6 @@
       "sample_id": "STK_2024_BCTN_block_000725",
       "type": "target_over_5_sentences",
       "detail": 6
-    },
-    {
-      "sample_id": "STK_2024_BCTN_block_001571",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: = Khối lượng hạt nhựa được tái chế từ sợi thứ cấp (kg)"
-    },
-    {
-      "sample_id": "STK_2024_BCTN_block_001576",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: = Khối lượng hạt nhựa được tái chế từ chai nhựa qua sử dụng (kg)"
     },
     {
       "sample_id": "STK_2024_BCTN_block_001655",
@@ -2312,21 +2334,6 @@
     },
     {
       "sample_id": "STK_2025_BCTN_block_001835",
-      "type": "target_over_5_sentences",
-      "detail": 7
-    },
-    {
-      "sample_id": "TLG_2021_BCTN_block_000303",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "TLG_2021_BCTN_block_000819",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
-      "sample_id": "TLG_2021_BCTN_block_000874",
       "type": "target_over_5_sentences",
       "detail": 7
     },
@@ -2511,11 +2518,6 @@
       "detail": 6
     },
     {
-      "sample_id": "VCS_2023_BCTN_block_001753",
-      "type": "evidence_not_in_target",
-      "detail": "GRI 302-1: Tiếp tục chương trình bảo dưỡng lớn từ năm 2022, năm 2023, Vicostone triển"
-    },
-    {
       "sample_id": "VCS_2023_BCTN_block_001939",
       "type": "target_over_5_sentences",
       "detail": 6
@@ -2546,11 +2548,6 @@
       "detail": 6
     },
     {
-      "sample_id": "VCS_2024_BCTN_block_002170",
-      "type": "evidence_not_in_target",
-      "detail": "ENV: Thống kê của Công ty cho thấy, khối lượng nhóm bột đá, bavia phát sinh năm"
-    },
-    {
       "sample_id": "VCS_2024_BCTN_block_002225",
       "type": "target_over_5_sentences",
       "detail": 7
@@ -2569,6 +2566,11 @@
       "sample_id": "VCS_2025_BCTN_block_001316",
       "type": "target_over_5_sentences",
       "detail": 6
+    },
+    {
+      "sample_id": "VCS_2025_BCTN_block_002855",
+      "type": "evidence_not_in_target",
+      "detail": "GRI 306-4: Bao bì cứng bằng kim loại thải; Phương pháp xử lí: Tái chế. Bao bì cứng bằng nhự"
     },
     {
       "sample_id": "VCS_2025_BCTN_block_002891",
@@ -2631,11 +2633,6 @@
       "detail": 8
     },
     {
-      "sample_id": "VGT_2023_BCTN_block_000352",
-      "type": "target_over_5_sentences",
-      "detail": 6
-    },
-    {
       "sample_id": "VGT_2024_BCTN_block_000380",
       "type": "target_over_5_sentences",
       "detail": 7
@@ -2649,11 +2646,6 @@
       "sample_id": "VGT_2025_BCTN_block_000447",
       "type": "target_over_5_sentences",
       "detail": 6
-    },
-    {
-      "sample_id": "VNM_2021_BCTN_block_001440",
-      "type": "evidence_not_in_target",
-      "detail": "GRI 302-1: ́c tế về phát triển bền vững, tăng cường sử dụng năng lượng xanh, kinh tế tuần "
     },
     {
       "sample_id": "VNM_2021_BCTN_block_002297",

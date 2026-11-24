@@ -68,6 +68,8 @@ def evaluate(rows, know, model, env_threshold):
                         "predicted_level": plevel, "predicted_labels": pcodes,
                         "candidate_codes": pred["candidates"].split("; ") if pred else [],
                         "confidence": pred["confidence"] if pred else None,
+                        "raw_confidence": pred.get("raw_confidence") if pred else None,
+                        "confidence_method": pred.get("confidence_method") if pred else None,
                         "needs_review": pred["needs_review"] if pred else False,
                         "review_reason": pred["review_reason"] if pred else "filtered_as_none",
                         "evidence": pred["evidence"] if pred else "", "latency_seconds": latencies.get(r["sample_id"], 0)})

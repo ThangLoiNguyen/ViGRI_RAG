@@ -6,7 +6,7 @@
   "topic": "Materials",
   "title_en": "Materials used by weight or volume",
   "title_vi": "Nguyên vật liệu sử dụng theo khối lượng hoặc thể tích",
-  "description": "Tổng khối lượng hoặc thể tích nguyên vật liệu dùng để sản xuất và đóng gói sản phẩm chính, tách theo vật liệu tái tạo và không tái tạo. Bao gồm cả NGUYÊN LIỆU CHÍNH của ngành (sữa tươi nguyên liệu, nông sản, thức ăn chăn nuôi, gỗ, bông...) khi có nêu khối lượng/thể tích.",
+  "description": "Khối lượng hoặc thể tích nguyên vật liệu thực tế sử dụng trong kỳ; phân biệt nguyên liệu tái tạo và không tái tạo.",
   "reporting_requirements": [
    "Khối lượng/thể tích nguyên vật liệu không tái tạo",
    "Khối lượng/thể tích nguyên vật liệu tái tạo"
@@ -35,8 +35,11 @@
    "Nếu nói về nguyên liệu tái chế đưa vào sản xuất thì dùng GRI 301-2",
    "Nếu chỉ nói về chất thải phát sinh từ nguyên liệu thì dùng GRI 306",
    "Chỉ liệt kê tên sản phẩm, không có thông tin về lượng hoặc loại nguyên liệu tiêu thụ thì không gán",
-   "Chỉ nói về GIÁ, chi phí nguyên liệu mà không có khối lượng sử dụng thì không gán (là nội dung kinh doanh)"
-  ]
+   "Chỉ nói về GIÁ, chi phí nguyên liệu mà không có khối lượng sử dụng thì không gán (là nội dung kinh doanh)",
+   "Đầu ra sản phẩm hoặc doanh số không đồng nghĩa lượng nguyên liệu đầu vào."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 301-2",
@@ -45,7 +48,7 @@
   "topic": "Materials",
   "title_en": "Recycled input materials used",
   "title_vi": "Nguyên vật liệu đầu vào tái chế được sử dụng",
-  "description": "Tỷ lệ phần trăm nguyên vật liệu đầu vào là vật liệu tái chế trong tổng nguyên vật liệu dùng để sản xuất sản phẩm, dịch vụ chính.",
+  "description": "Tỷ lệ nguyên liệu đầu vào tái chế được sử dụng trong sản xuất sản phẩm và dịch vụ, tính trên tổng nguyên liệu đầu vào.",
   "reporting_requirements": [
    "Tỷ lệ nguyên vật liệu tái chế trên tổng nguyên vật liệu sử dụng"
   ],
@@ -60,8 +63,11 @@
   ],
   "exclusion_notes": [
    "Tái chế chất thải đầu ra (bán phế liệu, chuyển đơn vị tái chế) thuộc GRI 306-4",
-   "Thu hồi sản phẩm/bao bì sau sử dụng thuộc GRI 301-3"
-  ]
+   "Thu hồi sản phẩm/bao bì sau sử dụng thuộc GRI 301-3",
+   "Phân biệt đầu vào tái chế với chất thải tái chế hoặc sản phẩm tái chế."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 301-3",
@@ -70,7 +76,7 @@
   "topic": "Materials",
   "title_en": "Reclaimed products and their packaging materials",
   "title_vi": "Sản phẩm và vật liệu đóng gói được thu hồi",
-  "description": "Tỷ lệ sản phẩm đã bán và bao bì của chúng được thu hồi lại theo từng loại sản phẩm.",
+  "description": "Tỷ lệ sản phẩm và vật liệu bao bì được thu hồi theo từng nhóm sản phẩm.",
   "reporting_requirements": [
    "Tỷ lệ sản phẩm và bao bì được thu hồi theo loại sản phẩm",
    "Cách thu thập dữ liệu"
@@ -85,8 +91,11 @@
   ],
   "exclusion_notes": [
    "Tái chế phế liệu trong nhà máy thuộc GRI 306-4",
-   "Dùng vật liệu tái chế làm đầu vào thuộc GRI 301-2"
-  ]
+   "Dùng vật liệu tái chế làm đầu vào thuộc GRI 301-2",
+   "Không đồng nhất với mọi hoạt động tái chế chất thải nội bộ."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 302-1",
@@ -95,7 +104,7 @@
   "topic": "Energy",
   "title_en": "Energy consumption within the organization",
   "title_vi": "Tiêu thụ năng lượng trong nội bộ tổ chức",
-  "description": "Lượng năng lượng doanh nghiệp tiêu thụ, gồm nhiên liệu tái tạo và không tái tạo, điện, nhiệt, hơi; có thể kèm cơ cấu nguồn năng lượng.",
+  "description": "Lượng năng lượng tiêu thụ trong tổ chức, gồm nhiên liệu, điện, nhiệt, làm mát và hơi nước theo các thành phần áp dụng.",
   "reporting_requirements": [
    "Nhiên liệu không tái tạo tiêu thụ",
    "Nhiên liệu tái tạo tiêu thụ",
@@ -124,8 +133,11 @@
   "exclusion_notes": [
    "Nếu chỉ nói về giảm/tiết kiệm năng lượng thì thêm hoặc dùng GRI 302-4",
    "Năng lượng trên đơn vị doanh thu/sản phẩm thuộc GRI 302-3",
-   "Phát thải khí nhà kính từ việc dùng điện thuộc GRI 305-2"
-  ]
+   "Phát thải khí nhà kính từ việc dùng điện thuộc GRI 305-2",
+   "Công suất lắp đặt hoặc kế hoạch tiết kiệm không phải tiêu thụ thực tế."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 302-2",
@@ -156,7 +168,7 @@
   "topic": "Energy",
   "title_en": "Energy intensity",
   "title_vi": "Cường độ năng lượng",
-  "description": "Tỷ số năng lượng tiêu thụ trên một đơn vị đo của tổ chức như doanh thu, sản phẩm, m2, nhân viên.",
+  "description": "Tỷ lệ cường độ năng lượng trên một đơn vị đo đặc trưng như sản phẩm, hoạt động hoặc doanh thu.",
   "reporting_requirements": [
    "Tỷ số cường độ năng lượng",
    "Mẫu số được chọn",
@@ -173,8 +185,11 @@
   ],
   "exclusion_notes": [
    "Tổng năng lượng tuyệt đối thuộc GRI 302-1",
-   "Phát thải trên đơn vị doanh thu thuộc GRI 305-4"
-  ]
+   "Phát thải trên đơn vị doanh thu thuộc GRI 305-4",
+   "Cần có tử số năng lượng, mẫu số phù hợp hoặc tỷ lệ cường độ rõ ràng."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 302-4",
@@ -183,7 +198,7 @@
   "topic": "Energy",
   "title_en": "Reduction of energy consumption",
   "title_vi": "Giảm tiêu thụ năng lượng",
-  "description": "Lượng năng lượng giảm được nhờ sáng kiến tiết kiệm và hiệu quả năng lượng, cùng các sáng kiến đó.",
+  "description": "Lượng năng lượng thực tế giảm được nhờ các sáng kiến tiết kiệm hoặc nâng cao hiệu quả.",
   "reporting_requirements": [
    "Lượng năng lượng giảm nhờ sáng kiến",
    "Loại năng lượng được giảm",
@@ -203,8 +218,11 @@
   "exclusion_notes": [
    "Chỉ báo cáo số tiêu thụ, không có sáng kiến hay mức giảm thì dùng GRI 302-1",
    "Giảm phát thải khí nhà kính thuộc GRI 305-5",
-   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')"
-  ]
+   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')",
+   "Cam kết và kế hoạch chưa thực hiện không tự chứng minh lượng giảm."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 302-5",
@@ -235,7 +253,7 @@
   "topic": "Water and Effluents",
   "title_en": "Interactions with water as a shared resource",
   "title_vi": "Tương tác với nước như một nguồn tài nguyên chung",
-  "description": "Cách doanh nghiệp tác động và phụ thuộc vào nguồn nước, cách xác định tác động và cách quản lý, mục tiêu về nước.",
+  "description": "Tương tác của tổ chức với nước như tài nguyên chung; tác động liên quan đến nước, cách xác định và quản lý tác động.",
   "reporting_requirements": [
    "Mô tả tương tác với nước: lấy, tiêu thụ, xả",
    "Cách xác định tác động liên quan đến nước",
@@ -254,8 +272,11 @@
   "exclusion_notes": [
    "Số liệu lượng nước khai thác thuộc GRI 303-3",
    "Xử lý và xả nước thải thuộc GRI 303-2 hoặc 303-4",
-   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')"
-  ]
+   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')",
+   "KHÔNG phải 'Water withdrawal by source' của bộ 303 cũ."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-303-water-and-effluents-2018/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 303-2",
@@ -264,7 +285,7 @@
   "topic": "Water and Effluents",
   "title_en": "Management of water discharge-related impacts",
   "title_vi": "Quản lý tác động liên quan đến xả nước thải",
-  "description": "Tiêu chuẩn tối thiểu về chất lượng nước thải doanh nghiệp áp dụng và cách xác định các tiêu chuẩn đó.",
+  "description": "Quản lý tác động liên quan đến nước xả, gồm tiêu chuẩn chất lượng nước xả và cách xác định tiêu chuẩn áp dụng.",
   "reporting_requirements": [
    "Tiêu chuẩn chất lượng nước thải tối thiểu",
    "Cách xác định tiêu chuẩn cho nơi không có quy định"
@@ -279,8 +300,11 @@
   ],
   "exclusion_notes": [
    "Khối lượng nước thải xả ra (m3) thuộc GRI 303-4",
-   "Quy chuẩn nước cấp sinh hoạt (QCVN 01-1:2018/BYT) không phải tiêu chuẩn nước thải"
-  ]
+   "Quy chuẩn nước cấp sinh hoạt (QCVN 01-1:2018/BYT) không phải tiêu chuẩn nước thải",
+   "QCVN-only: PARTIAL_RELEVANCE theo Policy 2.0.0 của dự án."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-303-water-and-effluents-2018/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 303-3",
@@ -289,7 +313,7 @@
   "topic": "Water and Effluents",
   "title_en": "Water withdrawal",
   "title_vi": "Lượng nước khai thác/lấy vào",
-  "description": "Tổng lượng nước doanh nghiệp lấy vào, tách theo nguồn: nước mặt, nước ngầm, nước biển, nước sản xuất, nước từ bên thứ ba (nước cấp).",
+  "description": "Lượng nước được lấy từ các nguồn như nước mặt, nước ngầm, nước biển và bên thứ ba theo các phân loại áp dụng.",
   "reporting_requirements": [
    "Tổng nước khai thác theo nguồn",
    "Nước khai thác ở vùng căng thẳng về nước",
@@ -308,8 +332,11 @@
   ],
   "exclusion_notes": [
    "Nước xả ra thuộc GRI 303-4",
-   "Nước tiêu thụ (lấy vào trừ xả ra) thuộc GRI 303-5"
-  ]
+   "Nước tiêu thụ (lấy vào trừ xả ra) thuộc GRI 303-5",
+   "KHÔNG phải 'Water recycled and reused' của bộ 303 cũ."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-303-water-and-effluents-2018/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 303-4",
@@ -318,7 +345,7 @@
   "topic": "Water and Effluents",
   "title_en": "Water discharge",
   "title_vi": "Lượng nước thải xả ra",
-  "description": "Tổng lượng nước thải doanh nghiệp xả ra theo nơi tiếp nhận và các chất đáng quan ngại.",
+  "description": "Lượng nước xả, phân theo nơi tiếp nhận và các phân loại áp dụng.",
   "reporting_requirements": [
    "Tổng nước xả theo nơi tiếp nhận",
    "Nước xả ở vùng căng thẳng về nước",
@@ -334,8 +361,11 @@
    "water discharge"
   ],
   "exclusion_notes": [
-   "Quy chuẩn và công nghệ xử lý nước thải thuộc GRI 303-2"
-  ]
+   "Quy chuẩn và công nghệ xử lý nước thải thuộc GRI 303-2",
+   "Không nhầm hệ thống xử lý nước thải với báo cáo lượng nước xả."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-303-water-and-effluents-2018/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 303-5",
@@ -344,7 +374,7 @@
   "topic": "Water and Effluents",
   "title_en": "Water consumption",
   "title_vi": "Lượng nước tiêu thụ",
-  "description": "Tổng lượng nước tiêu thụ (lấy vào trừ xả ra), thay đổi lượng nước lưu trữ; có thể kèm nước tái sử dụng, tuần hoàn.",
+  "description": "Lượng nước tiêu thụ trong kỳ theo phạm vi và các phân loại áp dụng.",
   "reporting_requirements": [
    "Tổng nước tiêu thụ",
    "Nước tiêu thụ ở vùng căng thẳng về nước",
@@ -360,8 +390,11 @@
    "water consumption"
   ],
   "exclusion_notes": [
-   "Nếu chỉ nêu nguồn nước được lấy vào thì dùng GRI 303-3"
-  ]
+   "Nếu chỉ nêu nguồn nước được lấy vào thì dùng GRI 303-3",
+   "Không nhầm với nước lấy vào (withdrawal) hoặc nước xả (discharge)."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-303-water-and-effluents-2018/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 304-1",
@@ -391,11 +424,11 @@
  {
   "gri_code": "GRI 304-2",
   "standard": "GRI 304",
-  "version": "GRI 304: Biodiversity 2016",
+  "version": "GRI 304: Biodiversity 2016 (legacy)",
   "topic": "Biodiversity",
-  "title_en": "Significant impacts of activities, products and services on biodiversity",
+  "title_en": "Significant impacts of activities, products, and services on biodiversity",
   "title_vi": "Tác động đáng kể của hoạt động, sản phẩm, dịch vụ đến đa dạng sinh học",
-  "description": "Bản chất các tác động trực tiếp và gián tiếp đáng kể lên đa dạng sinh học như xây dựng, ô nhiễm, loài xâm lấn, khai thác gỗ.",
+  "description": "Tác động đáng kể của hoạt động, sản phẩm hoặc dịch vụ đến đa dạng sinh học, bao gồm đặc điểm và phạm vi tác động.",
   "reporting_requirements": [
    "Bản chất tác động đáng kể",
    "Loài bị ảnh hưởng, diện tích, thời gian, tính đảo ngược được"
@@ -410,8 +443,11 @@
    "hệ sinh thái"
   ],
   "exclusion_notes": [
-   "Hoạt động trồng rừng, phục hồi sinh cảnh thuộc GRI 304-3"
-  ]
+   "Hoạt động trồng rừng, phục hồi sinh cảnh thuộc GRI 304-3",
+   "Chứng nhận Organic hoặc cụm 'sinh thái' không tự chứng minh tác động đáng kể."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 304-3",
@@ -467,7 +503,7 @@
   "topic": "Emissions",
   "title_en": "Direct (Scope 1) GHG emissions",
   "title_vi": "Phát thải khí nhà kính trực tiếp (Phạm vi 1)",
-  "description": "Phát thải KNK từ nguồn do doanh nghiệp sở hữu hoặc kiểm soát: đốt nhiên liệu tại chỗ, xe, lò hơi, rò rỉ môi chất.",
+  "description": "Tổng phát thải khí nhà kính trực tiếp từ nguồn do tổ chức sở hữu hoặc kiểm soát.",
   "reporting_requirements": [
    "Tổng phát thải Phạm vi 1 (tCO2e)",
    "Các khí được tính",
@@ -488,8 +524,11 @@
   "exclusion_notes": [
    "Phát thải từ điện mua vào thuộc GRI 305-2",
    "Phát thải trên đơn vị doanh thu thuộc GRI 305-4",
-   "Bụi, NOx, SOx thuộc GRI 305-7"
-  ]
+   "Bụi, NOx, SOx thuộc GRI 305-7",
+   "Cần phân biệt phát thải khí nhà kính và ô nhiễm không khí chung."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 305-2",
@@ -498,7 +537,7 @@
   "topic": "Emissions",
   "title_en": "Energy indirect (Scope 2) GHG emissions",
   "title_vi": "Phát thải khí nhà kính gián tiếp từ năng lượng (Phạm vi 2)",
-  "description": "Phát thải KNK từ điện, nhiệt, hơi mà doanh nghiệp mua vào và tiêu thụ.",
+  "description": "Phát thải khí nhà kính gián tiếp từ điện, nhiệt, hơi nước và năng lượng mua/nhận từ bên ngoài.",
   "reporting_requirements": [
    "Tổng phát thải Phạm vi 2 theo vị trí/thị trường (tCO2e)",
    "Năm cơ sở",
@@ -513,8 +552,11 @@
    "tCO2e"
   ],
   "exclusion_notes": [
-   "Lượng điện tiêu thụ (kWh) không kèm phát thải thuộc GRI 302-1"
-  ]
+   "Lượng điện tiêu thụ (kWh) không kèm phát thải thuộc GRI 302-1",
+   "Không đồng nhất với điện năng tiêu thụ GRI 302-1."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 305-3",
@@ -523,7 +565,7 @@
   "topic": "Emissions",
   "title_en": "Other indirect (Scope 3) GHG emissions",
   "title_vi": "Phát thải khí nhà kính gián tiếp khác (Phạm vi 3)",
-  "description": "Phát thải KNK trong chuỗi giá trị ngoài Phạm vi 2: nguyên liệu mua, vận chuyển, đi lại công tác, sản phẩm đã bán.",
+  "description": "Các phát thải khí nhà kính gián tiếp khác trong chuỗi giá trị, ngoài Scope 2.",
   "reporting_requirements": [
    "Tổng phát thải Phạm vi 3",
    "Các hạng mục Phạm vi 3 được tính"
@@ -536,8 +578,11 @@
    "chuỗi giá trị"
   ],
   "exclusion_notes": [
-   "Phát thải từ xe do doanh nghiệp sở hữu thuộc GRI 305-1"
-  ]
+   "Phát thải từ xe do doanh nghiệp sở hữu thuộc GRI 305-1",
+   "Phải phân biệt thực tế phát thải với việc chỉ mô tả hoạt động chuỗi cung ứng."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 305-4",
@@ -570,7 +615,7 @@
   "topic": "Emissions",
   "title_en": "Reduction of GHG emissions",
   "title_vi": "Giảm phát thải khí nhà kính",
-  "description": "Lượng phát thải KNK đã giảm được nhờ các sáng kiến ĐÃ triển khai (chuyển đổi nhiên liệu, năng lượng tái tạo, cải tiến công nghệ...), kèm kết quả hoặc số liệu giảm.",
+  "description": "Lượng phát thải khí nhà kính giảm được do các sáng kiến giảm phát thải cùng căn cứ xác định mức giảm.",
   "reporting_requirements": [
    "Lượng phát thải giảm được (tCO2e)",
    "Khí và phạm vi liên quan",
@@ -588,8 +633,11 @@
   "exclusion_notes": [
    "Tiết kiệm năng lượng không nói tới phát thải thuộc GRI 302-4",
    "Chỉ báo cáo số phát thải tuyệt đối thuộc GRI 305-1/305-2",
-   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')"
-  ]
+   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')",
+   "Biện pháp/cam kết chung chưa đủ để chứng minh lượng giảm."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 305-6",
@@ -648,7 +696,7 @@
   "topic": "Waste",
   "title_en": "Waste generation and significant waste-related impacts",
   "title_vi": "Phát sinh chất thải và tác động đáng kể liên quan đến chất thải",
-  "description": "Mô tả các nguồn phát sinh chất thải trong hoạt động và chuỗi giá trị và các tác động đáng kể.",
+  "description": "Hoạt động tạo chất thải và tác động đáng kể liên quan đến chất thải.",
   "reporting_requirements": [
    "Đầu vào, hoạt động, đầu ra dẫn tới phát sinh chất thải",
    "Tác động đáng kể của chất thải"
@@ -662,8 +710,11 @@
    "tác động của chất thải"
   ],
   "exclusion_notes": [
-   "Số liệu khối lượng chất thải thuộc GRI 306-3"
-  ]
+   "Số liệu khối lượng chất thải thuộc GRI 306-3",
+   "Cần nêu mối liên hệ giữa hoạt động và tác động, không chỉ nhắc tới rác."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 306-2",
@@ -672,7 +723,7 @@
   "topic": "Waste",
   "title_en": "Management of significant waste-related impacts",
   "title_vi": "Quản lý tác động đáng kể liên quan đến chất thải",
-  "description": "Biện pháp phòng ngừa và quản lý chất thải: phân loại, thu gom, thuê đơn vị xử lý có chức năng, giám sát bên thứ ba.",
+  "description": "Biện pháp và quy trình quản lý tác động đáng kể liên quan đến chất thải.",
   "reporting_requirements": [
    "Biện pháp ngăn phát sinh và quản lý chất thải",
    "Cách quản lý chất thải do bên thứ ba xử lý",
@@ -691,8 +742,11 @@
   "exclusion_notes": [
    "Khối lượng chất thải (tấn) thuộc GRI 306-3",
    "Lượng chất thải đem tái chế thuộc GRI 306-4",
-   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')"
-  ]
+   "Kế hoạch, cam kết chung, thành lập ban/nhóm nghiên cứu mà chưa có kết quả hay số liệu cụ thể là nội dung quản trị, không gán disclosure này (vd. 'thành lập nhóm nghiên cứu để giảm phát thải CO2')",
+   "Phân biệt nội dung quản lý với số liệu khối lượng phát sinh 306-3."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 306-3",
@@ -701,7 +755,7 @@
   "topic": "Waste",
   "title_en": "Waste generated",
   "title_vi": "Khối lượng chất thải phát sinh",
-  "description": "Tổng khối lượng chất thải phát sinh, phân theo thành phần (nguy hại, không nguy hại, sinh hoạt...).",
+  "description": "Tổng khối lượng và thành phần chất thải phát sinh trong kỳ.",
   "reporting_requirements": [
    "Tổng khối lượng chất thải phát sinh theo thành phần",
    "Thông tin bối cảnh và phương pháp"
@@ -715,8 +769,11 @@
    "waste generated"
   ],
   "exclusion_notes": [
-   "Mô tả biện pháp quản lý không có số liệu thuộc GRI 306-2"
-  ]
+   "Mô tả biện pháp quản lý không có số liệu thuộc GRI 306-2",
+   "Không nhầm với lượng chất thải đã xử lý theo phương thức cụ thể."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 306-4",
@@ -725,7 +782,7 @@
   "topic": "Waste",
   "title_en": "Waste diverted from disposal",
   "title_vi": "Chất thải được chuyển hướng khỏi xử lý tiêu hủy",
-  "description": "Khối lượng chất thải được tái sử dụng, tái chế, thu hồi thay vì chôn lấp/đốt.",
+  "description": "Khối lượng chất thải được chuyển khỏi hoạt động thải bỏ thông qua chuẩn bị tái sử dụng, tái chế hoặc hoạt động thu hồi khác được chấp nhận.",
   "reporting_requirements": [
    "Khối lượng chất thải chuyển hướng theo thành phần và hình thức thu hồi"
   ],
@@ -738,8 +795,11 @@
    "tỷ lệ tái chế chất thải"
   ],
   "exclusion_notes": [
-   "Dùng vật liệu tái chế làm đầu vào sản xuất thuộc GRI 301-2"
-  ]
+   "Dùng vật liệu tái chế làm đầu vào sản xuất thuộc GRI 301-2",
+   "Không tự suy ra từ sản phẩm phụ, cơ sở xử lý hoặc đốt có thu hồi năng lượng."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 306-5",
@@ -748,7 +808,7 @@
   "topic": "Waste",
   "title_en": "Waste directed to disposal",
   "title_vi": "Chất thải được đưa đi tiêu hủy",
-  "description": "Khối lượng chất thải đem đốt, chôn lấp hoặc tiêu hủy theo cách khác.",
+  "description": "Khối lượng chất thải chuyển tới thải bỏ gồm chôn lấp, đốt và hình thức thải bỏ khác.",
   "reporting_requirements": [
    "Khối lượng chất thải tiêu hủy theo thành phần và phương thức"
   ],
@@ -759,17 +819,20 @@
    "xử lý tiêu hủy"
   ],
   "exclusion_notes": [
-   "Tái chế/thu hồi thuộc GRI 306-4"
-  ]
+   "Tái chế/thu hồi thuộc GRI 306-4",
+   "Đốt có thu hồi năng lượng thuộc thải bỏ theo chuẩn GRI 306:2020."
+  ],
+  "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 307-1",
   "standard": "GRI 307",
-  "version": "GRI 307: Environmental Compliance 2016",
+  "version": "GRI 307: Environmental Compliance 2016 (legacy)",
   "topic": "Environmental Compliance",
   "title_en": "Non-compliance with environmental laws and regulations",
   "title_vi": "Không tuân thủ luật và quy định về môi trường",
-  "description": "Các khoản phạt, chế tài do vi phạm pháp luật môi trường; hoặc khẳng định không có vi phạm.",
+  "description": "Khoản phạt môi trường đáng kể, chế tài phi tiền tệ, vụ việc giải quyết tranh chấp hoặc tuyên bố rõ không xác định được vi phạm môi trường.",
   "reporting_requirements": [
    "Tổng giá trị phạt đáng kể",
    "Số chế tài phi tiền tệ",
@@ -784,8 +847,11 @@
   ],
   "exclusion_notes": [
    "Chứng nhận ISO 14001 là hệ thống quản lý, không phải thông tin vi phạm",
-   "Tuân thủ luật lao động, thuế không thuộc GRI 307"
-  ]
+   "Tuân thủ luật lao động, thuế không thuộc GRI 307",
+   "Chứng nhận sản phẩm hoặc cam kết tuân thủ chung không tự đủ; mã lịch sử, không tự đổi thành GRI 2-27."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 308-1",
@@ -794,7 +860,7 @@
   "topic": "Supplier Environmental Assessment",
   "title_en": "New suppliers that were screened using environmental criteria",
   "title_vi": "Nhà cung cấp mới được sàng lọc theo tiêu chí môi trường",
-  "description": "Tỷ lệ nhà cung cấp mới được đánh giá, sàng lọc bằng tiêu chí môi trường.",
+  "description": "Tỷ lệ nhà cung cấp mới được sàng lọc theo tiêu chí môi trường.",
   "reporting_requirements": [
    "Tỷ lệ nhà cung cấp mới được sàng lọc theo tiêu chí môi trường"
   ],
@@ -806,8 +872,11 @@
    "nhà cung cấp có chứng nhận"
   ],
   "exclusion_notes": [
-   "Tác động tiêu cực đã phát hiện trong chuỗi cung ứng thuộc GRI 308-2"
-  ]
+   "Tác động tiêu cực đã phát hiện trong chuỗi cung ứng thuộc GRI 308-2",
+   "Đánh giá thương mại/giá/chất lượng sản phẩm không đồng nghĩa sàng lọc môi trường."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 308-2",
@@ -816,7 +885,7 @@
   "topic": "Supplier Environmental Assessment",
   "title_en": "Negative environmental impacts in the supply chain and actions taken",
   "title_vi": "Tác động môi trường tiêu cực trong chuỗi cung ứng và biện pháp xử lý",
-  "description": "Số nhà cung cấp được đánh giá tác động môi trường, tác động tiêu cực phát hiện và hành động đã thực hiện.",
+  "description": "Các tác động môi trường tiêu cực trong chuỗi cung ứng, kết quả đánh giá nhà cung cấp và hành động được thực hiện.",
   "reporting_requirements": [
    "Số nhà cung cấp được đánh giá",
    "Tác động tiêu cực đáng kể",
@@ -828,7 +897,10 @@
    "chấm dứt hợp đồng nhà cung cấp vi phạm môi trường"
   ],
   "exclusion_notes": [
-   "Sàng lọc nhà cung cấp mới thuộc GRI 308-1"
-  ]
+   "Sàng lọc nhà cung cấp mới thuộc GRI 308-1",
+   "Không đồng nhất với mọi hoạt động mua hàng, logistics hoặc chứng nhận sản phẩm."
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  }
 ]
