@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from vigri.common import F_SAMPLES, F_STANDARDS, OUT
+from vigri.common import F_BASELINE_REPORT, F_CALIBRATION, F_STANDARDS, F_TRAIN, OUT
 from vigri.label_excel import (filter_blocks, label_block, prepare_blocks, prepare_knowledge, read_blocks,
                                save_excel)
 from vigri.label_excel import ENV_DECISION_THRESHOLD
@@ -79,8 +79,9 @@ if up is not None and st.button("▶ Gán nhãn file", type="primary"):
         st.error(f"Không đọc được sheet Blocks trong file này: {e}")
         st.stop()
     try:
-        know = knowledge(tuple(sorted({b["document_id"] for b in blocks})),
-                         F_SAMPLES.stat().st_mtime if F_SAMPLES.exists() else 0)
+        source_mtimes = [p.stat().st_mtime for p in
+                         (F_TRAIN, F_CALIBRATION, F_STANDARDS, F_BASELINE_REPORT) if p.exists()]
+        know = knowledge(tuple(sorted({b["document_id"] for b in blocks})), max(source_mtimes, default=0))
     except FileNotFoundError as e:
         st.error(str(e))
         st.stop()
@@ -113,8 +114,8 @@ res = st.session_state.get("file_result")
 if res:
     df = pd.DataFrame(res["rows"])
     st.subheader(f"Kết quả: {res['name']}")
-    st.caption(f"Gán bởi {res['who']}. 'Mức tin cậy sau hậu kiểm' chỉ dùng để xếp hạng rủi ro, "
-               "không phải xác suất đúng; hãy duyệt các block có ưu tiên Cao hoặc ký hiệu ⚠.")
+    st.caption(f"Gán bởi {res['who']}. 'Điểm vận hành' chỉ dùng để xếp hạng ưu tiên kiểm duyệt, "
+               "không phải xác suất nhãn đúng; hãy duyệt các block có ưu tiên Cao hoặc ký hiệu ⚠.")
     d1, d2, _ = st.columns([1, 1, 2])
     for col, f, text in zip((d1, d2), res["files"], ("⬇ File Excel đã gán nhãn", "⬇ Chi tiết từng block")):
         if Path(f).exists():
@@ -171,7 +172,7 @@ if res:
                     st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "review_priority", "reason",
                                                     "review_reason", "candidates"]].rename(columns={
                                      "label_level": "Mức", "gri_codes": "Mã / nhánh",
-                                     "confidence": "Mức tin cậy sau hậu kiểm (không phải xác suất)",
+                                     "confidence": "Điểm vận hành (không phải xác suất)",
                                      "review_priority": "Ưu tiên duyệt",
                                      "reason": "Lý do", "review_reason": "Cần duyệt vì",
                                      "candidates": "Candidate"}), hide_index=True, width="stretch")

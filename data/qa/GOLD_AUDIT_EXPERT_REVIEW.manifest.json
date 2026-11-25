@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "shadow_candidate_not_independently_signed",
+  "production_promoted": false,
+  "policy": "reviewer_decisions_only_no_source_overwrite",
+  "inputs": {
+    "samples": {
+      "path": "data\\processed\\samples.jsonl.gz",
+      "sha256": "664013ad5c2275510016de45dbdfc37dcc9f137ce28977fa924abdb1aa05d239"
+    },
+    "adjudication_queue": {
+      "path": "data\\qa\\GOLD_AUDIT_EXPERT_REVIEW.csv",
+      "sha256": "b57a6b139af29cbf31d8042a16f30c6f54ad352e1813f1af32d267bfd06881a1"
+    }
+  },
+  "output": {
+    "path": "data\\processed\\samples_expert_adjudicated.jsonl.gz",
+    "sha256": "c2ce25a8915fcab8e6a087b613a3047bc5314e94ae6a449f95cfecc87adf8e5c"
+  },
+  "decision_counts": {
+    "ACCEPT": 2044,
+    "REJECT": 434
+  },
+  "applied_counts": {
+    "ACCEPT": 2044,
+    "REJECT": 434
+  },
+  "reviewer_counts": {
+    "AI_RULE_TRIAGE_V1": 1222,
+    "AI_TECHNICAL_FALLBACK_V1": 288,
+    "CODEX_EXPERT_CHECKLIST_V1": 873,
+    "AI_ASSISTED_QWEN3_8B_V1": 94,
+    "EXPERT_RULE_REVIEW_V1": 1
+  },
+  "remaining_uncertain": 0,
+  "release_gate": "requires independent human sign-off and non-regression evaluation"
+}

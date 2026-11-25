@@ -1,0 +1,11 @@
+{
+  "sample_id": "STK_2022_BCTN_block_000542",
+  "elapsed_seconds": 124.16331601142883,
+  "level": "DISCLOSURE",
+  "codes": "GRI 303-2; GRI 306-2",
+  "source": "llm:gemma4:e2b",
+  "structured_output_attempts": 1,
+  "structured_output_failures": [],
+  "needs_review": true,
+  "review_reason": "đã loại GRI 301-2: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; đã loại GRI 302-4: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.59)"
+}

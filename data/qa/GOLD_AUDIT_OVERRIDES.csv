@@ -1,0 +1,2 @@
+sample_id,gri_code,adjudication,reviewer,review_confidence,review_reason_code,review_note
+PLX_2023_BCTN_block_001678,GRI 306-3,ACCEPT,EXPERT_RULE_REVIEW_V1,HIGH,MATCH,"Target trực tiếp nêu các loại chất thải rắn phát sinh và khối lượng trung bình 70 kg/tháng; đủ bằng chứng block-level cho GRI 306-3. Override quyết định AI sai."

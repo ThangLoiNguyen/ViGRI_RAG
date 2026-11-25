@@ -1,0 +1,117 @@
+{
+  "policy": "priority_only_no_adjudication_no_hard_negative_creation",
+  "rows": 2478,
+  "priority_bands": {
+    "CRITICAL": 26,
+    "HIGH": 550,
+    "MEDIUM": 375,
+    "LOW": 1527
+  },
+  "unique_code_target_groups": 2236,
+  "duplicate_rows_avoidable_after_representative_review": 242,
+  "adjudication_counts_unchanged": {
+    "BLANK": 2478
+  },
+  "per_code_priority": {
+    "GRI 301-1": {
+      "HIGH": 1,
+      "MEDIUM": 17,
+      "LOW": 5
+    },
+    "GRI 301-2": {
+      "HIGH": 32,
+      "LOW": 38
+    },
+    "GRI 301-3": {
+      "CRITICAL": 11,
+      "MEDIUM": 1
+    },
+    "GRI 302-1": {
+      "CRITICAL": 2,
+      "HIGH": 167,
+      "LOW": 120
+    },
+    "GRI 302-3": {
+      "HIGH": 42,
+      "LOW": 2
+    },
+    "GRI 302-4": {
+      "CRITICAL": 1,
+      "HIGH": 40,
+      "LOW": 70
+    },
+    "GRI 303-1": {
+      "HIGH": 79,
+      "LOW": 106
+    },
+    "GRI 303-2": {
+      "HIGH": 7,
+      "MEDIUM": 86,
+      "LOW": 393
+    },
+    "GRI 303-3": {
+      "HIGH": 48,
+      "LOW": 25
+    },
+    "GRI 303-4": {
+      "HIGH": 14,
+      "LOW": 13
+    },
+    "GRI 303-5": {
+      "HIGH": 15,
+      "LOW": 36
+    },
+    "GRI 304-2": {
+      "MEDIUM": 18,
+      "LOW": 39
+    },
+    "GRI 305-1": {
+      "MEDIUM": 114,
+      "LOW": 13
+    },
+    "GRI 305-2": {
+      "MEDIUM": 62,
+      "LOW": 14
+    },
+    "GRI 305-3": {
+      "HIGH": 16,
+      "LOW": 4
+    },
+    "GRI 305-5": {
+      "HIGH": 26,
+      "LOW": 44
+    },
+    "GRI 306-1": {
+      "CRITICAL": 2,
+      "HIGH": 11,
+      "LOW": 56
+    },
+    "GRI 306-2": {
+      "HIGH": 10,
+      "MEDIUM": 70,
+      "LOW": 430
+    },
+    "GRI 306-3": {
+      "HIGH": 21,
+      "LOW": 7
+    },
+    "GRI 306-4": {
+      "HIGH": 10,
+      "LOW": 45
+    },
+    "GRI 306-5": {
+      "CRITICAL": 10,
+      "MEDIUM": 3
+    },
+    "GRI 307-1": {
+      "HIGH": 1,
+      "MEDIUM": 4,
+      "LOW": 47
+    },
+    "GRI 308-1": {
+      "HIGH": 10,
+      "LOW": 20
+    }
+  },
+  "output": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\qa\\GOLD_AUDIT_PRIORITY.csv"
+}

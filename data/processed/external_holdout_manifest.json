@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "policy": "external_interface_test_only_never_ingest_train_tune_or_calibrate",
+  "document_ids": [
+    "DPM_2024_BCTN",
+    "TLG_2021_BCTN",
+    "VGT_2023_BCTN"
+  ],
+  "content_hashes": null,
+  "note": "Denylist only. Pipeline must not open these files while building or evaluating the 110-file development corpus."
+}

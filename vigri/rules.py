@@ -70,6 +70,11 @@ def topic_supported(text, code):
 COMMIT_RE = re.compile(r"cam kết|đặt mục tiêu|mục tiêu|phấn đấu|lộ trình|định hướng|kế hoạch|dự kiến|hướng tới|\bsẽ\b")
 REALIZED_RE = re.compile(r"\bđã\b|\bđạt\b|so với|tiêu thụ|tiết kiệm được|giảm được|được chứng nhận|"
                          r"trong năm (?:19|20)\d\d|năm (?:19|20)\d\d,")
+FUTURE_RE = re.compile(r"mục tiêu|kế hoạch|dự kiến|hướng tới|lộ trình|phấn đấu|\bsẽ\b|đến năm\s*(?:19|20)\d\d")
+REALIZED_REDUCTION_RE = re.compile(
+    r"\bđã\b[^.;]{0,80}(?:giảm|tiết kiệm)|(?:giảm|tiết kiệm)\s+được|kết quả[^.;]{0,60}(?:giảm|tiết kiệm)|"
+    r"giúp\s+(?:giảm|tiết kiệm)|(?:giảm|tiết kiệm)[^.;]{0,50}\bso với\b"
+)
 # Nguyên liệu có khối lượng (quy ước GRI 301-1): "410.000 tấn sữa tươi nguyên liệu"
 MATERIAL_QTY_RE = re.compile(r"\d[\d.,]*\s*(?:nghìn |triệu )?(?:tấn|kg|m3|m³|lít|kiện)\b[^.;]{0,50}?"
                              r"(?:nguyên liệu|nguyên vật liệu|vật liệu|thức ăn|nông sản|gỗ|bông|sợi|bao bì)")
@@ -89,6 +94,12 @@ def is_commitment(text):
     if COMMIT_RE.search(t):
         return True
     return bool(GENERAL_CLAIM_RE.search(t)) and not re.search(r"\d", t)
+
+
+def is_future_only(text):
+    """Có tín hiệu mục tiêu tương lai nhưng không có kết quả giảm đã đạt độc lập."""
+    t = norm_text(text)
+    return bool(FUTURE_RE.search(t) and not REALIZED_REDUCTION_RE.search(t))
 
 
 def mentions_material_quantity(text):
@@ -157,6 +168,17 @@ def business_only_non_environmental(text):
     return bool(business and ambiguous_topic)
 
 
+def social_work_environment_only(text):
+    """Loại nghĩa 'môi trường làm việc/lao động' khi không có tín hiệu môi trường tự nhiên."""
+    t = norm_text(text)
+    if not re.search(r"môi trường (?:làm việc|lao động)|điều kiện lao động", t):
+        return False
+    natural = re.search(
+        r"phát thải|khí nhà kính|co2|carbon|nước thải|nguồn nước|chất thải|rác|tái chế|năng lượng|"
+        r"điện tiêu thụ|đa dạng sinh học|hệ sinh thái|ô nhiễm|khí thải|nguyên vật liệu", t)
+    return not bool(natural)
+
+
 def disclosure_requirements_met(text, code):
     """Trả ``(ok, reason)`` cho yêu cầu tối thiểu của một mã runtime.
 
@@ -180,7 +202,7 @@ def disclosure_requirements_met(text, code):
         "GRI 302-3": bool(re.search(r"cường độ năng lượng|năng lượng[^.;]{0,40}(?:trên|mỗi)\s+(?:sản phẩm|doanh thu|đơn vị)", t)
                           and number),
         "GRI 302-4": bool(re.search(r"tiết kiệm|giảm[^.;]{0,25}(?:điện|năng lượng|nhiên liệu)|hiệu quả năng lượng", t)
-                          and (implemented or number)),
+                          and (pct or _has_number_and(t, ENERGY_UNIT_RE)) and not is_future_only(t)),
         "GRI 303-1": bool("nước" in t and re.search(r"quản lý|theo dõi|định mức|tuần hoàn|tái sử dụng|tác động|tiết kiệm", t)),
         "GRI 303-2": bool(re.search(r"nước thải|nước xả", t)
                           and re.search(r"xử lý|quy chuẩn|tiêu chuẩn|chất lượng|kiểm soát", t)),
@@ -189,8 +211,10 @@ def disclosure_requirements_met(text, code):
         "GRI 303-4": bool(re.search(r"nước thải|nước xả|xả nước", t) and _has_number_and(t, WATER_UNIT_RE)),
         "GRI 303-5": bool(re.search(r"nước", t) and re.search(r"tiêu thụ|sử dụng|tái sử dụng", t)
                           and (_has_number_and(t, WATER_UNIT_RE) or pct)),
-        "GRI 304-2": bool(re.search(r"đa dạng sinh học|hệ sinh thái|sinh cảnh|loài", t)
-                          and re.search(r"tác động|ảnh hưởng|suy giảm|phục hồi|bảo tồn", t)),
+        "GRI 304-2": bool(re.search(r"đa dạng sinh học|hệ sinh thái|sinh cảnh|loài|động vật hoang dã|thực vật", t)
+                          and (re.search(r"tác động|ảnh hưởng|suy giảm|mất sinh cảnh|phục hồi", t)
+                               or re.search(r"\bđã\b|xây dựng|triển khai|thực hiện", t)
+                               and re.search(r"bảo vệ|bảo tồn|vùng đệm|phục hồi", t))),
         "GRI 305-1": bool(re.search(r"scope\s*1|phạm vi\s*1|phát thải trực tiếp", t) and number and GHG_UNIT_RE.search(t)),
         "GRI 305-2": bool(re.search(r"scope\s*2|phạm vi\s*2|phát thải gián tiếp[^.;]{0,40}(?:điện|năng lượng)|"
                                     r"phát thải[^.;]{0,40}điện (?:mua|lưới)", t)
@@ -198,7 +222,9 @@ def disclosure_requirements_met(text, code):
         "GRI 305-3": bool(re.search(r"scope\s*3|phạm vi\s*3|phát thải gián tiếp khác|chuỗi giá trị", t)
                           and number and GHG_UNIT_RE.search(t)),
         "GRI 305-5": bool(re.search(r"giảm|cắt giảm|tránh phát thải", t)
-                          and re.search(r"co2|khí nhà kính|phát thải", t) and (number or pct)),
+                          and re.search(r"co2|khí nhà kính|phát thải", t) and (number or pct)
+                          and not is_future_only(t)
+                          and (REALIZED_REDUCTION_RE.search(t) or not FUTURE_RE.search(t))),
         "GRI 306-1": bool(re.search(r"chất thải|rác|phế liệu|bùn|tro|xỉ", t)
                           and re.search(r"phát sinh|nguồn phát sinh|tác động|ảnh hưởng", t)),
         "GRI 306-2": bool(re.search(r"chất thải|rác|phế liệu|phế phẩm|bao bì|bùn|tro|xỉ", t)

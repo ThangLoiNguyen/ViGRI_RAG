@@ -1,0 +1,378 @@
+{
+  "protocol": {
+    "model": "gemma4:e2b",
+    "knowledge_source": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\train.jsonl.gz",
+    "sample_strategy": "branch-stratified + ENV + negative",
+    "cache_policy": "prompt hash + model; latency là wall-time và có thể là cache hit",
+    "per_standard": 1,
+    "n_env": 4,
+    "n_negative": 4,
+    "env_threshold": 0.5000000000000001
+  },
+  "result": {
+    "sample_size": 13,
+    "blocks_after_environment_filter": 9,
+    "prediction_path_counts": {
+      "llm_output": 8,
+      "deterministic_or_baseline": 1,
+      "environment_filter": 4
+    },
+    "environment": {
+      "precision": 1.0,
+      "recall": 0.7777777777777778,
+      "f1": 0.875
+    },
+    "multilabel": {
+      "micro_precision": 0.875,
+      "micro_recall": 0.5384615384615384,
+      "micro_f1": 0.6666666666666666,
+      "exact_match": 0.6923076923076923,
+      "exact_match_disclosure_blocks": 0.2,
+      "candidate_contains_all_truth_disclosure_blocks": 1.0,
+      "n_disclosure_blocks": 5
+    },
+    "latency": {
+      "total_seconds": 0.2965359687805176,
+      "mean_seconds_per_call": 0.032948440975613065
+    },
+    "review_rate": 0.46153846153846156,
+    "details": [
+      {
+        "sample_id": "STK_2022_BCTN_block_000542",
+        "document_id": "STK_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 301-2",
+          "GRI 303-2",
+          "GRI 306-1",
+          "GRI 306-2"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 302-4",
+          "GRI 303-2",
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-1",
+          "GRI 303-1",
+          "GRI 306-2",
+          "GRI 301-2",
+          "GRI 306-3",
+          "GRI 303-2",
+          "GRI 302-4"
+        ],
+        "confidence": 0.56,
+        "raw_confidence": 0.95,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "đã loại GRI 301-2: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.56)",
+        "evidence": "GRI 302-4: «Công ty đang vận hành hệ thống điện mặt trời áp mái với công suất 10,5MWp, giúp tiết kiệm lượng tiêu thụ điện năng, giảm khí thải CO 2»\nGRI 303-2: «Đối với nước thải: có hệ thống thu gom nước thải để xử lý trước khi đưa vào mạng lưới xử lý nước thải của Khu công nghiệp»\nGRI 306-2: «Đối với chất thải độc hại và không độc hại: phân loại và thu gom tập trung tại nơi quy định cho từng loại chất thải»",
+        "latency_seconds": 0.11610674858093262
+      },
+      {
+        "sample_id": "IMP_2024_BCTN_block_001181",
+        "document_id": "IMP_2024_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 305-1",
+          "GRI 306-2",
+          "GRI 307-1"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 307-1"
+        ],
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 305-3",
+          "GRI 305-1",
+          "GRI 306-3",
+          "GRI 301-2",
+          "GRI 303-2",
+          "GRI 307-1",
+          "GRI 308-1"
+        ],
+        "confidence": 0.5,
+        "raw_confidence": 0.95,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "đã loại GRI 305-1: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.50)",
+        "evidence": "GRI 307-1: «không có vi phạm nào về môi trường trong năm 2024»",
+        "latency_seconds": 0.04194808006286621
+      },
+      {
+        "sample_id": "STK_2025_BCTN_block_001869",
+        "document_id": "STK_2025_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 301-2",
+          "GRI 302-4",
+          "GRI 306-2"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 301-2",
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 301-3",
+          "GRI 305-2",
+          "GRI 303-2",
+          "GRI 301-2",
+          "GRI 305-5",
+          "GRI 302-1",
+          "GRI 302-4"
+        ],
+        "confidence": 0.59,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "đã loại GRI 305-2: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; đã loại GRI 302-1: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.59)",
+        "evidence": "GRI 301-2: «Từ năm 2016, STK đã bắt đầu sử dụng nguyên liệu tái chế trong sản xuất sợi»\nGRI 306-2: «đầu tư dây chuyền tái chế sợi phế nhằm thúc đẩy mô hình kinh tế tuần hoàn trong sản xuất»",
+        "latency_seconds": 0.040094852447509766
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_001660",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 306-2",
+          "GRI 308-1"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 306-3",
+          "GRI 306-1",
+          "GRI 307-1",
+          "GRI 308-1",
+          "GRI 305-1"
+        ],
+        "confidence": 0.59,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "đã loại GRI 306-1: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.59)",
+        "evidence": "GRI 306-2: «Định kỳ, BSR kiểm tra trực tiếp công tác xử lý chất thải tại cơ sở của nhà thầu nhằm đảm bảo việc xử lý chất thải thầu đúng quy định và bảo vệ môi trường.»",
+        "latency_seconds": 0.021852731704711914
+      },
+      {
+        "sample_id": "BSR_2024_BCTN_block_001761",
+        "document_id": "BSR_2024_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 304-2"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 304-2"
+        ],
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 307-1",
+          "GRI 303-2",
+          "GRI 308-2",
+          "GRI 308-1",
+          "GRI 302-1",
+          "GRI 303-1"
+        ],
+        "confidence": 0.89,
+        "raw_confidence": 0.95,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": false,
+        "review_reason": "",
+        "evidence": "GRI 304-2: «Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng»",
+        "latency_seconds": 0.022135496139526367
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000114",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 304-2",
+          "GRI 307-1",
+          "GRI 301-3",
+          "GRI 302-1",
+          "GRI 303-1"
+        ],
+        "confidence": 0.35,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "điểm tin cậy vận hành thấp (0.35)",
+        "evidence": "",
+        "latency_seconds": 0.016912221908569336
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000121",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [
+          "GRI 303-2",
+          "GRI 305-1",
+          "GRI 306-2",
+          "GRI 307-1",
+          "GRI 301-2",
+          "GRI 301-3",
+          "GRI 302-1",
+          "GRI 303-3"
+        ],
+        "confidence": 0.38,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "điểm tin cậy vận hành thấp (0.38)",
+        "evidence": "",
+        "latency_seconds": 0.01900649070739746
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000123",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [],
+        "predicted_level": "ENV",
+        "predicted_labels": [],
+        "candidate_codes": [
+          ""
+        ],
+        "confidence": 0.89,
+        "raw_confidence": null,
+        "confidence_method": "deterministic_guard_v1",
+        "prediction_source": "deterministic_guard",
+        "execution_path": "deterministic_or_baseline",
+        "needs_review": false,
+        "review_reason": "",
+        "evidence": "ENV: «Môi trường»",
+        "latency_seconds": 0.0
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000125",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [],
+        "predicted_level": "ENV",
+        "predicted_labels": [],
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 308-1",
+          "GRI 307-1",
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 302-1",
+          "GRI 306-2",
+          "GRI 303-3"
+        ],
+        "confidence": 0.89,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": false,
+        "review_reason": "",
+        "evidence": "ENV: «Các mục tiêu môi trường - xã hội năm 2022»",
+        "latency_seconds": 0.018479347229003906
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000002",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": false,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [],
+        "confidence": null,
+        "raw_confidence": null,
+        "confidence_method": null,
+        "prediction_source": "environment_filter",
+        "execution_path": "environment_filter",
+        "needs_review": false,
+        "review_reason": "filtered_as_none",
+        "evidence": "",
+        "latency_seconds": 0
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000003",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": false,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [],
+        "confidence": null,
+        "raw_confidence": null,
+        "confidence_method": null,
+        "prediction_source": "environment_filter",
+        "execution_path": "environment_filter",
+        "needs_review": false,
+        "review_reason": "filtered_as_none",
+        "evidence": "",
+        "latency_seconds": 0
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000004",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": false,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [],
+        "confidence": null,
+        "raw_confidence": null,
+        "confidence_method": null,
+        "prediction_source": "environment_filter",
+        "execution_path": "environment_filter",
+        "needs_review": false,
+        "review_reason": "filtered_as_none",
+        "evidence": "",
+        "latency_seconds": 0
+      },
+      {
+        "sample_id": "BSR_2022_BCTN_block_000005",
+        "document_id": "BSR_2022_BCTN",
+        "truth_environmental": false,
+        "truth_labels": [],
+        "predicted_level": "NONE",
+        "predicted_labels": [],
+        "candidate_codes": [],
+        "confidence": null,
+        "raw_confidence": null,
+        "confidence_method": null,
+        "prediction_source": "environment_filter",
+        "execution_path": "environment_filter",
+        "needs_review": false,
+        "review_reason": "filtered_as_none",
+        "evidence": "",
+        "latency_seconds": 0
+      }
+    ]
+  }
+}

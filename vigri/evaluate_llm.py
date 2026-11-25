@@ -63,6 +63,9 @@ def evaluate(rows, know, model, env_threshold):
         pcodes = [c for c in (pred["gri_codes"].split("; ") if pred else []) if "-" in c]
         truth_env.append(bool(r["is_environmental"])); pred_env.append(plevel != "NONE")
         truth_labels.append(r["labels"]); pred_labels.append(pcodes)
+        source = pred.get("source", "") if pred else "environment_filter"
+        execution_path = ("llm_output" if source.startswith("llm") else
+                          "deterministic_or_baseline" if pred else "environment_filter")
         details.append({"sample_id": r["sample_id"], "document_id": r["document_id"],
                         "truth_environmental": bool(r["is_environmental"]), "truth_labels": r["labels"],
                         "predicted_level": plevel, "predicted_labels": pcodes,
@@ -70,6 +73,9 @@ def evaluate(rows, know, model, env_threshold):
                         "confidence": pred["confidence"] if pred else None,
                         "raw_confidence": pred.get("raw_confidence") if pred else None,
                         "confidence_method": pred.get("confidence_method") if pred else None,
+                        "structured_output_attempts": pred.get("structured_output_attempts", 0) if pred else 0,
+                        "structured_output_failures": pred.get("structured_output_failures", []) if pred else [],
+                        "prediction_source": source, "execution_path": execution_path,
                         "needs_review": pred["needs_review"] if pred else False,
                         "review_reason": pred["review_reason"] if pred else "filtered_as_none",
                         "evidence": pred["evidence"] if pred else "", "latency_seconds": latencies.get(r["sample_id"], 0)})
@@ -81,10 +87,30 @@ def evaluate(rows, know, model, env_threshold):
         mp, mr, mf, _ = precision_recall_fscore_support(y, yp, average="micro", zero_division=0)
     else:
         mp = mr = mf = 0.0
-    return {"sample_size": len(rows), "llm_calls": len(kept),
+    disclosure_idx = [i for i, labels in enumerate(truth_labels) if labels]
+    disclosure_exact = (sum(set(truth_labels[i]) == set(pred_labels[i]) for i in disclosure_idx) /
+                        len(disclosure_idx)) if disclosure_idx else 0.0
+    candidate_hits = sum(set(truth_labels[i]).issubset(set(details[i]["candidate_codes"]))
+                         for i in disclosure_idx)
+    source_counts = Counter(d["execution_path"] for d in details)
+    structured_attempts = sum(d["structured_output_attempts"] for d in details)
+    structured_failures = sum(len(d["structured_output_failures"]) for d in details)
+    structured_fallbacks = sum(d["prediction_source"] == "baseline" and
+                               bool(d["structured_output_failures"]) for d in details)
+    return {"sample_size": len(rows), "blocks_after_environment_filter": len(kept),
+            "prediction_path_counts": dict(source_counts),
+            "structured_output": {
+                "attempts": structured_attempts, "failures": structured_failures,
+                "failure_rate_per_attempt": structured_failures / max(structured_attempts, 1),
+                "blocks_falling_back_after_failure": structured_fallbacks,
+            },
             "environment": {"precision": ep, "recall": er, "f1": ef},
             "multilabel": {"micro_precision": mp, "micro_recall": mr, "micro_f1": mf,
-                           "exact_match": sum(a == b for a, b in zip(map(set, truth_labels), map(set, pred_labels))) / len(rows)},
+                           "exact_match": sum(a == b for a, b in zip(map(set, truth_labels), map(set, pred_labels))) / len(rows),
+                           "exact_match_disclosure_blocks": disclosure_exact,
+                           "candidate_contains_all_truth_disclosure_blocks":
+                               candidate_hits / len(disclosure_idx) if disclosure_idx else 0.0,
+                           "n_disclosure_blocks": len(disclosure_idx)},
             "latency": {"total_seconds": sum(latencies.values()),
                         "mean_seconds_per_call": sum(latencies.values()) / max(len(latencies), 1)},
             "review_rate": sum(bool(d["needs_review"]) for d in details) / len(details), "details": details}

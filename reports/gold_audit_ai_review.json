@@ -1,0 +1,125 @@
+{
+  "policy": "ai_assisted_conservative_not_human_signature",
+  "source_unchanged": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\qa\\GOLD_AUDIT_QUEUE.csv",
+  "output": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\qa\\GOLD_AUDIT_AI_REVIEW.csv",
+  "resume_model": "qwen3:8b",
+  "rows": 2478,
+  "semantic_review_rows": 1256,
+  "rule_triage_rows": 1222,
+  "decision_counts": {
+    "ACCEPT": 1605,
+    "UNCERTAIN": 873
+  },
+  "confidence_counts": {
+    "HIGH": 1312,
+    "LOW": 1105,
+    "MEDIUM": 61
+  },
+  "reviewer_counts": {
+    "AI_RULE_TRIAGE_V1": 1222,
+    "AI_TECHNICAL_FALLBACK_V1": 1105,
+    "AI_ASSISTED_QWEN3_8B_V1": 150,
+    "EXPERT_RULE_REVIEW_V1": 1
+  },
+  "technical_error_counts": {
+    "ValueError": 77,
+    "JSONDecodeError": 1028
+  },
+  "expert_override_rows": 1,
+  "decision_by_code": {
+    "GRI 301-1": {
+      "ACCEPT": 14,
+      "UNCERTAIN": 9
+    },
+    "GRI 301-2": {
+      "ACCEPT": 38,
+      "UNCERTAIN": 32
+    },
+    "GRI 301-3": {
+      "UNCERTAIN": 11,
+      "ACCEPT": 1
+    },
+    "GRI 302-1": {
+      "UNCERTAIN": 169,
+      "ACCEPT": 120
+    },
+    "GRI 302-3": {
+      "ACCEPT": 14,
+      "UNCERTAIN": 30
+    },
+    "GRI 302-4": {
+      "ACCEPT": 70,
+      "UNCERTAIN": 41
+    },
+    "GRI 303-1": {
+      "ACCEPT": 106,
+      "UNCERTAIN": 79
+    },
+    "GRI 303-2": {
+      "ACCEPT": 393,
+      "UNCERTAIN": 93
+    },
+    "GRI 303-3": {
+      "ACCEPT": 52,
+      "UNCERTAIN": 21
+    },
+    "GRI 303-4": {
+      "ACCEPT": 20,
+      "UNCERTAIN": 7
+    },
+    "GRI 303-5": {
+      "ACCEPT": 36,
+      "UNCERTAIN": 15
+    },
+    "GRI 304-2": {
+      "ACCEPT": 39,
+      "UNCERTAIN": 18
+    },
+    "GRI 305-1": {
+      "UNCERTAIN": 114,
+      "ACCEPT": 13
+    },
+    "GRI 305-2": {
+      "UNCERTAIN": 62,
+      "ACCEPT": 14
+    },
+    "GRI 305-3": {
+      "UNCERTAIN": 16,
+      "ACCEPT": 4
+    },
+    "GRI 305-5": {
+      "ACCEPT": 44,
+      "UNCERTAIN": 26
+    },
+    "GRI 306-1": {
+      "ACCEPT": 56,
+      "UNCERTAIN": 13
+    },
+    "GRI 306-2": {
+      "ACCEPT": 430,
+      "UNCERTAIN": 80
+    },
+    "GRI 306-3": {
+      "ACCEPT": 19,
+      "UNCERTAIN": 9
+    },
+    "GRI 306-4": {
+      "ACCEPT": 45,
+      "UNCERTAIN": 10
+    },
+    "GRI 306-5": {
+      "ACCEPT": 6,
+      "UNCERTAIN": 7
+    },
+    "GRI 307-1": {
+      "ACCEPT": 51,
+      "UNCERTAIN": 1
+    },
+    "GRI 308-1": {
+      "UNCERTAIN": 10,
+      "ACCEPT": 20
+    }
+  },
+  "elapsed_seconds": 0.09,
+  "warning": "AI-assisted review phải được lấy mẫu hậu kiểm trước khi dùng làm gold chính thức."
+}

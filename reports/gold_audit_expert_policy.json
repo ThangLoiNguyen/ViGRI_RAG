@@ -1,0 +1,97 @@
+{
+  "policy": "expert_style_checklist_target_evidence_only_not_human_signature",
+  "input_uncertain": 873,
+  "final_decisions": {
+    "ACCEPT": 2044,
+    "REJECT": 434
+  },
+  "reviewed_by_code": {
+    "GRI 301-1": {
+      "ACCEPT": 9
+    },
+    "GRI 301-2": {
+      "REJECT": 32
+    },
+    "GRI 301-3": {
+      "REJECT": 11
+    },
+    "GRI 302-1": {
+      "REJECT": 139,
+      "ACCEPT": 30
+    },
+    "GRI 302-3": {
+      "REJECT": 3,
+      "ACCEPT": 27
+    },
+    "GRI 302-4": {
+      "ACCEPT": 26,
+      "REJECT": 15
+    },
+    "GRI 303-1": {
+      "ACCEPT": 76,
+      "REJECT": 3
+    },
+    "GRI 303-2": {
+      "ACCEPT": 83,
+      "REJECT": 10
+    },
+    "GRI 303-3": {
+      "REJECT": 16,
+      "ACCEPT": 5
+    },
+    "GRI 303-4": {
+      "ACCEPT": 5,
+      "REJECT": 2
+    },
+    "GRI 303-5": {
+      "REJECT": 3,
+      "ACCEPT": 12
+    },
+    "GRI 304-2": {
+      "REJECT": 6,
+      "ACCEPT": 12
+    },
+    "GRI 305-1": {
+      "REJECT": 103,
+      "ACCEPT": 11
+    },
+    "GRI 305-2": {
+      "REJECT": 49,
+      "ACCEPT": 13
+    },
+    "GRI 305-3": {
+      "REJECT": 12,
+      "ACCEPT": 4
+    },
+    "GRI 305-5": {
+      "REJECT": 9,
+      "ACCEPT": 17
+    },
+    "GRI 306-1": {
+      "ACCEPT": 7,
+      "REJECT": 6
+    },
+    "GRI 306-2": {
+      "ACCEPT": 76,
+      "REJECT": 4
+    },
+    "GRI 306-3": {
+      "ACCEPT": 6,
+      "REJECT": 3
+    },
+    "GRI 306-4": {
+      "ACCEPT": 10
+    },
+    "GRI 306-5": {
+      "ACCEPT": 7
+    },
+    "GRI 307-1": {
+      "ACCEPT": 1
+    },
+    "GRI 308-1": {
+      "REJECT": 8,
+      "ACCEPT": 2
+    }
+  },
+  "output": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\qa\\GOLD_AUDIT_EXPERT_REVIEW.csv"
+}

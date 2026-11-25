@@ -15,18 +15,28 @@ from pathlib import Path
 
 DEFAULT_MODEL = "gemma4:e2b"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+LLM_RUNTIME_CONTRACT_VERSION = 2
 
 
 def call_llm(prompt, model=None, json_mode=False):
-    """json_mode=True: yêu cầu Ollama chỉ trả về MỘT JSON object (format=json)."""
-    payload = {"model": model or DEFAULT_MODEL, "stream": False, "options": {"temperature": 0, "num_ctx": 8192},
+    """Yêu cầu output JSON từ Ollama.
+
+    ``json_mode=True`` dùng JSON mode chung. Khi truyền một ``dict`` JSON Schema,
+    Ollama constrained-decoding theo schema đó. Cách thứ hai ổn định hơn và cũng
+    giúp phát hiện thay đổi contract trong cache.
+    """
+    payload = {"model": model or DEFAULT_MODEL, "stream": False,
+               "options": {"temperature": 0, "num_ctx": 16384, "num_predict": 4096},
                "messages": [{"role": "user", "content": prompt}]}
     if json_mode:
-        payload["format"] = "json"
+        payload["format"] = json_mode if isinstance(json_mode, dict) else "json"
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(f"{OLLAMA_URL}/api/chat", data=body, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=900) as resp:
-        return json.loads(resp.read().decode("utf-8"))["message"]["content"]
+        result = json.loads(resp.read().decode("utf-8"))
+    if result.get("done_reason") == "length":
+        raise RuntimeError("Ollama cắt response vì chạm giới hạn output/context")
+    return result["message"]["content"]
 
 
 def cached_call(prompt, cache_path, model=None, prompt_path=None, json_mode=False):
@@ -34,13 +44,19 @@ def cached_call(prompt, cache_path, model=None, prompt_path=None, json_mode=Fals
     model = model or DEFAULT_MODEL
     cache_path = Path(cache_path)
     meta_path = cache_path.with_suffix(".meta.json")
-    key = {"prompt_sha1": hashlib.sha1(prompt.encode("utf-8")).hexdigest(), "model": model}
+    output_contract = (json.dumps(json_mode, ensure_ascii=False, sort_keys=True)
+                       if isinstance(json_mode, dict) else str(bool(json_mode)))
+    key = {"prompt_sha1": hashlib.sha1(prompt.encode("utf-8")).hexdigest(), "model": model,
+           "output_contract_sha1": hashlib.sha1(output_contract.encode("utf-8")).hexdigest(),
+           "runtime_contract_version": LLM_RUNTIME_CONTRACT_VERSION}
     if prompt_path:
         Path(prompt_path).parent.mkdir(parents=True, exist_ok=True)
         Path(prompt_path).write_text(prompt, encoding="utf-8")
     if cache_path.exists() and cache_path.stat().st_size > 0 and meta_path.exists():
         old = json.loads(meta_path.read_text(encoding="utf-8"))
-        if old.get("prompt_sha1") == key["prompt_sha1"] and old.get("model") == model:
+        if (old.get("prompt_sha1") == key["prompt_sha1"] and old.get("model") == model
+                and old.get("output_contract_sha1") == key["output_contract_sha1"]
+                and old.get("runtime_contract_version") == key["runtime_contract_version"]):
             return cache_path.read_text(encoding="utf-8")
     text = call_llm(prompt, model, json_mode=json_mode)
     cache_path.parent.mkdir(parents=True, exist_ok=True)

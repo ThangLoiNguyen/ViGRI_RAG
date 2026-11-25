@@ -14,13 +14,14 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from vigri.common import (F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
+from vigri.common import (F_CALIBRATION, F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
                           F_TRAIN, F_VALIDATION, read_jsonl)
 
 REQUIRED_FIELDS = {"gri_code", "standard", "version", "topic", "title_en", "title_vi",
                    "description", "reporting_requirements", "inclusion_cues", "exclusion_notes"}
 CODE_RE = re.compile(r"^GRI 30[1-8]-\d+$")
-SPLIT_PATHS = {"train": F_TRAIN, "validation": F_VALIDATION, "test": F_TEST}
+SPLIT_PATHS = {"train": F_TRAIN, "validation": F_VALIDATION,
+               "calibration": F_CALIBRATION, "test": F_TEST}
 
 
 def support_tier(n):
@@ -89,7 +90,7 @@ def audit(standards, corpus, splits):
             "companies": len(companies[code] - {None}),
             "documents": len(documents[code] - {None}),
             "confidence": dict(sorted(confidence[code].items())),
-            "split_occurrences": {name: split_counts[name][code] for name in SPLIT_PATHS},
+            "split_occurrences": {name: split_counts.get(name, Counter())[code] for name in SPLIT_PATHS},
             "support_tier": support_tier(n),
             "baseline_mode": "supervised" if train_n >= 2 else "not_trainable_from_current_train",
             "rag_mode": "few_shot" if train_n else "normative_zero_shot",

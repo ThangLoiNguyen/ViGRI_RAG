@@ -1,0 +1,180 @@
+{
+  "policy": "audit_only_no_automatic_gold_mutation",
+  "rows": 2478,
+  "status_counts": {
+    "ACCEPT_CANDIDATE": 1531,
+    "REVIEW_RULE_CONFLICT": 925,
+    "REVIEW_EVIDENCE_MISSING": 22
+  },
+  "per_code": {
+    "GRI 301-1": {
+      "total": 23,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 5,
+        "REVIEW_EVIDENCE_MISSING": 1,
+        "REVIEW_RULE_CONFLICT": 17
+      }
+    },
+    "GRI 301-2": {
+      "total": 70,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 38,
+        "REVIEW_RULE_CONFLICT": 32
+      }
+    },
+    "GRI 301-3": {
+      "total": 12,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 11,
+        "ACCEPT_CANDIDATE": 1
+      }
+    },
+    "GRI 302-1": {
+      "total": 289,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 167,
+        "ACCEPT_CANDIDATE": 120,
+        "REVIEW_EVIDENCE_MISSING": 2
+      }
+    },
+    "GRI 302-3": {
+      "total": 44,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 42,
+        "ACCEPT_CANDIDATE": 2
+      }
+    },
+    "GRI 302-4": {
+      "total": 111,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 70,
+        "REVIEW_RULE_CONFLICT": 40,
+        "REVIEW_EVIDENCE_MISSING": 1
+      }
+    },
+    "GRI 303-1": {
+      "total": 185,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 106,
+        "REVIEW_RULE_CONFLICT": 79
+      }
+    },
+    "GRI 303-2": {
+      "total": 486,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 393,
+        "REVIEW_RULE_CONFLICT": 86,
+        "REVIEW_EVIDENCE_MISSING": 7
+      }
+    },
+    "GRI 303-3": {
+      "total": 73,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 25,
+        "REVIEW_RULE_CONFLICT": 48
+      }
+    },
+    "GRI 303-4": {
+      "total": 27,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 13,
+        "REVIEW_RULE_CONFLICT": 14
+      }
+    },
+    "GRI 303-5": {
+      "total": 51,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 36,
+        "REVIEW_RULE_CONFLICT": 15
+      }
+    },
+    "GRI 304-2": {
+      "total": 57,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 39,
+        "REVIEW_RULE_CONFLICT": 18
+      }
+    },
+    "GRI 305-1": {
+      "total": 127,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 114,
+        "ACCEPT_CANDIDATE": 13
+      }
+    },
+    "GRI 305-2": {
+      "total": 76,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 62,
+        "ACCEPT_CANDIDATE": 14
+      }
+    },
+    "GRI 305-3": {
+      "total": 20,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 16,
+        "ACCEPT_CANDIDATE": 4
+      }
+    },
+    "GRI 305-5": {
+      "total": 70,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 44,
+        "REVIEW_RULE_CONFLICT": 26
+      }
+    },
+    "GRI 306-1": {
+      "total": 69,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 56,
+        "REVIEW_EVIDENCE_MISSING": 2,
+        "REVIEW_RULE_CONFLICT": 11
+      }
+    },
+    "GRI 306-2": {
+      "total": 510,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 430,
+        "REVIEW_EVIDENCE_MISSING": 8,
+        "REVIEW_RULE_CONFLICT": 72
+      }
+    },
+    "GRI 306-3": {
+      "total": 28,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 21,
+        "ACCEPT_CANDIDATE": 7
+      }
+    },
+    "GRI 306-4": {
+      "total": 55,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 45,
+        "REVIEW_RULE_CONFLICT": 10
+      }
+    },
+    "GRI 306-5": {
+      "total": 13,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 10,
+        "ACCEPT_CANDIDATE": 3
+      }
+    },
+    "GRI 307-1": {
+      "total": 52,
+      "statuses": {
+        "ACCEPT_CANDIDATE": 47,
+        "REVIEW_EVIDENCE_MISSING": 1,
+        "REVIEW_RULE_CONFLICT": 4
+      }
+    },
+    "GRI 308-1": {
+      "total": 30,
+      "statuses": {
+        "REVIEW_RULE_CONFLICT": 10,
+        "ACCEPT_CANDIDATE": 20
+      }
+    }
+  },
+  "queue": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\qa\\GOLD_AUDIT_QUEUE.csv"
+}

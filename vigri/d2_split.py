@@ -8,11 +8,13 @@ import argparse
 import json
 import random
 from collections import Counter, defaultdict
+from pathlib import Path
 
 from vigri.common import (F_SAMPLES, F_SPLIT_MANIFEST, F_TEST, F_TRAIN, F_VALIDATION,
-                          read_jsonl, write_jsonl)
+                          read_jsonl, write_jsonl, assert_no_external_holdout_records)
 
-SPLITS = ("train", "validation", "test")
+SPLITS = ("train", "validation", "calibration", "test")
+DEFAULT_RATIOS = {"train": 0.60, "validation": 0.15, "calibration": 0.10, "test": 0.15}
 
 
 def _group_stats(records, group_key):
@@ -55,7 +57,9 @@ def _score_assignment(assignment, stats, ratios):
         for label, total in total_labels.items():
             score += abs(actual[split]["labels"][label] / total - target) / max(len(total_labels), 1)
 
-    # Train phải chứa mọi nhãn. Val/test nên chứa nhãn xuất hiện ở >=3 group.
+    # Train phải chứa mọi nhãn. Validation/test nên chứa nhãn xuất hiện ở >=3 group.
+    # Calibration cần cả positive/negative nhưng không bị ép chứa mọi nhãn hiếm: các mã hiếm
+    # sẽ dùng calibrator cấp nhánh hoặc giữ nguyên score.
     for label, groups in label_groups.items():
         if actual["train"]["labels"][label] < min(2, total_labels[label]):
             score += 1000
@@ -65,33 +69,44 @@ def _score_assignment(assignment, stats, ratios):
     return score
 
 
-def split_records(records, group_key="company_id", seed=42, ratios=None, trials=5000):
+def split_records(records, group_key="company_id", seed=42, ratios=None, trials=5000, fixed_assignment=None):
     """Trả (rows_by_split, assignment); các group tuyệt đối không giao nhau."""
-    ratios = ratios or {"train": 0.70, "validation": 0.15, "test": 0.15}
+    ratios = ratios or DEFAULT_RATIOS
     if set(ratios) != set(SPLITS) or abs(sum(ratios.values()) - 1) > 1e-9:
-        raise ValueError("ratios phải gồm train/validation/test và có tổng bằng 1")
+        raise ValueError("ratios phải gồm train/validation/calibration/test và có tổng bằng 1")
     stats = _group_stats(records, group_key)
     groups = sorted(stats)
-    if len(groups) < 3:
-        raise ValueError("Cần ít nhất 3 group để chia train/validation/test")
+    if len(groups) < len(SPLITS):
+        raise ValueError("Cần ít nhất 4 group để chia train/validation/calibration/test")
 
-    counts = {"validation": max(1, round(len(groups) * ratios["validation"])),
-              "test": max(1, round(len(groups) * ratios["test"]))}
-    counts["train"] = len(groups) - counts["validation"] - counts["test"]
+    counts = {name: max(1, round(len(groups) * ratios[name]))
+              for name in ("validation", "calibration", "test")}
+    counts["train"] = len(groups) - sum(counts.values())
     if counts["train"] < 1:
         raise ValueError("Tỷ lệ không để lại group cho train")
+
+    fixed_assignment = {str(k): str(v) for k, v in (fixed_assignment or {}).items()}
+    unknown = set(fixed_assignment) - set(groups)
+    invalid = {v for v in fixed_assignment.values() if v not in SPLITS}
+    if unknown or invalid:
+        raise ValueError(f"Anchor split không hợp lệ: unknown={sorted(unknown)}, split={sorted(invalid)}")
+    fixed_counts = Counter(fixed_assignment.values())
+    slots = {split: counts[split] - fixed_counts[split] for split in SPLITS}
+    if any(n < 0 for n in slots.values()) or sum(slots.values()) != len(groups) - len(fixed_assignment):
+        raise ValueError(f"Anchor vượt số group mục tiêu: counts={counts}, fixed={dict(fixed_counts)}")
+    free_groups = [g for g in groups if g not in fixed_assignment]
 
     rng = random.Random(seed)
     best_score, best = float("inf"), None
     for _ in range(max(1, trials)):
-        order = groups[:]
+        order = free_groups[:]
         rng.shuffle(order)
-        assignment = {}
+        assignment = dict(fixed_assignment)
         p = 0
-        for split in ("test", "validation", "train"):
-            for group in order[p:p + counts[split]]:
+        for split in ("test", "calibration", "validation", "train"):
+            for group in order[p:p + slots[split]]:
                 assignment[group] = split
-            p += counts[split]
+            p += slots[split]
         score = _score_assignment(assignment, stats, ratios)
         if score < best_score:
             best_score, best = score, assignment
@@ -117,16 +132,21 @@ def summarize(rows):
     }
 
 
-def write_splits(records, group_key="company_id", seed=42, trials=5000):
-    rows, assignment = split_records(records, group_key, seed, trials=trials)
-    paths = {"train": F_TRAIN, "validation": F_VALIDATION, "test": F_TEST}
+def write_splits(records, group_key="company_id", seed=42, trials=5000, fixed_assignment=None):
+    assert_no_external_holdout_records(records, "split input")
+    rows, assignment = split_records(records, group_key, seed, trials=trials,
+                                     fixed_assignment=fixed_assignment)
+    from vigri.common import F_CALIBRATION
+    paths = {"train": F_TRAIN, "validation": F_VALIDATION,
+             "calibration": F_CALIBRATION, "test": F_TEST}
     for split, path in paths.items():
         write_jsonl(path, rows[split])
     manifest = {
-        "version": 1,
+        "version": 2,
         "seed": seed,
         "group_key": group_key,
-        "ratios": {"train": 0.70, "validation": 0.15, "test": 0.15},
+        "fixed_assignment": dict(sorted((fixed_assignment or {}).items())),
+        "ratios": dict(DEFAULT_RATIOS),
         "assignment": dict(sorted(assignment.items())),
         "summary": {split: summarize(rows[split]) for split in SPLITS},
     }
@@ -139,8 +159,10 @@ def main():
     ap.add_argument("--group-key", default="company_id", choices=("company_id", "document_id"))
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--trials", type=int, default=5000)
+    ap.add_argument("--anchor", help="JSON map company -> split cần giữ cố định")
     a = ap.parse_args()
-    manifest = write_splits(read_jsonl(F_SAMPLES), a.group_key, a.seed, a.trials)
+    fixed = json.loads(Path(a.anchor).read_text(encoding="utf-8")) if a.anchor else None
+    manifest = write_splits(read_jsonl(F_SAMPLES), a.group_key, a.seed, a.trials, fixed)
     for split in SPLITS:
         print(split, manifest["summary"][split])
     print("Manifest:", F_SPLIT_MANIFEST)

@@ -14,7 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 from vigri.common import (F_DATA_QUALITY_REPORT, F_SAMPLES, F_STANDARDS, RAW, is_substring, parse_disclosures,
-                          parse_evidence, parse_standards, write_jsonl)
+                          parse_evidence, parse_standards, write_jsonl,
+                          assert_no_external_holdout_paths, assert_no_external_holdout_records)
 
 
 def clean(v):
@@ -168,6 +169,7 @@ def read_excel_dir(folder):
     """Đọc sheet Blocks của mọi file Excel đã gán nhãn trong một thư mục."""
     records = []
     files = sorted(p for p in Path(folder).glob("*.xlsx") if not p.name.startswith("~$"))
+    assert_no_external_holdout_paths(files, str(folder))
     if not files:
         print(f"⚠ Không có file .xlsx trong {folder}")
     for f in files:
@@ -188,6 +190,7 @@ def main():
     a = ap.parse_args()
 
     records = read_excel_dir(Path(a.raw_dir))
+    assert_no_external_holdout_records(records, str(a.raw_dir))
     dup = [sid for sid, n in Counter(r["sample_id"] for r in records).items() if n > 1]
     if dup:
         print(f"⚠ {len(dup)} block_id trùng giữa các file (vd {dup[:3]}): kiểm tra file nào bị chép hai lần")

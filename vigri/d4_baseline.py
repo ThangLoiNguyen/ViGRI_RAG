@@ -11,13 +11,16 @@ import numpy as np
 from scipy.sparse import hstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import SGDClassifier
 from sklearn.preprocessing import MultiLabelBinarizer
 
 CONFIDENCE_WEIGHT = {"HIGH": 1.0, "MEDIUM": 0.65, "LOW": 0.35}
 
 
 def text_of(r):
-    return f"{r['section_title']} {r['subsection_title']} . {r['target_text']}"
+    # Giữ feature contract của baseline đã benchmark. Context trước/sau chỉ đưa vào LLM
+    # với ranh giới rõ; không trộn vào TF-IDF để tránh lây nhãn từ block kề.
+    return f"{r.get('section_title', '')} {r.get('subsection_title', '')} . {r.get('target_text', '')}"
 
 
 def record_weight(r):
@@ -32,7 +35,7 @@ def record_weight(r):
 
 class WeightedOneVsRest:
     """OvR cho phép trọng số positive riêng theo confidence của từng disclosure."""
-    def fit(self, X, Y, records, classes):
+    def fit(self, X, Y, records, classes, estimator="logreg"):
         self.estimators_ = []
         for j, code in enumerate(classes):
             weights = np.ones(len(records), dtype=np.float32)
@@ -40,7 +43,9 @@ class WeightedOneVsRest:
                 if Y[i, j]:
                     level = (r.get("label_confidence") or {}).get(code)
                     weights[i] = CONFIDENCE_WEIGHT.get(str(level).upper(), record_weight(r))
-            clf = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)
+                elif code in (r.get("hard_negative_labels") or []):
+                    weights[i] = 1.5  # chỉ từ REJECT đã có reviewer, không sinh tự động
+            clf = make_binary_classifier(estimator)
             self.estimators_.append(clf.fit(X, Y[:, j], sample_weight=weights))
         return self
 
@@ -61,33 +66,132 @@ class Features:
         return hstack([v.transform(texts) for v in self.vecs]).tocsr()
 
 
-def fit_baseline(records, min_count=2):
-    """Huấn luyện tầng A (môi trường?) và tầng B (disclosure, one-vs-rest). Trả về dict model."""
+def make_binary_classifier(estimator="logreg"):
+    if estimator == "sgd":
+        return SGDClassifier(loss="log_loss", alpha=1e-5, class_weight="balanced",
+                             max_iter=1000, tol=1e-3, average=True, random_state=42)
+    if estimator != "logreg":
+        raise ValueError(f"estimator không hỗ trợ: {estimator}")
+    return LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)
+
+
+class ProbabilityCalibrator:
+    """Platt scaling an toàn trên logit của score; không fit nếu support không đủ."""
+    def __init__(self, min_positive=8, min_negative=20):
+        self.min_positive = min_positive
+        self.min_negative = min_negative
+        self.model = None
+
+    def fit(self, probabilities, y):
+        p = np.asarray(probabilities, dtype=float).reshape(-1)
+        y = np.asarray(y, dtype=int).reshape(-1)
+        if int(y.sum()) < self.min_positive or int((1 - y).sum()) < self.min_negative:
+            return self
+        logits = np.log(np.clip(p, 1e-5, 1 - 1e-5) / np.clip(1 - p, 1e-5, 1 - 1e-5)).reshape(-1, 1)
+        self.model = LogisticRegression(C=1.0, max_iter=1000).fit(logits, y)
+        return self
+
+    def transform(self, probabilities):
+        p = np.asarray(probabilities, dtype=float)
+        if self.model is None:
+            return p
+        shape = p.shape
+        logits = np.log(np.clip(p, 1e-5, 1 - 1e-5) / np.clip(1 - p, 1e-5, 1 - 1e-5)).reshape(-1, 1)
+        return self.model.predict_proba(logits)[:, 1].reshape(shape)
+
+    @property
+    def fitted(self):
+        return self.model is not None
+
+
+def fit_baseline(records, min_count=2, include_env_hard_negatives=False, hierarchical=False,
+                 estimator="logreg"):
+    """Huấn luyện ENV và disclosure; hỗ trợ ablation phân cấp/hard-negative.
+
+    Production mặc định chỉ dùng positive disclosure đã gán. Không tự coi mọi block ENV
+    là hard negative vì audit cho thấy gold policy còn mâu thuẫn. Hai tùy chọn thử nghiệm
+    chỉ nên bật sau khi hard-negative queue đã được chuyên gia adjudicate.
+    """
     fa = Features()
     Xa = fa.fit([text_of(r) for r in records])
-    clf_a = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000).fit(
+    clf_a = make_binary_classifier(estimator).fit(
         Xa, [int(r["is_environmental"]) for r in records],
         sample_weight=np.asarray([record_weight(r) for r in records]))
-    env_recs = [r for r in records if r["labels"]]
+    env_recs = ([r for r in records if r["is_environmental"] or r["labels"]]
+                if include_env_hard_negatives else
+                [r for r in records if r["labels"] or r.get("hard_negative_labels")])
     counts = Counter(l for r in env_recs for l in r["labels"])
     classes = sorted(l for l, c in counts.items() if c >= min_count)
     mlb = MultiLabelBinarizer(classes=classes)
     Y = mlb.fit_transform([[l for l in r["labels"] if l in classes] for r in env_recs])
     fb = Features()
     Xb = fb.fit([text_of(r) for r in env_recs])
-    clf_b = WeightedOneVsRest().fit(Xb, Y, env_recs, classes)
-    return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b, "classes": classes,
-            "training_stats": {"records": len(records), "disclosure_records": len(env_recs)}}
+    clf_b = WeightedOneVsRest().fit(Xb, Y, env_recs, classes, estimator)
+    standards = sorted({c.split("-")[0] for c in classes})
+    clf_std = None
+    if hierarchical:
+        std_mlb = MultiLabelBinarizer(classes=standards)
+        Y_std = std_mlb.fit_transform([
+            sorted({l.split("-")[0] for l in r["labels"] if l in classes}) for r in env_recs
+        ])
+        clf_std = WeightedOneVsRest().fit(Xb, Y_std, env_recs, standards, estimator)
+    return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b,
+            "clf_std": clf_std, "classes": classes, "standards": standards,
+            "hierarchical": hierarchical, "include_env_hard_negatives": include_env_hard_negatives,
+            "estimator": estimator,
+            "calibration": None,
+            "training_stats": {"records": len(records),
+                               "environmental_training_records": len(env_recs),
+                               "disclosure_records": sum(bool(r["labels"]) for r in env_recs),
+                               "environmental_hard_negatives": sum(not r["labels"] for r in env_recs)}}
 
 
-def predict_baseline(model, records, batch=256):
-    """Trả về (p_env [n], P [n x n_classes]) cho các record có target_text/section_title/subsection_title."""
+def _predict_raw(model, records, batch=256):
     texts = [text_of(r) for r in records]
     if not texts:
         return np.zeros(0), np.zeros((0, len(model["classes"])))
     p_env, P = [], []
-    for i in range(0, len(texts), batch):            # theo lô để không cần nhiều RAM một lúc
+    std_index = {s: i for i, s in enumerate(model["standards"])}
+    for i in range(0, len(texts), batch):
         chunk = texts[i:i + batch]
-        p_env.append(model["clf_a"].predict_proba(model["fa"].transform(chunk))[:, 1])
-        P.append(model["clf_b"].predict_proba(model["fb"].transform(chunk)))
+        Xa = model["fa"].transform(chunk)
+        Xb = model["fb"].transform(chunk)
+        p_env.append(model["clf_a"].predict_proba(Xa)[:, 1])
+        raw = model["clf_b"].predict_proba(Xb)
+        if model.get("hierarchical"):
+            p_std = model["clf_std"].predict_proba(Xb)
+            gates = np.column_stack([p_std[:, std_index[c.split("-")[0]]] for c in model["classes"]])
+            raw = np.minimum(raw, gates)  # mã con không được tự tin hơn nhánh cha
+        P.append(raw)
     return np.concatenate(p_env), np.vstack(P)
+
+
+def fit_calibration(model, records, min_positive=8):
+    """Fit calibration trên company-held-out calibration split, không đổi classifier."""
+    p_env, P = _predict_raw(model, records)
+    env_y = np.asarray([bool(r["is_environmental"]) for r in records], dtype=int)
+    env_cal = ProbabilityCalibrator(min_positive=20, min_negative=20).fit(p_env, env_y)
+    env_idx = np.where(env_y)[0]
+    mlb = MultiLabelBinarizer(classes=model["classes"]); mlb.fit([model["classes"]])
+    Y = mlb.transform([[l for l in records[i]["labels"] if l in model["classes"]] for i in env_idx])
+    label_calibrators = []
+    for j in range(len(model["classes"])):
+        label_calibrators.append(
+            ProbabilityCalibrator(min_positive=min_positive, min_negative=20).fit(P[env_idx, j], Y[:, j])
+        )
+    model["calibration"] = {"environment": env_cal, "labels": label_calibrators,
+                            "records": len(records),
+                            "fitted_labels": [c for c, cal in zip(model["classes"], label_calibrators) if cal.fitted]}
+    return model
+
+
+def predict_baseline(model, records, batch=256, calibrated=False, calibrate_labels=False):
+    """Trả về (p_env [n], P [n x n_classes]) cho các record có target_text/section_title/subsection_title."""
+    p_env, P = _predict_raw(model, records, batch)
+    calibration = model.get("calibration") if calibrated else None
+    if calibration:
+        p_env = calibration["environment"].transform(p_env)
+        # Disclosure calibration chạy shadow cho đến khi chứng minh không làm giảm F1/exact-match.
+        if calibrate_labels:
+            P = np.column_stack([cal.transform(P[:, j]) for j, cal in enumerate(calibration["labels"])])
+    return p_env, P

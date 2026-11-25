@@ -14,14 +14,40 @@ OUT = ROOT / "outputs"
 F_SAMPLES = PROC / "samples.jsonl.gz"                # mọi block đã gán nhãn, dựng từ data/raw (vigri.d2_dataset)
 F_TRAIN = PROC / "train.jsonl.gz"                    # split theo doanh nghiệp, không trùng group
 F_VALIDATION = PROC / "validation.jsonl.gz"
+F_CALIBRATION = PROC / "calibration.jsonl.gz"        # chỉ fit hậu kiểm xác suất; không chọn threshold
 F_TEST = PROC / "test.jsonl.gz"
 F_SPLIT_MANIFEST = PROC / "split_manifest.json"
 F_DATA_QUALITY_REPORT = PROC / "data_quality_report.json"
 F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
 F_ALL_STANDARDS = KB / "gri_all_standards.json"      # taxonomy tham khảo đầy đủ; không dùng để dự đoán
 F_TAXONOMY_AUDIT = ROOT / "reports" / "taxonomy_audit.json"
+F_BASELINE_REPORT = ROOT / "reports" / "baseline_report.json"
+F_EXTERNAL_HOLDOUT_MANIFEST = PROC / "external_holdout_manifest.json"
 
 DISCLOSURE_RE = re.compile(r"GRI\s*(30[1-8])-(\d+)")
+
+
+def external_holdout_ids():
+    """Document ID chỉ dùng demo giao diện; không đọc nội dung các file holdout."""
+    if not F_EXTERNAL_HOLDOUT_MANIFEST.exists():
+        return set()
+    payload = json.loads(F_EXTERNAL_HOLDOUT_MANIFEST.read_text(encoding="utf-8"))
+    return {str(x).strip() for x in payload.get("document_ids", []) if str(x).strip()}
+
+
+def assert_no_external_holdout_records(records, source="corpus"):
+    forbidden = external_holdout_ids()
+    leaked = sorted({str(r.get("document_id", "")).strip() for r in records} & forbidden)
+    if leaked:
+        raise ValueError(f"Phát hiện external interface holdout trong {source}: {leaked}")
+
+
+def assert_no_external_holdout_paths(paths, source="data/raw"):
+    """Fail trước khi mở workbook nếu tên file chứa document ID bị khóa."""
+    forbidden = external_holdout_ids()
+    leaked = sorted({doc for path in paths for doc in forbidden if doc.lower() in Path(path).stem.lower()})
+    if leaked:
+        raise ValueError(f"Phát hiện external interface holdout trong {source}: {leaked}")
 
 
 def _open_text(path, mode):
