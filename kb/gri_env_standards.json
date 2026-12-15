@@ -712,5 +712,115 @@
   ],
   "library_source_url": "https://www.globalreporting.org/publications/documents/english/gri-306-waste-2020/",
   "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
+ },
+ {
+  "gri_code": "GRI 302-5",
+  "standard": "GRI 302",
+  "version": "GRI 302: Energy 2016",
+  "topic": "Energy",
+  "title_en": "Reductions in energy requirements of products and services",
+  "title_vi": "Giảm nhu cầu năng lượng của sản phẩm và dịch vụ",
+  "description": "Mức giảm năng lượng cần thiết khi khách hàng sử dụng sản phẩm, dịch vụ đã bán.",
+  "reporting_requirements": [
+   "Mức giảm nhu cầu năng lượng của sản phẩm/dịch vụ",
+   "Cơ sở tính toán"
+  ],
+  "inclusion_cues": [
+   "sản phẩm tiết kiệm năng lượng",
+   "sản phẩm tiêu thụ ít điện",
+   "nhãn năng lượng",
+   "thiết bị hiệu suất cao bán cho khách hàng"
+  ],
+  "exclusion_notes": [
+   "Tiết kiệm năng lượng trong nhà máy của doanh nghiệp thuộc GRI 302-4"
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
+ },
+ {
+  "gri_code": "GRI 304-3",
+  "standard": "GRI 304",
+  "version": "GRI 304: Biodiversity 2016",
+  "topic": "Biodiversity",
+  "title_en": "Habitats protected or restored",
+  "title_vi": "Sinh cảnh được bảo vệ hoặc phục hồi",
+  "description": "Diện tích và vị trí các khu sinh cảnh được doanh nghiệp bảo vệ hoặc phục hồi, như trồng rừng, phục hồi hệ sinh thái.",
+  "reporting_requirements": [
+   "Diện tích và vị trí sinh cảnh được bảo vệ/phục hồi",
+   "Có đối tác độc lập xác nhận không",
+   "Tình trạng ở cuối kỳ"
+  ],
+  "inclusion_cues": [
+   "trồng cây",
+   "trồng rừng",
+   "phủ xanh",
+   "phục hồi rừng",
+   "cây xanh",
+   "rừng ngập mặn",
+   "bảo vệ sinh cảnh",
+   "phục hồi hệ sinh thái"
+  ],
+  "exclusion_notes": [
+   "Trồng cây chỉ để bù trừ phát thải mà không nói về sinh cảnh có thể chỉ là GRI 305-5",
+   "Hoạt động thiện nguyện không liên quan sinh cảnh thì không gán"
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
+ },
+ {
+  "gri_code": "GRI 305-4",
+  "standard": "GRI 305",
+  "version": "GRI 305: Emissions 2016",
+  "topic": "Emissions",
+  "title_en": "GHG emissions intensity",
+  "title_vi": "Cường độ phát thải khí nhà kính",
+  "description": "Tỷ số phát thải KNK trên một đơn vị đo như doanh thu, sản phẩm, m2.",
+  "reporting_requirements": [
+   "Tỷ số cường độ phát thải",
+   "Mẫu số được chọn",
+   "Phạm vi phát thải được tính"
+  ],
+  "inclusion_cues": [
+   "tấn CO2/tỷ đồng",
+   "phát thải trên doanh thu",
+   "phát thải trên sản phẩm",
+   "cường độ phát thải",
+   "tCO2e/đơn vị"
+  ],
+  "exclusion_notes": [
+   "Tổng phát thải tuyệt đối thuộc GRI 305-1/305-2"
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
+ },
+ {
+  "gri_code": "GRI 305-7",
+  "standard": "GRI 305",
+  "version": "GRI 305: Emissions 2016",
+  "topic": "Emissions",
+  "title_en": "Nitrogen oxides (NOx), sulfur oxides (SOx), and other significant air emissions",
+  "title_vi": "NOx, SOx và các khí thải đáng kể khác",
+  "description": "Lượng khí thải không phải KNK: NOx, SOx, bụi, VOC, chất ô nhiễm không khí nguy hại.",
+  "reporting_requirements": [
+   "Khối lượng NOx, SOx, POP, VOC, HAP, bụi",
+   "Phương pháp và hệ số"
+  ],
+  "inclusion_cues": [
+   "khí thải",
+   "bụi",
+   "NOx",
+   "SOx",
+   "VOC",
+   "dung môi bay hơi",
+   "formaldehyde",
+   "quan trắc khí thải",
+   "hệ thống xử lý khí thải",
+   "QCVN khí thải"
+  ],
+  "exclusion_notes": [
+   "CO2 và khí nhà kính thuộc GRI 305-1/305-2"
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  }
 ]

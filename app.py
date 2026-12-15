@@ -39,7 +39,8 @@ def block_html(r):
     style = LEVEL_STYLE.get(r["label_level"])
     if not style:
         return f"<div style='line-height:1.9;opacity:0.75'>{text}</div>"
-    warn = " ⚠" if r["needs_review"] else ""
+    warn = (" ⚠" if r.get("review_tier") == "REQUIRED" else
+            " ◷" if r.get("review_tier") == "RECOMMENDED" else "")
     return (f"<div style='line-height:1.9'><span style='background:{style[0]};color:#1a202c;padding:1px 3px;"
             f"border-radius:4px'>{text} <b style='font-size:0.8em'>[{r['gri_codes'] or 'ENV'}{warn}]</b></span></div>")
 
@@ -114,8 +115,8 @@ res = st.session_state.get("file_result")
 if res:
     df = pd.DataFrame(res["rows"])
     st.subheader(f"Kết quả: {res['name']}")
-    st.caption(f"Gán bởi {res['who']}. 'Điểm vận hành' chỉ dùng để xếp hạng ưu tiên kiểm duyệt, "
-               "không phải xác suất nhãn đúng; hãy duyệt các block có ưu tiên Cao hoặc ký hiệu ⚠.")
+    st.caption(f"Gán bởi {res['who']}. Điểm vận hành chỉ xếp hạng rủi ro, không phải xác suất đúng. "
+               "⚠ là bắt buộc review; ◷ là khuyến nghị review; không có biểu tượng không đồng nghĩa đã được xác nhận đúng.")
     d1, d2, _ = st.columns([1, 1, 2])
     for col, f, text in zip((d1, d2), res["files"], ("⬇ File Excel đã gán nhãn", "⬇ Chi tiết từng block")):
         if Path(f).exists():
@@ -127,12 +128,17 @@ if res:
             df["review_priority"] = df.apply(
                 lambda x: "Cao" if bool(x.get("needs_review")) or float(x.get("confidence", 0)) < 0.60
                 else "Trung bình" if float(x.get("confidence", 0)) < 0.80 else "Thấp", axis=1)
-        m = st.columns(5)
+        if "review_tier" not in df:
+            df["review_tier"] = df.apply(
+                lambda x: "REQUIRED" if bool(x.get("needs_review")) else
+                "RECOMMENDED" if bool(x.get("review_recommended")) else "NOT_FLAGGED", axis=1)
+        m = st.columns(6)
         m[0].metric("Block nội dung", res["n_blocks"])
         m[1].metric("Block qua lọc môi trường", res["n_env"])
         m[2].metric("Block liên quan môi trường", int((df["label_level"] != "NONE").sum()))
         m[3].metric("Block có mã GRI", int((df["label_level"] == "DISCLOSURE").sum()))
-        m[4].metric("Block cần duyệt ⚠", int(df["needs_review"].sum()))
+        m[4].metric("Bắt buộc review ⚠", int((df["review_tier"] == "REQUIRED").sum()))
+        m[5].metric("Khuyến nghị review ◷", int((df["review_tier"] == "RECOMMENDED").sum()))
         if res["n_kept"] < res["n_env"]:
             st.warning(f"Kết quả chưa đầy đủ: mới gán {res['n_kept']}/{res['n_env']} block qua lọc. "
                        "Các block còn lại để trống nhãn; không dùng lượt chạy này để đánh giá recall.")
@@ -151,7 +157,7 @@ if res:
                                              "review": "Cần duyệt ⚠"}), hide_index=True, width="stretch")
 
         f1, f2 = st.columns([1, 2])
-        view = f1.radio("Hiển thị", ["Mọi block môi trường", "Block có mã GRI", "Chỉ block cần duyệt"])
+        view = f1.radio("Hiển thị", ["Mọi block môi trường", "Block có mã GRI", "Bắt buộc review", "Khuyến nghị review"])
         codes = sorted(set(summ["_codes"])) if not summ.empty else []
         pick = f2.multiselect("Lọc theo mã", codes, placeholder="Chọn mã GRI…")
         shown = 0
@@ -160,7 +166,9 @@ if res:
                 continue
             if view == "Block có mã GRI" and not r["_codes"]:
                 continue
-            if view == "Chỉ block cần duyệt" and not r["needs_review"]:
+            if view == "Bắt buộc review" and r.get("review_tier") != "REQUIRED":
+                continue
+            if view == "Khuyến nghị review" and r.get("review_tier") != "RECOMMENDED":
                 continue
             if pick and not set(pick) & set(r["_codes"]):
                 continue
@@ -169,10 +177,11 @@ if res:
                             + (f" · **{', '.join(r['_codes'])}**" if r["_codes"] else ""))
                 st.markdown(block_html(r), unsafe_allow_html=True)
                 with st.expander("Chi tiết nhãn"):
-                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "review_priority", "reason",
+                    st.dataframe(pd.DataFrame([r])[["label_level", "gri_codes", "confidence", "review_tier", "review_priority", "reason",
                                                     "review_reason", "candidates"]].rename(columns={
                                      "label_level": "Mức", "gri_codes": "Mã / nhánh",
                                      "confidence": "Điểm vận hành (không phải xác suất)",
+                                     "review_tier": "Trạng thái review",
                                      "review_priority": "Ưu tiên duyệt",
                                      "reason": "Lý do", "review_reason": "Cần duyệt vì",
                                      "candidates": "Candidate"}), hide_index=True, width="stretch")

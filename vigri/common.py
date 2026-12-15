@@ -19,6 +19,7 @@ F_TEST = PROC / "test.jsonl.gz"
 F_SPLIT_MANIFEST = PROC / "split_manifest.json"
 F_DATA_QUALITY_REPORT = PROC / "data_quality_report.json"
 F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
+F_CONTRASTS = KB / "gri_contrasts.json"              # các cặp mã dễ nhầm, dùng trong prompt và audit
 F_ALL_STANDARDS = KB / "gri_all_standards.json"      # taxonomy tham khảo đầy đủ; không dùng để dự đoán
 F_TAXONOMY_AUDIT = ROOT / "reports" / "taxonomy_audit.json"
 F_BASELINE_REPORT = ROOT / "reports" / "baseline_report.json"

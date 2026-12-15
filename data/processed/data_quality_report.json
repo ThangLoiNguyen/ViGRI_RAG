@@ -2,14 +2,43 @@
   "records": 140029,
   "source_files_with_records": 109,
   "documents": 109,
-  "environmental": 10938,
-  "disclosure_records": 1969,
-  "label_occurrences": 2478,
+  "environmental": 10935,
+  "disclosure_records": 2006,
+  "label_occurrences": 2523,
   "needs_review": 0,
   "confidence_occurrences": {},
+  "label_counts": {
+    "GRI 301-1": 24,
+    "GRI 301-2": 75,
+    "GRI 301-3": 10,
+    "GRI 302-1": 245,
+    "GRI 302-3": 44,
+    "GRI 302-4": 118,
+    "GRI 302-5": 2,
+    "GRI 303-1": 182,
+    "GRI 303-2": 496,
+    "GRI 303-3": 87,
+    "GRI 303-4": 27,
+    "GRI 303-5": 48,
+    "GRI 304-2": 56,
+    "GRI 304-3": 8,
+    "GRI 305-1": 122,
+    "GRI 305-2": 78,
+    "GRI 305-3": 20,
+    "GRI 305-4": 14,
+    "GRI 305-5": 56,
+    "GRI 305-7": 36,
+    "GRI 306-1": 69,
+    "GRI 306-2": 515,
+    "GRI 306-3": 28,
+    "GRI 306-4": 57,
+    "GRI 306-5": 14,
+    "GRI 307-1": 64,
+    "GRI 308-1": 28
+  },
   "issue_counts": {
     "target_over_5_sentences": 539,
-    "evidence_not_in_target": 1
+    "evidence_not_in_target": 3
   },
   "issues": [
     {
@@ -316,6 +345,11 @@
       "sample_id": "DPM_2023_BCTN_block_000305",
       "type": "target_over_5_sentences",
       "detail": 6
+    },
+    {
+      "sample_id": "DPM_2025_BCTN_block_002134",
+      "type": "evidence_not_in_target",
+      "detail": "GRI 302-1: Điện tiêu thụ (bao gồm điện Năm 2025: Năm 2025. mua từ EVN và điện tự sản xuất) "
     },
     {
       "sample_id": "DPM_2025_BCTN_block_002871",
@@ -701,6 +735,11 @@
       "sample_id": "IMP_2023_BCTN_block_000903",
       "type": "target_over_5_sentences",
       "detail": 6
+    },
+    {
+      "sample_id": "IMP_2023_BCTN_block_001085",
+      "type": "evidence_not_in_target",
+      "detail": "GRI 307-1: Imexpharm cam kết thực hiện và tuân thủ mọi quy định liên quan về môi trường Côn"
     },
     {
       "sample_id": "IMP_2024_BCTN_block_001001",
@@ -2712,5 +2751,6 @@
       "type": "target_over_5_sentences",
       "detail": 9
     }
-  ]
+  ],
+  "corpus_release_id": "official-2026-12-15-v1"
 }

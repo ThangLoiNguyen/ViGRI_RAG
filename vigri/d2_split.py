@@ -143,6 +143,8 @@ def write_splits(records, group_key="company_id", seed=42, trials=5000, fixed_as
         write_jsonl(path, rows[split])
     manifest = {
         "version": 2,
+        "corpus_release_id": (json.loads((F_SAMPLES.parent / "corpus_manifest.json").read_text(encoding="utf-8"))
+                              .get("release_id") if (F_SAMPLES.parent / "corpus_manifest.json").exists() else None),
         "seed": seed,
         "group_key": group_key,
         "fixed_assignment": dict(sorted((fixed_assignment or {}).items())),

@@ -6,6 +6,7 @@ Hàm blocks_to_records được dùng cho cả file đã gán nhãn (dựng ki�
     python -m vigri.d2_dataset
 """
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from vigri.common import (F_DATA_QUALITY_REPORT, F_SAMPLES, F_STANDARDS, RAW, is_substring, parse_disclosures,
+from vigri.common import (F_DATA_QUALITY_REPORT, F_SAMPLES, F_STANDARDS, PROC, RAW, is_substring, parse_disclosures,
                           parse_evidence, parse_standards, write_jsonl,
                           assert_no_external_holdout_paths, assert_no_external_holdout_records)
 
@@ -184,6 +185,83 @@ def read_excel_dir(folder):
     return records
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_corpus_manifest(records, files, standards, source_dir):
+    """Record exact source, taxonomy, holdout and generated artifact fingerprints."""
+    from datetime import datetime, timezone
+
+    root = RAW.parent.parent
+    resolved_source = Path(source_dir).resolve()
+    release_path = PROC / "corpus_release.json"
+    if resolved_source == RAW.resolve():
+        release = json.loads(release_path.read_text(encoding="utf-8"))
+    else:
+        release = {
+            "release_id": None,
+            "status": "unreleased_custom_input",
+            "source_batch": resolved_source.name,
+            "label_status": "unverified",
+            "gold_evaluation_set": False,
+            "gold_audit_required_for_training": False,
+        }
+    try:
+        source_display = resolved_source.relative_to(root).as_posix()
+    except ValueError:
+        source_display = f"external:{resolved_source.name}"
+    records_per_file = Counter(record["source_file"] for record in records)
+    label_counts = Counter(code for record in records for code in record["labels"])
+    holdout_dir = root / "test_file"
+    holdouts = sorted(p for p in holdout_dir.glob("*.xlsx") if not p.name.startswith("~$"))
+    manifest = {
+        **release,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "source": {
+            "directory": source_display,
+            "batch": release.get("source_batch"),
+            "files": [{
+                "name": path.name,
+                "size_bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+                "records": records_per_file.get(path.name, 0),
+            } for path in files],
+        },
+        "excluded_external_holdout": [{
+            "name": path.name,
+            "size_bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+        } for path in holdouts],
+        "taxonomy": {
+            "path": F_STANDARDS.relative_to(root).as_posix(),
+            "sha256": sha256_file(F_STANDARDS),
+            "active_codes": [item["gri_code"] for item in standards],
+        },
+        "dataset": {
+            "records": len(records),
+            "source_files": len(files),
+            "source_files_with_records": len(records_per_file),
+            "documents": len({record["document_id"] for record in records}),
+            "companies": len({record["company_id"] for record in records}),
+            "environmental": sum(bool(record["is_environmental"]) for record in records),
+            "disclosure_records": sum(bool(record["labels"]) for record in records),
+            "label_occurrences": dict(sorted(label_counts.items())),
+        },
+        "artifact": {
+            "path": F_SAMPLES.relative_to(root).as_posix(),
+            "size_bytes": F_SAMPLES.stat().st_size,
+            "sha256": sha256_file(F_SAMPLES),
+        },
+    }
+    (PROC / "corpus_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Dựng data/processed/samples.jsonl.gz từ các file Excel đã gán nhãn")
     ap.add_argument("--raw-dir", default=str(RAW), help="thư mục chứa Excel đã gán nhãn (mặc định data/raw)")
@@ -202,6 +280,8 @@ def main():
         for level in (r.get("label_confidence") or {}).values()
     )
     quality = {
+        "corpus_release_id": (json.loads((PROC / "corpus_release.json").read_text(encoding="utf-8")).get("release_id")
+                              if Path(a.raw_dir).resolve() == RAW.resolve() else None),
         "records": len(records), "source_files_with_records": len({r["source_file"] for r in records}),
         "documents": len({r["document_id"] for r in records}),
         "environmental": sum(bool(r["is_environmental"]) for r in records),
@@ -209,6 +289,7 @@ def main():
         "label_occurrences": sum(len(r["labels"]) for r in records),
         "needs_review": sum(bool(r.get("needs_review")) for r in records),
         "confidence_occurrences": dict(confidence_occurrences),
+        "label_counts": dict(sorted(Counter(code for r in records for code in r["labels"]).items())),
         "issue_counts": dict(Counter(i["type"] for i in issues)), "issues": issues,
     }
     F_DATA_QUALITY_REPORT.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -217,6 +298,9 @@ def main():
         codes = sorted({i["detail"] for i in fatal})
         raise SystemExit(f"✗ Dừng dựng corpus: có nhãn ngoài taxonomy runtime: {codes}. Xem {F_DATA_QUALITY_REPORT}")
     write_jsonl(F_SAMPLES, records)
+    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    input_files = sorted(p for p in Path(a.raw_dir).glob("*.xlsx") if not p.name.startswith("~$"))
+    write_corpus_manifest(records, input_files, standards, Path(a.raw_dir))
     print(f"{len(records)} block từ {len({r['source_file'] for r in records})} file -> {F_SAMPLES}")
     print(f"  môi trường: {sum(r['is_environmental'] for r in records)} | có mã disclosure: "
           f"{sum(bool(r['labels']) for r in records)}")

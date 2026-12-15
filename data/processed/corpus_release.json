@@ -1,0 +1,15 @@
+{
+  "release_id": "official-2026-12-15-v1",
+  "status": "official_training_corpus",
+  "source_batch": "Gán nhãn mới",
+  "label_status": "official_user_confirmed",
+  "approval_basis": "The user confirmed that labels in this annotation batch were checked and approved for official project use.",
+  "reviewer_identity_recorded": false,
+  "independent_adjudication_recorded": false,
+  "gold_evaluation_set": false,
+  "gold_audit_required_for_training": false,
+  "notes": [
+    "Official training labels do not by themselves constitute an independently adjudicated evaluation gold set.",
+    "The three external holdout workbooks remain excluded from the training corpus."
+  ]
+}

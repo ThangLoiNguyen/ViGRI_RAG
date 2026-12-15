@@ -76,8 +76,12 @@ REALIZED_REDUCTION_RE = re.compile(
     r"giúp\s+(?:giảm|tiết kiệm)|(?:giảm|tiết kiệm)[^.;]{0,50}\bso với\b"
 )
 # Nguyên liệu có khối lượng (quy ước GRI 301-1): "410.000 tấn sữa tươi nguyên liệu"
-MATERIAL_QTY_RE = re.compile(r"\d[\d.,]*\s*(?:nghìn |triệu )?(?:tấn|kg|m3|m³|lít|kiện)\b[^.;]{0,50}?"
-                             r"(?:nguyên liệu|nguyên vật liệu|vật liệu|thức ăn|nông sản|gỗ|bông|sợi|bao bì)")
+_MATERIAL_TERMS = (r"nguyên liệu|nguyên vật liệu|vật liệu|thức ăn|nông sản|gỗ|bông|sợi|bao bì")
+_MATERIAL_UNITS = r"(?:tấn|kg|m3|m³|lít|kiện)"
+MATERIAL_QTY_RE = re.compile(
+    rf"(?:\d[\d.,]*\s*(?:nghìn |triệu )?{_MATERIAL_UNITS}\b[^.;]{{0,60}}(?:{_MATERIAL_TERMS})"
+    rf"|(?:{_MATERIAL_TERMS})[^.;]{{0,60}}\d[\d.,]*\s*(?:nghìn |triệu )?{_MATERIAL_UNITS}\b)"
+)
 
 
 # Khẳng định chung không số liệu: "luôn tuân thủ...", "luôn thực hiện tốt các biện pháp bảo vệ môi trường"
@@ -189,6 +193,30 @@ def disclosure_requirements_met(text, code):
     pct = bool(re.search(r"\d[\d.,]*\s*%|tỷ lệ|tỷ trọng", t))
     implemented = bool(re.search(r"\bđã\b|trong năm|thực hiện|triển khai|lắp đặt|áp dụng|đầu tư|xây dựng|vận hành", t))
 
+    # GRI 302-4 requires an achieved reduction in energy consumption. A number
+    # elsewhere in the paragraph (for example CO2 avoided or solar generation)
+    # must not satisfy the amount requirement by proximity alone.
+    energy_reduction_amount = bool(
+        re.search(r"(?:giảm|cắt giảm|tiết kiệm|mức giảm)[^.;!?]{0,35}\d[\d.,]*\s*%[^.;!?]{0,24}(?:điện|năng lượng|nhiên liệu)", t)
+        or re.search(r"(?:giảm|cắt giảm|tiết kiệm|mức giảm)[^.;!?]{0,35}\d[\d.,]*\s*"
+                     r"(?:kwh|mwh|gwh|mj|gj|tj|kcal|lít|lit|m3|nm3)[^.;!?]{0,24}"
+                     r"(?:điện|năng lượng|nhiên liệu|xăng|dầu|than|gas|khí)", t)
+        or re.search(r"(?:điện|năng lượng|nhiên liệu)[^.;!?]{0,24}"
+                     r"(?:giảm|cắt giảm|tiết kiệm)[^.;!?]{0,20}\d[\d.,]*\s*%", t)
+    )
+
+    # For 303-1 require a water-specific interaction. Generic actions such as
+    # "tiết kiệm năng lượng" elsewhere in a paragraph are not water evidence.
+    water_interaction = bool(
+        re.search(r"(?:khai thác|rút|lấy|sử dụng|tiêu thụ|tuần hoàn|tái sử dụng|"
+                  r"tiết kiệm|quản lý|theo dõi|giám sát|định mức)[^.;!?]{0,24}"
+                  r"(?:nguồn nước|tài nguyên nước|nước)", t)
+        or re.search(r"(?:tác động|ảnh hưởng|rủi ro|phụ thuộc)[^.;!?]{0,35}nước", t)
+        or re.search(r"(?:nước)[^.;!?]{0,24}(?:khai thác|được sử dụng|tiêu thụ|tuần hoàn|"
+                     r"tái sử dụng|được tiết kiệm|được quản lý|được theo dõi|định mức)", t)
+        or re.search(r"lưu vực|khan hiếm nước|căng thẳng nước|water stress", t)
+    )
+
     checks = {
         "GRI 301-1": bool(re.search(r"nguyên (?:vật )?liệu|vật liệu|bao bì|nhựa|gỗ|giấy|hóa chất", t)
                           and _has_number_and(t, PHYSICAL_UNIT_RE)),
@@ -201,9 +229,8 @@ def disclosure_requirements_met(text, code):
                                or (pct and re.search(r"lượng điện tiêu thụ|điện tiêu thụ", t)))),
         "GRI 302-3": bool(re.search(r"cường độ năng lượng|năng lượng[^.;]{0,40}(?:trên|mỗi)\s+(?:sản phẩm|doanh thu|đơn vị)", t)
                           and number),
-        "GRI 302-4": bool(re.search(r"tiết kiệm|giảm[^.;]{0,25}(?:điện|năng lượng|nhiên liệu)|hiệu quả năng lượng", t)
-                          and (pct or _has_number_and(t, ENERGY_UNIT_RE)) and not is_future_only(t)),
-        "GRI 303-1": bool("nước" in t and re.search(r"quản lý|theo dõi|định mức|tuần hoàn|tái sử dụng|tác động|tiết kiệm", t)),
+        "GRI 302-4": bool(energy_reduction_amount and not is_future_only(t)),
+        "GRI 303-1": water_interaction,
         "GRI 303-2": bool(re.search(r"nước thải|nước xả", t)
                           and re.search(r"xử lý|quy chuẩn|tiêu chuẩn|chất lượng|kiểm soát", t)),
         "GRI 303-3": bool(re.search(r"nước", t) and _has_number_and(t, WATER_UNIT_RE)
@@ -225,6 +252,9 @@ def disclosure_requirements_met(text, code):
                           and re.search(r"co2|khí nhà kính|phát thải", t) and (number or pct)
                           and not is_future_only(t)
                           and (REALIZED_REDUCTION_RE.search(t) or not FUTURE_RE.search(t))),
+        "GRI 305-7": bool(re.search(r"phát thải|khí thải|quan trắc|bụi|nox|sox|voc", t)
+                          and re.search(r"nox|sox|bụi|voc|pop|hap|pm\b|hạt bụi", t)
+                          and number and _has_number_and(t, MASS_UNIT_RE)),
         "GRI 306-1": bool(re.search(r"chất thải|rác|phế liệu|bùn|tro|xỉ", t)
                           and re.search(r"phát sinh|nguồn phát sinh|tác động|ảnh hưởng", t)),
         "GRI 306-2": bool(re.search(r"chất thải|rác|phế liệu|phế phẩm|bao bì|bùn|tro|xỉ", t)
@@ -238,7 +268,7 @@ def disclosure_requirements_met(text, code):
         "GRI 306-5": bool(re.search(r"chất thải|rác|phế liệu|bùn|tro|xỉ", t)
                           and re.search(r"chôn lấp|thiêu đốt|tiêu hủy|thải bỏ", t) and _has_number_and(t, MASS_UNIT_RE)),
         "GRI 307-1": bool(re.search(r"môi trường", t)
-                          and re.search(r"vi phạm|không vi phạm|xử phạt|tiền phạt|không bị phạt|chế tài|khiếu nại", t)),
+                          and re.search(r"vi phạm|không vi phạm|xử phạt|tiền phạt|không bị phạt|chế tài", t)),
         "GRI 308-1": bool(re.search(r"nhà cung cấp|nhà cung ứng", t)
                           and re.search(r"sàng lọc|đánh giá|lựa chọn", t)
                           and re.search(r"tiêu chí môi trường|môi trường", t)),
@@ -246,6 +276,8 @@ def disclosure_requirements_met(text, code):
                           and re.search(r"tác động môi trường|vi phạm môi trường|khắc phục|chấm dứt hợp đồng", t)),
     }
     if code not in checks:
-        return True, "không có cổng chuyên biệt cho mã"
+        return True, "chưa có cổng chuyên biệt cho mã; cần review ngữ nghĩa thủ công"
     ok = checks[code]
+    if code in {"GRI 303-1", "GRI 303-2", "GRI 305-7"} and is_future_only(t):
+        return False, "target chỉ mô tả kế hoạch/triển khai tương lai, chưa xác nhận hoạt động hoặc kết quả đã có"
     return ok, "đủ yêu cầu tối thiểu" if ok else "thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã"

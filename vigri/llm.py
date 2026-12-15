@@ -15,7 +15,7 @@ from pathlib import Path
 
 DEFAULT_MODEL = "gemma4:e2b"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-LLM_RUNTIME_CONTRACT_VERSION = 2
+LLM_RUNTIME_CONTRACT_VERSION = 5
 
 
 def call_llm(prompt, model=None, json_mode=False):

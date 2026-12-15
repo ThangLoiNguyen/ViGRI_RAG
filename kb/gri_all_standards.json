@@ -244,7 +244,9 @@
   ],
   "exclusion_notes": [
    "Tiết kiệm năng lượng trong nhà máy của doanh nghiệp thuộc GRI 302-4"
-  ]
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 303-1",
@@ -475,7 +477,9 @@
   "exclusion_notes": [
    "Trồng cây chỉ để bù trừ phát thải mà không nói về sinh cảnh có thể chỉ là GRI 305-5",
    "Hoạt động thiện nguyện không liên quan sinh cảnh thì không gán"
-  ]
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 304-4",
@@ -606,7 +610,9 @@
   ],
   "exclusion_notes": [
    "Tổng phát thải tuyệt đối thuộc GRI 305-1/305-2"
-  ]
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 305-5",
@@ -687,7 +693,9 @@
   ],
   "exclusion_notes": [
    "CO2 và khí nhà kính thuộc GRI 305-1/305-2"
-  ]
+  ],
+  "library_source_url": "https://www.globalreporting.org/standards/",
+  "library_source_file": "Thu_vien_nhan_GRI_ViGRI_RAG.xlsx"
  },
  {
   "gri_code": "GRI 306-1",
