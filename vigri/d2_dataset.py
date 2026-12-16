@@ -5,7 +5,6 @@ Hàm blocks_to_records được dùng cho cả file đã gán nhãn (dựng ki�
 
     python -m vigri.d2_dataset
 """
-import argparse
 import hashlib
 import json
 import re
@@ -14,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from vigri.common import (F_DATA_QUALITY_REPORT, F_SAMPLES, F_STANDARDS, PROC, RAW, is_substring, parse_disclosures,
+from vigri.common import (F_DATA_QUALITY_REPORT, F_GRI_LIBRARY, F_SAMPLES, F_STANDARDS, PROC, RAW, is_substring, load_standards, parse_disclosures,
                           parse_evidence, parse_standards, write_jsonl,
                           assert_no_external_holdout_paths, assert_no_external_holdout_records)
 
@@ -193,32 +192,16 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def write_corpus_manifest(records, files, standards, source_dir):
-    """Record exact source, taxonomy, holdout and generated artifact fingerprints."""
+def write_corpus_manifest(records, files, standards):
+    """Record exact source, taxonomy and generated artifact fingerprints."""
     from datetime import datetime, timezone
 
     root = RAW.parent.parent
-    resolved_source = Path(source_dir).resolve()
     release_path = PROC / "corpus_release.json"
-    if resolved_source == RAW.resolve():
-        release = json.loads(release_path.read_text(encoding="utf-8"))
-    else:
-        release = {
-            "release_id": None,
-            "status": "unreleased_custom_input",
-            "source_batch": resolved_source.name,
-            "label_status": "unverified",
-            "gold_evaluation_set": False,
-            "gold_audit_required_for_training": False,
-        }
-    try:
-        source_display = resolved_source.relative_to(root).as_posix()
-    except ValueError:
-        source_display = f"external:{resolved_source.name}"
+    release = json.loads(release_path.read_text(encoding="utf-8"))
+    source_display = RAW.resolve().relative_to(root).as_posix()
     records_per_file = Counter(record["source_file"] for record in records)
     label_counts = Counter(code for record in records for code in record["labels"])
-    holdout_dir = root / "test_file"
-    holdouts = sorted(p for p in holdout_dir.glob("*.xlsx") if not p.name.startswith("~$"))
     manifest = {
         **release,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -232,14 +215,11 @@ def write_corpus_manifest(records, files, standards, source_dir):
                 "records": records_per_file.get(path.name, 0),
             } for path in files],
         },
-        "excluded_external_holdout": [{
-            "name": path.name,
-            "size_bytes": path.stat().st_size,
-            "sha256": sha256_file(path),
-        } for path in holdouts],
         "taxonomy": {
             "path": F_STANDARDS.relative_to(root).as_posix(),
             "sha256": sha256_file(F_STANDARDS),
+            "canonical_library_path": F_GRI_LIBRARY.relative_to(root).as_posix(),
+            "canonical_library_sha256": sha256_file(F_GRI_LIBRARY),
             "active_codes": [item["gri_code"] for item in standards],
         },
         "dataset": {
@@ -262,17 +242,18 @@ def write_corpus_manifest(records, files, standards, source_dir):
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Dựng data/processed/samples.jsonl.gz từ các file Excel đã gán nhãn")
-    ap.add_argument("--raw-dir", default=str(RAW), help="thư mục chứa Excel đã gán nhãn (mặc định data/raw)")
-    a = ap.parse_args()
-
-    records = read_excel_dir(Path(a.raw_dir))
-    assert_no_external_holdout_records(records, str(a.raw_dir))
+def build_dataset():
+    """Dựng corpus chuẩn duy nhất từ 110 workbook trong data/raw."""
+    files = sorted(p for p in RAW.glob("*.xlsx") if not p.name.startswith("~$"))
+    if len(files) != 110:
+        raise ValueError(f"data/raw phải có đúng 110 workbook .xlsx; hiện có {len(files)}")
+    records = read_excel_dir(RAW)
+    assert_no_external_holdout_records(records, str(RAW))
     dup = [sid for sid, n in Counter(r["sample_id"] for r in records).items() if n > 1]
     if dup:
         print(f"⚠ {len(dup)} block_id trùng giữa các file (vd {dup[:3]}): kiểm tra file nào bị chép hai lần")
-    valid = {c["gri_code"] for c in json.loads(F_STANDARDS.read_text(encoding="utf-8"))}
+    standards = load_standards()
+    valid = {c["gri_code"] for c in standards}
     issues = validate(records, valid)
     confidence_occurrences = Counter(
         str(level).upper()
@@ -280,8 +261,7 @@ def main():
         for level in (r.get("label_confidence") or {}).values()
     )
     quality = {
-        "corpus_release_id": (json.loads((PROC / "corpus_release.json").read_text(encoding="utf-8")).get("release_id")
-                              if Path(a.raw_dir).resolve() == RAW.resolve() else None),
+        "corpus_release_id": json.loads((PROC / "corpus_release.json").read_text(encoding="utf-8")).get("release_id"),
         "records": len(records), "source_files_with_records": len({r["source_file"] for r in records}),
         "documents": len({r["document_id"] for r in records}),
         "environmental": sum(bool(r["is_environmental"]) for r in records),
@@ -298,9 +278,7 @@ def main():
         codes = sorted({i["detail"] for i in fatal})
         raise SystemExit(f"✗ Dừng dựng corpus: có nhãn ngoài taxonomy runtime: {codes}. Xem {F_DATA_QUALITY_REPORT}")
     write_jsonl(F_SAMPLES, records)
-    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
-    input_files = sorted(p for p in Path(a.raw_dir).glob("*.xlsx") if not p.name.startswith("~$"))
-    write_corpus_manifest(records, input_files, standards, Path(a.raw_dir))
+    write_corpus_manifest(records, files, standards)
     print(f"{len(records)} block từ {len({r['source_file'] for r in records})} file -> {F_SAMPLES}")
     print(f"  môi trường: {sum(r['is_environmental'] for r in records)} | có mã disclosure: "
           f"{sum(bool(r['labels']) for r in records)}")
@@ -308,4 +286,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Dùng luồng chuẩn duy nhất: python -m vigri.prepare_data")

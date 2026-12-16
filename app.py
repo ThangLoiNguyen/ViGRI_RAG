@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from vigri.common import F_BASELINE_REPORT, F_CALIBRATION, F_STANDARDS, F_TRAIN, OUT
+from vigri.common import F_BASELINE_REPORT, F_CALIBRATION, F_STANDARDS, F_TAXONOMY_AUDIT, F_TRAIN, OUT, load_standards
 from vigri.label_excel import (filter_blocks, label_block, prepare_blocks, prepare_knowledge, read_blocks,
                                save_excel)
 from vigri.label_excel import ENV_DECISION_THRESHOLD
@@ -48,8 +48,16 @@ def block_html(r):
 # ---------------------------------------------------------------- sidebar
 st.sidebar.title("🌿 VEGA")
 st.sidebar.caption("Gán nhãn công bố môi trường GRI 301–308 trong báo cáo thường niên tiếng Việt")
-active_codes = [row["gri_code"] for row in json.loads(F_STANDARDS.read_text(encoding="utf-8"))]
-st.sidebar.caption(f"Taxonomy runtime: {len(active_codes)} mã · GRI 308-2 là zero-shot bắt buộc duyệt")
+active_standards = load_standards()
+active_codes = [row["gri_code"] for row in active_standards]
+zero_shot_codes = []
+if F_TAXONOMY_AUDIT.exists():
+    audit = json.loads(F_TAXONOMY_AUDIT.read_text(encoding="utf-8"))
+    if audit.get("protocol", {}).get("canonical_library_sha256") == active_standards[0].get("library_sha256"):
+        zero_shot_codes = audit.get("lists", {}).get("zero_positive", [])
+zero_shot_note = (f"{len(zero_shot_codes)} mã zero-shot: {', '.join(zero_shot_codes)}; bắt buộc duyệt"
+                  if zero_shot_codes else "số mã zero-shot chưa đồng bộ với corpus audit")
+st.sidebar.caption(f"Taxonomy runtime: {len(active_codes)} mã · {zero_shot_note}")
 model = st.sidebar.text_input("Model Ollama", value=DEFAULT_MODEL).strip() or DEFAULT_MODEL
 ollama_err = check_ollama(model)
 if ollama_err:
@@ -66,6 +74,9 @@ up = st.file_uploader("File Excel", type=["xlsx"], label_visibility="collapsed")
 o1, o2, o3 = st.columns(3)
 use_llm = o1.toggle("Dùng LLM (chính xác hơn, chậm hơn)", value=True,
                     help="Tắt: chỉ dùng baseline TF-IDF + LR, không cần Ollama, vài giây là xong.")
+prompt_variant = st.sidebar.selectbox(
+    "Prompt ph?n lo?i disclosure", ["legacy", "enriched"], index=0,
+    help="Enriched b? sung taxonomy/topic v? ph?n bi?t m? anh em. Validation 52 block ch?a cho th?y micro-F1 ho?c exact match cu?i t?ng; ENV recall gi?m nh?, n?n legacy v?n l? m?c ??nh.")
 max_blocks = o2.number_input("Số block môi trường tối đa (0 = tất cả)", 0, 5000, 0,
                              help="Mặc định 0 để không bỏ sót block ở cuối tài liệu. Chỉ đặt giới hạn khi chạy thử.")
 thr = o3.slider("Ngưỡng lọc block môi trường (p_env)", 0.1, 0.9, ENV_DECISION_THRESHOLD, 0.05)
@@ -100,16 +111,18 @@ if up is not None and st.button("▶ Gán nhãn file", type="primary"):
     rows = []
     cache = OUT / "llm_raw_blocks" / Path(up.name).stem
     for i, b in enumerate(kept, 1):
-        r = label_block(b, by_block.get(b["sample_id"]), know, model, use_llm, cache)
+        r = label_block(b, by_block.get(b["sample_id"]), know, model, use_llm, cache,
+                        prompt_variant=prompt_variant)
         if r:
             rows.append(r)
         bar_.progress(i / max(len(kept), 1), text=f"{i}/{len(kept)} block")
     bar_.empty()
-    label = model if use_llm else "baseline"
+    label = f"{model} ({prompt_variant})" if use_llm else "baseline"
     files = save_excel(io.BytesIO(up.getvalue()), up.name, blocks, pd.DataFrame(rows), label, len(kept))
     st.session_state["file_result"] = {
         "name": up.name, "n_blocks": len(blocks), "n_env": len(env_blocks), "n_kept": len(kept), "rows": rows,
-        "who": f"LLM {model}" if use_llm else "baseline TF-IDF + LR", "files": [str(f) for f in files]}
+        "who": f"LLM {model} - prompt {prompt_variant}" if use_llm else "baseline TF-IDF + LR",
+        "files": [str(f) for f in files]}
 
 res = st.session_state.get("file_result")
 if res:
@@ -132,12 +145,14 @@ if res:
             df["review_tier"] = df.apply(
                 lambda x: "REQUIRED" if bool(x.get("needs_review")) else
                 "RECOMMENDED" if bool(x.get("review_recommended")) else "NOT_FLAGGED", axis=1)
+        if "review_required" not in df:
+            df["review_required"] = df["review_tier"] == "REQUIRED"
         m = st.columns(6)
         m[0].metric("Block nội dung", res["n_blocks"])
         m[1].metric("Block qua lọc môi trường", res["n_env"])
         m[2].metric("Block liên quan môi trường", int((df["label_level"] != "NONE").sum()))
         m[3].metric("Block có mã GRI", int((df["label_level"] == "DISCLOSURE").sum()))
-        m[4].metric("Bắt buộc review ⚠", int((df["review_tier"] == "REQUIRED").sum()))
+        m[4].metric("Bắt buộc review ⚠", int(df["review_required"].sum()))
         m[5].metric("Khuyến nghị review ◷", int((df["review_tier"] == "RECOMMENDED").sum()))
         if res["n_kept"] < res["n_env"]:
             st.warning(f"Kết quả chưa đầy đủ: mới gán {res['n_kept']}/{res['n_env']} block qua lọc. "

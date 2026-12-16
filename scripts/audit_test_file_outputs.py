@@ -148,7 +148,7 @@ def audit_one(stem):
                 evidence_bad_ids.append(block_id)
 
     # Current baseline-only run; an omitted block means the environment filter did not pass it.
-    env_pred, pred_codes = {}, {}
+    env_pred, pred_codes, pending_codes = {}, {}, {}
     review_count = recommended_count = 0
     review_tiers = Counter()
     level_counts = Counter()
@@ -158,6 +158,7 @@ def audit_one(stem):
     for block_id, row in pred_by_id.items():
         env_pred[block_id] = boolean(row.get("is_environmental")) is True
         pred_codes[block_id] = codes(row.get("gri_disclosure"))
+        pending_codes[block_id] = codes(row.get("review_codes"))
         level_counts[str(row.get("label_level") or "(blank)")] += 1
         tier = str(row.get("review_tier") or ("REQUIRED" if boolean(row.get("needs_review")) is True
                                                 else "RECOMMENDED" if boolean(row.get("review_recommended")) is True
@@ -179,12 +180,17 @@ def audit_one(stem):
     env_fp = sum(gold_rows[k]["env"] is False and env_pred.get(k, False) for k in eval_ids)
     env_fn = sum(gold_rows[k]["env"] is True and not env_pred.get(k, False) for k in eval_ids)
     label_tp = label_fp = label_fn = exact = disclosure_n = 0
+    proposal_tp = proposal_fp = proposal_fn = 0
     per_code = {}
     for k in eval_ids:
         truth, guess = gold_rows[k]["codes"], pred_codes.get(k, set())
         label_tp += len(truth & guess)
         label_fp += len(guess - truth)
         label_fn += len(truth - guess)
+        proposed = guess | pending_codes.get(k, set())
+        proposal_tp += len(truth & proposed)
+        proposal_fp += len(proposed - truth)
+        proposal_fn += len(truth - proposed)
         if truth:
             disclosure_n += 1
             exact += truth == guess
@@ -226,6 +232,8 @@ def audit_one(stem):
                 "gold_environmental": gold_rows[block_id]["env"],
                 "pred_environmental": env_pred.get(block_id, False),
                 "gold_codes": "; ".join(sorted(truth)), "predicted_codes": "; ".join(sorted(guess)),
+                "pending_review_codes": "; ".join(sorted(pending_codes.get(block_id, set()))),
+                "proposed_codes_including_review": "; ".join(sorted(guess | pending_codes.get(block_id, set()))),
                 "false_negative_codes": "; ".join(sorted(truth - guess)),
                 "false_positive_codes": "; ".join(sorted(guess - truth)),
                 "candidate_recall_hit": bool(truth & pred_candidates.get(block_id, set())) if truth else None,
@@ -275,6 +283,7 @@ def audit_one(stem):
             },
             "environment_filter_on_labeled_blocks": prf(env_tp, env_fp, env_fn),
             "disclosure_micro_all_labeled_blocks": prf(label_tp, label_fp, label_fn),
+            "disclosure_proposal_micro_including_review": prf(proposal_tp, proposal_fp, proposal_fn),
             "disclosure_exact_match_blocks": exact, "disclosure_blocks": disclosure_n,
             "disclosure_exact_match_rate": exact / disclosure_n if disclosure_n else None,
             "fused_candidate_label_recall": candidate_hits / candidate_total if candidate_total else None,

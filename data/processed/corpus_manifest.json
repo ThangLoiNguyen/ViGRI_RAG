@@ -1,18 +1,18 @@
 {
-  "release_id": "official-2026-12-15-v1",
+  "release_id": "official-2026-12-16-v2",
   "status": "official_training_corpus",
   "source_batch": "Gán nhãn mới",
-  "label_status": "official_user_confirmed",
+  "label_status": "expert_confirmed_training_labels",
   "approval_basis": "The user confirmed that labels in this annotation batch were checked and approved for official project use.",
   "reviewer_identity_recorded": false,
-  "independent_adjudication_recorded": false,
-  "gold_evaluation_set": false,
-  "gold_audit_required_for_training": false,
   "notes": [
-    "Official training labels do not by themselves constitute an independently adjudicated evaluation gold set.",
-    "The three external holdout workbooks remain excluded from the training corpus."
+    "Expert-confirmed labels are the canonical labels for model training and split-based evaluation.",
+    "The standard pipeline constructs modeling data directly from data/raw; fixed company assignments produce the four splits.",
+    "The three external interface holdout workbooks remain excluded from the corpus."
   ],
-  "generated_at_utc": "2026-12-15T08:20:45.824513+00:00",
+  "training_source": "data/raw",
+  "evaluation_policy": "company_grouped_splits_from_the_same_expert_labeled_corpus",
+  "generated_at_utc": "2026-12-16T09:40:46.984604+00:00",
   "source": {
     "directory": "data/raw",
     "batch": "Gán nhãn mới",
@@ -361,14 +361,14 @@
       },
       {
         "name": "PAN_2023_BCTN_gan_nhan_GRI.xlsx",
-        "size_bytes": 611602,
-        "sha256": "e6470a3c82b5a80fa78cb37fa7a1938a2ca278c5887701ce8c95e0fba1393904",
+        "size_bytes": 592767,
+        "sha256": "1b8e4631c495f1667bd3489d2ce39ff6d5b489a5e61187eac63a83d94b38552b",
         "records": 1169
       },
       {
         "name": "PAN_2024_BCTN_gan_nhan_GRI.xlsx",
-        "size_bytes": 661104,
-        "sha256": "1f1865f4543c419f5dbdb9869fb62f476db1a568f48d29be48add7abb31bdb89",
+        "size_bytes": 640966,
+        "sha256": "c1306dbb22fef4b8226ab10c159e1f7fa93a427e6dffd4af1300765c9a373de0",
         "records": 1775
       },
       {
@@ -391,8 +391,8 @@
       },
       {
         "name": "PLX_2023_BCTN_gan_nhan_GRI.xlsx",
-        "size_bytes": 591210,
-        "sha256": "dba7e22ec842702134a0e6145c29e521bb403013ab7cfb683a6802fc8bbea999",
+        "size_bytes": 576743,
+        "sha256": "aa9c4002351c0ed509dfd31c1c65ecc47391462ba9132df7c46e5346cd042f5a",
         "records": 1665
       },
       {
@@ -403,8 +403,8 @@
       },
       {
         "name": "PLX_2025_BCTN_gan_nhan_GRI.xlsx",
-        "size_bytes": 614558,
-        "sha256": "bc32dfc12c7d04045f55e47008601567e2f1474475b55e44e055659a46a9cc58",
+        "size_bytes": 598096,
+        "sha256": "100580bc0f99010a86c1025d000b2b4a141fb9632dabe71d421497495c7d07d2",
         "records": 1432
       },
       {
@@ -679,55 +679,44 @@
       }
     ]
   },
-  "excluded_external_holdout": [
-    {
-      "name": "DPM_2024_BCTN_gan_nhan_GRI.xlsx",
-      "size_bytes": 561719,
-      "sha256": "f2845ecb47faee69c1cd55ab5f62a7dd59c1bd3ed4dd6298eeb09b93b5ea333e"
-    },
-    {
-      "name": "TLG_2021_BCTN_gan_nhan_GRI.xlsx",
-      "size_bytes": 372068,
-      "sha256": "06f276455a0752a19d3e24ef489c517313b57ed02356e006a53d9e9acd50a6d9"
-    },
-    {
-      "name": "VGT_2023_BCTN_gan_nhan_GRI.xlsx",
-      "size_bytes": 173908,
-      "sha256": "c0382d7ab72ff0189e397e98f78ad628334895adf7dae67d045936fbdfc1323e"
-    }
-  ],
   "taxonomy": {
     "path": "kb/gri_env_standards.json",
-    "sha256": "4db3b0507eea4b805250db3f94119e647d80e9c2159ce01d8747a37dea2fd444",
+    "sha256": "eb3195a6eb05d438599fc87284d477cd3624ef23dcab02b1775d09d531c8ffdb",
+    "canonical_library_path": "kb/Thu_vien_GRI_32_ma.xlsx",
+    "canonical_library_sha256": "dd280de504afa226311b15de51a4077b6ee6cf4b9999140d8cb88f514eb4305f",
     "active_codes": [
       "GRI 301-1",
       "GRI 301-2",
       "GRI 301-3",
       "GRI 302-1",
+      "GRI 302-2",
       "GRI 302-3",
       "GRI 302-4",
+      "GRI 302-5",
       "GRI 303-1",
+      "GRI 303-2",
       "GRI 303-3",
+      "GRI 303-4",
+      "GRI 303-5",
+      "GRI 304-1",
       "GRI 304-2",
+      "GRI 304-3",
+      "GRI 304-4",
       "GRI 305-1",
       "GRI 305-2",
       "GRI 305-3",
+      "GRI 305-4",
       "GRI 305-5",
+      "GRI 305-6",
+      "GRI 305-7",
+      "GRI 306-1",
+      "GRI 306-2",
       "GRI 306-3",
       "GRI 306-4",
       "GRI 306-5",
       "GRI 307-1",
       "GRI 308-1",
-      "GRI 308-2",
-      "GRI 303-2",
-      "GRI 303-4",
-      "GRI 303-5",
-      "GRI 306-1",
-      "GRI 306-2",
-      "GRI 302-5",
-      "GRI 304-3",
-      "GRI 305-4",
-      "GRI 305-7"
+      "GRI 308-2"
     ]
   },
   "dataset": {
@@ -737,12 +726,13 @@
     "documents": 109,
     "companies": 24,
     "environmental": 10935,
-    "disclosure_records": 2006,
+    "disclosure_records": 2009,
     "label_occurrences": {
       "GRI 301-1": 24,
       "GRI 301-2": 75,
       "GRI 301-3": 10,
       "GRI 302-1": 245,
+      "GRI 302-2": 2,
       "GRI 302-3": 44,
       "GRI 302-4": 118,
       "GRI 302-5": 2,
@@ -752,7 +742,7 @@
       "GRI 303-4": 27,
       "GRI 303-5": 48,
       "GRI 304-2": 56,
-      "GRI 304-3": 8,
+      "GRI 304-3": 11,
       "GRI 305-1": 122,
       "GRI 305-2": 78,
       "GRI 305-3": 20,
@@ -770,7 +760,7 @@
   },
   "artifact": {
     "path": "data/processed/samples.jsonl.gz",
-    "size_bytes": 17186612,
-    "sha256": "a9447e7e35b379c2463bfa65cafddbc1a04f0b8abdc91678be0d469a0048d256"
+    "size_bytes": 17186671,
+    "sha256": "b89bfe36f1c30c38a46178e228e105a9fd0596873c8cd62245d249d1412ab0b5"
   }
 }

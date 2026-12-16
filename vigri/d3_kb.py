@@ -7,9 +7,11 @@ Bốn loại thẻ:
   - env_general     : block về môi trường nhưng KHÔNG có mã (cam kết, khẳng định chung, kế hoạch)
                       -> dạy LLM quy ước "môi trường chung thì không gán mã". Không đưa vào retriever.
 """
+import csv
 from collections import defaultdict, deque
+from pathlib import Path
 
-from vigri.common import is_substring, norm_text
+from vigri.common import F_RARE_LABEL_QUEUE, is_substring, norm_text
 
 MAX_EXAMPLES = 40       # số thẻ ví dụ tối đa mỗi nhãn (prompt chọn các ví dụ giống đoạn cần gán nhất)
 MAX_HARD_NEG = 3
@@ -67,9 +69,58 @@ def standard_cards(standards):
             "inclusion_cues": s["inclusion_cues"],
             "exclusion_notes": s["exclusion_notes"],
             "version": s["version"],
+            "library_status": s.get("library_status", ""),
+            "library_anti_confusion_note": s.get("library_anti_confusion_note", ""),
+            "guidance_scope": s.get("guidance_scope", ""),
+            "library_source_url": s.get("library_source_url", ""),
             # Diễn giải lại từ chuẩn GRI chính thức, không phải trích nguyên văn
-            "source_type": "official_gri_paraphrased",
+            "source_type": "project_gri_library_summary",
         })
+    return cards
+
+
+def adjudicated_hard_negative_cards(records, queue_path=F_RARE_LABEL_QUEUE):
+    """Load expert-rejected code candidates from the train-only adjudication queue.
+
+    The queue supplies examples of what was reviewed and explicitly rejected;
+    it never creates positive labels. Every row must match a canonical training
+    block and the rejected code must be absent from that block's labels.
+    """
+    queue_path = Path(queue_path)
+    if not queue_path.exists():
+        return []
+    by_id = {str(r.get("sample_id")): r for r in records}
+    cards = []
+    seen = set()
+    with queue_path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("review_status", "").strip().upper() != "REJECTED":
+                continue
+            if row.get("source_split", "").strip().lower() != "train":
+                continue
+            code, sid = row.get("gri_code_candidate", "").strip(), row.get("sample_id", "").strip()
+            record = by_id.get(sid)
+            if not code or record is None:
+                continue
+            if norm_text(row.get("target_text", "")) != norm_text(record.get("target_text", "")):
+                raise ValueError(f"Adjudication queue text mismatch for {sid} / {code}")
+            if code in record.get("labels", []):
+                raise ValueError(f"Rejected code is present in canonical labels for {sid} / {code}")
+            key = (sid, code)
+            if key in seen:
+                continue
+            seen.add(key)
+            cards.append({
+                "knowledge_id": f"{code.replace(' ', '_')}_EXPERT_REJECT_{len(cards) + 1:03d}",
+                "knowledge_type": "hard_negative",
+                "example_id": sid,
+                "gri_code": code,
+                "text": record["target_text"],
+                "label": record.get("labels", []),
+                "adjudication_reason": row.get("reason", "").strip(),
+                "source_type": "expert_adjudication",
+                "decision": "REJECT",
+            })
     return cards
 
 
@@ -117,6 +168,8 @@ def build_cards(standards, records):
                     "source_type": "team_annotation",
                 })
                 break
+
+    cards.extend(adjudicated_hard_negative_cards(records))
 
     # Môi trường chung: is_environmental = TRUE nhưng không có mã disclosure (quy ước gán nhãn của nhóm)
     n_general = 0

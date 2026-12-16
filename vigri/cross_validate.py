@@ -7,7 +7,7 @@ import numpy as np
 from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import MultiLabelBinarizer
 
-from vigri.common import (F_BASELINE_REPORT, F_SAMPLES, F_STANDARDS, ROOT,
+from vigri.common import (F_BASELINE_REPORT, F_SAMPLES, F_STANDARDS, ROOT, load_standards,
                           assert_no_external_holdout_records, read_jsonl)
 from vigri.d3_kb import build_cards
 from vigri.d4_baseline import fit_baseline, predict_baseline
@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "reports" / "group_cv_report.json"))
     a = ap.parse_args()
     records = read_jsonl(F_SAMPLES)
-    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    standards = load_standards()
     saved = json.loads(F_BASELINE_REPORT.read_text(encoding="utf-8")) if F_BASELINE_REPORT.exists() else {}
     report = run_group_cv(records, standards, a.folds, saved)
     dst = Path(a.out); dst.parent.mkdir(parents=True, exist_ok=True)

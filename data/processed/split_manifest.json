@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "corpus_release_id": "official-2026-12-15-v1",
+  "corpus_release_id": "official-2026-12-16-v2",
   "seed": 42,
   "group_key": "company_id",
   "fixed_assignment": {
@@ -51,13 +51,14 @@
       "documents": 61,
       "companies": 14,
       "environmental": 6647,
-      "disclosure_records": 1185,
-      "label_occurrences": 1472,
+      "disclosure_records": 1188,
+      "label_occurrences": 1477,
       "labels": {
         "GRI 301-1": 17,
         "GRI 301-2": 19,
         "GRI 301-3": 2,
         "GRI 302-1": 146,
+        "GRI 302-2": 2,
         "GRI 302-3": 29,
         "GRI 302-4": 68,
         "GRI 302-5": 2,
@@ -67,7 +68,7 @@
         "GRI 303-4": 18,
         "GRI 303-5": 23,
         "GRI 304-2": 45,
-        "GRI 304-3": 1,
+        "GRI 304-3": 4,
         "GRI 305-1": 57,
         "GRI 305-2": 27,
         "GRI 305-3": 17,

@@ -4,12 +4,9 @@ Không chia ngẫu nhiên theo block: các báo cáo cùng doanh nghiệp thư�
 qua nhiều năm. Random search có seed chọn phương án gần tỷ lệ mục tiêu và cân
 bằng phân bố multi-label. Manifest lưu group, document và thống kê để tái lập.
 """
-import argparse
 import json
 import random
 from collections import Counter, defaultdict
-from pathlib import Path
-
 from vigri.common import (F_SAMPLES, F_SPLIT_MANIFEST, F_TEST, F_TRAIN, F_VALIDATION,
                           read_jsonl, write_jsonl, assert_no_external_holdout_records)
 
@@ -156,19 +153,5 @@ def write_splits(records, group_key="company_id", seed=42, trials=5000, fixed_as
     return manifest
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Chia samples theo doanh nghiệp, chống rò rỉ giữa train/val/test")
-    ap.add_argument("--group-key", default="company_id", choices=("company_id", "document_id"))
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--trials", type=int, default=5000)
-    ap.add_argument("--anchor", help="JSON map company -> split cần giữ cố định")
-    a = ap.parse_args()
-    fixed = json.loads(Path(a.anchor).read_text(encoding="utf-8")) if a.anchor else None
-    manifest = write_splits(read_jsonl(F_SAMPLES), a.group_key, a.seed, a.trials, fixed)
-    for split in SPLITS:
-        print(split, manifest["summary"][split])
-    print("Manifest:", F_SPLIT_MANIFEST)
-
-
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Dùng luồng chuẩn duy nhất: python -m vigri.prepare_data")

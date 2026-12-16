@@ -1,15 +1,16 @@
 {
-  "release_id": "official-2026-12-15-v1",
+  "release_id": "official-2026-12-16-v2",
   "status": "official_training_corpus",
   "source_batch": "Gán nhãn mới",
-  "label_status": "official_user_confirmed",
-  "approval_basis": "The user confirmed that labels in this annotation batch were checked and approved for official project use.",
+  "label_status": "expert_confirmed_training_labels",
+  "approval_basis": "The user confirmed final labels in rare_label_adjudication_final_2026-12-16.csv for this adjudication batch; confirmed labels are canonical training annotations.",
   "reviewer_identity_recorded": false,
-  "independent_adjudication_recorded": false,
-  "gold_evaluation_set": false,
-  "gold_audit_required_for_training": false,
   "notes": [
-    "Official training labels do not by themselves constitute an independently adjudicated evaluation gold set.",
-    "The three external holdout workbooks remain excluded from the training corpus."
-  ]
+    "Expert-confirmed labels are the canonical labels for model training and split-based evaluation.",
+    "The standard pipeline constructs modeling data directly from data/raw; fixed company assignments produce the four splits.",
+    "The three external interface holdout workbooks remain excluded from the corpus.",
+    "Release v2 incorporates the 2026-12-16 expert adjudication decisions; company assignments remain frozen from v1."
+  ],
+  "training_source": "data/raw",
+  "evaluation_policy": "company_grouped_splits_from_the_same_expert_labeled_corpus"
 }

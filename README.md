@@ -61,15 +61,16 @@ corpus, các block cùng `document_id` bị loại khỏi knowledge pool. Calibr
 model train-base chưa thấy hai công ty `calibration`, sau đó classifier production được refit trên train + calibration.
 `validation` chỉ chọn threshold và `test` chỉ báo cáo.
 Các split cố định theo doanh nghiệp nên báo cáo cùng công ty không rò rỉ qua nhau.
-
+Expert-confirmed labels in this corpus are the direct source for model fitting and split-based evaluation.
+Final fitting uses train + calibration; validation selects thresholds; test is reserved for final reporting.
+Company-grouped splits keep companies separate across all partitions.
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 |---|---|
 | `app.py` | Giao diện Streamlit: tải file Excel lên, xem kết quả, tải file đã gán nhãn về |
 | `vigri/label_excel.py` | Luồng gán nhãn một file Excel (dùng chung cho app và dòng lệnh), prompt, hậu kiểm, xuất Excel |
-| `vigri/d2_dataset.py` | Đọc sheet `Blocks` thành bản ghi block; dựng `data/processed/samples.jsonl.gz` từ `data/raw` |
-| `vigri/d2_split.py` | Chia train/validation/calibration/test theo doanh nghiệp và ghi manifest tái lập |
+| `vigri/prepare_data.py` | Luồng chuẩn duy nhất: đọc đúng 110 workbook trong `data/raw`, dựng corpus rồi chia theo doanh nghiệp thành train/calibration/validation/test |
 | `vigri/d3_kb.py` | Thẻ kiến thức: chuẩn GRI, ví dụ đã gán, hard negative, ví dụ "môi trường chung" |
 | `vigri/d4_baseline.py` | Baseline TF-IDF + Logistic Regression: p_env (môi trường?) và điểm từng mã GRI |
 | `vigri/d4_retrieve.py` | Retriever TF-IDF phân cấp: xếp standard, chọn mã con theo ngưỡng tương đối/tuyệt đối và giữ candidate toàn cục dự phòng |
@@ -78,14 +79,12 @@ Các split cố định theo doanh nghiệp nên báo cáo cùng công ty không
 | `vigri/evaluate.py` | Benchmark filter, multi-label baseline và candidate recall; tune threshold chỉ trên validation |
 | `vigri/evaluate_llm.py` | Smoke/evaluation full RAG + Ollama trên test company-held-out, có cache |
 | `vigri/taxonomy_audit.py` | Audit nhãn KB, support train/validation/test và phân biệt supervised/few-shot/zero-shot |
-| `vigri/gold_audit.py` | Công cụ QA tùy chọn: tạo/apply queue adjudication, giữ nguyên workbook nguồn |
 | `vigri/rules.py` | Luật hậu kiểm theo cây quyết định (cam kết → ENV, từ khóa của nhánh) |
 | `vigri/llm.py` | Gọi Ollama, cache câu trả lời theo prompt + model |
-| `kb/gri_env_standards.json` | Taxonomy runtime gồm 28 mã được phép retrieve/predict |
-| `kb/gri_all_standards.json` | 32 mã tham khảo; không được app dùng để dự đoán |
+| `kb/Thu_vien_GRI_32_ma.xlsx` | Nguồn chuẩn duy nhất cho label space 32 mã; runtime tự đồng bộ khi workbook đổi |
+| `kb/gri_env_standards.json` | Taxonomy runtime 32 mã cho retrieve/predict; file sinh tự động từ workbook và giữ phần enrichment đã rà soát |
 | `data/raw/` | 110 workbook thuộc corpus chính thức dùng dựng corpus/model |
 | `test_file/` | 3 workbook chọn ngẫu nhiên có seed, tuyệt đối không đưa vào corpus |
-| `kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx` | Nguồn sự thật của profile 28 mã; đồng bộ bằng `python -m vigri.sync_gri_library` |
 | `data/processed/samples.jsonl.gz` | Các block đã gán nhãn, dựng từ `data/raw` |
 | `data/processed/{train,validation,calibration,test}.jsonl.gz` | Split company-held-out dùng cho train/tune/calibrate/test |
 | `data/processed/split_manifest.json` | Seed, assignment và phân bố nhãn từng split |
@@ -93,7 +92,7 @@ Các split cố định theo doanh nghiệp nên báo cáo cùng công ty không
 | `data/processed/corpus_release.json` | Trạng thái và căn cứ phê duyệt của corpus |
 | `data/processed/corpus_manifest.json` | Hash nguồn Excel, taxonomy, holdout và corpus đã dựng |
 | `reports/baseline_report.json` | Kết quả benchmark đầy đủ, gồm per-label metrics |
-| `reports/taxonomy_audit.json` | Coverage 28 nhãn runtime, nhãn hiếm/zero-shot và cảnh báo taxonomy |
+| `reports/taxonomy_audit.json` | Coverage 32 nhãn runtime, nhãn hiếm/zero-shot và cảnh báo taxonomy |
 | `examples/` | 2 file Excel để chạy thử; knowledge pool tự loại cùng `document_id` nếu có trong `data/raw` |
 | `tests/` | Kiểm thử (`pytest`) |
 
@@ -152,38 +151,18 @@ python -m vigri.label_excel examples\MPC_2024_BCTN.xlsx --max-blocks 20  # chỉ
 python -m vigri.label_excel examples\MPC_2024_BCTN.xlsx --no-llm         # chỉ baseline, không cần Ollama
 ```
 
-**Dựng lại kiến thức** từ các file Excel đã gán nhãn (sau khi thêm hoặc sửa file trong `data/raw`):
+**Chuẩn bị dữ liệu huấn luyện** từ 110 workbook đã gán nhãn trong `data/raw`:
 
 ```powershell
-python -m vigri.d2_dataset
-python -m vigri.d2_split --seed 42 --trials 10000 --anchor data\processed\evaluation_anchor.json
+python -m vigri.prepare_data
 python -m vigri.taxonomy_audit --strict
 python -m vigri.evaluate
 ```
 
+Lệnh chuẩn duy nhất dựng bản ghi trực tiếp từ nhãn chuyên gia trong 110 workbook, sau đó chia theo `company_id` để các năm của cùng doanh nghiệp không lọt sang nhiều tập. Seed, tỷ lệ và assignment doanh nghiệp đã khóa được ghi vào manifest để tái lập; không có corpus gold/shadow riêng trong bước chuẩn bị dữ liệu.
+
 Khi nhập một batch nhãn mới, cập nhật `release_id`, `source_batch` và căn cứ phê duyệt trong
 `data/processed/corpus_release.json` trước khi dựng corpus để manifest không gắn nhầm phiên bản.
-
-Gold Audit là công cụ QA tùy chọn để lấy mẫu rà soát hoặc xử lý bất đồng. Nó không phải điều kiện để dựng hay huấn luyện trên corpus chính thức. Queue/báo cáo audit hiện có được giữ làm lịch sử; không xem chúng là kết quả kiểm toán của release mới nếu chưa chạy lại trên corpus mới.
-
-Sau khi chuyên gia điền `adjudication`, `reviewer`, `review_note` trong queue, tạo corpus mới (không ghi đè nguồn):
-
-```powershell
-python -m vigri.gold_audit --apply --output-samples data\processed\samples_adjudicated.jsonl.gz
-```
-
-Kiểm duyệt AI-assisted bảo thủ (ghi sang queue mới, có checkpoint/provenance và không ghi đè queue nguồn):
-
-```powershell
-python -m vigri.expert_gold_review --model qwen3:8b --batch-size 8
-python -m vigri.gold_audit --apply --csv data\qa\GOLD_AUDIT_AI_REVIEW.csv `
-  --output-samples data\processed\samples_adjudicated.jsonl.gz
-python -m vigri.evaluate --samples data\processed\samples_adjudicated.jsonl.gz `
-  --out reports\adjudicated_shadow_report.json
-```
-
-Kết quả AI-assisted không thay chữ ký chuyên gia GRI. Dòng lỗi kỹ thuật luôn fail-closed thành `UNCERTAIN`;
-chỉ promote corpus mới khi shadow evaluation vượt tiêu chí non-regression.
 
 Thư mục `test_file/` hiện giữ ba báo cáo được chọn ngẫu nhiên với seed `20261124` chỉ dùng để kiểm thử giao diện:
 `DPM_2024_BCTN`, `TLG_2021_BCTN`, `VGT_2023_BCTN`. Ba file này không nằm trong
@@ -210,7 +189,7 @@ Response được cache trong `outputs/llm_eval/`; có thể tăng `--per-standa
 **Kiểm thử:**
 
 ```powershell
-pytest -q
+.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Ghi chú
@@ -221,51 +200,22 @@ pytest -q
 - Ollama chạy ở địa chỉ khác `http://localhost:11434` thì đặt biến môi trường `OLLAMA_URL`.
 - Mọi kết quả trong giao diện là đề xuất tự động, chưa phải nhãn vàng. `needs_review` cho biết cần người kiểm tra;
   `review_codes` là mã chờ review và không được tính vào disclosure chính; `rejected_codes` là mã bị hậu kiểm chặn.
-- Corpus hiện được đánh dấu nhãn chính thức theo xác nhận của chủ dự án rằng các nhãn đã được kiểm tra. Điều này
-  không đồng nghĩa với một gold evaluation set được adjudicate độc lập. Workbook không có `confidence_per_label`
-  hay `needs_review`, vì vậy sample weighting theo confidence hiện không hoạt động.
+- Expert-confirmed labels from `data/raw` are used directly for model fitting and split-based reference evaluation.
+  The standard pipeline rebuilds `samples.jsonl.gz` and company-grouped splits from this source; alternate sample corpora are not loaded.
+  Workbooks do not contain `confidence_per_label` or `needs_review`, so confidence-based sample weighting is inactive.
 - Platt calibration hiện chạy **shadow**: được đo ECE nhưng chưa thay đổi filter/nhãn cho đến khi vượt kiểm tra
   non-regression. Chỉ sáu mã đủ support để fit calibrator riêng; mã hiếm giữ score gốc.
   Cột `confidence` trên output là **điểm vận hành tổng hợp**, không phải xác suất dự đoán đúng.
   `raw_confidence` giữ số thô từ LLM để audit; điểm vận hành luôn dưới 0,90 và bị hạ khi hậu kiểm có cảnh báo.
-- Không tự coi mọi block ENV là hard negative. Chỉ đưa một block vào tập hard negative sau khi đã được xem xét
-  theo tiêu chí gán nhãn; quy trình Gold Audit hiện có là công cụ hỗ trợ tùy chọn cho quyết định đó.
 
-## Kiểm soát phát hành và holdout ngoài giao diện
+## Release and holdout safeguards
 
-- `data/processed/external_holdout_manifest.json` là denylist bắt buộc cho ba tài liệu chỉ dùng smoke test giao diện.
-  Dataset builder, split và evaluator sẽ dừng ngay nếu phát hiện một `document_id` thuộc denylist. Luồng inference
-  giao diện vẫn được phép đọc file người dùng tải lên, nhưng kết quả đó không được dùng để train, hiệu chỉnh ngưỡng
-  hoặc lựa chọn prompt.
-- Công cụ adjudication cũ chỉ áp dụng khi cần xử lý bất đồng riêng; các quyết định đó không tự động sửa workbook
-  nguồn. Evidence của dự đoán phải được kiểm tra theo target; `UNCERTAIN` từ luồng suy luận vẫn cần review trước khi
-  dùng làm nhãn huấn luyện.
-- LLM chọn một hoặc nhiều standard trước, sau đó đánh giá từng mã con trong cùng một lời gọi; prompt nêu rõ các cặp mã dễ nhầm.
-- M6 yêu cầu assessment theo từng candidate ở ba trạng thái `SUPPORTED`, `INSUFFICIENT`, `CONTRADICTED`. Chỉ mã có trạng thái
-  `SUPPORTED`, evidence nằm trong target và qua cổng riêng của disclosure mới vào nhãn chính. Thiếu căn cứ thì đưa vào
-  `review_codes`; mâu thuẫn tường minh được ghi ở `rejected_codes`.
-- Taxonomy runtime là profile mã GRI 301–308 của dự án. Khi đối chiếu báo cáo theo năm, cần chọn đúng phiên bản GRI;
-  không tự động coi mã legacy và disclosure trong bộ Universal Standards mới là tương đương.
-- Output đa nhãn, mã zero-shot và nhãn có support thấp luôn bắt buộc duyệt. Ngưỡng retrieval hiện là cấu hình khởi đầu,
-  được chọn bằng lưới nhỏ trên validation theo fused recall, all-label recall và số candidate; test chỉ nhận policy đã khóa.
-- `reports/baseline_report.json` ghi policy truy xuất được chọn trên validation, recall theo từng mã và ảnh hưởng cap ở phân tích phân cấp.
-- Ollama nhận JSON Schema theo candidate của từng block; schema và runtime contract nằm trong cache key. Context/output
-  budget lần lượt là 16K/4K và response kết thúc do `length` bị fail-closed. Báo cáo LLM ghi số attempt, failure và
-  block fallback, không chỉ ghi nhãn cuối.
+- `data/processed/external_holdout_manifest.json` is a denylist for the three interface smoke-test documents. Corpus building, splitting, and evaluation fail if one enters the modeling corpus. Uploaded inference files remain allowed, but their predictions are not training or tuning data.
+- The normal training source is `data/raw`; the evaluator consumes only the generated company-grouped split files. Calibration fits on calibration, validation selects thresholds, and test is final reporting only.
+- LLM outputs remain proposals. Candidate-specific evidence and post-processing decide which labels are accepted, held for review, or rejected.
+- Runtime taxonomy is limited to the project GRI 301-308 profile; low-support and zero-shot outputs require human review.
 
-Tạo worklist Gold Audit theo rủi ro mà không tự điền adjudication:
-
-```powershell
-python -m vigri.gold_review_priority `
-  --output data\qa\GOLD_AUDIT_PRIORITY.csv `
-  --report reports\gold_review_priority_report.json
-```
-
-Kiểm duyệt các dòng `CRITICAL` rồi `HIGH`; có thể duyệt đại diện của nhóm nội dung trùng trước. Chỉ sao chép quyết
-định sang bản trùng sau khi người duyệt xác nhận ngữ cảnh tương đương. Worklist này không tạo hard-negative: chỉ quyết
-định `REJECT` có reviewer và lý do, được apply sang shadow corpus, mới có thể trở thành hard-negative để đánh giá.
-
-Đánh giá chéo theo công ty và kiểm soát phát hành:
+## Cross-validation and release checks
 
 ```powershell
 python -m vigri.cross_validate --folds 3 --out reports\group_cv_report.json

@@ -1,11 +1,15 @@
 # Báo cáo audit và đề xuất cải thiện ViGRI-RAG — 24/11/2026
 
+> **Ảnh chụp lịch sử:** báo cáo này phản ánh taxonomy 24 mã và trạng thái dự án ngày 24/11/2026.
+> Quy trình hiện hành dùng workbook chuẩn 32 mã và dữ liệu chuyên gia trong `data/raw`; xem
+> [`reports/project_results_2026-12-16.md`](../reports/project_results_2026-12-16.md) cho kết quả mới.
+
 ## Kết luận điều hành
 
 Bộ dữ liệu mới đã được thay đầy đủ: 110 workbook trong corpus và 3 workbook ngoài corpus để kiểm thử app.
 Pipeline chạy được, nhưng chất lượng classifier hiện chỉ ở mức trung bình và chưa cho phép diễn giải confidence
 0,95–1 như xác suất đúng. Candidate retrieval tốt; lỗi chính nằm ở lọc môi trường, quyết định nhãn cuối, dữ liệu
-thiếu positive cho nhiều mã và confidence chưa được calibration trên gold set độc lập.
+Model confidence remains uncalibrated; current Platt calibration uses the dedicated calibration split in shadow mode.
 
 ## Dữ liệu và chống rò rỉ
 
@@ -31,7 +35,7 @@ Benchmark company-held-out (ngưỡng chỉ chọn trên validation):
 | Macro-F1 (23 nhãn có support) | 0,3631 |
 | Exact match trên block disclosure | 0,4645 |
 | Candidate label recall@7 | 0,9569 |
-| Candidate chứa đủ mọi gold label | 0,9479 |
+| Candidate chứa đủ mọi reference label | 0,9479 |
 
 Kết quả baseline trên ba file giao diện có nhãn gốc:
 
@@ -75,7 +79,7 @@ Kết quả baseline trên ba file giao diện có nhãn gốc:
 - Prompt nhắc lại hai lần rằng context, candidate và example không phải evidence của target.
 - Khi LLM trả level mâu thuẫn (ví dụ `ENV` nhưng target có cue disclosure), hệ thống chỉ phục hồi disclosure nếu
   baseline đạt ngưỡng 0,70, mã nằm trong candidate và có cue nguyên văn; kết quả phục hồi luôn bắt buộc duyệt.
-- Audit guard trên 140.029 block: 7.061 block được xử lý quyết định, không block nào có gold disclosure bị chặn;
+- Audit guard trên 140.029 block: 7.061 block được xử lý quyết định, không block nào có reference disclosure bị chặn;
   chỉ còn một bất đồng ENV/NONE ở một heading `Môi trường` trong silver label.
 - Thêm cổng yêu cầu riêng cho 24 disclosure. Ví dụ: GRI 301-1 phải có khối lượng/thể tích;
   GRI 305-1/2/3 phải có phạm vi/nguồn phát thải; GRI 303-5 phải có lượng/tỷ lệ nước;
@@ -102,8 +106,7 @@ Hậu kiểm bổ sung ngày 24/11/2026:
 
 ## Ưu tiên cải thiện
 
-1. **Tạo gold calibration set độc lập** tối thiểu 500–1.000 block, lấy mẫu phân tầng theo mã/công ty/năm và có
-   hai annotator + adjudication. Không calibration trên test hay trên nhãn do chính model sinh.
+1. **Train directly from the expert-confirmed corpus:** build company-grouped train, calibration, validation, and test splits from `data/raw`; do not create an alternate adjudicated training corpus.
 2. **Calibrate theo nhiệm vụ:** Platt/isotonic cho environment; per-label hoặc nhóm-label calibration cho
    disclosure. Báo Brier score, ECE, reliability diagram và coverage-risk, không chỉ F1.
 3. **Bổ sung positive có chủ đích** cho `GRI 308-2` và các nhãn support thấp; cho đến lúc đó phải hiển thị

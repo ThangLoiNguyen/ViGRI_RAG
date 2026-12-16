@@ -1,0 +1,546 @@
+{
+  "protocol": {
+    "model": "gemma4:e2b",
+    "split": "validation",
+    "split_path": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\validation.jsonl.gz",
+    "sample_strategy": "deterministic standard coverage plus ENV/NONE controls",
+    "sample_size": 9,
+    "sample_ids": [
+      "VGS_2025_BCTN_block_000219",
+      "MCH_2025_BCTN_block_000743",
+      "VNM_2021_BCTN_block_001860",
+      "MCH_2024_BCTN_block_000055",
+      "MPC_2023_BCTN_block_000711",
+      "MCH_2021_BCTN_block_000076",
+      "MCH_2021_BCTN_block_000115",
+      "MCH_2021_BCTN_block_000001",
+      "MCH_2021_BCTN_block_000008"
+    ],
+    "same_candidates_asserted_for_all_ids": true,
+    "prompt_variants": {
+      "legacy": "prompt equivalent to checkout HEAD before topic path/reporting requirements/manual sibling contrasts",
+      "enriched": "adds taxonomy topic in path, up to two reporting requirements per candidate, and curated sibling contrasts"
+    },
+    "temperature": 0,
+    "cache": "isolated temporary directories; all measured calls uncached; removed after run",
+    "run_order": "all legacy calls followed by all enriched calls; first-call latency reported separately",
+    "thresholds_and_post_validation": "same runtime configuration for both arms",
+    "candidate_hashes_and_prompt_hashes": {
+      "VGS_2025_BCTN_block_000219": {
+        "candidate_codes": [
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 305-1",
+          "GRI 307-1",
+          "GRI 305-7"
+        ],
+        "legacy_prompt_sha256": "32db8ca30bca1475997b3fe7589c36cea845a23d4a7930154a049e152e97947e",
+        "enriched_prompt_sha256": "ba3983f1dce376c42ff5fe1d5c67dd903946d580bee6827d9ac9cbd65b89d718"
+      },
+      "MCH_2025_BCTN_block_000743": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 301-2",
+          "GRI 303-1",
+          "GRI 306-3",
+          "GRI 306-1",
+          "GRI 302-1",
+          "GRI 302-4",
+          "GRI 302-3"
+        ],
+        "legacy_prompt_sha256": "208e40d05e8b81b6d83a5de75ce6d0a0917ef1b8709a8acc136bf57d56fb6f7f",
+        "enriched_prompt_sha256": "49fc8c77878be0432663e40fdfe1a2a3e9ff7c8019902d1e7e609e649498c243"
+      },
+      "VNM_2021_BCTN_block_001860": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 308-1",
+          "GRI 303-1",
+          "GRI 305-1"
+        ],
+        "legacy_prompt_sha256": "ab642ac2e43d6641acc6f5f7c51e10f477609dd0c1b8f1650f2a45a19b2ea5c1",
+        "enriched_prompt_sha256": "e0b76f9470bf3588bcafe71646eaff3be6235a58e89cb9a756bb89b66fc444f2"
+      },
+      "MCH_2024_BCTN_block_000055": {
+        "candidate_codes": [
+          "GRI 308-1",
+          "GRI 305-1",
+          "GRI 305-3",
+          "GRI 308-2",
+          "GRI 305-2",
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 302-1"
+        ],
+        "legacy_prompt_sha256": "5df1e4d76069123c9b8455d4792040ed1864e6f63d10f79c4cfb68e1dc8bf90d",
+        "enriched_prompt_sha256": "c28130d5ffc5c41272cce50c5951f85f9e8db733ec97d6a8136f0f44d7467920"
+      },
+      "MPC_2023_BCTN_block_000711": {
+        "candidate_codes": [
+          "GRI 307-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 306-1",
+          "GRI 305-7",
+          "GRI 304-2",
+          "GRI 308-1",
+          "GRI 302-4"
+        ],
+        "legacy_prompt_sha256": "032a061a81afbc2f1036039a040a3feb2faf29111142f0fca33c9552ebb2df0e",
+        "enriched_prompt_sha256": "1d2bedc49e1b675992530845968df2ea43b5b8f3f585f91a33608d9d60ecf816"
+      },
+      "MCH_2021_BCTN_block_000115": {
+        "candidate_codes": [
+          "GRI 302-4",
+          "GRI 304-2",
+          "GRI 301-2",
+          "GRI 307-1",
+          "GRI 303-1",
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 306-1"
+        ],
+        "legacy_prompt_sha256": "bbd70daf11cf848ce8a24f6cb549df4ecf4d3e002cd8179be834805378fb1f56",
+        "enriched_prompt_sha256": "2954ae0627f24c3682fbcf16d9ee5aeff1c387c70c3025bceacff4d0f96940d9"
+      }
+    }
+  },
+  "legacy": {
+    "metrics": {
+      "sample_size": 9,
+      "blocks_after_environment_filter": 6,
+      "prediction_path_counts": {
+        "llm_output": 6,
+        "environment_filter": 3
+      },
+      "structured_output": {
+        "attempts": 7,
+        "failures": 1,
+        "failure_rate_per_attempt": 0.14285714285714285,
+        "blocks_falling_back_after_failure": 0
+      },
+      "environment": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231
+      },
+      "multilabel": {
+        "micro_precision": 1.0,
+        "micro_recall": 0.36363636363636365,
+        "micro_f1": 0.5333333333333333,
+        "macro_f1": 0.37037037037037035,
+        "per_code": {
+          "GRI 301-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GRI 302-4": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 303-2": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 304-2": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-2": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 307-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GRI 308-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 0.5555555555555556,
+        "exact_match_disclosure_blocks": 0.2,
+        "candidate_contains_all_truth_disclosure_blocks": 0.8,
+        "n_disclosure_blocks": 5
+      },
+      "raw_llm_disclosure": {
+        "micro_precision": 0.625,
+        "micro_recall": 0.45454545454545453,
+        "micro_f1": 0.5263157894736842,
+        "exact_match": 0.0,
+        "n_disclosure_blocks": 5
+      },
+      "stage_diagnostics": {
+        "gold_blocks_filtered_before_llm": [],
+        "gold_codes_missing_from_candidates": [
+          {
+            "sample_id": "MCH_2025_BCTN_block_000743",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          }
+        ],
+        "gold_code_outcome_counts": {
+          "final_correct": 4,
+          "postprocessor_removed": 2,
+          "retrieval_miss": 1,
+          "llm_decision_miss": 4
+        },
+        "per_code_gold_outcome_counts": {
+          "GRI 301-1": {
+            "retrieval_miss": 1
+          },
+          "GRI 302-1": {
+            "final_correct": 1
+          },
+          "GRI 302-4": {
+            "postprocessor_removed": 1
+          },
+          "GRI 303-2": {
+            "final_correct": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 304-2": {
+            "llm_decision_miss": 1
+          },
+          "GRI 305-1": {
+            "postprocessor_removed": 1
+          },
+          "GRI 306-2": {
+            "final_correct": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 307-1": {
+            "final_correct": 1
+          },
+          "GRI 308-1": {
+            "llm_decision_miss": 1
+          }
+        },
+        "outcome_legend": {
+          "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+          "retrieval_miss": "gold code was absent from the candidate set",
+          "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+          "postprocessor_removed": "raw LLM selected the code but final pipeline did not retain it",
+          "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+          "final_correct": "gold code appears in final disclosure output"
+        }
+      },
+      "latency": {
+        "total_seconds": 560.0632915496826,
+        "mean_seconds_per_call": 93.3438819249471
+      },
+      "review_rate": 0.6666666666666666
+    },
+    "latency": {
+      "uncached_calls": 6,
+      "first_call_seconds": 86.18974947929382,
+      "mean_seconds_all_calls": 93.3438819249471,
+      "median_seconds_all_calls": 79.05911207199097,
+      "mean_seconds_excluding_first_call": 94.77470841407776,
+      "call_seconds": [
+        86.18974947929382,
+        80.82470178604126,
+        177.37976002693176,
+        62.6074903011322,
+        75.7680675983429,
+        77.29352235794067
+      ]
+    }
+  },
+  "enriched": {
+    "metrics": {
+      "sample_size": 9,
+      "blocks_after_environment_filter": 6,
+      "prediction_path_counts": {
+        "llm_output": 6,
+        "environment_filter": 3
+      },
+      "structured_output": {
+        "attempts": 6,
+        "failures": 0,
+        "failure_rate_per_attempt": 0.0,
+        "blocks_falling_back_after_failure": 0
+      },
+      "environment": {
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333334
+      },
+      "multilabel": {
+        "micro_precision": 1.0,
+        "micro_recall": 0.45454545454545453,
+        "micro_f1": 0.625,
+        "macro_f1": 0.48148148148148145,
+        "per_code": {
+          "GRI 301-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GRI 302-4": {
+            "support": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GRI 303-2": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 304-2": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-2": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 307-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GRI 308-1": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 0.5555555555555556,
+        "exact_match_disclosure_blocks": 0.2,
+        "candidate_contains_all_truth_disclosure_blocks": 0.8,
+        "n_disclosure_blocks": 5
+      },
+      "raw_llm_disclosure": {
+        "micro_precision": 0.5,
+        "micro_recall": 0.45454545454545453,
+        "micro_f1": 0.47619047619047616,
+        "exact_match": 0.0,
+        "n_disclosure_blocks": 5
+      },
+      "stage_diagnostics": {
+        "gold_blocks_filtered_before_llm": [],
+        "gold_codes_missing_from_candidates": [
+          {
+            "sample_id": "MCH_2025_BCTN_block_000743",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          }
+        ],
+        "gold_code_outcome_counts": {
+          "final_correct": 5,
+          "postprocessor_removed": 1,
+          "retrieval_miss": 1,
+          "llm_decision_miss": 4
+        },
+        "per_code_gold_outcome_counts": {
+          "GRI 301-1": {
+            "retrieval_miss": 1
+          },
+          "GRI 302-1": {
+            "final_correct": 1
+          },
+          "GRI 302-4": {
+            "final_correct": 1
+          },
+          "GRI 303-2": {
+            "final_correct": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 304-2": {
+            "llm_decision_miss": 1
+          },
+          "GRI 305-1": {
+            "postprocessor_removed": 1
+          },
+          "GRI 306-2": {
+            "final_correct": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 307-1": {
+            "final_correct": 1
+          },
+          "GRI 308-1": {
+            "llm_decision_miss": 1
+          }
+        },
+        "outcome_legend": {
+          "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+          "retrieval_miss": "gold code was absent from the candidate set",
+          "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+          "postprocessor_removed": "raw LLM selected the code but final pipeline did not retain it",
+          "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+          "final_correct": "gold code appears in final disclosure output"
+        }
+      },
+      "latency": {
+        "total_seconds": 464.26476407051086,
+        "mean_seconds_per_call": 77.37746067841847
+      },
+      "review_rate": 0.5555555555555556
+    },
+    "latency": {
+      "uncached_calls": 6,
+      "first_call_seconds": 72.90874981880188,
+      "mean_seconds_all_calls": 77.37746067841847,
+      "median_seconds_all_calls": 79.27505910396576,
+      "mean_seconds_excluding_first_call": 78.2712028503418,
+      "call_seconds": [
+        72.90874981880188,
+        83.04105997085571,
+        76.38394141197205,
+        65.00123119354248,
+        84.76360487937927,
+        82.16617679595947
+      ]
+    }
+  },
+  "paired_disclosure_exact_match": {
+    "n_disclosure_blocks": 5,
+    "legacy_exact": 1,
+    "enriched_exact": 1,
+    "enriched_wins": 0,
+    "legacy_wins": 0,
+    "ties": 5,
+    "per_block": [
+      {
+        "sample_id": "VGS_2025_BCTN_block_000219",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000743",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001860",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000055",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000711",
+        "legacy_exact": true,
+        "enriched_exact": true,
+        "paired_result": "tie"
+      }
+    ],
+    "interpretation": "diagnostic pilot only; this sample is too small for a general quality claim"
+  }
+}

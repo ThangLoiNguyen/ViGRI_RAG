@@ -40,7 +40,7 @@ import pandas as pd
 from openpyxl import load_workbook
 from openpyxl.styles import Alignment, PatternFill
 
-from vigri.common import (F_BASELINE_REPORT, F_CALIBRATION, F_CONTRASTS, F_SAMPLES, F_STANDARDS, F_TRAIN, OUT, ROOT, clean_reason,
+from vigri.common import (F_BASELINE_REPORT, F_CALIBRATION, F_CONTRASTS, F_RARE_LABEL_QUEUE, F_SAMPLES, F_STANDARDS, F_TRAIN, OUT, ROOT, clean_reason,
                           is_substring, norm_text, parse_disclosures, read_jsonl, reason_says_general, to_standard,
                           assert_no_external_holdout_records)
 from vigri.d2_dataset import blocks_to_records
@@ -89,7 +89,7 @@ def _saved_retrieval_policy():
             protocol = saved.get("protocol", {})
             policy = protocol.get("candidate_policy", {})
             if (policy.get("retrieval_thresholds_selected_on") == "validation"
-                    and protocol.get("candidate_caps_tested") == [7, 8]):
+                    and policy.get("candidate_caps_tested") == [7, 8]):
                 for key in defaults:
                     if key in policy:
                         defaults[key] = type(defaults[key])(policy[key])
@@ -122,6 +122,33 @@ GENERIC_HEADING_RE = re.compile(
 # Theo guideline/dữ liệu silver hiện tại, heading "Phát triển bền vững" được giữ ở mức
 # ENV (không disclosure). Các heading xã hội/quản trị vẫn là NONE.
 ENV_HEADING_TOPICS = {"môi trường", "phát triển bền vững"}
+TABLE_CAPTION_RE = re.compile(r"^(?:bảng|hình|sơ đồ)\s*\d+\s*[-:.)]", re.I)
+
+# Cặp đối chiếu thủ công theo các nhầm lẫn thường gặp trong taxonomy.
+# Đây là hướng dẫn phân biệt, không phải luật loại trừ nhãn: một block/bảng có thể
+# chứa bằng chứng riêng cho cả hai mã.
+CODE_CONTRASTS = (
+    ({"GRI 302-1", "GRI 302-4"},
+     "302-1 là mức tiêu thụ năng lượng trong kỳ; 302-4 là mức giảm năng lượng đã đạt được nhờ sáng kiến, có cơ sở so sánh. Mục tiêu hoặc sáng kiến tiết kiệm đơn thuần chưa chứng minh mức giảm."),
+    ({"GRI 302-1", "GRI 303-3"},
+     "302-1 cần số liệu năng lượng/nhiên liệu; 303-3 cần lượng nước khai thác/thu hồi và nguồn nước. Không suy mã từ một con số hoặc từ chữ 'tiêu thụ' đứng riêng."),
+    ({"GRI 303-3", "GRI 303-4"},
+     "303-3 là nước đầu vào được khai thác/thu hồi; 303-4 là nước đầu ra được xả. Dựa vào hướng dòng nước, nguồn/đích và hàng dữ liệu, không dựa riêng vào chữ 'nước'."),
+    ({"GRI 303-3", "GRI 303-5"},
+     "303-3 là lượng nước khai thác/thu hồi; 303-5 là lượng nước tiêu thụ, tức phần không còn sẵn có cho hệ sinh thái/cộng đồng. Giữ đúng thuật ngữ và chỉ tiêu trong target."),
+    ({"GRI 303-4", "GRI 303-5"},
+     "303-4 là lượng nước xả; 303-5 là lượng nước tiêu thụ. Không đồng nhất nước thải với nước tiêu thụ."),
+    ({"GRI 305-1", "GRI 305-2"},
+     "305-1 là phát thải GHG trực tiếp (Scope 1); 305-2 là phát thải gián tiếp từ năng lượng mua vào (Scope 2). Cần giữ đúng phạm vi và nguồn phát thải."),
+    ({"GRI 305-1", "GRI 305-5"},
+     "305-1 là kiểm kê lượng phát thải trực tiếp; 305-5 là mức giảm phát thải GHG đã đạt được. Báo cáo kiểm kê hoặc nhắc đến giảm phát thải chưa tự chứng minh cả hai."),
+    ({"GRI 305-2", "GRI 305-5"},
+     "305-2 là lượng phát thải gián tiếp Scope 2; 305-5 là mức giảm phát thải đã đạt được. Điện mua vào không đồng nghĩa với kết quả giảm phát thải."),
+    ({"GRI 306-2", "GRI 306-3"},
+     "306-2 mô tả quản lý tác động/chất thải; 306-3 báo cáo lượng chất thải phát sinh. Cần phân biệt biện pháp quản lý với số lượng phát sinh."),
+    ({"GRI 308-1", "GRI 308-2"},
+     "308-1 là sàng lọc nhà cung cấp theo tiêu chí môi trường; 308-2 là tác động môi trường tiêu cực đã xác định trong chuỗi cung ứng và hành động/kết quả xử lý."),
+)
 
 
 def text_quality(text):
@@ -150,6 +177,12 @@ def deterministic_short_block_level(block):
     if not text or block.get("content_type") == "table":
         return None, None
     compact = re.sub(r"\s+", " ", text)
+    block_type = str(block.get("block_type") or "").casefold()
+    is_table_caption = block_type in {"caption", "table_caption", "figure_caption"} or bool(
+        TABLE_CAPTION_RE.match(compact))
+    if is_table_caption:
+        level = "ENV" if target_environmental_signal(compact) else "NONE"
+        return level, "caption/tiêu đề bảng chỉ làm ngữ cảnh, không đủ bằng chứng để gán disclosure"
     if len(compact) <= 40 and not any(c.isalpha() for c in compact):
         return "NONE", "mảnh OCR chỉ có số/ký hiệu, không đủ nội dung để gán nhãn"
     match = GENERIC_HEADING_RE.fullmatch(norm_text(compact))
@@ -284,7 +317,9 @@ Ví dụ (minh họa, không thuộc tài liệu đang gán):
 Không chắc chắn thì decision = "UNCERTAIN" và confidence thấp (dưới 0.6); chỉ dùng confidence >= 0.9 khi đoạn rất rõ ràng."""
 
 
-def build_block_prompt(block, candidates, kb, prev_text="", next_text=""):
+def build_block_prompt(block, candidates, kb, prev_text="", next_text="", prompt_variant="legacy"):
+    if prompt_variant not in {"legacy", "enriched"}:
+        raise ValueError(f"prompt_variant không hợp lệ: {prompt_variant}")
     section = " > ".join(x for x in [block.get("chapter"), block.get("section_title"), block.get("subsection_title")] if x)
     lines = ["TASK:", "Gán nhãn GRI môi trường (GRI 301-308) cho CẢ ĐOẠN VĂN trích từ báo cáo thường niên.",
              "", BLOCK_RULES, "",
@@ -309,7 +344,11 @@ def build_block_prompt(block, candidates, kb, prev_text="", next_text=""):
         grouped[to_standard(code)].append(code)
     lines.append("CÂY CANDIDATE (ENV → GRI standard → mã disclosure):")
     for standard in sorted(grouped):
-        lines.append(f"- ENV → {standard}")
+        topics = list(dict.fromkeys(
+            kb["cards"].get(code, {}).get("topic", "") for code in grouped[standard]
+            if prompt_variant == "enriched" and kb["cards"].get(code, {}).get("topic")))
+        topic_note = f" ({', '.join(topics)})" if topics else ""
+        lines.append(f"- ENV → {standard}{topic_note}")
         for code in grouped[standard]:
             lines.append(f"  - {standard} → {code}")
     related = []
@@ -318,17 +357,31 @@ def build_block_prompt(block, candidates, kb, prev_text="", next_text=""):
         pair = set(edge.get("codes", []))
         if len(pair) == 2 and pair & candidate_set:
             related.append(edge.get("distinction", ""))
+    if prompt_variant == "enriched":
+        for pair, distinction in CODE_CONTRASTS:
+            if pair <= candidate_set:
+                related.append(distinction)
     if related:
-        lines.append("C?NH D? NH?M (d?ng ?? ??i chi?u, kh?ng ph?i b?ng ch?ng t? th?n):")
+        lines.append("CẶP MÃ DỄ NHẦM (chỉ dùng để đối chiếu, không tự loại mã):")
         lines.extend(f"- {description}" for description in dict.fromkeys(related) if description)
     lines.append("")
     for i, c in enumerate(candidates, 1):
         card = kb["cards"][c]
         lines += [f"CANDIDATE {i}: {card['gri_code']} - {card['title_vi']}",
+                  f"  Tên GRI: {card.get('title_en', '')} · Phiên bản: {card.get('version', '')}",
                   f"  Định nghĩa: {card['description']}",
+                  *([f"  Ranh giới chống gán nhầm theo thư viện: {card['library_anti_confusion_note']}"]
+                    if card.get("library_anti_confusion_note") else []),
+                  *([f"  Tình trạng theo thư viện: {card['library_status']}"]
+                    if card.get("library_status") else []),
+                  *(["  Lưu ý: mô tả thư viện là bản tóm tắt để phân loại block, không thay thế toàn văn/yêu cầu báo cáo GRI."]
+                    if card.get("guidance_scope") == "library_summary_not_full_standard" else []),
+                  *([f"  Yêu cầu công bố: {'; '.join(card.get('reporting_requirements', [])[:2]) or '-'}"]
+                    if prompt_variant == "enriched" else []),
                   f"  Nên gán khi: {', '.join(card['inclusion_cues'][:6])}",
                   f"  Không gán khi: {'; '.join(card['exclusion_notes'][:2]) or '-'}"]
         code_guidance = {
+            "GRI 304-3": "Chỉ gán khi target nêu khu vực sinh cảnh/địa điểm cụ thể và trạng thái đã phục hồi hoặc đang được bảo vệ, quản lý chủ động. Mục tiêu đa dạng sinh học, kế hoạch trồng cây, nghĩa vụ trồng bù hoặc hoạt động trồng cây chung chưa đủ. Có thể đồng thời gán 304-2 nếu cùng target nêu rõ tác động đến đa dạng sinh học; không loại trừ đa nhãn.",
             "GRI 303-1": "cần mô tả tương tác thực tế với nước và cách/địa điểm rút, dùng, xả nước hoặc tác động nước; tên công trình đơn lẻ chưa đủ",
             "GRI 303-2": "cần nêu cách quản lý tác động liên quan đến xả nước/nước thải; công trình đang xây chưa chứng minh vận hành",
             "GRI 305-7": "cần nêu chất ô nhiễm không phải GHG (NOx, SOx, PM, VOC...) và lượng phát thải; không suy từ tên công trình/bụi chung",
@@ -340,8 +393,15 @@ def build_block_prompt(block, candidates, kb, prev_text="", next_text=""):
             lines.append(f"  Ví dụ đã gán: {ex['text'][:180]}")
             if ex.get("evidence"):
                 lines.append(f"  Evidence ví dụ: {' | '.join(ex['evidence'])[:160]}")
-        for neg in nearest(block["target_text"], kb.get("hardneg", {}).get(c, []), 1):
-            lines.append(f"  Phản ví dụ KHÔNG gán {c}: {neg['text'][:160]}")
+        hard_negatives = kb.get("hardneg", {}).get(c, [])
+        expert_negatives = [neg for neg in hard_negatives
+                            if neg.get("source_type") == "expert_adjudication"]
+        selected_negatives = nearest(block["target_text"], expert_negatives, 1)
+        if not selected_negatives:
+            selected_negatives = nearest(block["target_text"], hard_negatives, 1)
+        for neg in selected_negatives:
+            reason = f" (adjudication: {neg['adjudication_reason']})" if neg.get("adjudication_reason") else ""
+            lines.append(f"  Ph?n v? d? KH?NG g?n {c}{reason}: {neg['text'][:160]}")
     lines += ["", "NHẮC LẠI: chỉ nội dung dưới mục ĐOẠN VĂN CẦN GÁN NHÃN được dùng làm bằng chứng; "
                    "không sao chép nội dung ví dụ hoặc candidate.",
               f"MÃ DISCLOSURE ĐƯỢC PHÉP: {', '.join(candidates) or '-'}. "
@@ -480,6 +540,29 @@ def route_disclosure_codes(text, codes, evidence_map, assessments):
     return accepted, pending, rejected, issues
 
 
+def route_baseline_disclosure_codes(text, codes, evidence_map):
+    """Apply the same code-specific minimum evidence gate to baseline labels.
+
+    The baseline has no per-code LLM assessment. A failed or missing gate therefore
+    keeps the code as a review proposal instead of silently accepting it as a label.
+    """
+    accepted, pending, issues = [], [], []
+    for code in codes:
+        if "-" not in code:
+            accepted.append(code)
+            continue
+        requirement_ok, requirement_reason = disclosure_requirements_met(text, code)
+        has_evidence = bool(evidence_map.get(code))
+        if requirement_ok and has_evidence and "chưa có cổng chuyên biệt" not in requirement_reason:
+            accepted.append(code)
+            continue
+        pending.append(code)
+        reason = requirement_reason if not requirement_ok or "chưa có cổng chuyên biệt" in requirement_reason \
+            else "baseline không trích được evidence hợp lệ trong target"
+        issues.append(f"chuyển {code} sang đề xuất chờ review: {reason}")
+    return accepted, pending, issues
+
+
 def code_assessment_report(candidates, assessments, text, scores, selected, pending, rejected):
     """Readable per-code audit trail; baseline scores are rankings, not probabilities."""
     rows = []
@@ -530,7 +613,7 @@ def read_blocks(source, name=""):
     return blocks
 
 
-KNOWLEDGE_VERSION = 7  # cross-fitted calibration + refit production classifier
+KNOWLEDGE_VERSION = 8  # adjudication-aware hard negatives in candidate prompts
 
 
 def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
@@ -563,9 +646,12 @@ def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
     report_fingerprint = None
     if F_BASELINE_REPORT.exists():
         fr = F_BASELINE_REPORT.stat(); report_fingerprint = [fr.st_size, fr.st_mtime_ns]
+    queue_fingerprint = None
+    if F_RARE_LABEL_QUEUE.exists():
+        fq = F_RARE_LABEL_QUEUE.stat(); queue_fingerprint = [fq.st_size, fq.st_mtime_ns]
     key = json.dumps([KNOWLEDGE_VERSION, str(samples_path.resolve()), fs.st_size, fs.st_mtime_ns,
                       fk.st_size, fk.st_mtime_ns, contrast_fingerprint, cal_fingerprint,
-                      report_fingerprint, sorted(exclude)])
+                      report_fingerprint, queue_fingerprint, sorted(exclude)])
     f_cache = Path(cache_dir or OUT / "cache") / f"knowledge_{hashlib.sha1(key.encode()).hexdigest()[:16]}.pkl"
     if f_cache.exists():
         try:
@@ -577,7 +663,8 @@ def prepare_knowledge(exclude_doc_ids=(), cache_dir=None, samples_path=None):
     pool = [r for r in records if r["document_id"] not in exclude]
     calibration_pool = [r for r in calibration_records if r["document_id"] not in exclude]
     training_pool = pool + calibration_pool
-    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    from vigri.common import load_standards
+    standards = load_standards()
     active_codes = {s["gri_code"] for s in standards}
     outside = sorted({code for r in training_pool for code in r.get("labels", [])} - active_codes)
     if outside:
@@ -744,6 +831,7 @@ def _review_required(issues, zero_shot=False):
     if zero_shot:
         return True
     hard_risk_markers = (
+        "llm không trả kết quả",
         "mã con không khớp standard",
         "tự mâu thuẫn",
         "cổng heuristic chưa xác nhận",
@@ -752,6 +840,7 @@ def _review_required(issues, zero_shot=False):
         "có thể mâu thuẫn với",
         "đoạn không có từ khóa của nhánh",
         "nhãn zero-shot không có positive sample",
+        "nhãn ít positive sample trong knowledge pool",
     )
     return any(marker in str(issue).casefold() for issue in (issues or ())
                for marker in hard_risk_markers)
@@ -764,6 +853,27 @@ def review_tier(issues, confidence, zero_shot=False):
     if issues or float(confidence) < LOW_CONFIDENCE or zero_shot:
         return "RECOMMENDED"
     return "NOT_FLAGGED"
+
+
+def mixed_table_review_issue(content_type, text, codes):
+    """Flag a coded table block when its flattened target mixes disclosure domains."""
+    if not str(content_type or "").casefold().startswith("table") or not codes:
+        return None
+    normalized = "".join(ch for ch in unicodedata.normalize("NFD", norm_text(text))
+                        if unicodedata.category(ch) != "Mn").replace("đ", "d")
+    topic_patterns = {
+        "energy": r"\b(?:nang luong|dien nang|dien|nhien lieu|xang|dau do|kwh|mwh|gwh|mj|gj)\b",
+        "water": r"\b(?:nuoc|nuoc thai|nuoc cap|nuoc mat|nuoc ngam|m3|m 3)\b",
+        "emissions": r"\b(?:phat thai|co2|ghg|khi nha kinh|methane|metan)\b",
+        "waste": r"\b(?:chat thai|rac thai|tai che|chat thai nguy hai)\b",
+        "materials": r"\b(?:nguyen vat lieu|nguyen lieu|giay|nhua|vat lieu)\b",
+    }
+    domains = [name for name, pattern in topic_patterns.items()
+               if re.search(pattern, normalized, re.I)]
+    if len(domains) < 2:
+        return None
+    return ("bảng OCR gộp nhiều nhóm chỉ tiêu (" + ", ".join(domains)
+            + "); cần review mã theo từng hàng/header")
 
 
 def review_priority(score, needs_review=False, zero_shot=False):
@@ -873,7 +983,8 @@ def extract_evidence(item, text, codes, kb, level, allow_topic_fallback=False):
     return out, issues
 
 
-def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_debug=False):
+def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_debug=False,
+                prompt_variant="legacy"):
     """Gán nhãn cả block (r = bản ghi từ prepare_blocks). Trả về dict nhãn (đã hậu kiểm, có cờ cần duyệt)."""
     if not r:
         return None
@@ -892,7 +1003,7 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_de
             "confidence_method": "deterministic_guard_v1", "source": "deterministic_guard",
             "structured_output_attempts": 0, "structured_output_failures": [],
             "review_priority": "Thấp",
-            "review_tier": "NOT_FLAGGED", "review_recommended": False,
+            "review_tier": "NOT_FLAGGED", "review_required": False, "review_recommended": False,
             "reason": b.get("_forced_reason") or "luật bảo vệ block ngắn",
             "candidates": "", "review_codes": "", "rejected_codes": "",
             "review_status": "NO_REVIEW_FLAG", "needs_review": False,
@@ -904,7 +1015,8 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_de
     if use_llm:
         cands = block_candidates([r["_cands"]])
         cache_dir = Path(cache_dir or OUT / "llm_raw_blocks")
-        prompt = build_block_prompt(b, cands, know["kb"], b.get("_prev", ""), b.get("_next", ""))
+        prompt = build_block_prompt(b, cands, know["kb"], b.get("_prev", ""), b.get("_next", ""),
+                                    prompt_variant=prompt_variant)
         context_ids = [b.get("_prev_block_id"), b.get("_next_block_id")]
         output_schema = block_output_schema(b["sample_id"], cands, context_ids)
         for tag in ("", "_retry"):                  # JSON hỏng/thiếu -> hỏi lại một lần
@@ -995,6 +1107,20 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_de
             else:
                 lvl, codes, evidence_map = "NONE", [], {}
                 issues.append("đã hạ về NONE vì target không có bằng chứng môi trường")
+    if source == "baseline" and codes:
+        codes, pending_codes, baseline_gate_issues = route_baseline_disclosure_codes(
+            text, codes, evidence_map)
+        issues.extend(baseline_gate_issues)
+        for code in pending_codes:
+            evidence_map.pop(code, None)
+        if pending_codes:
+            if codes:
+                lvl = "DISCLOSURE" if any("-" in code for code in codes) else "STANDARD"
+            else:
+                lvl = "ENV" if target_environmental_signal(text) else "NONE"
+                evidence_map = {"ENV": [text]} if lvl == "ENV" else {}
+        evidence_map = {code: spans for code, spans in evidence_map.items()
+                        if code in codes or code == "ENV"}
     # Mã disclosure chỉ vào nhãn chính khi assessment, quote và cổng mã cùng đạt.
     # Thiếu chứng cứ -> đề xuất chờ review; mâu thuẫn rõ -> chặn khỏi nhãn chính.
     if codes and source.startswith("llm"):
@@ -1109,6 +1235,9 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_de
         issues.append(q)
     env = lvl != "NONE"
     discl = [c for c in codes if "-" in c]
+    mixed_table_issue = mixed_table_review_issue(r.get("content_type"), text, discl)
+    if mixed_table_issue:
+        issues.append(mixed_table_issue)
     if len(discl) > 1:
         issues.append("kết quả đa nhãn bắt buộc người duyệt từng mã và evidence")
     low_support = sorted(c for c in discl if 0 < int(know.get("label_support", {}).get(c, 0)) < 10)
@@ -1141,14 +1270,16 @@ def label_block(b, r, know, model=None, use_llm=True, cache_dir=None, include_de
         "structured_output_attempts": structured_output_attempts,
         "structured_output_failures": structured_output_failures,
         "review_priority": priority,
-        "review_tier": tier,
+        "review_tier": tier, "review_required": tier == "REQUIRED",
         "candidates": "; ".join(c["gri_code"] for c in r["_cands"]),
         "review_codes": "; ".join(pending_codes),
         "rejected_codes": "; ".join(rejected_codes),
         "review_status": {"REQUIRED": "REVIEW_REQUIRED", "RECOMMENDED": "REVIEW_RECOMMENDED",
                            "NOT_FLAGGED": "NO_REVIEW_FLAG"}[tier],
         "code_assessments": code_assessments,
-        "needs_review": tier == "REQUIRED", "review_recommended": tier == "RECOMMENDED",
+        # Keep the legacy quality gate conservative: both required and recommended
+        # rows stay excluded/down-weighted by downstream dataset builders.
+        "needs_review": tier != "NOT_FLAGGED", "review_recommended": tier == "RECOMMENDED",
         "review_reason": "; ".join(final_issues), "note": "",
     }
     if include_debug:
@@ -1211,7 +1342,7 @@ def write_blocks_copy(src, dst, block_label):
         lab = block_label.get(ws.cell(row=row, column=id_col).value)
         for name in LABEL_COLS:
             ws.cell(row=row, column=col[name], value=None if lab is None else lab[name])
-        if lab and lab["needs_review"]:
+        if lab and lab.get("review_tier") == "REQUIRED":
             for name in LABEL_COLS:
                 ws.cell(row=row, column=col[name]).fill = YELLOW
         elif lab and lab.get("review_tier") == "RECOMMENDED":
@@ -1234,9 +1365,12 @@ def write_details(dst, label_df, src_name, label, n_blocks, n_kept):
     info = pd.DataFrame([{"Mục": k, "Giá trị": v} for k, v in [
         ("File đầu vào", src_name), ("Model", label), ("Số block nội dung", n_blocks),
         ("Số block gửi gán nhãn (qua lọc môi trường)", n_kept),
-        ("Bắt buộc review", int(label_df["needs_review"].sum()) if len(label_df) else 0),
+        ("Bắt buộc review", int(label_df.get("review_required", pd.Series(dtype=bool)).sum())
+         if len(label_df) else 0),
         ("Khuyến nghị review", int(label_df.get("review_recommended", pd.Series(dtype=bool)).sum())
-         if len(label_df) else 0)]])
+         if len(label_df) else 0),
+        ("Tổng dòng cần người xem (giữ needs_review tương thích)",
+         int(label_df["needs_review"].sum()) if len(label_df) else 0)]])
     with pd.ExcelWriter(dst, engine="openpyxl") as w:
         label_df.to_excel(w, sheet_name="Labels", index=False)
         pd.DataFrame(summary).to_excel(w, sheet_name="Summary", index=False)
@@ -1274,6 +1408,8 @@ def main():
     ap.add_argument("excel")
     ap.add_argument("--model", default=DEFAULT_MODEL, help=f"model Ollama (mặc định {DEFAULT_MODEL})")
     ap.add_argument("--no-llm", action="store_true", help="chỉ dùng baseline, không gọi LLM")
+    ap.add_argument("--prompt-variant", choices=("legacy", "enriched"), default="legacy",
+                    help="legacy (default) or enriched (experimental validation variant)")
     ap.add_argument("--env-threshold", type=float, default=ENV_DECISION_THRESHOLD,
                     help="ngưỡng p_env để block được gửi LLM gán nhãn")
     ap.add_argument("--max-blocks", type=int, default=None, help="chỉ xử lý n block môi trường đầu (chạy thử)")
@@ -1304,7 +1440,8 @@ def main():
     rows = []
     cache = OUT / "llm_raw_blocks" / src.stem
     for i, b in enumerate(kept, 1):
-        res = label_block(b, by_block.get(b["sample_id"]), know, a.model, not a.no_llm, cache)
+        res = label_block(b, by_block.get(b["sample_id"]), know, a.model, not a.no_llm, cache,
+                          prompt_variant=a.prompt_variant)
         if res:
             rows.append(res)
         if i % 5 == 0 or i == len(kept):
@@ -1326,7 +1463,7 @@ def main():
     print(f"\nXong ({time.time() - t0:.0f}s). {len(label_df)} block: {dict(lv)} | "
           f"bắt buộc review: {mandatory} | khuyến nghị review: {recommended}")
 
-    label = "baseline" if a.no_llm else a.model
+    label = "baseline" if a.no_llm else f"{a.model} ({a.prompt_variant})"
     f_blocks, f_details = save_excel(src, src.name, blocks, label_df, label, len(kept), a.out_dir)
     print(f"Đã lưu Excel: {f_blocks}\n              {f_details}")
 

@@ -9,13 +9,14 @@ Mọi số đếm đều được suy ra từ JSONL hiện có; không sinh, nh�
 nội suy nhãn cho bất kỳ block nào.
 """
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from vigri.common import (F_CALIBRATION, F_CONTRASTS, F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
-                          F_TRAIN, F_VALIDATION, read_jsonl)
+from vigri.common import (F_CALIBRATION, F_CONTRASTS, F_GRI_LIBRARY, F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
+                          F_TRAIN, F_VALIDATION, load_standards, read_jsonl)
 
 REQUIRED_FIELDS = {"gri_code", "standard", "version", "topic", "title_en", "title_vi",
                    "description", "reporting_requirements", "inclusion_cues", "exclusion_notes"}
@@ -131,6 +132,8 @@ def audit(standards, corpus, splits, contrasts=None):
             "corpus_release_id": (json.loads((F_SAMPLES.parent / "corpus_manifest.json").read_text(encoding="utf-8"))
                                   .get("release_id") if (F_SAMPLES.parent / "corpus_manifest.json").exists() else None),
             "taxonomy_source": str(F_STANDARDS),
+            "canonical_library_source": str(F_GRI_LIBRARY),
+            "canonical_library_sha256": hashlib.sha256(F_GRI_LIBRARY.read_bytes()).hexdigest(),
             "corpus_source": str(F_SAMPLES),
             "split_sources": {k: str(v) for k, v in SPLIT_PATHS.items()},
         },
@@ -164,7 +167,7 @@ def main():
     ap.add_argument("--out", default=str(F_TAXONOMY_AUDIT))
     ap.add_argument("--strict", action="store_true", help="trả mã lỗi nếu có taxonomy/schema error")
     args = ap.parse_args()
-    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    standards = load_standards()
     contrasts = json.loads(F_CONTRASTS.read_text(encoding="utf-8")) if F_CONTRASTS.exists() else []
     report = audit(standards, read_jsonl(F_SAMPLES),
                    {name: read_jsonl(path) for name, path in SPLIT_PATHS.items()}, contrasts)

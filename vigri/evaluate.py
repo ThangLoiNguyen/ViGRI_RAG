@@ -23,6 +23,30 @@ from vigri.d4_retrieve import (DEFAULT_GLOBAL_HEDGE, DEFAULT_MAX_STANDARDS,
 from vigri.d5_classify import fuse_candidates, limit_candidates_by_standard
 
 CANDIDATE_BASELINE_MIN_SCORE = 0.05  # khóa sau grid search trên validation
+CANDIDATE_BASELINE_EXTRA = 3  # must match fuse_candidates production default
+
+
+def apply_manifest_split(records, manifest):
+    """Group rows by the frozen company assignment; never infer or tune a split here."""
+    assignment = manifest.get("assignment", {})
+    if not isinstance(assignment, dict) or not assignment:
+        raise ValueError("Manifest thiếu company assignment")
+    rows = {name: [] for name in ("train", "validation", "calibration", "test")}
+    for record in records:
+        company = str(record.get("company_id", ""))
+        split = assignment.get(company)
+        if split not in rows:
+            raise ValueError(f"Company không có split hợp lệ trong manifest: {company}")
+        rows[split].append({**record, "split": split})
+    # Ensure no company can appear in more than one output partition.
+    owners = {}
+    for split, items in rows.items():
+        for item in items:
+            company = str(item.get("company_id", ""))
+            if company in owners and owners[company] != split:
+                raise ValueError(f"Rò rỉ company giữa split: {company}")
+            owners[company] = split
+    return rows
 
 
 def _binary_metrics(y, pred):
@@ -137,14 +161,22 @@ def candidate_metrics(records, cards, model, retrieval_policy=None, backend=None
                                      scored_profiles=scored_profiles)
     _, probs = (None, baseline_predictions) if baseline_predictions is not None else predict_baseline(model, labeled)
     hit_r = hit_fu = hit_f = total = all_r = all_fu = all_f = cap_lost = 0
+    baseline_hits = baseline_misses = retriever_rescued = 0
     per_label = {c: {"support": 0, "retriever_hits": 0, "fused_uncapped_hits": 0,
-                     "fused_hits": 0, "cap_losses": 0} for c in model["classes"]}
+                     "fused_hits": 0, "cap_losses": 0, "baseline_hits": 0,
+                     "baseline_misses": 0, "retriever_rescued_baseline_misses": 0}
+                    for c in model["classes"]}
     candidate_sizes = []
     for row, rr, pr in zip(labeled, retr, probs):
         truth = set(row["labels"])
         rcodes = {c["gri_code"] for c in rr["candidates"]}
         scores = {c: float(v) for c, v in zip(model["classes"], pr)}
-        fused = fuse_candidates(rr["candidates"], scores, min_score=CANDIDATE_BASELINE_MIN_SCORE)
+        baseline_codes = {code for code, _ in sorted(
+            ((code, score) for code, score in scores.items()
+             if score >= CANDIDATE_BASELINE_MIN_SCORE), key=lambda item: -item[1]
+        )[:CANDIDATE_BASELINE_EXTRA]}
+        fused = fuse_candidates(rr["candidates"], scores, n_extra=CANDIDATE_BASELINE_EXTRA,
+                                min_score=CANDIDATE_BASELINE_MIN_SCORE)
         fcodes_uncapped = {c["gri_code"] for c in fused}
         max_candidates = int(policy["max_candidates"])
         fcodes = set(limit_candidates_by_standard([fused], max_candidates))
@@ -153,27 +185,46 @@ def candidate_metrics(records, cards, model, retrieval_policy=None, backend=None
         hit_r += len(truth & rcodes); hit_fu += len(truth & fcodes_uncapped)
         hit_f += len(truth & fcodes); total += len(truth); cap_lost += len(lost_to_cap)
         all_r += truth <= rcodes; all_fu += truth <= fcodes_uncapped; all_f += truth <= fcodes
+        missed_by_baseline = truth - baseline_codes
+        rescued_by_retriever = missed_by_baseline & rcodes
+        baseline_hits += len(truth & baseline_codes)
+        baseline_misses += len(missed_by_baseline)
+        retriever_rescued += len(rescued_by_retriever)
         for code in truth:
             stat = per_label.setdefault(code, {"support": 0, "retriever_hits": 0,
                                                "fused_uncapped_hits": 0, "fused_hits": 0,
-                                               "cap_losses": 0})
+                                               "cap_losses": 0, "baseline_hits": 0,
+                                               "baseline_misses": 0,
+                                               "retriever_rescued_baseline_misses": 0})
             stat["support"] += 1
             stat["retriever_hits"] += code in rcodes
             stat["fused_uncapped_hits"] += code in fcodes_uncapped
             stat["fused_hits"] += code in fcodes
             stat["cap_losses"] += code in lost_to_cap
+            stat["baseline_hits"] += code in baseline_codes
+            stat["baseline_misses"] += code not in baseline_codes
+            stat["retriever_rescued_baseline_misses"] += code in rescued_by_retriever
     for stat in per_label.values():
         n = stat["support"]
         stat["retriever_recall"] = stat["retriever_hits"] / n if n else None
         stat["fused_uncapped_recall"] = stat["fused_uncapped_hits"] / n if n else None
         stat["fused_recall"] = stat["fused_hits"] / n if n else None
         stat["cap_loss_rate"] = stat["cap_losses"] / n if n else None
+        stat["baseline_recall"] = stat["baseline_hits"] / n if n else None
+        stat["retriever_rescue_recall_on_baseline_misses"] = (
+            stat["retriever_rescued_baseline_misses"] / stat["baseline_misses"]
+            if stat["baseline_misses"] else None)
     return {"records": len(labeled), "retrieval_policy": {
                 "type": policy["retrieval_type"],
                 **policy},
             "fused_max_candidates": int(policy["max_candidates"]),
             "mean_fused_candidates": float(np.mean(candidate_sizes)),
             "retriever_label_recall": hit_r / total,
+            "baseline_label_recall": baseline_hits / total,
+            "baseline_missed_labels": baseline_misses,
+            "retriever_rescued_baseline_misses": retriever_rescued,
+            "retriever_rescue_recall_on_baseline_misses": (
+                retriever_rescued / baseline_misses if baseline_misses else None),
             "fused_uncapped_label_recall": hit_fu / total,
             "fused_label_recall": hit_f / total,
             "candidate_cap_label_loss": cap_lost / total,
@@ -327,19 +378,6 @@ def evaluate(train, validation, calibration, test, standards, baseline_options=N
     return report
 
 
-def apply_manifest_split(records, manifest):
-    """Áp assignment đã khóa vào một biến thể samples mà không ghi đè split production."""
-    assignment = manifest["assignment"]
-    unknown = sorted({str(r["company_id"]) for r in records} - set(assignment))
-    if unknown:
-        raise ValueError(f"Samples có company không nằm trong manifest: {unknown}")
-    rows = {name: [] for name in ("train", "validation", "calibration", "test")}
-    for record in records:
-        split = assignment[str(record["company_id"])]
-        rows[split].append({**record, "split": split})
-    return rows
-
-
 def main():
     ap = argparse.ArgumentParser(description="Đánh giá baseline + candidate trên split cố định")
     ap.add_argument("--out", default=str(ROOT / "reports" / "baseline_report.json"))
@@ -349,18 +387,11 @@ def main():
     ap.add_argument("--estimator", choices=("logreg", "sgd"), default="logreg")
     ap.add_argument("--no-refit", action="store_true",
                     help="không refit classifier với calibration split sau khi fit calibrator")
-    ap.add_argument("--samples", help="biến thể samples để shadow-evaluate theo manifest cố định")
-    ap.add_argument("--manifest", default=str(ROOT / "data" / "processed" / "split_manifest.json"))
     a = ap.parse_args()
-    standards = json.loads(Path("kb/gri_env_standards.json").read_text(encoding="utf-8"))
-    if a.samples:
-        manifest = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
-        split_rows = apply_manifest_split(read_jsonl(a.samples), manifest)
-        train, validation = split_rows["train"], split_rows["validation"]
-        calibration, test = split_rows["calibration"], split_rows["test"]
-    else:
-        train, validation = read_jsonl(F_TRAIN), read_jsonl(F_VALIDATION)
-        calibration, test = read_jsonl(F_CALIBRATION), read_jsonl(F_TEST)
+    from vigri.common import load_standards
+    standards = load_standards()
+    train, validation = read_jsonl(F_TRAIN), read_jsonl(F_VALIDATION)
+    calibration, test = read_jsonl(F_CALIBRATION), read_jsonl(F_TEST)
     report = evaluate(train, validation, calibration, test, standards,
                       {"hierarchical": a.hierarchical,
                        "include_env_hard_negatives": a.include_env_hard_negatives,
@@ -372,6 +403,7 @@ def main():
             "release_id": provenance.get("release_id"),
             "samples_sha256": provenance.get("artifact", {}).get("sha256"),
             "taxonomy_sha256": provenance.get("taxonomy", {}).get("sha256"),
+            "canonical_library_sha256": provenance.get("taxonomy", {}).get("canonical_library_sha256"),
         }
     dst = Path(a.out)
     dst.parent.mkdir(parents=True, exist_ok=True)

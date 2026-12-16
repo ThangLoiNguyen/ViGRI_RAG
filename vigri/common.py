@@ -18,12 +18,20 @@ F_CALIBRATION = PROC / "calibration.jsonl.gz"        # chỉ fit hậu kiểm x�
 F_TEST = PROC / "test.jsonl.gz"
 F_SPLIT_MANIFEST = PROC / "split_manifest.json"
 F_DATA_QUALITY_REPORT = PROC / "data_quality_report.json"
-F_STANDARDS = KB / "gri_env_standards.json"          # thẻ chuẩn GRI 301-308 viết tay (normative)
+F_GRI_LIBRARY = KB / "Thu_vien_GRI_32_ma.xlsx"       # canonical runtime taxonomy source
+F_STANDARDS = KB / "gri_env_standards.json"          # synchronized runtime taxonomy
 F_CONTRASTS = KB / "gri_contrasts.json"              # các cặp mã dễ nhầm, dùng trong prompt và audit
-F_ALL_STANDARDS = KB / "gri_all_standards.json"      # taxonomy tham khảo đầy đủ; không dùng để dự đoán
 F_TAXONOMY_AUDIT = ROOT / "reports" / "taxonomy_audit.json"
 F_BASELINE_REPORT = ROOT / "reports" / "baseline_report.json"
+F_RARE_LABEL_QUEUE = ROOT / "data" / "qa" / "rare_label_adjudication_queue_2026-12-16.csv"
 F_EXTERNAL_HOLDOUT_MANIFEST = PROC / "external_holdout_manifest.json"
+
+
+def load_standards():
+    """Ensure runtime taxonomy follows the canonical workbook, then return it."""
+    from vigri.sync_gri_library import ensure_synced
+
+    return ensure_synced()
 
 DISCLOSURE_RE = re.compile(r"GRI\s*(30[1-8])-(\d+)")
 

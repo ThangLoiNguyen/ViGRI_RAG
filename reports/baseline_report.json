@@ -26,16 +26,20 @@
       "type": "flat_top_k",
       "retrieval_type": "flat_top_k",
       "retriever_k": 5,
-      "max_candidates": 7,
+      "max_candidates": 8,
       "baseline_min_score": 0.05,
       "baseline_min_score_selected_on": "validation",
       "retrieval_thresholds_selected_on": "validation",
-      "selection_objective": "maximize fused label recall then all-label recall then minimize mean candidates",
+      "selection_objective": "maximize_fused_label_recall_then_all_label_recall_then_minimize_mean_candidates",
       "selection_candidates": [
         "flat_top_k",
         "hierarchical_threshold_grid"
       ],
-      "hierarchical_grid": {
+      "candidate_caps_tested": [
+        7,
+        8
+      ],
+      "grid": {
         "score_floor": [
           0.005,
           0.015,
@@ -892,210 +896,918 @@
     },
     "candidate": {
       "records": 277,
-      "retriever_k": 5,
-      "fused_max_candidates": 7,
-      "mean_fused_candidates": 6.404332129963899,
+      "retrieval_policy": {
+        "type": "flat_top_k",
+        "score_floor": 0.015,
+        "relative_threshold": 0.55,
+        "max_standards": 4,
+        "global_hedge": 2,
+        "max_candidates": 8,
+        "retrieval_type": "flat_top_k",
+        "retriever_k": 5
+      },
+      "fused_max_candidates": 8,
+      "mean_fused_candidates": 6.722021660649819,
       "retriever_label_recall": 0.8994565217391305,
-      "fused_label_recall": 0.9538043478260869,
+      "baseline_label_recall": 0.8695652173913043,
+      "baseline_missed_labels": 48,
+      "retriever_rescued_baseline_misses": 25,
+      "retriever_rescue_recall_on_baseline_misses": 0.5208333333333334,
+      "fused_uncapped_label_recall": 0.9619565217391305,
+      "fused_label_recall": 0.9619565217391305,
+      "candidate_cap_label_loss": 0.0,
       "retriever_all_labels": 0.8880866425992779,
-      "fused_all_labels": 0.9386281588447654,
+      "fused_uncapped_all_labels": 0.9494584837545126,
+      "fused_all_labels": 0.9494584837545126,
       "per_label": {
         "GRI 301-1": {
           "support": 3,
           "retriever_hits": 0,
+          "fused_uncapped_hits": 0,
           "fused_hits": 0,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.0,
-          "fused_recall": 0.0
+          "fused_uncapped_recall": 0.0,
+          "fused_recall": 0.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 301-2": {
           "support": 5,
           "retriever_hits": 5,
+          "fused_uncapped_hits": 5,
           "fused_hits": 5,
+          "cap_losses": 0,
+          "baseline_hits": 5,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 301-3": {
           "support": 2,
           "retriever_hits": 2,
+          "fused_uncapped_hits": 2,
           "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 2,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 302-1": {
           "support": 41,
           "retriever_hits": 36,
+          "fused_uncapped_hits": 40,
           "fused_hits": 40,
+          "cap_losses": 0,
+          "baseline_hits": 39,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.8780487804878049,
-          "fused_recall": 0.975609756097561
+          "fused_uncapped_recall": 0.975609756097561,
+          "fused_recall": 0.975609756097561,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9512195121951219,
+          "retriever_rescue_recall_on_baseline_misses": 0.5
         },
         "GRI 302-3": {
           "support": 5,
           "retriever_hits": 0,
-          "fused_hits": 1,
+          "fused_uncapped_hits": 2,
+          "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 5,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.0,
-          "fused_recall": 0.2
+          "fused_uncapped_recall": 0.4,
+          "fused_recall": 0.4,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 302-4": {
           "support": 15,
           "retriever_hits": 10,
-          "fused_hits": 14,
+          "fused_uncapped_hits": 15,
+          "fused_hits": 15,
+          "cap_losses": 0,
+          "baseline_hits": 12,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.6666666666666666,
-          "fused_recall": 0.9333333333333333
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 302-5": {
           "support": 0,
           "retriever_hits": 0,
+          "fused_uncapped_hits": 0,
           "fused_hits": 0,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": null,
-          "fused_recall": null
+          "fused_uncapped_recall": null,
+          "fused_recall": null,
+          "cap_loss_rate": null,
+          "baseline_recall": null,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 303-1": {
           "support": 35,
           "retriever_hits": 33,
-          "fused_hits": 34,
+          "fused_uncapped_hits": 35,
+          "fused_hits": 35,
+          "cap_losses": 0,
+          "baseline_hits": 34,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.9428571428571428,
-          "fused_recall": 0.9714285714285714
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9714285714285714,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 303-2": {
           "support": 70,
           "retriever_hits": 68,
+          "fused_uncapped_hits": 70,
           "fused_hits": 70,
+          "cap_losses": 0,
+          "baseline_hits": 69,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.9714285714285714,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9857142857142858,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 303-3": {
           "support": 10,
           "retriever_hits": 10,
+          "fused_uncapped_hits": 10,
           "fused_hits": 10,
+          "cap_losses": 0,
+          "baseline_hits": 10,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 303-4": {
           "support": 2,
           "retriever_hits": 2,
+          "fused_uncapped_hits": 2,
           "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 303-5": {
           "support": 8,
           "retriever_hits": 7,
+          "fused_uncapped_hits": 7,
           "fused_hits": 7,
+          "cap_losses": 0,
+          "baseline_hits": 4,
+          "baseline_misses": 4,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 0.875,
-          "fused_recall": 0.875
+          "fused_uncapped_recall": 0.875,
+          "fused_recall": 0.875,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5,
+          "retriever_rescue_recall_on_baseline_misses": 0.75
         },
         "GRI 304-2": {
           "support": 6,
           "retriever_hits": 6,
+          "fused_uncapped_hits": 6,
           "fused_hits": 6,
+          "cap_losses": 0,
+          "baseline_hits": 6,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 304-3": {
           "support": 1,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 1,
           "fused_hits": 1,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 305-1": {
           "support": 36,
           "retriever_hits": 35,
+          "fused_uncapped_hits": 36,
           "fused_hits": 36,
+          "cap_losses": 0,
+          "baseline_hits": 32,
+          "baseline_misses": 4,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 0.9722222222222222,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8888888888888888,
+          "retriever_rescue_recall_on_baseline_misses": 0.75
         },
         "GRI 305-2": {
           "support": 23,
           "retriever_hits": 23,
+          "fused_uncapped_hits": 23,
           "fused_hits": 23,
+          "cap_losses": 0,
+          "baseline_hits": 22,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9565217391304348,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 305-3": {
           "support": 1,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 1,
           "fused_hits": 1,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 305-4": {
           "support": 4,
           "retriever_hits": 3,
+          "fused_uncapped_hits": 3,
           "fused_hits": 3,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 2,
           "retriever_recall": 0.75,
-          "fused_recall": 0.75
+          "fused_uncapped_recall": 0.75,
+          "fused_recall": 0.75,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.25,
+          "retriever_rescue_recall_on_baseline_misses": 0.6666666666666666
         },
         "GRI 305-5": {
           "support": 8,
           "retriever_hits": 5,
+          "fused_uncapped_hits": 7,
           "fused_hits": 7,
+          "cap_losses": 0,
+          "baseline_hits": 3,
+          "baseline_misses": 5,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 0.625,
-          "fused_recall": 0.875
+          "fused_uncapped_recall": 0.875,
+          "fused_recall": 0.875,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.375,
+          "retriever_rescue_recall_on_baseline_misses": 0.6
         },
         "GRI 305-7": {
           "support": 2,
           "retriever_hits": 0,
+          "fused_uncapped_hits": 0,
           "fused_hits": 0,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.0,
-          "fused_recall": 0.0
+          "fused_uncapped_recall": 0.0,
+          "fused_recall": 0.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 306-1": {
           "support": 4,
           "retriever_hits": 3,
+          "fused_uncapped_hits": 4,
           "fused_hits": 4,
+          "cap_losses": 0,
+          "baseline_hits": 2,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.75,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5,
+          "retriever_rescue_recall_on_baseline_misses": 0.5
         },
         "GRI 306-2": {
           "support": 64,
           "retriever_hits": 61,
+          "fused_uncapped_hits": 64,
           "fused_hits": 64,
+          "cap_losses": 0,
+          "baseline_hits": 63,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.953125,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.984375,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 306-3": {
           "support": 3,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 1,
           "fused_hits": 1,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.3333333333333333,
-          "fused_recall": 0.3333333333333333
+          "fused_uncapped_recall": 0.3333333333333333,
+          "fused_recall": 0.3333333333333333,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.3333333333333333,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 306-4": {
           "support": 10,
           "retriever_hits": 9,
+          "fused_uncapped_hits": 10,
           "fused_hits": 10,
+          "cap_losses": 0,
+          "baseline_hits": 8,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 2,
           "retriever_recall": 0.9,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 306-5": {
           "support": 3,
           "retriever_hits": 3,
+          "fused_uncapped_hits": 3,
           "fused_hits": 3,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 307-1": {
           "support": 2,
           "retriever_hits": 2,
+          "fused_uncapped_hits": 2,
           "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 2,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 308-1": {
           "support": 5,
           "retriever_hits": 5,
+          "fused_uncapped_hits": 5,
           "fused_hits": 5,
+          "cap_losses": 0,
+          "baseline_hits": 5,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         }
-      },
-      "retrieval_policy": {
-        "type": "flat_top_k",
-        "retriever_k": 5,
-        "max_candidates": 7
       }
-    }
+    },
+    "candidate_policy_grid": [
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9103260869565217,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.902527075812275
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9429347826086957,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.8483754512635375
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8885869565217391,
+        "fused_all_labels": 0.8700361010830325,
+        "mean_fused_candidates": 6.9422382671480145
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9211956521739131,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 7.898916967509026
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9184782608695652,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 6.740072202166065
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9483695652173914,
+        "fused_all_labels": 0.9350180505415162,
+        "mean_fused_candidates": 7.487364620938628
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8940217391304348,
+        "fused_all_labels": 0.8772563176895307,
+        "mean_fused_candidates": 6.8953068592057765
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9239130434782609,
+        "fused_all_labels": 0.9097472924187726,
+        "mean_fused_candidates": 7.714801444043322
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9347826086956522,
+        "fused_all_labels": 0.924187725631769,
+        "mean_fused_candidates": 6.332129963898917
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9538043478260869,
+        "fused_all_labels": 0.9422382671480144,
+        "mean_fused_candidates": 6.783393501805054
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9157608695652174,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.689530685920578
+      },
+      {
+        "policy": {
+          "score_floor": 0.005,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9402173913043478,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.285198555956678
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9103260869565217,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.902527075812275
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9429347826086957,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.8483754512635375
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8885869565217391,
+        "fused_all_labels": 0.8700361010830325,
+        "mean_fused_candidates": 6.9422382671480145
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9211956521739131,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 7.898916967509026
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9184782608695652,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 6.740072202166065
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9483695652173914,
+        "fused_all_labels": 0.9350180505415162,
+        "mean_fused_candidates": 7.487364620938628
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8940217391304348,
+        "fused_all_labels": 0.8772563176895307,
+        "mean_fused_candidates": 6.8953068592057765
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9239130434782609,
+        "fused_all_labels": 0.9097472924187726,
+        "mean_fused_candidates": 7.714801444043322
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9347826086956522,
+        "fused_all_labels": 0.924187725631769,
+        "mean_fused_candidates": 6.332129963898917
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9538043478260869,
+        "fused_all_labels": 0.9422382671480144,
+        "mean_fused_candidates": 6.783393501805054
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9157608695652174,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.689530685920578
+      },
+      {
+        "policy": {
+          "score_floor": 0.015,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9402173913043478,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.285198555956678
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9103260869565217,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.902527075812275
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9429347826086957,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.8483754512635375
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8885869565217391,
+        "fused_all_labels": 0.8700361010830325,
+        "mean_fused_candidates": 6.9422382671480145
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.4,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9211956521739131,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 7.898916967509026
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9184782608695652,
+        "fused_all_labels": 0.9061371841155235,
+        "mean_fused_candidates": 6.740072202166065
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9483695652173914,
+        "fused_all_labels": 0.9350180505415162,
+        "mean_fused_candidates": 7.487364620938628
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.8940217391304348,
+        "fused_all_labels": 0.8772563176895307,
+        "mean_fused_candidates": 6.8953068592057765
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.55,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9239130434782609,
+        "fused_all_labels": 0.9097472924187726,
+        "mean_fused_candidates": 7.714801444043322
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9347826086956522,
+        "fused_all_labels": 0.924187725631769,
+        "mean_fused_candidates": 6.332129963898917
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 1,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9538043478260869,
+        "fused_all_labels": 0.9422382671480144,
+        "mean_fused_candidates": 6.783393501805054
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9157608695652174,
+        "fused_all_labels": 0.8953068592057761,
+        "mean_fused_candidates": 6.689530685920578
+      },
+      {
+        "policy": {
+          "score_floor": 0.03,
+          "relative_threshold": 0.7,
+          "max_standards": 4,
+          "global_hedge": 2,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9402173913043478,
+        "fused_all_labels": 0.927797833935018,
+        "mean_fused_candidates": 7.285198555956678
+      },
+      {
+        "policy": {
+          "retrieval_type": "flat_top_k",
+          "retriever_k": 5,
+          "max_candidates": 7
+        },
+        "fused_label_recall": 0.9456521739130435,
+        "fused_all_labels": 0.9314079422382672,
+        "mean_fused_candidates": 6.415162454873646
+      },
+      {
+        "policy": {
+          "retrieval_type": "flat_top_k",
+          "retriever_k": 5,
+          "max_candidates": 8
+        },
+        "fused_label_recall": 0.9619565217391305,
+        "fused_all_labels": 0.9494584837545126,
+        "mean_fused_candidates": 6.722021660649819
+      }
+    ]
   },
   "test": {
     "environment_filter": {
@@ -1276,208 +1988,462 @@
     },
     "candidate": {
       "records": 434,
-      "retriever_k": 5,
-      "fused_max_candidates": 7,
-      "mean_fused_candidates": 6.43778801843318,
-      "retriever_label_recall": 0.8587155963302753,
-      "fused_label_recall": 0.963302752293578,
-      "retriever_all_labels": 0.847926267281106,
-      "fused_all_labels": 0.9539170506912442,
+      "retrieval_policy": {
+        "type": "flat_top_k",
+        "score_floor": 0.015,
+        "relative_threshold": 0.55,
+        "max_standards": 4,
+        "global_hedge": 2,
+        "max_candidates": 8,
+        "retrieval_type": "flat_top_k",
+        "retriever_k": 5
+      },
+      "fused_max_candidates": 8,
+      "mean_fused_candidates": 6.767281105990784,
+      "retriever_label_recall": 0.8623853211009175,
+      "baseline_label_recall": 0.8954128440366973,
+      "baseline_missed_labels": 57,
+      "retriever_rescued_baseline_misses": 26,
+      "retriever_rescue_recall_on_baseline_misses": 0.45614035087719296,
+      "fused_uncapped_label_recall": 0.9743119266055046,
+      "fused_label_recall": 0.9743119266055046,
+      "candidate_cap_label_loss": 0.0,
+      "retriever_all_labels": 0.8502304147465438,
+      "fused_uncapped_all_labels": 0.967741935483871,
+      "fused_all_labels": 0.967741935483871,
       "per_label": {
         "GRI 301-1": {
           "support": 4,
           "retriever_hits": 4,
+          "fused_uncapped_hits": 4,
           "fused_hits": 4,
+          "cap_losses": 0,
+          "baseline_hits": 4,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 301-2": {
           "support": 42,
           "retriever_hits": 38,
-          "fused_hits": 40,
+          "fused_uncapped_hits": 41,
+          "fused_hits": 41,
+          "cap_losses": 0,
+          "baseline_hits": 37,
+          "baseline_misses": 5,
+          "retriever_rescued_baseline_misses": 2,
           "retriever_recall": 0.9047619047619048,
-          "fused_recall": 0.9523809523809523
+          "fused_uncapped_recall": 0.9761904761904762,
+          "fused_recall": 0.9761904761904762,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8809523809523809,
+          "retriever_rescue_recall_on_baseline_misses": 0.4
         },
         "GRI 301-3": {
           "support": 3,
           "retriever_hits": 3,
+          "fused_uncapped_hits": 3,
           "fused_hits": 3,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 302-1": {
           "support": 49,
           "retriever_hits": 42,
+          "fused_uncapped_hits": 49,
           "fused_hits": 49,
+          "cap_losses": 0,
+          "baseline_hits": 49,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.8571428571428571,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 302-3": {
           "support": 9,
           "retriever_hits": 8,
+          "fused_uncapped_hits": 8,
           "fused_hits": 8,
+          "cap_losses": 0,
+          "baseline_hits": 8,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.8888888888888888,
-          "fused_recall": 0.8888888888888888
+          "fused_uncapped_recall": 0.8888888888888888,
+          "fused_recall": 0.8888888888888888,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8888888888888888,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 302-4": {
           "support": 19,
           "retriever_hits": 17,
+          "fused_uncapped_hits": 19,
           "fused_hits": 19,
+          "cap_losses": 0,
+          "baseline_hits": 18,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.8947368421052632,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9473684210526315,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 302-5": {
           "support": 0,
           "retriever_hits": 0,
+          "fused_uncapped_hits": 0,
           "fused_hits": 0,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": null,
-          "fused_recall": null
+          "fused_uncapped_recall": null,
+          "fused_recall": null,
+          "cap_loss_rate": null,
+          "baseline_recall": null,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 303-1": {
           "support": 19,
           "retriever_hits": 9,
+          "fused_uncapped_hits": 19,
           "fused_hits": 19,
+          "cap_losses": 0,
+          "baseline_hits": 17,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.47368421052631576,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8947368421052632,
+          "retriever_rescue_recall_on_baseline_misses": 0.5
         },
         "GRI 303-2": {
           "support": 90,
           "retriever_hits": 81,
+          "fused_uncapped_hits": 90,
           "fused_hits": 90,
+          "cap_losses": 0,
+          "baseline_hits": 90,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.9,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 303-3": {
           "support": 18,
           "retriever_hits": 16,
+          "fused_uncapped_hits": 18,
           "fused_hits": 18,
+          "cap_losses": 0,
+          "baseline_hits": 18,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.8888888888888888,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 303-4": {
           "support": 7,
           "retriever_hits": 4,
-          "fused_hits": 4,
+          "fused_uncapped_hits": 5,
+          "fused_hits": 5,
+          "cap_losses": 0,
+          "baseline_hits": 4,
+          "baseline_misses": 3,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.5714285714285714,
-          "fused_recall": 0.5714285714285714
+          "fused_uncapped_recall": 0.7142857142857143,
+          "fused_recall": 0.7142857142857143,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5714285714285714,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 303-5": {
           "support": 14,
-          "retriever_hits": 4,
-          "fused_hits": 7,
-          "retriever_recall": 0.2857142857142857,
-          "fused_recall": 0.5
+          "retriever_hits": 5,
+          "fused_uncapped_hits": 8,
+          "fused_hits": 8,
+          "cap_losses": 0,
+          "baseline_hits": 2,
+          "baseline_misses": 12,
+          "retriever_rescued_baseline_misses": 3,
+          "retriever_recall": 0.35714285714285715,
+          "fused_uncapped_recall": 0.5714285714285714,
+          "fused_recall": 0.5714285714285714,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.14285714285714285,
+          "retriever_rescue_recall_on_baseline_misses": 0.25
         },
         "GRI 304-2": {
           "support": 5,
           "retriever_hits": 5,
+          "fused_uncapped_hits": 5,
           "fused_hits": 5,
+          "cap_losses": 0,
+          "baseline_hits": 5,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 304-3": {
           "support": 6,
           "retriever_hits": 6,
+          "fused_uncapped_hits": 6,
           "fused_hits": 6,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 6,
+          "retriever_rescued_baseline_misses": 6,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 305-1": {
           "support": 26,
           "retriever_hits": 24,
+          "fused_uncapped_hits": 26,
           "fused_hits": 26,
+          "cap_losses": 0,
+          "baseline_hits": 24,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.9230769230769231,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.9230769230769231,
+          "retriever_rescue_recall_on_baseline_misses": 0.5
         },
         "GRI 305-2": {
           "support": 25,
           "retriever_hits": 21,
+          "fused_uncapped_hits": 24,
           "fused_hits": 24,
+          "cap_losses": 0,
+          "baseline_hits": 24,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.84,
-          "fused_recall": 0.96
+          "fused_uncapped_recall": 0.96,
+          "fused_recall": 0.96,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.96,
+          "retriever_rescue_recall_on_baseline_misses": 0.0
         },
         "GRI 305-3": {
           "support": 2,
           "retriever_hits": 2,
+          "fused_uncapped_hits": 2,
           "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 305-4": {
           "support": 1,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 1,
           "fused_hits": 1,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 305-5": {
           "support": 30,
           "retriever_hits": 17,
-          "fused_hits": 24,
+          "fused_uncapped_hits": 27,
+          "fused_hits": 27,
+          "cap_losses": 0,
+          "baseline_hits": 17,
+          "baseline_misses": 13,
+          "retriever_rescued_baseline_misses": 3,
           "retriever_recall": 0.5666666666666667,
-          "fused_recall": 0.8
+          "fused_uncapped_recall": 0.9,
+          "fused_recall": 0.9,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.5666666666666667,
+          "retriever_rescue_recall_on_baseline_misses": 0.23076923076923078
         },
         "GRI 305-7": {
           "support": 6,
           "retriever_hits": 6,
+          "fused_uncapped_hits": 6,
           "fused_hits": 6,
+          "cap_losses": 0,
+          "baseline_hits": 5,
+          "baseline_misses": 1,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.8333333333333334,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 306-1": {
           "support": 12,
-          "retriever_hits": 11,
+          "retriever_hits": 12,
+          "fused_uncapped_hits": 12,
           "fused_hits": 12,
-          "retriever_recall": 0.9166666666666666,
-          "fused_recall": 1.0
+          "cap_losses": 0,
+          "baseline_hits": 8,
+          "baseline_misses": 4,
+          "retriever_rescued_baseline_misses": 4,
+          "retriever_recall": 1.0,
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.6666666666666666,
+          "retriever_rescue_recall_on_baseline_misses": 1.0
         },
         "GRI 306-2": {
           "support": 113,
           "retriever_hits": 106,
+          "fused_uncapped_hits": 113,
           "fused_hits": 113,
+          "cap_losses": 0,
+          "baseline_hits": 113,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.9380530973451328,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 306-3": {
           "support": 2,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 2,
           "fused_hits": 2,
+          "cap_losses": 0,
+          "baseline_hits": 0,
+          "baseline_misses": 2,
+          "retriever_rescued_baseline_misses": 1,
           "retriever_recall": 0.5,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 0.0,
+          "retriever_rescue_recall_on_baseline_misses": 0.5
         },
         "GRI 306-4": {
           "support": 12,
           "retriever_hits": 12,
+          "fused_uncapped_hits": 12,
           "fused_hits": 12,
+          "cap_losses": 0,
+          "baseline_hits": 12,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 306-5": {
           "support": 1,
           "retriever_hits": 1,
+          "fused_uncapped_hits": 1,
           "fused_hits": 1,
+          "cap_losses": 0,
+          "baseline_hits": 1,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 307-1": {
           "support": 27,
           "retriever_hits": 27,
+          "fused_uncapped_hits": 27,
           "fused_hits": 27,
+          "cap_losses": 0,
+          "baseline_hits": 27,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 1.0,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         },
         "GRI 308-1": {
           "support": 3,
           "retriever_hits": 2,
+          "fused_uncapped_hits": 3,
           "fused_hits": 3,
+          "cap_losses": 0,
+          "baseline_hits": 3,
+          "baseline_misses": 0,
+          "retriever_rescued_baseline_misses": 0,
           "retriever_recall": 0.6666666666666666,
-          "fused_recall": 1.0
+          "fused_uncapped_recall": 1.0,
+          "fused_recall": 1.0,
+          "cap_loss_rate": 0.0,
+          "baseline_recall": 1.0,
+          "retriever_rescue_recall_on_baseline_misses": null
         }
-      },
-      "retrieval_policy": {
-        "type": "flat_top_k",
-        "retriever_k": 5,
-        "max_candidates": 7
       }
     }
   },
@@ -1510,699 +2476,26 @@
       "GRI 307-1",
       "GRI 308-1"
     ],
-    "knowledge_cards": 863,
+    "knowledge_cards": 871,
     "records": 100658,
     "environmental_training_records": 1295,
     "disclosure_records": 1295,
     "environmental_hard_negatives": 0,
-    "taxonomy_labels": 28,
+    "taxonomy_labels": 32,
     "zero_shot_only_labels": [
+      "GRI 302-2",
+      "GRI 304-1",
       "GRI 304-3",
+      "GRI 304-4",
+      "GRI 305-6",
       "GRI 308-2"
     ],
     "data_policy": "existing_data_only_no_synthetic_samples"
   },
   "corpus_provenance": {
     "release_id": "official-2026-12-15-v1",
-    "samples_sha256": "a9447e7e35b379c2463bfa65cafddbc1a04f0b8abdc91678be0d469a0048d256",
-    "taxonomy_sha256": "4db3b0507eea4b805250db3f94119e647d80e9c2159ce01d8747a37dea2fd444"
-  },
-  "retrieval_policy_comparison": {
-    "selection_split": "validation",
-    "selected": "flat_top_k",
-    "test_used_for_selection": false,
-    "validation": {
-      "flat_top_k": {
-        "retriever_label_recall": 0.8994565217391305,
-        "fused_label_recall": 0.9538043478260869,
-        "retriever_all_labels": 0.8880866425992779,
-        "fused_all_labels": 0.9386281588447654,
-        "mean_fused_candidates": 6.404332129963899
-      },
-      "hierarchical_threshold_grid": {
-        "retriever_label_recall": 0.8260869565217391,
-        "fused_label_recall": 0.9347826086956522,
-        "retriever_all_labels": 0.7942238267148014,
-        "fused_all_labels": 0.924187725631769,
-        "mean_fused_candidates": 6.324909747292419
-      }
-    },
-    "test": {
-      "flat_top_k": {
-        "retriever_label_recall": 0.8587155963302753,
-        "fused_label_recall": 0.963302752293578,
-        "retriever_all_labels": 0.847926267281106,
-        "fused_all_labels": 0.9539170506912442,
-        "mean_fused_candidates": 6.43778801843318
-      },
-      "hierarchical_threshold_grid": {
-        "retriever_label_recall": 0.8055045871559633,
-        "fused_label_recall": 0.944954128440367,
-        "retriever_all_labels": 0.783410138248848,
-        "fused_all_labels": 0.9308755760368663,
-        "mean_fused_candidates": 6.271889400921659
-      }
-    },
-    "hierarchical_candidate_details": {
-      "validation": {
-        "records": 277,
-        "retrieval_policy": {
-          "type": "hierarchical_standard_threshold_with_global_hedge",
-          "score_floor": 0.005,
-          "relative_threshold": 0.7,
-          "max_standards": 4,
-          "global_hedge": 1,
-          "max_candidates": 7
-        },
-        "fused_max_candidates": 7,
-        "mean_fused_candidates": 6.324909747292419,
-        "retriever_label_recall": 0.8260869565217391,
-        "fused_uncapped_label_recall": 0.967391304347826,
-        "fused_label_recall": 0.9347826086956522,
-        "candidate_cap_label_loss": 0.03260869565217391,
-        "retriever_all_labels": 0.7942238267148014,
-        "fused_uncapped_all_labels": 0.9566787003610109,
-        "fused_all_labels": 0.924187725631769,
-        "per_label": {
-          "GRI 301-1": {
-            "support": 3,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 0,
-            "fused_hits": 0,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 0.0,
-            "fused_recall": 0.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 301-2": {
-            "support": 5,
-            "retriever_hits": 5,
-            "fused_uncapped_hits": 5,
-            "fused_hits": 5,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 301-3": {
-            "support": 2,
-            "retriever_hits": 2,
-            "fused_uncapped_hits": 2,
-            "fused_hits": 1,
-            "cap_losses": 1,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.5,
-            "cap_loss_rate": 0.5
-          },
-          "GRI 302-1": {
-            "support": 41,
-            "retriever_hits": 33,
-            "fused_uncapped_hits": 41,
-            "fused_hits": 40,
-            "cap_losses": 1,
-            "retriever_recall": 0.8048780487804879,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.975609756097561,
-            "cap_loss_rate": 0.024390243902439025
-          },
-          "GRI 302-3": {
-            "support": 5,
-            "retriever_hits": 2,
-            "fused_uncapped_hits": 4,
-            "fused_hits": 2,
-            "cap_losses": 2,
-            "retriever_recall": 0.4,
-            "fused_uncapped_recall": 0.8,
-            "fused_recall": 0.4,
-            "cap_loss_rate": 0.4
-          },
-          "GRI 302-4": {
-            "support": 15,
-            "retriever_hits": 11,
-            "fused_uncapped_hits": 15,
-            "fused_hits": 14,
-            "cap_losses": 1,
-            "retriever_recall": 0.7333333333333333,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9333333333333333,
-            "cap_loss_rate": 0.06666666666666667
-          },
-          "GRI 302-5": {
-            "support": 0,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 0,
-            "fused_hits": 0,
-            "cap_losses": 0,
-            "retriever_recall": null,
-            "fused_uncapped_recall": null,
-            "fused_recall": null,
-            "cap_loss_rate": null
-          },
-          "GRI 303-1": {
-            "support": 35,
-            "retriever_hits": 29,
-            "fused_uncapped_hits": 35,
-            "fused_hits": 35,
-            "cap_losses": 0,
-            "retriever_recall": 0.8285714285714286,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 303-2": {
-            "support": 70,
-            "retriever_hits": 67,
-            "fused_uncapped_hits": 70,
-            "fused_hits": 70,
-            "cap_losses": 0,
-            "retriever_recall": 0.9571428571428572,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 303-3": {
-            "support": 10,
-            "retriever_hits": 5,
-            "fused_uncapped_hits": 10,
-            "fused_hits": 8,
-            "cap_losses": 2,
-            "retriever_recall": 0.5,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.8,
-            "cap_loss_rate": 0.2
-          },
-          "GRI 303-4": {
-            "support": 2,
-            "retriever_hits": 1,
-            "fused_uncapped_hits": 1,
-            "fused_hits": 1,
-            "cap_losses": 0,
-            "retriever_recall": 0.5,
-            "fused_uncapped_recall": 0.5,
-            "fused_recall": 0.5,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 303-5": {
-            "support": 8,
-            "retriever_hits": 7,
-            "fused_uncapped_hits": 8,
-            "fused_hits": 7,
-            "cap_losses": 1,
-            "retriever_recall": 0.875,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.875,
-            "cap_loss_rate": 0.125
-          },
-          "GRI 304-2": {
-            "support": 6,
-            "retriever_hits": 6,
-            "fused_uncapped_hits": 6,
-            "fused_hits": 6,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 304-3": {
-            "support": 1,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 0,
-            "fused_hits": 0,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 0.0,
-            "fused_recall": 0.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 305-1": {
-            "support": 36,
-            "retriever_hits": 35,
-            "fused_uncapped_hits": 36,
-            "fused_hits": 36,
-            "cap_losses": 0,
-            "retriever_recall": 0.9722222222222222,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 305-2": {
-            "support": 23,
-            "retriever_hits": 18,
-            "fused_uncapped_hits": 23,
-            "fused_hits": 21,
-            "cap_losses": 2,
-            "retriever_recall": 0.782608695652174,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9130434782608695,
-            "cap_loss_rate": 0.08695652173913043
-          },
-          "GRI 305-3": {
-            "support": 1,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 1,
-            "fused_hits": 1,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 305-4": {
-            "support": 4,
-            "retriever_hits": 2,
-            "fused_uncapped_hits": 3,
-            "fused_hits": 2,
-            "cap_losses": 1,
-            "retriever_recall": 0.5,
-            "fused_uncapped_recall": 0.75,
-            "fused_recall": 0.5,
-            "cap_loss_rate": 0.25
-          },
-          "GRI 305-5": {
-            "support": 8,
-            "retriever_hits": 4,
-            "fused_uncapped_hits": 7,
-            "fused_hits": 6,
-            "cap_losses": 1,
-            "retriever_recall": 0.5,
-            "fused_uncapped_recall": 0.875,
-            "fused_recall": 0.75,
-            "cap_loss_rate": 0.125
-          },
-          "GRI 305-7": {
-            "support": 2,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 0,
-            "fused_hits": 0,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 0.0,
-            "fused_recall": 0.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-1": {
-            "support": 4,
-            "retriever_hits": 3,
-            "fused_uncapped_hits": 4,
-            "fused_hits": 4,
-            "cap_losses": 0,
-            "retriever_recall": 0.75,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-2": {
-            "support": 64,
-            "retriever_hits": 55,
-            "fused_uncapped_hits": 64,
-            "fused_hits": 64,
-            "cap_losses": 0,
-            "retriever_recall": 0.859375,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-3": {
-            "support": 3,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 1,
-            "fused_hits": 1,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 0.3333333333333333,
-            "fused_recall": 0.3333333333333333,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-4": {
-            "support": 10,
-            "retriever_hits": 9,
-            "fused_uncapped_hits": 10,
-            "fused_hits": 10,
-            "cap_losses": 0,
-            "retriever_recall": 0.9,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-5": {
-            "support": 3,
-            "retriever_hits": 3,
-            "fused_uncapped_hits": 3,
-            "fused_hits": 3,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 307-1": {
-            "support": 2,
-            "retriever_hits": 2,
-            "fused_uncapped_hits": 2,
-            "fused_hits": 2,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 308-1": {
-            "support": 5,
-            "retriever_hits": 5,
-            "fused_uncapped_hits": 5,
-            "fused_hits": 5,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          }
-        }
-      },
-      "test": {
-        "records": 434,
-        "retrieval_policy": {
-          "type": "hierarchical_standard_threshold_with_global_hedge",
-          "score_floor": 0.005,
-          "relative_threshold": 0.7,
-          "max_standards": 4,
-          "global_hedge": 1,
-          "max_candidates": 7
-        },
-        "fused_max_candidates": 7,
-        "mean_fused_candidates": 6.271889400921659,
-        "retriever_label_recall": 0.8055045871559633,
-        "fused_uncapped_label_recall": 0.981651376146789,
-        "fused_label_recall": 0.944954128440367,
-        "candidate_cap_label_loss": 0.03669724770642202,
-        "retriever_all_labels": 0.783410138248848,
-        "fused_uncapped_all_labels": 0.9769585253456221,
-        "fused_all_labels": 0.9308755760368663,
-        "per_label": {
-          "GRI 301-1": {
-            "support": 4,
-            "retriever_hits": 3,
-            "fused_uncapped_hits": 4,
-            "fused_hits": 4,
-            "cap_losses": 0,
-            "retriever_recall": 0.75,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 301-2": {
-            "support": 42,
-            "retriever_hits": 41,
-            "fused_uncapped_hits": 42,
-            "fused_hits": 41,
-            "cap_losses": 1,
-            "retriever_recall": 0.9761904761904762,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9761904761904762,
-            "cap_loss_rate": 0.023809523809523808
-          },
-          "GRI 301-3": {
-            "support": 3,
-            "retriever_hits": 3,
-            "fused_uncapped_hits": 3,
-            "fused_hits": 3,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 302-1": {
-            "support": 49,
-            "retriever_hits": 41,
-            "fused_uncapped_hits": 49,
-            "fused_hits": 49,
-            "cap_losses": 0,
-            "retriever_recall": 0.8367346938775511,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 302-3": {
-            "support": 9,
-            "retriever_hits": 8,
-            "fused_uncapped_hits": 9,
-            "fused_hits": 9,
-            "cap_losses": 0,
-            "retriever_recall": 0.8888888888888888,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 302-4": {
-            "support": 19,
-            "retriever_hits": 14,
-            "fused_uncapped_hits": 19,
-            "fused_hits": 19,
-            "cap_losses": 0,
-            "retriever_recall": 0.7368421052631579,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 302-5": {
-            "support": 0,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 0,
-            "fused_hits": 0,
-            "cap_losses": 0,
-            "retriever_recall": null,
-            "fused_uncapped_recall": null,
-            "fused_recall": null,
-            "cap_loss_rate": null
-          },
-          "GRI 303-1": {
-            "support": 19,
-            "retriever_hits": 12,
-            "fused_uncapped_hits": 19,
-            "fused_hits": 18,
-            "cap_losses": 1,
-            "retriever_recall": 0.631578947368421,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9473684210526315,
-            "cap_loss_rate": 0.05263157894736842
-          },
-          "GRI 303-2": {
-            "support": 90,
-            "retriever_hits": 85,
-            "fused_uncapped_hits": 90,
-            "fused_hits": 89,
-            "cap_losses": 1,
-            "retriever_recall": 0.9444444444444444,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9888888888888889,
-            "cap_loss_rate": 0.011111111111111112
-          },
-          "GRI 303-3": {
-            "support": 18,
-            "retriever_hits": 11,
-            "fused_uncapped_hits": 18,
-            "fused_hits": 18,
-            "cap_losses": 0,
-            "retriever_recall": 0.6111111111111112,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 303-4": {
-            "support": 7,
-            "retriever_hits": 4,
-            "fused_uncapped_hits": 5,
-            "fused_hits": 4,
-            "cap_losses": 1,
-            "retriever_recall": 0.5714285714285714,
-            "fused_uncapped_recall": 0.7142857142857143,
-            "fused_recall": 0.5714285714285714,
-            "cap_loss_rate": 0.14285714285714285
-          },
-          "GRI 303-5": {
-            "support": 14,
-            "retriever_hits": 4,
-            "fused_uncapped_hits": 9,
-            "fused_hits": 4,
-            "cap_losses": 5,
-            "retriever_recall": 0.2857142857142857,
-            "fused_uncapped_recall": 0.6428571428571429,
-            "fused_recall": 0.2857142857142857,
-            "cap_loss_rate": 0.35714285714285715
-          },
-          "GRI 304-2": {
-            "support": 5,
-            "retriever_hits": 5,
-            "fused_uncapped_hits": 5,
-            "fused_hits": 5,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 304-3": {
-            "support": 6,
-            "retriever_hits": 6,
-            "fused_uncapped_hits": 6,
-            "fused_hits": 1,
-            "cap_losses": 5,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.16666666666666666,
-            "cap_loss_rate": 0.8333333333333334
-          },
-          "GRI 305-1": {
-            "support": 26,
-            "retriever_hits": 14,
-            "fused_uncapped_hits": 26,
-            "fused_hits": 24,
-            "cap_losses": 2,
-            "retriever_recall": 0.5384615384615384,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9230769230769231,
-            "cap_loss_rate": 0.07692307692307693
-          },
-          "GRI 305-2": {
-            "support": 25,
-            "retriever_hits": 17,
-            "fused_uncapped_hits": 25,
-            "fused_hits": 24,
-            "cap_losses": 1,
-            "retriever_recall": 0.68,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.96,
-            "cap_loss_rate": 0.04
-          },
-          "GRI 305-3": {
-            "support": 2,
-            "retriever_hits": 1,
-            "fused_uncapped_hits": 2,
-            "fused_hits": 2,
-            "cap_losses": 0,
-            "retriever_recall": 0.5,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 305-4": {
-            "support": 1,
-            "retriever_hits": 1,
-            "fused_uncapped_hits": 1,
-            "fused_hits": 1,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 305-5": {
-            "support": 30,
-            "retriever_hits": 20,
-            "fused_uncapped_hits": 27,
-            "fused_hits": 25,
-            "cap_losses": 2,
-            "retriever_recall": 0.6666666666666666,
-            "fused_uncapped_recall": 0.9,
-            "fused_recall": 0.8333333333333334,
-            "cap_loss_rate": 0.06666666666666667
-          },
-          "GRI 305-7": {
-            "support": 6,
-            "retriever_hits": 6,
-            "fused_uncapped_hits": 6,
-            "fused_hits": 6,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-1": {
-            "support": 12,
-            "retriever_hits": 10,
-            "fused_uncapped_hits": 12,
-            "fused_hits": 11,
-            "cap_losses": 1,
-            "retriever_recall": 0.8333333333333334,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 0.9166666666666666,
-            "cap_loss_rate": 0.08333333333333333
-          },
-          "GRI 306-2": {
-            "support": 113,
-            "retriever_hits": 91,
-            "fused_uncapped_hits": 113,
-            "fused_hits": 113,
-            "cap_losses": 0,
-            "retriever_recall": 0.8053097345132744,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-3": {
-            "support": 2,
-            "retriever_hits": 0,
-            "fused_uncapped_hits": 2,
-            "fused_hits": 2,
-            "cap_losses": 0,
-            "retriever_recall": 0.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-4": {
-            "support": 12,
-            "retriever_hits": 11,
-            "fused_uncapped_hits": 12,
-            "fused_hits": 12,
-            "cap_losses": 0,
-            "retriever_recall": 0.9166666666666666,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 306-5": {
-            "support": 1,
-            "retriever_hits": 1,
-            "fused_uncapped_hits": 1,
-            "fused_hits": 1,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 307-1": {
-            "support": 27,
-            "retriever_hits": 27,
-            "fused_uncapped_hits": 27,
-            "fused_hits": 27,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          },
-          "GRI 308-1": {
-            "support": 3,
-            "retriever_hits": 3,
-            "fused_uncapped_hits": 3,
-            "fused_hits": 3,
-            "cap_losses": 0,
-            "retriever_recall": 1.0,
-            "fused_uncapped_recall": 1.0,
-            "fused_recall": 1.0,
-            "cap_loss_rate": 0.0
-          }
-        }
-      }
-    },
-    "note": "Flat metrics come from the existing locked evaluation artifact with identical split sizes, training counts, estimator, and baseline options. That earlier evaluator applied its seven-candidate limit by list truncation, while the hierarchical run used the current standard-preserving cap; therefore this comparison is directional, not a strict same-cap ablation. The updated evaluator now compares both modes under the same cap on validation; rerun it before treating this interim flat policy choice as final."
+    "samples_sha256": "e6440c3e39d39eba65f299ecb4b680a6027031d53e2ee83bec5cb439cdbb3c74",
+    "taxonomy_sha256": "45435073323a960491bbddef00e583525c98c8150867a181b822a75f4390914c",
+    "canonical_library_sha256": "e03ae61c86d94c2d7dc2c3821def8be7ebeafcc1e3252640f5fd927a35df0156"
   }
 }

@@ -1,0 +1,2342 @@
+{
+  "sample_size": 52,
+  "blocks_after_environment_filter": 43,
+  "prediction_path_counts": {
+    "llm_output": 42,
+    "environment_filter": 9,
+    "deterministic_or_baseline": 1
+  },
+  "structured_output": {
+    "attempts": 43,
+    "failures": 1,
+    "failure_rate_per_attempt": 0.023255813953488372,
+    "blocks_falling_back_after_failure": 0
+  },
+  "environment": {
+    "precision": 1.0,
+    "recall": 0.8863636363636364,
+    "f1": 0.9397590361445783
+  },
+  "multilabel": {
+    "micro_precision": 0.75,
+    "micro_recall": 0.375,
+    "micro_f1": 0.5,
+    "macro_f1": 0.27612942612942615,
+    "per_code": {
+      "GRI 301-1": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 301-2": {
+        "support": 2,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 301-3": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 302-1": {
+        "support": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "GRI 302-3": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 302-4": {
+        "support": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 303-1": {
+        "support": 5,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665
+      },
+      "GRI 303-2": {
+        "support": 7,
+        "tp": 4,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.8,
+        "recall": 0.5714285714285714,
+        "f1": 0.6666666666666666
+      },
+      "GRI 303-3": {
+        "support": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 303-4": {
+        "support": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "GRI 303-5": {
+        "support": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "GRI 304-2": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 304-3": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 305-1": {
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 305-2": {
+        "support": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 305-3": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 305-4": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 305-5": {
+        "support": 3,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "GRI 305-7": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 306-1": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 306-2": {
+        "support": 10,
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "GRI 306-3": {
+        "support": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "GRI 306-4": {
+        "support": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "GRI 306-5": {
+        "support": 2,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "GRI 307-1": {
+        "support": 1,
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "GRI 308-1": {
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "exact_match": 0.36538461538461536,
+    "exact_match_disclosure_blocks": 0.08333333333333333,
+    "candidate_contains_all_truth_disclosure_blocks": 0.7222222222222222,
+    "n_disclosure_blocks": 36
+  },
+  "raw_llm_disclosure": {
+    "micro_precision": 0.4883720930232558,
+    "micro_recall": 0.5833333333333334,
+    "micro_f1": 0.5316455696202531,
+    "exact_match": 0.19444444444444445,
+    "n_disclosure_blocks": 36
+  },
+  "stage_diagnostics": {
+    "gold_blocks_filtered_before_llm": [
+      "VNM_2023_BCTN_block_001282",
+      "MCH_2025_BCTN_block_000572"
+    ],
+    "gold_codes_missing_from_candidates": [
+      {
+        "sample_id": "MCH_2024_BCTN_block_000090",
+        "missing_codes": [
+          "GRI 305-5"
+        ]
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000743",
+        "missing_codes": [
+          "GRI 301-1"
+        ]
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000664",
+        "missing_codes": [
+          "GRI 302-3"
+        ]
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000759",
+        "missing_codes": [
+          "GRI 306-3"
+        ]
+      },
+      {
+        "sample_id": "MPC_2022_BCTN_block_000641",
+        "missing_codes": [
+          "GRI 305-7"
+        ]
+      },
+      {
+        "sample_id": "VNM_2023_BCTN_block_001282",
+        "missing_codes": [
+          "GRI 304-3"
+        ]
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000578",
+        "missing_codes": [
+          "GRI 305-4"
+        ]
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_000825",
+        "missing_codes": [
+          "GRI 301-1"
+        ]
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000566",
+        "missing_codes": [
+          "GRI 305-7"
+        ]
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000572",
+        "missing_codes": [
+          "GRI 308-1"
+        ]
+      }
+    ],
+    "gold_code_outcome_counts": {
+      "llm_decision_miss": 15,
+      "postprocessor_removed": 20,
+      "retrieval_miss": 8,
+      "final_correct": 27,
+      "environment_gate_miss": 2
+    },
+    "per_code_gold_outcome_counts": {
+      "GRI 301-1": {
+        "retrieval_miss": 2
+      },
+      "GRI 301-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 301-3": {
+        "postprocessor_removed": 1
+      },
+      "GRI 302-1": {
+        "llm_decision_miss": 1,
+        "final_correct": 3
+      },
+      "GRI 302-3": {
+        "retrieval_miss": 1,
+        "llm_decision_miss": 1
+      },
+      "GRI 302-4": {
+        "postprocessor_removed": 2,
+        "llm_decision_miss": 1
+      },
+      "GRI 303-1": {
+        "llm_decision_miss": 1,
+        "postprocessor_removed": 1,
+        "final_correct": 3
+      },
+      "GRI 303-2": {
+        "final_correct": 4,
+        "postprocessor_removed": 1,
+        "llm_decision_miss": 2
+      },
+      "GRI 303-3": {
+        "postprocessor_removed": 3
+      },
+      "GRI 303-4": {
+        "postprocessor_removed": 1,
+        "final_correct": 1
+      },
+      "GRI 303-5": {
+        "final_correct": 2
+      },
+      "GRI 304-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 304-3": {
+        "environment_gate_miss": 1
+      },
+      "GRI 305-1": {
+        "postprocessor_removed": 3,
+        "llm_decision_miss": 1
+      },
+      "GRI 305-2": {
+        "postprocessor_removed": 3
+      },
+      "GRI 305-3": {
+        "postprocessor_removed": 1
+      },
+      "GRI 305-4": {
+        "postprocessor_removed": 1,
+        "retrieval_miss": 1
+      },
+      "GRI 305-5": {
+        "retrieval_miss": 1,
+        "final_correct": 2
+      },
+      "GRI 305-7": {
+        "retrieval_miss": 2
+      },
+      "GRI 306-1": {
+        "llm_decision_miss": 1,
+        "postprocessor_removed": 1
+      },
+      "GRI 306-2": {
+        "final_correct": 8,
+        "llm_decision_miss": 2
+      },
+      "GRI 306-3": {
+        "retrieval_miss": 1,
+        "final_correct": 1
+      },
+      "GRI 306-4": {
+        "final_correct": 2
+      },
+      "GRI 306-5": {
+        "postprocessor_removed": 2
+      },
+      "GRI 307-1": {
+        "final_correct": 1
+      },
+      "GRI 308-1": {
+        "llm_decision_miss": 1,
+        "environment_gate_miss": 1
+      }
+    },
+    "outcome_legend": {
+      "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+      "retrieval_miss": "gold code was absent from the candidate set",
+      "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+      "postprocessor_removed": "raw LLM selected the code but final pipeline did not retain it",
+      "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+      "final_correct": "gold code appears in final disclosure output"
+    }
+  },
+  "latency": {
+    "total_seconds": 3302.623079061508,
+    "mean_seconds_per_call": 76.80518788515135
+  },
+  "review_rate": 0.7692307692307693,
+  "details": [
+    {
+      "sample_id": "MCH_2024_BCTN_block_000090",
+      "document_id": "MCH_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 302-1",
+        "GRI 302-4",
+        "GRI 305-5",
+        "GRI 305-4"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 301-2",
+        "GRI 302-1",
+        "GRI 302-4",
+        "GRI 303-1",
+        "GRI 305-4",
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 306-3"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-4",
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-4"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 302-1": "llm_decision_miss",
+        "GRI 302-4": "postprocessor_removed",
+        "GRI 305-5": "retrieval_miss",
+        "GRI 305-4": "postprocessor_removed"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "evidence nguyên văn không chứng minh GRI 302-4; thiếu evidence hợp lệ cho GRI 302-4; dùng trích xuất fallback; chuyển GRI 302-4 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-4 sang đề xuất chờ review: chưa có cổng chuyên biệt cho mã; cần review ngữ nghĩa thủ công; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "ENV: «Kết quả này đạt được nhờ vào hàng loạt sáng kiến, bao gồm: (i) Chuyển đổi xe nâng từ động cơ xăng/diesel sang xe nâng điện (đặc biệt, cơ sở NETCO đã sử dụng 100% xe nâng điện từ năm 2024) (ii) Gia tăng sử dụng năng lượng tái tạo từ nồi hơi sinh khối của bên thứ ba (điển hình là tại cơ sở Masan Hậu Giang, nơi hiện đang sử dụng hơi nước được tạo ra hoàn toàn từ sinh khối) (iii)Triển khai nồi hơi sinh khối tự vận hành tại cơ sở Vĩnh Hảo Bình Thuận. Năm 2024, cường độ phát thải KNK trung bình của chúng tôi là 0,076 tCO₂e trên mỗi tấn sản phẩm hoàn thành, giảm 22,12% so với năm 2023, phản ánh những tiến bộ đáng kể trong chiến lược giảm thiểu khí thải của doanh nghiệp.»",
+      "latency_seconds": 60.72023820877075
+    },
+    {
+      "sample_id": "MPC_2021_BCTN_block_000547",
+      "document_id": "MPC_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 306-1",
+        "GRI 306-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-2",
+        "GRI 306-2"
+      ],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 303-1",
+        "GRI 306-1",
+        "GRI 306-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-2",
+        "GRI 306-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-1": "llm_decision_miss",
+        "GRI 303-2": "final_correct",
+        "GRI 306-1": "llm_decision_miss",
+        "GRI 306-2": "final_correct"
+      },
+      "confidence": 0.74,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "kết quả đa nhãn bắt buộc người duyệt từng mã và evidence",
+      "evidence": "GRI 303-2: «Vì vậy Minh Phú đầu tư hệ thống xử lý nước thải ao nuôi hiện đại trước khi thải ra môi trường bên ngoài.» | «Hệ thống xử lý nước thải ao, gồm ao xử lý có diện tích ít nhất bằng 30% diện tích của ao.»\nGRI 306-2: «Tránh xả trực tiếp ùn thải chưa qua xử lý ra môi trường dẫn đến ô nhiễm do tồn dư hóa chất trong ùn thải.»",
+      "latency_seconds": 68.24575352668762
+    },
+    {
+      "sample_id": "VNM_2024_BCTN_block_002502",
+      "document_id": "VNM_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-1",
+        "GRI 305-2"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 305-2",
+        "GRI 305-1",
+        "GRI 305-3",
+        "GRI 305-5",
+        "GRI 305-4",
+        "GRI 302-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 305-1": "postprocessor_removed",
+        "GRI 305-2": "postprocessor_removed"
+      },
+      "confidence": 0.52,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-5 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; baseline nghiêng về GRI 305-1 (0.85); điểm tin cậy vận hành thấp (0.52)",
+      "evidence": "ENV: «Giảm 15% lượng phát khí thải nhà kính - Scope 1,2»",
+      "latency_seconds": 60.73589205741882
+    },
+    {
+      "sample_id": "VGS_2025_BCTN_block_000382",
+      "document_id": "VGS_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-3",
+        "GRI 303-5"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-5"
+      ],
+      "candidate_codes": [
+        "GRI 303-3",
+        "GRI 303-5",
+        "GRI 306-1",
+        "GRI 305-3",
+        "GRI 307-1",
+        "GRI 302-1",
+        "GRI 303-1",
+        "GRI 302-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-3",
+        "GRI 303-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-3": "postprocessor_removed",
+        "GRI 303-5": "final_correct"
+      },
+      "confidence": 0.63,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "GRI 303-5: «Tổng lượng nước sử dụng cho hoạt động sản xuất kinh doanh năm 2025 là 9,695 m3»",
+      "latency_seconds": 49.69410490989685
+    },
+    {
+      "sample_id": "MCH_2025_BCTN_block_000743",
+      "document_id": "MCH_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 301-1",
+        "GRI 302-1",
+        "GRI 302-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 302-1"
+      ],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 301-2",
+        "GRI 303-1",
+        "GRI 306-3",
+        "GRI 306-1",
+        "GRI 302-1",
+        "GRI 302-4",
+        "GRI 302-3"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-1",
+        "GRI 302-4",
+        "GRI 306-3"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 301-1": "retrieval_miss",
+        "GRI 302-1": "final_correct",
+        "GRI 302-4": "postprocessor_removed"
+      },
+      "confidence": 0.53,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "thiếu evidence hợp lệ cho GRI 302-4; dùng trích xuất fallback; evidence nguyên văn không chứng minh GRI 306-3; không có evidence hợp lệ trong target cho GRI 306-3; cần review: evidence nguyên văn khớp target nhưng cổng heuristic chưa xác nhận GRI 306-3; giữ nhãn tạm thời; chuyển GRI 302-4 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; chuyển GRI 306-3 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; điểm tin cậy vận hành thấp (0.53)",
+      "evidence": "GRI 302-1: «tổng lượng nhựa tiêu thụ đã giảm 51.729 kg và lượng điện sử dụng cho quá trình sản xuất phôi nhựa cũng giảm khoảng 829 kWh trong kỳ báo cáo.»",
+      "latency_seconds": 80.34587621688843
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000563",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 306-1",
+        "GRI 306-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-2"
+      ],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 303-1",
+        "GRI 304-2",
+        "GRI 303-5",
+        "GRI 306-1",
+        "GRI 306-4",
+        "GRI 301-2"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 306-1",
+        "GRI 306-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-1": "postprocessor_removed",
+        "GRI 303-2": "postprocessor_removed",
+        "GRI 306-1": "postprocessor_removed",
+        "GRI 306-2": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-1 sang đề xuất chờ review: target chỉ mô tả kế hoạch/triển khai tương lai, chưa xác nhận hoạt động hoặc kết quả đã có; chuyển GRI 303-2 sang đề xuất chờ review: target chỉ mô tả kế hoạch/triển khai tương lai, chưa xác nhận hoạt động hoặc kết quả đã có; chuyển GRI 306-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; cần review: tín hiệu cam kết/mục tiêu có thể mâu thuẫn với GRI 306-2; giữ nhãn tạm thời; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 306-2: «Vì thế, Minh Phú chú trọng hệ thống xử lý nước thải hiện đại cho ao nuôi gồm hệ thống ao xử lý và sử dụng chế phẩm sinh học.»",
+      "latency_seconds": 89.62821292877197
+    },
+    {
+      "sample_id": "MCH_2023_BCTN_block_000279",
+      "document_id": "MCH_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-5"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 305-5"
+      ],
+      "candidate_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-3",
+        "GRI 305-5",
+        "GRI 301-2",
+        "GRI 302-1",
+        "GRI 302-4",
+        "GRI 303-2"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 305-1": "postprocessor_removed",
+        "GRI 305-2": "postprocessor_removed",
+        "GRI 305-5": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "thiếu evidence hợp lệ cho GRI 305-2; dùng trích xuất fallback; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 305-5: «chúng tôi đã giảm 4,83% lượng phát thải tuyệt đối so với lượng phát thải khí nhà kính năm 2021»",
+      "latency_seconds": 56.083046436309814
+    },
+    {
+      "sample_id": "VNM_2021_BCTN_block_001860",
+      "document_id": "VNM_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-2",
+        "GRI 304-2",
+        "GRI 306-2"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 306-1",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 308-1",
+        "GRI 303-1",
+        "GRI 305-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-2": "llm_decision_miss",
+        "GRI 304-2": "llm_decision_miss",
+        "GRI 306-2": "llm_decision_miss"
+      },
+      "confidence": 0.84,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 2,
+      "structured_output_failures": [
+        "RuntimeError: Ollama cắt response vì chạm giới hạn output/context"
+      ],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "thiếu evidence hợp lệ cho GRI 305-1; dùng trích xuất fallback; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "ENV: «Môi trường; Khía cạnh: Phát thải khí nhà kính. Môi trường; Lĩnh vực trọng yếu: Sử dụng tài nguyên hiệu quả và có trách nhiệm. Môi trường; Khía cạnh: Phát thải khí nhà kính. Môi trường; Lĩnh vực trọng yếu: Giảm phát thải khí nhà kính, ứng phó biến đổi khí hậu. Môi trường; Khía cạnh: Phát thải khí nhà kính. Môi trường; Lĩnh vực trọng yếu: Ứng dụng công nghệ trong sản xuất và chăn nuôi. Môi trường; Khía cạnh: Phát thải khí nhà kính. Môi trường; Lĩnh vực trọng yếu: Sử dụng năng lượng xanh: năng lượng mặt trời, Biomas, CNG,... Môi trường; Khía cạnh: Chất thải. Môi trường; Lĩnh vực trọng yếu: Ứng dụng giải pháp 3R (Giảm thiểu-Reduce, Tái sử dụng-Reuse, Tái chế-recycle) và kinh tế tuần hoàn. Môi trường; Khía cạnh: Chất thải. Môi trường; Lĩnh vực trọng yếu: Kiểm soát nước thải và chất thải. Môi trường; Khía cạnh: Nguồn nước và Chất lượng nước. Môi trường; Lĩnh vực trọng yếu: Sử dụng nguồn nước có trách nhiệm, hiệu quả và tuần hoàn. Môi trường; Khía cạnh: Đa dạng sinh học. Môi trường; Lĩnh vực trọng yếu: Bảo vệ đa dạng sinh học. Môi trường; Khía cạnh: Dinh dưỡng đất Chất lượng và duy trì đất. Môi trường; Lĩnh vực trọng yếu: Quản lý nguồn đất bền vững. Tiêu chuẩn ngành; Khía cạnh: An toàn và chất lượng sản phẩm. Tiêu chuẩn ngành; Lĩnh vực trọng yếu: Sản phẩm đáp ứng đa dạng nhu cầu. Tiêu chuẩn ngành; Khía cạnh: An toàn và chất lượng sản phẩm. Tiêu chuẩn ngành; Lĩnh vực trọng yếu: Sản phẩm xanh, sạch, hữu cơ. Tiêu chuẩn ngành; Khía cạnh: Chăm sóc động vật. Tiêu chuẩn ngành; Lĩnh vực trọng yếu: Phúc lợi cho đàn bò.»",
+      "latency_seconds": 180.13199543952942
+    },
+    {
+      "sample_id": "MCH_2022_BCTN_block_000217",
+      "document_id": "MCH_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 301-2",
+        "GRI 303-1"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-1"
+      ],
+      "candidate_codes": [
+        "GRI 301-2",
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 301-3",
+        "GRI 302-1",
+        "GRI 303-1",
+        "GRI 302-4",
+        "GRI 306-4"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 301-2": "llm_decision_miss",
+        "GRI 303-1": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV; đã bổ sung GRI 303-1 qua candidate-wise verifier; cần duyệt; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 303-1: «tiết kiệm nước»",
+      "latency_seconds": 70.36504435539246
+    },
+    {
+      "sample_id": "MPC_2024_BCTN_block_000664",
+      "document_id": "MPC_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 302-3",
+        "GRI 305-1"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-2"
+      ],
+      "candidate_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-3",
+        "GRI 302-1",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 303-3",
+        "GRI 302-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-1",
+        "GRI 305-1",
+        "GRI 303-2",
+        "GRI 306-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 302-3": "retrieval_miss",
+        "GRI 305-1": "postprocessor_removed"
+      },
+      "confidence": 0.62,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "evidence nguyên văn không chứng minh GRI 305-1; thiếu evidence hợp lệ cho GRI 305-1; dùng trích xuất fallback; chuyển GRI 302-1 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; bảng OCR gộp nhiều nhóm chỉ tiêu (energy, water, emissions); cần review mã theo từng hàng/header",
+      "evidence": "GRI 303-2: «2.1.3; MỤC: Phát thải từ hệ thống xử lý nước thải công nghiệp. 2.1.3; ĐƠN VỊ: tCO2tđ. 2.1.3; CÀ MAU: 962,78. 2.1.3; KIÊN GIANG: 25,06.»",
+      "latency_seconds": 150.1118688583374
+    },
+    {
+      "sample_id": "VNM_2022_BCTN_block_000759",
+      "document_id": "VNM_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 306-2",
+        "GRI 306-3"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-2"
+      ],
+      "candidate_codes": [
+        "GRI 303-2",
+        "GRI 304-2",
+        "GRI 305-5",
+        "GRI 303-1",
+        "GRI 306-1",
+        "GRI 306-2",
+        "GRI 302-1",
+        "GRI 306-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-1",
+        "GRI 305-5",
+        "GRI 306-2",
+        "GRI 304-2",
+        "GRI 306-1",
+        "GRI 306-4"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 306-2": "final_correct",
+        "GRI 306-3": "retrieval_miss"
+      },
+      "confidence": 0.8,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 302-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-5 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; chuyển GRI 304-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-4 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "GRI 306-2: «hệ thống xử lý chất thải hiện đại trong việc phân tách chất thải rắn và lỏng» | «chuyển hóa nguồn chất thải rắn, lỏng thành nguồn vật liệu phân bón hữu cơ tự nhiên phục vụ cho công tác trồng trọt»",
+      "latency_seconds": 92.46568608283997
+    },
+    {
+      "sample_id": "MPC_2022_BCTN_block_000641",
+      "document_id": "MPC_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-7",
+        "GRI 306-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 307-1",
+        "GRI 306-2"
+      ],
+      "candidate_codes": [
+        "GRI 307-1",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 305-1",
+        "GRI 304-2",
+        "GRI 303-1",
+        "GRI 305-2",
+        "GRI 306-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-1",
+        "GRI 306-1",
+        "GRI 307-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 305-7": "retrieval_miss",
+        "GRI 306-2": "final_correct"
+      },
+      "confidence": 0.49,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "evidence nguyên văn không chứng minh GRI 306-1; thiếu evidence hợp lệ cho GRI 306-1; dùng trích xuất fallback; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-1 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; đã bổ sung GRI 306-2 qua candidate-wise verifier; cần duyệt; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.49)",
+      "evidence": "GRI 307-1: «Công ty thực hiện báo cáo đầy đủ cho Sở Tài Nguyên Môi trường, chấp hành nghiêm nghiêm luật bảo vệ môi trường về xử lý chất thải.» | «Minh Phú không vi phạm vấn đề môi trường liên quan đến phát thải khí.»\nGRI 306-2: «Minh Phú đã có biện pháp quản lý, giảm thiểu khí thải từ hoạt động sản xuất, đảm bảo lượng khí thải đạt yêu cầu của Quy chuẩn kỹ thuật quốc gia về khí thải công nghiệp đối với bụi và các chất vô cơ (QCVN 19:2009/BTNMT) trước khi thải ra môi trường.»",
+      "latency_seconds": 83.49281930923462
+    },
+    {
+      "sample_id": "MPC_2025_BCTN_block_000678",
+      "document_id": "MPC_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 306-5"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 306-5",
+        "GRI 306-2",
+        "GRI 306-1",
+        "GRI 303-2",
+        "GRI 307-1",
+        "GRI 301-1",
+        "GRI 306-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 306-5",
+        "GRI 306-2",
+        "GRI 307-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 306-5": "postprocessor_removed"
+      },
+      "confidence": 0.7,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 306-5 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 307-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "ENV: « 100% Chất thải sinh hoạt được chôn lấp theo đúng quy định bảo vệ môi trường.»",
+      "latency_seconds": 70.18558597564697
+    },
+    {
+      "sample_id": "VNM_2025_BCTN_block_003153",
+      "document_id": "VNM_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 301-3"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 301-2",
+        "GRI 301-3",
+        "GRI 303-2",
+        "GRI 307-1",
+        "GRI 306-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 301-2",
+        "GRI 301-3",
+        "GRI 306-2",
+        "GRI 306-4",
+        "GRI 307-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 301-3": "postprocessor_removed"
+      },
+      "confidence": 0.42,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "lý do không phải tiếng Việt; không có evidence hợp lệ trong target cho ENV; baseline nghiêng về GRI 306-2 (0.80); điểm tin cậy vận hành thấp (0.42)",
+      "evidence": "",
+      "latency_seconds": 66.43755435943604
+    },
+    {
+      "sample_id": "VNM_2023_BCTN_block_001282",
+      "document_id": "VNM_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 304-3"
+      ],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 304-3": "environment_gate_miss"
+      },
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "MCH_2021_BCTN_block_000199",
+      "document_id": "MCH_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 303-3"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-1",
+        "GRI 303-2"
+      ],
+      "candidate_codes": [
+        "GRI 303-2",
+        "GRI 303-4",
+        "GRI 301-2",
+        "GRI 303-1",
+        "GRI 303-3",
+        "GRI 306-4",
+        "GRI 306-2"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 303-3"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-1": "final_correct",
+        "GRI 303-2": "final_correct",
+        "GRI 303-3": "postprocessor_removed"
+      },
+      "confidence": 0.66,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence",
+      "evidence": "GRI 303-1: «khoảng 7% lượng nước thải của chúng tôi được tái sử dụng để tưới cây và vệ sinh nhà máy»\nGRI 303-2: «Toàn bộ nước thải được xử lý bằng hệ thống xử lý nước thải công nghệ cao»",
+      "latency_seconds": 79.79815125465393
+    },
+    {
+      "sample_id": "VGS_2021_BCTN_block_000804",
+      "document_id": "VGS_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-2",
+        "GRI 306-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-2",
+        "GRI 306-2"
+      ],
+      "candidate_codes": [
+        "GRI 303-2",
+        "GRI 305-7",
+        "GRI 303-1",
+        "GRI 306-2",
+        "GRI 306-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 305-7",
+        "GRI 303-1",
+        "GRI 306-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-2": "final_correct",
+        "GRI 306-2": "final_correct"
+      },
+      "confidence": 0.78,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 305-7 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 303-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence",
+      "evidence": "GRI 303-2: «Xây dựng hệ thống xử lý nước thải để xử lý nguồn nước thải trước khi đưa vào hệ thống xử lý của khu công nghiệp.»\nGRI 306-2: «Nhà máysẽ xây dựng nhà chứa chất thải rắn, quản lý chặt chẽ rácthải, giámthiểu tácđộng xấu tới môi trường và người lao động.»",
+      "latency_seconds": 76.43116617202759
+    },
+    {
+      "sample_id": "VGS_2024_BCTN_block_000929",
+      "document_id": "VGS_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-1"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 305-1",
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 305-5",
+        "GRI 305-2",
+        "GRI 302-1",
+        "GRI 308-1",
+        "GRI 305-7"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 305-1": "llm_decision_miss"
+      },
+      "confidence": 0.37,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV; baseline nghiêng về GRI 305-1 (0.80); điểm tin cậy vận hành thấp (0.37)",
+      "evidence": "",
+      "latency_seconds": 69.8171010017395
+    },
+    {
+      "sample_id": "VGS_2022_BCTN_block_000288",
+      "document_id": "VGS_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-2"
+      ],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 306-1",
+        "GRI 307-1",
+        "GRI 305-7"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 303-2": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV; đã bổ sung GRI 303-2 qua candidate-wise verifier; cần duyệt; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 303-2: «VGS luôn luôn tìm hiểu và đưa vào áp dụng các tiêu chuẩn tiên tiến nhất về hệ thống xử lý nước thải tuần hoàn»",
+      "latency_seconds": 68.32272863388062
+    },
+    {
+      "sample_id": "MCH_2024_BCTN_block_000149",
+      "document_id": "MCH_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 306-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-2",
+        "GRI 306-4"
+      ],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 301-2",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 308-1",
+        "GRI 306-4",
+        "GRI 303-1",
+        "GRI 306-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 306-1",
+        "GRI 306-2",
+        "GRI 306-4",
+        "GRI 303-1",
+        "GRI 308-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-2": "llm_decision_miss",
+        "GRI 306-2": "final_correct",
+        "GRI 306-4": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "evidence nguyên văn không chứng minh GRI 308-1; không có evidence hợp lệ trong target cho GRI 308-1; cần review: evidence nguyên văn khớp target nhưng cổng heuristic chưa xác nhận GRI 308-1; giữ nhãn tạm thời; chuyển GRI 306-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 303-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 308-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 306-2: «Chúng tôi đang tích cực thúc đẩy việc tái chế chất thải.»\nGRI 306-4: «Kết quả là chúng tôi đã thu gom và chuyển đổi 4.241 tấn bùn thành phân bón»",
+      "latency_seconds": 91.8129894733429
+    },
+    {
+      "sample_id": "VNM_2024_BCTN_block_000959",
+      "document_id": "VNM_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-3"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 305-5"
+      ],
+      "candidate_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-3",
+        "GRI 305-5",
+        "GRI 305-4",
+        "GRI 302-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-3",
+        "GRI 305-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 305-3": "postprocessor_removed"
+      },
+      "confidence": 0.61,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 305-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "GRI 305-5: «Giảm 35% lượng phát thải khí nhà kính - Scope 3»",
+      "latency_seconds": 60.23219633102417
+    },
+    {
+      "sample_id": "MCH_2024_BCTN_block_000055",
+      "document_id": "MCH_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 308-1"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 308-1",
+        "GRI 305-1",
+        "GRI 305-3",
+        "GRI 308-2",
+        "GRI 305-2",
+        "GRI 306-2",
+        "GRI 303-2",
+        "GRI 302-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 308-1": "llm_decision_miss"
+      },
+      "confidence": 0.52,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "baseline nghiêng về GRI 308-1 (0.73); điểm tin cậy vận hành thấp (0.52)",
+      "evidence": "ENV: «Bộ Quy tắc Chuỗi Cung Ứng Bền Vững được công bố rộng rãi.»",
+      "latency_seconds": 64.07578372955322
+    },
+    {
+      "sample_id": "MPC_2025_BCTN_block_000690",
+      "document_id": "MPC_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-4"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 303-4",
+        "GRI 303-2",
+        "GRI 302-1",
+        "GRI 306-3",
+        "GRI 305-1",
+        "GRI 303-3",
+        "GRI 303-5",
+        "GRI 303-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-4"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-4": "postprocessor_removed"
+      },
+      "confidence": 0.74,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-4 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã",
+      "evidence": "ENV: «Nước thải; Năm 2024: 2.221.724. Nước thải; Năm 2025: 2.401.773. Nước thải; %Tăng/giảm: 8,10%.»",
+      "latency_seconds": 77.09884667396545
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000711",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 307-1"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 307-1"
+      ],
+      "candidate_codes": [
+        "GRI 307-1",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 306-1",
+        "GRI 305-7",
+        "GRI 304-2",
+        "GRI 308-1",
+        "GRI 302-4"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 307-1": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "đã bổ sung GRI 307-1 qua candidate-wise verifier; cần duyệt; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 307-1: «trong năm 2023, Công ty không vi phạm bất kỳ lỗi nào liên quan đến môi trường.»",
+      "latency_seconds": 79.74557590484619
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000578",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 302-1",
+        "GRI 305-2",
+        "GRI 305-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 302-1"
+      ],
+      "candidate_codes": [
+        "GRI 302-1",
+        "GRI 305-1",
+        "GRI 302-3",
+        "GRI 305-5",
+        "GRI 305-2",
+        "GRI 303-2"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-1",
+        "GRI 305-1",
+        "GRI 305-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 302-1": "final_correct",
+        "GRI 305-2": "postprocessor_removed",
+        "GRI 305-4": "retrieval_miss"
+      },
+      "confidence": 0.89,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; bảng OCR gộp nhiều nhóm chỉ tiêu (energy, water, emissions); cần review mã theo từng hàng/header",
+      "evidence": "GRI 302-1: «Trung bình; Tiêu thụ (kWh): 2.558.589.» | «Tổng; Tiêu thụ (kWh): 30.703.070.»",
+      "latency_seconds": 89.66184139251709
+    },
+    {
+      "sample_id": "MCH_2024_BCTN_block_000114",
+      "document_id": "MCH_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 302-1",
+        "GRI 302-3",
+        "GRI 302-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 302-1"
+      ],
+      "candidate_codes": [
+        "GRI 302-1",
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 302-4",
+        "GRI 305-3",
+        "GRI 306-3",
+        "GRI 302-3",
+        "GRI 303-3"
+      ],
+      "raw_llm_codes": [
+        "GRI 302-1"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 302-1": "final_correct",
+        "GRI 302-3": "llm_decision_miss",
+        "GRI 302-4": "llm_decision_miss"
+      },
+      "confidence": 0.89,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "thiếu evidence hợp lệ cho GRI 302-1; dùng trích xuất fallback; bảng OCR gộp nhiều nhóm chỉ tiêu (energy, water); cần review mã theo từng hàng/header",
+      "evidence": "GRI 302-1: «Tổng năng lượng tiêu thụ; Đơn vị: GJ/năm.»",
+      "latency_seconds": 130.91782188415527
+    },
+    {
+      "sample_id": "MCH_2023_BCTN_block_000321",
+      "document_id": "MCH_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-3",
+        "GRI 303-5"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-5",
+        "GRI 303-1"
+      ],
+      "candidate_codes": [
+        "GRI 303-5",
+        "GRI 302-1",
+        "GRI 303-3",
+        "GRI 305-5",
+        "GRI 302-4",
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 303-4"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-5",
+        "GRI 303-3"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-3": "postprocessor_removed",
+        "GRI 303-5": "final_correct"
+      },
+      "confidence": 0.59,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; đã bổ sung GRI 303-1 qua candidate-wise verifier; cần duyệt; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.59)",
+      "evidence": "GRI 303-5: «Vào năm 2023, tổng lượng nước tiêu thụ được Masan Consumer ghi nhận là 123.828,7 megalit so với 138.402,4 megalit vào năm 2022. Lượng nước tiêu thụ đã giảm 11% vào năm 2023.»\nGRI 303-1: «Vào năm 2023, tổng lượng nước tiêu thụ được Masan Consumer ghi nhận là 123.828,7 megalit so với 138.402,4 megalit vào năm 2022.»",
+      "latency_seconds": 70.63113641738892
+    },
+    {
+      "sample_id": "VNM_2025_BCTN_block_000825",
+      "document_id": "VNM_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 301-1",
+        "GRI 305-5"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 305-5"
+      ],
+      "candidate_codes": [
+        "GRI 306-3",
+        "GRI 306-2",
+        "GRI 305-1",
+        "GRI 303-2",
+        "GRI 305-3",
+        "GRI 305-5",
+        "GRI 308-1",
+        "GRI 304-2"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-5",
+        "GRI 305-3"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 301-1": "retrieval_miss",
+        "GRI 305-5": "final_correct"
+      },
+      "confidence": 0.43,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "thiếu evidence hợp lệ cho GRI 301; dùng trích xuất fallback; chuyển GRI 305-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; điểm tin cậy vận hành thấp (0.43)",
+      "evidence": "GRI 305-5: «Chỉ số phát thải khí nhà kính trong khối phát triển vùng nguyên liệu tiếp tục được cải thiện, với mức giảm 7% so với năm 2024, phản ánh hiệu quả của các giải pháp canh tác bền vững, kinh tế tuần hoàn và quản lý môi trường.»\nGRI 301: «Tổng đàn bò sữa do Công ty quản lý và liên kết đạt trên đạt trên 130.000 con, cung cấp khoảng 410.000 tấn sữa tươi nguyên liệu cho các nhà máy.»",
+      "latency_seconds": 87.76857781410217
+    },
+    {
+      "sample_id": "MCH_2021_BCTN_block_000204",
+      "document_id": "MCH_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 301-2",
+        "GRI 303-1"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-1"
+      ],
+      "candidate_codes": [
+        "GRI 301-2",
+        "GRI 306-2",
+        "GRI 302-1",
+        "GRI 301-3",
+        "GRI 303-2",
+        "GRI 302-4",
+        "GRI 306-4",
+        "GRI 303-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 301-2": "llm_decision_miss",
+        "GRI 303-1": "final_correct"
+      },
+      "confidence": 0.47,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV; đã bổ sung GRI 303-1 qua candidate-wise verifier; cần duyệt; điểm tin cậy vận hành thấp (0.47)",
+      "evidence": "GRI 303-1: «tiết kiệm nước»",
+      "latency_seconds": 50.93547821044922
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000585",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 306-2",
+        "GRI 306-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-4",
+        "GRI 301-2"
+      ],
+      "candidate_codes": [
+        "GRI 306-4",
+        "GRI 301-3",
+        "GRI 301-2",
+        "GRI 306-2",
+        "GRI 303-5",
+        "GRI 306-1",
+        "GRI 306-3"
+      ],
+      "raw_llm_codes": [
+        "GRI 306-4",
+        "GRI 301-3",
+        "GRI 301-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 306-2": "llm_decision_miss",
+        "GRI 306-4": "final_correct"
+      },
+      "confidence": 0.65,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 301-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence",
+      "evidence": "GRI 306-4: «100% phế liệu bao bì được tái chế.»\nGRI 301-2: «100% phế liệu bao bì được tái chế.»",
+      "latency_seconds": 60.577956438064575
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000566",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 305-7",
+        "GRI 306-2"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-2",
+        "GRI 307-1"
+      ],
+      "candidate_codes": [
+        "GRI 307-1",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 305-1",
+        "GRI 304-2",
+        "GRI 303-1",
+        "GRI 305-2",
+        "GRI 306-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 305-1",
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 306-1",
+        "GRI 306-2",
+        "GRI 307-1",
+        "GRI 304-2"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 305-7": "retrieval_miss",
+        "GRI 306-2": "final_correct"
+      },
+      "confidence": 0.49,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "evidence nguyên văn không chứng minh GRI 303-1; thiếu evidence hợp lệ cho GRI 303-1; dùng trích xuất fallback; evidence nguyên văn không chứng minh GRI 303-2; thiếu evidence hợp lệ cho GRI 303-2; dùng trích xuất fallback; evidence nguyên văn không chứng minh GRI 306-1; thiếu evidence hợp lệ cho GRI 306-1; dùng trích xuất fallback; evidence nguyên văn không chứng minh GRI 304-2; không có evidence hợp lệ trong target cho GRI 304-2; cần review: evidence nguyên văn khớp target nhưng cổng heuristic chưa xác nhận GRI 304-2; giữ nhãn tạm thời; chuyển GRI 305-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 303-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 303-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 306-1 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo mã; chuyển GRI 304-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.49)",
+      "evidence": "GRI 306-2: «Minh Phú đã có biện pháp quản lý, giảm thiểu khí thải từ hoạt động sản xuất»\nGRI 307-1: «chấp hành nghiêm nghiêm luật bảo vệ môi trường về xử lý chất thải.» | «Minh Phú không vi phạm vấn đề môi trường liên quan đến phát thải khí.»",
+      "latency_seconds": 113.84875440597534
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000592",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 306-2",
+        "GRI 306-3"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 306-2",
+        "GRI 306-3",
+        "GRI 306-4",
+        "GRI 306-5"
+      ],
+      "candidate_codes": [
+        "GRI 303-4",
+        "GRI 306-1",
+        "GRI 306-5",
+        "GRI 306-3",
+        "GRI 306-2",
+        "GRI 306-4",
+        "GRI 303-2",
+        "GRI 302-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 306-1",
+        "GRI 306-2",
+        "GRI 306-3",
+        "GRI 306-4",
+        "GRI 306-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 306-2": "final_correct",
+        "GRI 306-3": "final_correct"
+      },
+      "confidence": 0.64,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 306-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence",
+      "evidence": "GRI 306-2: «Đầu vỏ tôm (tái chế); lý.Thuê xử lý.Tên nhà thầu: Công ty Cổ phần Việt Nam Organics.» | «Phế liệu bao bì (tái chế); lý.Thuê xử lý.Tên nhà thầu: Hộ kinh doanh Đăng Thành.»\nGRI 306-3: «Đầu vỏ tôm (tái chế); Tổng khối lượng chất thải rắn..(tấn): 8.337,37.» | «Phế liệu bao bì (tái chế); Tổng khối lượng chất thải rắn..(tấn): 177,74.»\nGRI 306-4: «Đầu vỏ tôm (tái chế); Tổng khối lượng chất thải rắn..(tấn): 8.337,37.» | «Phế liệu bao bì (tái chế); Tổng khối lượng chất thải rắn..(tấn): 177,74.»\nGRI 306-5: «Đầu vỏ tôm (tái chế); Tổng khối lượng chất thải rắn được xử lý (tấn) Tự xử..: 8.337,37.» | «Phế liệu bao bì (tái chế); Tổng khối lượng chất thải rắn được xử lý (tấn) Tự xử..: 177,74.»",
+      "latency_seconds": 106.72951149940491
+    },
+    {
+      "sample_id": "MPC_2025_BCTN_block_000650",
+      "document_id": "MPC_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 304-2"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 306-1",
+        "GRI 304-3",
+        "GRI 306-5",
+        "GRI 301-3",
+        "GRI 303-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 304-2": "llm_decision_miss"
+      },
+      "confidence": 0.74,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV",
+      "evidence": "",
+      "latency_seconds": 62.98978590965271
+    },
+    {
+      "sample_id": "MPC_2023_BCTN_block_000590",
+      "document_id": "MPC_2023_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 306-5"
+      ],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 306-5",
+        "GRI 306-2",
+        "GRI 306-1",
+        "GRI 303-2",
+        "GRI 307-1",
+        "GRI 306-4",
+        "GRI 306-3"
+      ],
+      "raw_llm_codes": [
+        "GRI 306-5"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 306-5": "postprocessor_removed"
+      },
+      "confidence": 0.44,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 306-5 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; baseline nghiêng về GRI 306-2 (0.98); điểm tin cậy vận hành thấp (0.44)",
+      "evidence": "ENV: «100% Chất thải sinh hoạt được chôn lấp theo đúng quy định bảo vệ môi trường.»",
+      "latency_seconds": 66.80746865272522
+    },
+    {
+      "sample_id": "MCH_2025_BCTN_block_000572",
+      "document_id": "MCH_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 308-1"
+      ],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {
+        "GRI 308-1": "environment_gate_miss"
+      },
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "MPC_2024_BCTN_block_000688",
+      "document_id": "MPC_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [
+        "GRI 303-4"
+      ],
+      "predicted_level": "DISCLOSURE",
+      "predicted_labels": [
+        "GRI 303-5",
+        "GRI 303-4"
+      ],
+      "candidate_codes": [
+        "GRI 302-3",
+        "GRI 303-3",
+        "GRI 303-5",
+        "GRI 303-2",
+        "GRI 303-4",
+        "GRI 302-1"
+      ],
+      "raw_llm_codes": [
+        "GRI 303-3",
+        "GRI 303-5",
+        "GRI 303-4"
+      ],
+      "gold_code_stage_outcomes": {
+        "GRI 303-4": "final_correct"
+      },
+      "confidence": 0.47,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "chuyển GRI 303-3 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.47)",
+      "evidence": "GRI 303-5: «Tổng; Lượng tiêu thụ (lít): 3.800.126.»\nGRI 303-4: «Nước thải công nghiệp; Lượng tiêu thụ (lít): 1.346.683. Nước thải sinh hoạt; Lượng tiêu thụ (lít): 2.453.443. Tổng; Lượng tiêu thụ (lít): 3.800.126.»",
+      "latency_seconds": 75.8843891620636
+    },
+    {
+      "sample_id": "VNM_2024_BCTN_block_002544",
+      "document_id": "VNM_2024_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 305-1",
+        "GRI 305-2",
+        "GRI 305-4",
+        "GRI 305-5",
+        "GRI 305-3",
+        "GRI 303-2",
+        "GRI 302-1",
+        "GRI 306-2"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.68,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV",
+      "evidence": "",
+      "latency_seconds": 62.972180128097534
+    },
+    {
+      "sample_id": "VNM_2022_BCTN_block_000766",
+      "document_id": "VNM_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.89,
+      "raw_confidence": null,
+      "confidence_method": "deterministic_guard_v1",
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "deterministic_guard",
+      "execution_path": "deterministic_or_baseline",
+      "needs_review": false,
+      "review_reason": "",
+      "evidence": "ENV: «Hệ thống pin năng lượng mặt trời được lắp đặt trên mái nhà sản xuất của trang trại»",
+      "latency_seconds": 0.0
+    },
+    {
+      "sample_id": "VNM_2021_BCTN_block_002423",
+      "document_id": "VNM_2021_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 306-2",
+        "GRI 305-1",
+        "GRI 303-1",
+        "GRI 302-1",
+        "GRI 305-2",
+        "GRI 303-2",
+        "GRI 304-2",
+        "GRI 308-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.38,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "điểm tin cậy vận hành thấp (0.38)",
+      "evidence": "",
+      "latency_seconds": 80.69738459587097
+    },
+    {
+      "sample_id": "VNM_2022_BCTN_block_000887",
+      "document_id": "VNM_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 306-2",
+        "GRI 303-1",
+        "GRI 303-2",
+        "GRI 304-3",
+        "GRI 302-1",
+        "GRI 305-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.64,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": false,
+      "review_reason": "",
+      "evidence": "",
+      "latency_seconds": 47.06235980987549
+    },
+    {
+      "sample_id": "VGS_2022_BCTN_block_000775",
+      "document_id": "VGS_2022_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 306-1",
+        "GRI 303-2",
+        "GRI 304-2",
+        "GRI 307-1",
+        "GRI 301-2",
+        "GRI 306-2",
+        "GRI 302-4",
+        "GRI 303-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.48,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV; điểm tin cậy vận hành thấp (0.48)",
+      "evidence": "",
+      "latency_seconds": 57.65902590751648
+    },
+    {
+      "sample_id": "VNM_2025_BCTN_block_002853",
+      "document_id": "VNM_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 302-1",
+        "GRI 303-2",
+        "GRI 307-1",
+        "GRI 306-2",
+        "GRI 301-2",
+        "GRI 303-1",
+        "GRI 302-4",
+        "GRI 305-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.67,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": false,
+      "review_reason": "",
+      "evidence": "ENV: «Công ty có công bố cách quản lý rủi ro và cơ hội liên quan đến khí hậu» | «Báo cáo phát triển bền vững của Công ty được đảm bảo có giới hạn bới đơn vị kiểm toán độc lập là Công ty TNHH PwC (Việt Nam)»",
+      "latency_seconds": 120.27976679801941
+    },
+    {
+      "sample_id": "VNM_2025_BCTN_block_001653",
+      "document_id": "VNM_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 303-2",
+        "GRI 306-2",
+        "GRI 303-1",
+        "GRI 302-4",
+        "GRI 305-1",
+        "GRI 305-2"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.35,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "điểm tin cậy vận hành thấp (0.35)",
+      "evidence": "",
+      "latency_seconds": 50.71221208572388
+    },
+    {
+      "sample_id": "VNM_2025_BCTN_block_003013",
+      "document_id": "VNM_2025_BCTN",
+      "truth_environmental": true,
+      "truth_labels": [],
+      "predicted_level": "ENV",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 305-5",
+        "GRI 303-2",
+        "GRI 302-4",
+        "GRI 306-2",
+        "GRI 301-2",
+        "GRI 303-1",
+        "GRI 302-3"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.62,
+      "raw_confidence": 0.95,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "không có evidence hợp lệ trong target cho ENV",
+      "evidence": "",
+      "latency_seconds": 67.88879013061523
+    },
+    {
+      "sample_id": "MCH_2022_BCTN_block_000144",
+      "document_id": "MCH_2022_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "MCH_2022_BCTN_block_000684",
+      "document_id": "MCH_2022_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "VGS_2024_BCTN_block_001173",
+      "document_id": "VGS_2024_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "VNM_2022_BCTN_block_001294",
+      "document_id": "VNM_2022_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "VNM_2024_BCTN_block_002611",
+      "document_id": "VNM_2024_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [
+        "GRI 304-2",
+        "GRI 306-1",
+        "GRI 305-7",
+        "GRI 306-5",
+        "GRI 302-4",
+        "GRI 302-1",
+        "GRI 306-2",
+        "GRI 303-1"
+      ],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": 0.49,
+      "raw_confidence": 1.0,
+      "confidence_method": "risk_ranking_score_v2_not_probability",
+      "structured_output_attempts": 1,
+      "structured_output_failures": [],
+      "prediction_source": "llm:gemma4:e2b",
+      "execution_path": "llm_output",
+      "needs_review": true,
+      "review_reason": "điểm tin cậy vận hành thấp (0.49)",
+      "evidence": "",
+      "latency_seconds": 52.62041997909546
+    },
+    {
+      "sample_id": "MCH_2021_BCTN_block_000747",
+      "document_id": "MCH_2021_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "MCH_2021_BCTN_block_000564",
+      "document_id": "MCH_2021_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    },
+    {
+      "sample_id": "VNM_2021_BCTN_block_001609",
+      "document_id": "VNM_2021_BCTN",
+      "truth_environmental": false,
+      "truth_labels": [],
+      "predicted_level": "NONE",
+      "predicted_labels": [],
+      "candidate_codes": [],
+      "raw_llm_codes": [],
+      "gold_code_stage_outcomes": {},
+      "confidence": null,
+      "raw_confidence": null,
+      "confidence_method": null,
+      "structured_output_attempts": 0,
+      "structured_output_failures": [],
+      "prediction_source": "environment_filter",
+      "execution_path": "environment_filter",
+      "needs_review": false,
+      "review_reason": "filtered_as_none",
+      "evidence": "",
+      "latency_seconds": 0
+    }
+  ]
+}

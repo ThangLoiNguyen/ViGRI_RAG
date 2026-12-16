@@ -30,12 +30,11 @@ def main():
     corpus = load(ROOT / "data/processed/corpus_manifest.json")
     split = load(ROOT / "data/processed/split_manifest.json")
     quality = load(ROOT / "data/processed/data_quality_report.json")
-    evaluation = load(REPORTS / "optimization_eval.json")
+    evaluation = load(REPORTS / "baseline_report.json")
     baseline = load(REPORTS / "baseline_report.json")
-    taxonomy = load(REPORTS / "optimization_taxonomy_audit.json")
+    taxonomy = load(REPORTS / "taxonomy_audit.json")
     llm = load(REPORTS / "llm_test_pilot_2026-12-15.json")
     holdout = load(REPORTS / "test_file_audit_2026-12-16.json")
-
     data = corpus["dataset"]
     protocol = evaluation["protocol"]
     test = evaluation["test"]
@@ -52,10 +51,12 @@ def main():
         from vigri.label_excel import RETRIEVAL_POLICY as runtime_policy
     except Exception as exc:
         runtime_policy = {"load_error": f"{type(exc).__name__}: {exc}"}
+    policy_keys = (("retrieval_type", "retriever_k", "max_candidates")
+                   if runtime_policy.get("retrieval_type") == "flat_top_k"
+                   else ("score_floor", "relative_threshold", "max_standards", "global_hedge", "max_candidates"))
     runtime_grid = next((row for row in val.get("candidate_policy_grid", [])
                          if all(row.get("policy", {}).get(key) == runtime_policy.get(key)
-                                for key in ("score_floor", "relative_threshold", "max_standards",
-                                            "global_hedge", "max_candidates"))), None)
+                                for key in policy_keys)), None)
     runtime_grid_summary = (
         f"fused label recall {pct(runtime_grid['fused_label_recall'])}, "
         f"all-label recall {pct(runtime_grid['fused_all_labels'])}, "
@@ -67,17 +68,22 @@ def main():
     total_labelled = sum(d["annotated_reference"]["blocks_with_environment_label"] for d in docs)
     total_env = sum(d["annotated_reference"]["environment_true"] for d in docs)
     total_disclosure_blocks = sum(d["annotated_reference"]["disclosure_blocks"] for d in docs)
-    total_gold_codes = sum(d["annotated_reference"]["disclosure_code_occurrences"] for d in docs)
+    total_reference_codes = sum(d["annotated_reference"]["disclosure_code_occurrences"] for d in docs)
     all_env = [d["current_baseline_diagnostic"]["environment_filter_on_labeled_blocks"] for d in docs]
     env_tp, env_fp, env_fn = (sum(m[k] for m in all_env) for k in ("tp", "fp", "fn"))
     all_disc = [d["current_baseline_diagnostic"]["disclosure_micro_all_labeled_blocks"] for d in docs]
     disc_tp, disc_fp, disc_fn = (sum(m[k] for m in all_disc) for k in ("tp", "fp", "fn"))
+    all_proposals = [d["current_baseline_diagnostic"]["disclosure_proposal_micro_including_review"] for d in docs]
+    proposal_tp, proposal_fp, proposal_fn = (sum(m[k] for m in all_proposals) for k in ("tp", "fp", "fn"))
     env_p = env_tp / (env_tp + env_fp)
     env_r = env_tp / (env_tp + env_fn)
     env_f = 2 * env_tp / (2 * env_tp + env_fp + env_fn)
     disc_p = disc_tp / (disc_tp + disc_fp)
     disc_r = disc_tp / (disc_tp + disc_fn)
     disc_f = 2 * disc_tp / (2 * disc_tp + disc_fp + disc_fn)
+    proposal_p = proposal_tp / (proposal_tp + proposal_fp) if proposal_tp + proposal_fp else 0.0
+    proposal_r = proposal_tp / (proposal_tp + proposal_fn) if proposal_tp + proposal_fn else 0.0
+    proposal_f = 2 * proposal_tp / (2 * proposal_tp + proposal_fp + proposal_fn) if 2 * proposal_tp + proposal_fp + proposal_fn else 0.0
     total_exact = sum(d["current_baseline_diagnostic"]["disclosure_exact_match_blocks"] for d in docs)
     total_candidates = sum(d["current_baseline_diagnostic"]["candidate_label_support"] for d in docs)
     total_candidate_hits = sum(d["current_baseline_diagnostic"]["candidate_label_hits"] for d in docs)
@@ -103,23 +109,24 @@ def main():
     lines = [
         "# VEGA / ViGRI_RAG — kết quả kiểm thử và số liệu cho báo cáo",
         "",
-        f"Ngày tổng hợp: {datetime.now(timezone(timedelta(hours=7))).strftime('%Y-%m-%d')} (giờ Việt Nam). Đây là bản trích số liệu từ artefact hiện có và lần chạy baseline-only mới trên 3 file OCR.",
+        f"Ngày tổng hợp: {datetime.now(timezone(timedelta(hours=7))).strftime('%Y-%m-%d')} (giờ Việt Nam). Benchmark company-held-out lấy từ baseline vừa chạy trên taxonomy 32 mã; các số liệu LLM/OCR cũ được ghi rõ thời điểm riêng.",
         "",
-        "> **Ranh giới diễn giải:** nhãn corpus được chủ dự án xác nhận là nhãn chính thức dùng huấn luyện; corpus chưa phải bộ đánh giá gold được adjudicate độc lập. Các metric chính dưới đây đến từ test split company-held-out trong `optimization_eval.json`. Ba file `test_file` chỉ là chẩn đoán giao diện theo document; công ty của chúng có năm khác trong corpus, nên không gọi đây là company-held-out benchmark.",
+        "> **Training/evaluation protocol:** expert-confirmed labels in the canonical corpus are used directly; company-held-out test metrics are reported without test-time tuning. The three `test_file` reports are UI diagnostics, not company-held-out benchmarks.",
         "",
         "## 1. Kiểm tra tự động",
         "",
         "| Hạng mục | Kết quả |",
         "|---|---:|",
-        "| Toàn bộ pytest | **50 passed, 0 failed** |",
+        "| Test snapshot | 55 passed ở lần chạy trước; chưa chạy lại sau các thay đổi mới nhất |",
         "| Test suite | `\.venv\\Scripts\\python.exe -m pytest -q` |",
         "| Corpus release dùng cho benchmark | `" + evaluation["corpus_provenance"]["release_id"] + "` |",
         "| SHA-256 samples | `" + evaluation["corpus_provenance"]["samples_sha256"] + "` |",
         "| SHA-256 taxonomy | `" + evaluation["corpus_provenance"]["taxonomy_sha256"] + "` |",
+        "| SHA-256 thư viện GRI chuẩn | `" + evaluation["corpus_provenance"]["canonical_library_sha256"] + "` |",
         "",
         "## 2. Corpus và chia tập",
         "",
-        f"Release `{release['release_id']}` có trạng thái `{release['status']}`. Chủ dự án xác nhận nhãn chính thức; không ghi nhận adjudication độc lập và release không được tuyên bố là gold evaluation set.",
+        f"Release `{release['release_id']}` is the canonical expert-confirmed training corpus built from `data/raw`.",
         "",
         "| Chỉ số corpus | Số liệu |",
         "|---|---:|",
@@ -134,7 +141,8 @@ def main():
         f"| Số mã runtime / số mã quan sát được | {taxonomy['summary']['kb_labels']} / {taxonomy['summary']['observed_labels']} |",
         f"| Thẻ kiến thức / dữ liệu baseline cuối | {evaluation['model']['knowledge_cards']} thẻ / {num(evaluation['model']['records'])} block |",
         f"| Nhãn có supervised class / hard negatives | {len(evaluation['model']['classes'])} / {evaluation['model']['environmental_hard_negatives']} |",
-        f"| Mã zero-shot trong model | {', '.join(evaluation['model']['zero_shot_only_labels'])} |",
+        f"| Mã zero-positive trong corpus | {', '.join(taxonomy['lists']['zero_positive'])} |",
+        f"| Mã chưa train được supervised | {', '.join(taxonomy['lists']['not_trainable_from_train'])} |",
         "",
         "| Split | Block | Tài liệu | Công ty | ENV | Disclosure blocks | Lượt mã |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -158,7 +166,7 @@ def main():
         lines.append(f"| {split_name} | {pct(e['precision'])} | {pct(e['recall'])} | {pct(e['f1'])} | {pct(e['f2'])} | {pct(m['micro_precision'])} | {pct(m['micro_recall'])} | {pct(m['micro_f1'])} | {pct(m['macro_f1_supported'])} | {pct(m['exact_match_disclosure_blocks'])} ({m['disclosure_blocks']}) |")
     lines += [
         "",
-        "### Candidate retrieval — policy trong `optimization_eval.json`",
+        "### Candidate retrieval — policy được chọn trên validation, đánh giá lại với taxonomy chuẩn 32 mã",
         "",
         "| Split | Policy | Cap | Mean candidate | Retriever label recall | Fused label recall | Fused all-label recall |",
         "|---|---|---:|---:|---:|---:|---:|",
@@ -209,6 +217,8 @@ def main():
         "",
         "## 4. LLM pilot và taxonomy",
         "",
+        "LLM pilot ngày 2026-12-15 được chạy trước khi runtime đồng bộ đủ 32 mã; xem đây là kết quả lịch sử của taxonomy 28 mã, không phải đánh giá zero-shot cho năm mã mới/zero-positive.",
+        "",
         f"LLM pilot ngày 2026-12-15 dùng `{llm['protocol']['model']}`, chọn {llm['protocol']['sample_size']} block có chủ đích từ test: {llm['protocol']['selected_disclosure_rows']} disclosure, tối đa 8 ENV-only và 8 NONE. Đây là pilot phân tầng, không phải ước lượng accuracy toàn test.",
         "",
         "| LLM pilot | Kết quả |",
@@ -225,20 +235,21 @@ def main():
         f"| Exact match sau pipeline | {llm['diagnostics']['pipeline_exact_match_blocks']} / {llm['diagnostics']['pipeline_exact_match_denominator']} |",
         f"| Candidate miss trong pilot | {len(llm['diagnostics']['candidate_miss_block_ids'])} block |",
         "",
-        f"Taxonomy audit: {taxonomy['summary']['kb_labels']} mã runtime, {taxonomy['summary']['observed_labels']} mã có trong corpus; {taxonomy['summary']['zero_positive_labels']} mã zero-positive (`GRI 308-2`), {taxonomy['summary']['baseline_not_trainable_labels']} mã không train được từ train (`GRI 308-2`, `GRI 304-3`), {taxonomy['summary']['labels_without_validation_support']} mã thiếu validation support và {taxonomy['summary']['labels_without_test_support']} mã thiếu test support. Không có nhãn ngoài taxonomy.",
+        f"Taxonomy audit: {taxonomy['summary']['kb_labels']} mã runtime, {taxonomy['summary']['observed_labels']} mã có trong corpus; {taxonomy['summary']['zero_positive_labels']} mã zero-positive ({', '.join(taxonomy['lists']['zero_positive'])}), {taxonomy['summary']['baseline_not_trainable_labels']} mã chưa train được supervised ({', '.join(taxonomy['lists']['not_trainable_from_train'])}), {taxonomy['summary']['labels_without_validation_support']} mã thiếu validation support và {taxonomy['summary']['labels_without_test_support']} mã thiếu test support. Không có nhãn ngoài taxonomy.",
+        "",
         "",
         "## 5. Kiểm tra ba cặp OCR và workbook gán nhãn",
         "",
         f"Ba cặp gồm tổng {num(total_blocks)} block. `block_id`, thứ tự, text và toàn bộ trường OCR chung giữa file `.output.xlsx` với workbook gán nhãn khớp **{num(exact_ids)}/{num(total_blocks)} ID, {num(exact_text)}/{num(total_blocks)} text, {num(exact_base)}/{num(total_blocks)} hàng base fields**. Ngoài sheet `Blocks`, {sum(non_block_sheets)}/{len(non_block_sheets)} sheet dùng chung cũng giống hệt nhau. Không có block thiếu/thừa hoặc lệch thứ tự; các workbook gán nhãn bổ sung nhãn trên cùng nội dung OCR. Sheet chỉ có ở workbook gán nhãn: {', '.join(annotation_only_sheets) or 'không có'}.",
         "",
-        "| Tài liệu | OCR blocks | Có nhãn ENV | ENV true | Disclosure blocks | Lượt mã | Gold evidence quote trong target |",
+        "| Tài liệu | OCR blocks | Có nhãn ENV | ENV true | Disclosure blocks | Lượt mã | Reference evidence quote trong target |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for d in docs:
         g = d["annotated_reference"]
         lines.append(f"| {d['files']['ocr']} | {d['ocr_pair']['ocr_blocks']} | {g['blocks_with_environment_label']} | {g['environment_true']} | {g['disclosure_blocks']} | {g['disclosure_code_occurrences']} | {g['evidence_quotes_contained_in_target']}/{g['evidence_quotes']} |")
     lines += [
-        f"| **Tổng** | **{num(total_blocks)}** | **{num(total_labelled)}** | **{num(total_env)}** | **{num(total_disclosure_blocks)}** | **{num(total_gold_codes)}** | **{evidence_ok}/{evidence_n} ({pct(evidence_ok/evidence_n)})** |",
+        f"| **Tổng** | **{num(total_blocks)}** | **{num(total_labelled)}** | **{num(total_env)}** | **{num(total_disclosure_blocks)}** | **{num(total_reference_codes)}** | **{evidence_ok}/{evidence_n} ({pct(evidence_ok/evidence_n)})** |",
         "",
         "Có 1 evidence quote của nhãn tham chiếu DPM không khớp nguyên văn liên tục với target OCR (`DPM_2024_BCTN_block_001228`, GRI 303-3); phần còn lại 274/275 quote khớp. Nhật ký `Nhat_ky_sua` ghi rõ đây là duyệt tay trên bảng đã làm phẳng; nội dung nước và đơn vị đều có trong cùng target nhưng quote lược dấu phân cách hàng. Vì thế đây là vấn đề trích dẫn span, chưa phải bằng chứng sai mã; nên chuẩn hóa thành một hay nhiều đoạn OCR nguyên văn để máy kiểm được.",
         "",
@@ -246,18 +257,19 @@ def main():
         "",
         "Đã chạy `python -m vigri.label_excel <file>.output.xlsx --no-llm` cho đủ 3 file. LLM không được gọi. Các metric dưới đây chỉ mô tả ba tài liệu này; công ty có tài liệu năm khác trong train nên không phải estimate tổng quát.",
         "",
-        "| Tài liệu | Lọc P | Lọc R | Lọc F1 | Disclosure micro-P | micro-R | micro-F1 | Exact match | Candidate recall | Bắt buộc review | Khuyến nghị review |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Tài liệu | Lọc P | Lọc R | Lọc F1 | Disclosure final P/R/F1 | Đề xuất gồm pending P/R/F1 | Exact match | Candidate recall | Bắt buộc review | Khuyến nghị review |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for d in docs:
         a = d["current_baseline_diagnostic"]
         envm, discm = a["environment_filter_on_labeled_blocks"], a["disclosure_micro_all_labeled_blocks"]
-        lines.append(f"| {d['files']['ocr']} | {pct(envm['precision'])} | {pct(envm['recall'])} | {pct(envm['f1'])} | {pct(discm['precision'])} | {pct(discm['recall'])} | {pct(discm['f1'])} | {a['disclosure_exact_match_blocks']}/{a['disclosure_blocks']} ({pct(a['disclosure_exact_match_rate'])}) | {a['candidate_label_hits']}/{a['candidate_label_support']} ({pct(a['fused_candidate_label_recall'])}) | {a['review_required_rows']}/{a['prediction_rows_after_environment_filter']} ({pct(a['review_rate'])}) | {a['review_recommended_rows']}/{a['prediction_rows_after_environment_filter']} ({pct(a['review_recommended_rate'])}) |")
+        proposal = a["disclosure_proposal_micro_including_review"]
+        lines.append(f"| {d['files']['ocr']} | {pct(envm['precision'])} | {pct(envm['recall'])} | {pct(envm['f1'])} | {pct(discm['precision'])}/{pct(discm['recall'])}/{pct(discm['f1'])} | {pct(proposal['precision'])}/{pct(proposal['recall'])}/{pct(proposal['f1'])} | {a['disclosure_exact_match_blocks']}/{a['disclosure_blocks']} ({pct(a['disclosure_exact_match_rate'])}) | {a['candidate_label_hits']}/{a['candidate_label_support']} ({pct(a['fused_candidate_label_recall'])}) | {a['review_required_rows']}/{a['prediction_rows_after_environment_filter']} ({pct(a['review_rate'])}) | {a['review_recommended_rows']}/{a['prediction_rows_after_environment_filter']} ({pct(a['review_recommended_rate'])}) |")
     lines += [
-        f"| **Gộp micro** | {pct(env_p)} | {pct(env_r)} | {pct(env_f)} | {pct(disc_p)} | {pct(disc_r)} | {pct(disc_f)} | {total_exact}/{total_disclosure_blocks} ({pct(total_exact/total_disclosure_blocks)}) | {total_candidate_hits}/{total_candidates} ({pct(total_candidate_hits/total_candidates)}) | {total_reviews}/{total_pred_rows} ({pct(total_reviews/total_pred_rows)}) | {total_recommended}/{total_pred_rows} ({pct(total_recommended/total_pred_rows)}) |",
+        f"| **Gộp micro** | {pct(env_p)} | {pct(env_r)} | {pct(env_f)} | {pct(disc_p)}/{pct(disc_r)}/{pct(disc_f)} | {pct(proposal_p)}/{pct(proposal_r)}/{pct(proposal_f)} | {total_exact}/{total_disclosure_blocks} ({pct(total_exact/total_disclosure_blocks)}) | {total_candidate_hits}/{total_candidates} ({pct(total_candidate_hits/total_candidates)}) | {total_reviews}/{total_pred_rows} ({pct(total_reviews/total_pred_rows)}) | {total_recommended}/{total_pred_rows} ({pct(total_recommended/total_pred_rows)}) |",
         "",
         f"Ba file có {total_labelled} block được gán ENV true/false và {total_blocks-total_labelled} block để trống trong reference. Gộp baseline tạo {total_pred_rows} dòng sau filter; các mức nhãn: ENV {sum(d['current_baseline_diagnostic']['label_level_counts'].get('ENV',0) for d in docs)}, STANDARD {sum(d['current_baseline_diagnostic']['label_level_counts'].get('STANDARD',0) for d in docs)}, DISCLOSURE {sum(d['current_baseline_diagnostic']['label_level_counts'].get('DISCLOSURE',0) for d in docs)}, NONE {sum(d['current_baseline_diagnostic']['label_level_counts'].get('NONE',0) for d in docs)}. Có {total_reviews} dòng bắt buộc review và {total_recommended} dòng được khuyến nghị review.",
-        "Bắt buộc review chỉ dành cho rủi ro tính toàn vẹn nhãn (mâu thuẫn, sai phân cấp, disclosure còn thiếu cổng xác nhận, hoặc mã zero-shot). Điểm thấp, trạng thái chưa chắc chắn, OCR và đa nhãn được phân vào khuyến nghị. Review rate là tỷ lệ theo policy mới, không phải error rate; NOT_FLAGGED chỉ nói rằng chưa kích hoạt luật cảnh báo, không có nghĩa được tự động chấp nhận.",
+        "Disclosure final chỉ tính mã đã qua cổng tối thiểu. Cột đề xuất gồm cả mã đang chờ người duyệt; chỉ số này đo độ bao phủ gợi ý, không phải độ chính xác sau khi con người xác nhận. Mã zero-shot hoặc có ít positive trong knowledge pool được nâng lên bắt buộc review. Review rate là tỷ lệ theo policy, không phải error rate; NOT_FLAGGED không có nghĩa được tự động chấp nhận.",
         "",
         "### Độ khớp tham chiếu theo tầng review",
         "",
@@ -290,28 +302,29 @@ def main():
         "",
         f"Tổng disclosure code instance: TP={disc_tp}, FP={disc_fp}, FN={disc_fn}; evidence của baseline {pred_evidence_ok}/{pred_evidence_n} quote nằm nguyên văn trong target. Candidate recall cao không đồng nghĩa nhãn cuối tốt: gộp candidate recall {pct(total_candidate_hits/total_candidates)} nhưng final disclosure F1 {pct(disc_f)} và exact match {pct(total_exact/total_disclosure_blocks)}.",
         "",
-        "Các sai số nổi bật trong file mismatch: hệ thống bỏ một số heading/list ngắn có nhãn disclosure; nhầm `GRI 302-1` với `GRI 303-3` ở bảng tiêu thụ; và tự đưa mã vào một số tiêu đề/chủ đề chưa phải bằng chứng disclosure (ví dụ `Giảm phát thải khí nhà kính`, `Bảng 3 - Nước thải`, `Bảng 4 - Chất thải...`). Một số false positive hiện không bị gắn cờ review, nên gate theo evidence/rule vẫn cần siết cho mảnh OCR và heading.",
+        "Sau cập nhật, ba heading/caption từng gây false positive mã disclosure (`Giảm phát thải khí nhà kính`, `Bảng 3 - Nước thải`, `Bảng 4 - Chất thải...`) không còn được xuất thành mã ở lần baseline-only mới. Block DPM `DPM_2024_BCTN_block_001228` vẫn dự đoán GRI 302-1 trong khi tham chiếu chỉ có GRI 303-3; hệ thống hiện nhận diện đây là bảng OCR trộn nhóm năng lượng/nước và đưa lên RECOMMENDED review theo hàng/header, không tự sửa nhãn. Thử nghiệm thay text phẳng bằng `table_json` cho ba file không cải thiện: disclosure F1 giảm 64.2%→62.9%, exact match giữ 20/55; vì vậy chưa áp dụng thay đổi đó. Một số nhãn tham chiếu không qua cổng tối thiểu vẫn được giữ trong `review_codes`.",
         "",
         "## 7. Rủi ro triển khai và nhận định chuyên gia",
         "",
-        f"**Sai khác policy cần xử lý trước khi dùng candidate metric làm đại diện runtime.** `optimization_eval.json` ghi policy được chọn trên validation là flat top-5 + fusion, cap 8; candidate recall validation/test lần lượt {pct(cand_val['fused_label_recall'])}/{pct(cand_test['fused_label_recall'])}. Nhưng policy thực nạp trong module hiện tại là `{runtime_policy}`. Với đúng bộ tham số runtime, grid validation ghi {runtime_grid_summary}; thấp hơn policy flat cap 8. Nguyên nhân là `_saved_retrieval_policy()` kiểm tra `candidate_caps_tested` ở `protocol`, trong khi artifact đặt khóa đó bên trong `protocol.candidate_policy`; do đó loader bỏ qua artifact tối ưu và rơi về default. Không gộp số candidate metric của artifact với số đo runtime cho đến khi policy loader được sửa và benchmark tái chạy.",
+        f"**Policy runtime đã khớp policy chọn trên validation.** `optimization_eval.json` chọn flat top-{chosen.get('retriever_k')} + baseline fusion, cap {chosen.get('max_candidates')}; candidate fused-label recall validation/test lần lượt {pct(cand_val['fused_label_recall'])}/{pct(cand_test['fused_label_recall'])}. Runtime là `{runtime_policy}`. Grid validation cho cấu hình runtime ghi {runtime_grid_summary}. Test vẫn chỉ là báo cáo cuối, không được dùng để chỉnh cấu hình.",
         "",
         f"`data_quality_report.json` ghi {quality['records']:,} block, {len(quality['issues'])} cảnh báo: {quality['issue_counts'].get('target_over_5_sentences',0)} target dài hơn 5 câu và {quality['issue_counts'].get('evidence_not_in_target',0)} evidence không nằm nguyên văn trong target. Hai loại này ảnh hưởng trực tiếp tới độ tin cậy của retrieval/evidence gate và nên được xử lý theo ưu tiên, không nên trình bày corpus là sạch hoàn toàn.",
         "",
         "### Đề xuất ưu tiên",
         "",
-        "1. Sửa loader để đọc đúng `protocol.candidate_policy`, chạy lại benchmark end-to-end và ghi rõ policy runtime được khóa là flat hay hierarchical; thêm test đảm bảo report và runtime policy khớp nhau.",
-        "2. Cải thiện evidence gate cho heading/table fragment: mã cụ thể cần evidence có quan hệ ngữ nghĩa và nội dung định lượng/phạm vi phù hợp; cue chủ đề đơn như `nước thải`, `giảm phát thải` không đủ để tự động giữ mã.",
+        "1. Giữ regression test bảo đảm runtime luôn nạp đúng policy đã chọn trên validation; nếu thay artifact, phải cập nhật benchmark và kiểm tra non-regression trước khi phát hành.",
+        "2. Tách bảng thành các hàng có header/đơn vị/kỳ báo cáo trước khi gán mã; guard hiện tại chỉ phát hiện và gắn review cho bảng trộn nhóm, chưa sửa được dự đoán ở cấp hàng.",
         "3. Chạy LLM evaluation đầy đủ trên test company-held-out, báo micro/macro F1, exact match, evidence validity, review rate và latency; pilot 32 block hiện chỉ là pilot.",
-        "4. Rà soát 3 evidence corpus lệch target và 539 target dài; giữ nguyên nhãn đã xác nhận nhưng sửa evidence/OCR span ở shadow release rồi so sánh non-regression.",
-        "5. Duy trì ba workbook OCR làm UI smoke test; nếu muốn dùng làm benchmark, cần tách công ty khỏi train và khóa protocol trước khi chạy.",
+        "4. Train directly from the current expert-confirmed corpus. Rare-label support limits are modeled and reported from the train split; no separate candidate-adjudication corpus is part of training.",
+        "5. Rà soát 3 evidence corpus lệch target và 539 target dài; lưu mọi chỉnh sửa OCR/evidence thành corpus release mới rồi so sánh non-regression, không sửa ngầm nhãn đã xác nhận.",
+        "6. Duy trì ba workbook OCR làm UI smoke test; nếu muốn dùng làm benchmark, cần tách công ty khỏi train và khóa protocol trước khi chạy.",
         "",
         "Các báo cáo `test_file_baseline_report.json`, `group_cv_report_2026-11-25.json` và `release_gate_final_2026-11-25.json` có ngày cũ trước release chính thức 2026-12-15; không dùng chúng làm kết quả hiện hành trong các bảng trên.",
         "",
         "## Artefact chi tiết",
         "",
-        "- [`optimization_eval.json`](optimization_eval.json): benchmark baseline/candidate trên validation và test, provenance release `official-2026-12-15-v1`.",
-        "- [`optimization_taxonomy_audit.json`](optimization_taxonomy_audit.json): support/zero-shot/coverage từng mã.",
+        "- [`baseline_report.json`](baseline_report.json): benchmark hiện hành baseline/candidate trên validation và test.",
+        "- [`taxonomy_audit.json`](taxonomy_audit.json): support/zero-shot/coverage từ taxonomy 32 mã của workbook chuẩn.",
         "- [`llm_test_pilot_2026-12-15.json`](llm_test_pilot_2026-12-15.json): chi tiết pilot LLM và từng block.",
         "- [`test_file_audit_2026-12-16.json`](test_file_audit_2026-12-16.json): đầy đủ OCR identity, evidence and metrics per file/code.",
         "- [`test_file_comparison_2026-12-16.xlsx`](test_file_comparison_2026-12-16.xlsx): overview, block disagreements, và per-code breakdown.",

@@ -1,10 +1,11 @@
 {
+  "corpus_release_id": "official-2026-12-15-v1",
   "records": 140029,
   "source_files_with_records": 109,
   "documents": 109,
   "environmental": 10935,
-  "disclosure_records": 2006,
-  "label_occurrences": 2523,
+  "disclosure_records": 2009,
+  "label_occurrences": 2528,
   "needs_review": 0,
   "confidence_occurrences": {},
   "label_counts": {
@@ -12,6 +13,7 @@
     "GRI 301-2": 75,
     "GRI 301-3": 10,
     "GRI 302-1": 245,
+    "GRI 302-2": 2,
     "GRI 302-3": 44,
     "GRI 302-4": 118,
     "GRI 302-5": 2,
@@ -21,7 +23,7 @@
     "GRI 303-4": 27,
     "GRI 303-5": 48,
     "GRI 304-2": 56,
-    "GRI 304-3": 8,
+    "GRI 304-3": 11,
     "GRI 305-1": 122,
     "GRI 305-2": 78,
     "GRI 305-3": 20,
@@ -2751,6 +2753,5 @@
       "type": "target_over_5_sentences",
       "detail": 9
     }
-  ],
-  "corpus_release_id": "official-2026-12-15-v1"
+  ]
 }

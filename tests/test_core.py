@@ -151,22 +151,6 @@ def test_per_label_thresholds_and_calibration_metrics_are_validation_only_helper
     assert 0 <= metrics["ece"] <= 1 and 0 <= metrics["brier"] <= 1
 
 
-def test_gold_audit_never_auto_rejects_rule_conflict():
-    from vigri.gold_audit import apply_adjudications, audit_row
-    row = {"sample_id": "A", "document_id": "D", "company_id": "C", "page": 1,
-           "target_text": "Công ty cam kết tiết kiệm điện.", "evidence": {},
-           "section_title": "", "subsection_title": "", "previous_text": "", "next_text": ""}
-    out = audit_row(row, "GRI 302-1")
-    assert out["audit_status"] == "REVIEW_RULE_CONFLICT"
-    assert out["adjudication"] == "" and "REJECT" not in out["audit_status"]
-    labeled = {**row, "labels": ["GRI 302-1"], "labels_standard": ["GRI 302"],
-               "label_confidence": {}, "needs_review": False}
-    changed, counts = apply_adjudications(
-        [labeled], [{"sample_id": "A", "gri_code": "GRI 302-1", "adjudication": "REJECT"}])
-    assert changed[0]["labels"] == [] and changed[0]["hard_negative_labels"] == ["GRI 302-1"]
-    assert counts == {"REJECT": 1} and labeled["labels"] == ["GRI 302-1"]  # input không bị mutate
-
-
 def test_llm_evaluator_handles_sample_without_disclosures(monkeypatch):
     import vigri.evaluate_llm as ev
     monkeypatch.setattr(ev, "filter_blocks", lambda blocks, know, threshold: [])
@@ -174,6 +158,18 @@ def test_llm_evaluator_handles_sample_without_disclosures(monkeypatch):
     report = ev.evaluate(rows, {}, "fake", 0.5)
     assert report["multilabel"]["micro_f1"] == 0.0
     assert report["multilabel"]["exact_match"] == 1.0
+
+
+def test_llm_evaluator_attributes_gold_code_failure_to_pipeline_stage():
+    from vigri.evaluate_llm import attribute_gold_code_outcome
+
+    code = "GRI 303-5"
+    assert attribute_gold_code_outcome(code, set(), set(), set(), "environment_filter") == "environment_gate_miss"
+    assert attribute_gold_code_outcome(code, set(), set(), set(), "llm_output") == "retrieval_miss"
+    assert attribute_gold_code_outcome(code, {code}, set(), set(), "llm_output") == "llm_decision_miss"
+    assert attribute_gold_code_outcome(code, {code}, {code}, set(), "llm_output") == "postprocessor_removed"
+    assert attribute_gold_code_outcome(code, {code}, set(), set(), "deterministic_or_baseline") == "baseline_or_fallback_miss"
+    assert attribute_gold_code_outcome(code, {code}, {code}, {code}, "llm_output") == "final_correct"
 
 
 # ---- D4: điểm nhãn = max điểm chunk; hard negative không được index
@@ -236,20 +232,13 @@ def test_validate_block_levels():
 
 
 def test_runtime_taxonomy_matches_library_profile():
-    from pathlib import Path
-    from vigri.common import F_ALL_STANDARDS, F_STANDARDS
+    from vigri.common import F_GRI_LIBRARY, F_STANDARDS
+    from vigri.sync_gri_library import read_library
     runtime = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
-    reference = json.loads(F_ALL_STANDARDS.read_text(encoding="utf-8"))
-    library = Path("kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx")
-    workbook = pd.ExcelFile(library)
-    profile_sheets = [name for name in workbook.sheet_names
-                      if name.startswith(("Thu_vien_", "Bo_sung_"))]
-    frames = [pd.read_excel(library, sheet_name=name) for name in profile_sheets]
-    active = list(dict.fromkeys(pd.concat(frames).iloc[:, 0].astype(str).str.strip()))
-    assert len(active) == len(set(active)) == 28
+    active = [entry["Mã GRI"] for entry in read_library(F_GRI_LIBRARY)]
+    assert len(active) == len(set(active)) == 32
     assert [row["gri_code"] for row in runtime] == active
-    assert len(reference) == 32 and set(active) < {row["gri_code"] for row in reference}
-    assert {"GRI 302-5", "GRI 304-3", "GRI 305-4", "GRI 305-7"} <= set(active)
+    assert {"GRI 302-2", "GRI 304-1", "GRI 304-4", "GRI 305-6", "GRI 308-2"} <= set(active)
 
 
 def test_operational_confidence_is_conservative():
@@ -269,13 +258,48 @@ def test_operational_confidence_is_conservative():
 
 
 def test_review_triage_separates_required_from_recommended():
-    from vigri.label_excel import review_tier
+    from vigri.label_excel import block_labels, review_tier
 
     assert review_tier(["độ tin cậy thô thấp (0.42)"], 0.42) == "RECOMMENDED"
     assert review_tier(["model không chắc chắn"], 0.49) == "RECOMMENDED"
+    assert review_tier(["LLM không trả kết quả block này"], 0.40) == "REQUIRED"
+    assert review_tier(["nhãn ít positive sample trong knowledge pool: GRI 304-3"], 0.82) == "REQUIRED"
     assert review_tier(["cổng heuristic chưa xác nhận GRI 302-1"], 0.82) == "REQUIRED"
     assert review_tier([], 0.82, zero_shot=True) == "REQUIRED"
     assert review_tier([], 0.82) == "NOT_FLAGGED"
+    row = {"block_id": "X", "is_environmental": True, "gri_standard": "GRI 302",
+           "gri_disclosure": "GRI 302-1", "evidence": "evidence", "needs_review": True,
+           "review_tier": "RECOMMENDED", "review_required": False,
+           "review_recommended": True, "review_codes": "", "rejected_codes": "", "review_reason": "low score"}
+    mapped = block_labels([{"sample_id": "X", "block_id": "X", "_env": True}], pd.DataFrame([row]), "test")
+    assert mapped["X"]["needs_review"] is True  # downstream dataset quality gate remains conservative
+    assert mapped["X"]["review_tier"] == "RECOMMENDED"
+
+
+def test_runtime_retrieval_policy_matches_validation_selected_artifact():
+    from vigri.label_excel import RETRIEVAL_POLICY
+
+    assert RETRIEVAL_POLICY["retrieval_type"] == "flat_top_k"
+    assert RETRIEVAL_POLICY["retriever_k"] == 5
+    assert RETRIEVAL_POLICY["max_candidates"] == 8
+
+
+def test_candidate_metrics_reports_retriever_rescue_on_baseline_misses(monkeypatch):
+    import numpy as np
+    import vigri.evaluate as ev
+
+    monkeypatch.setattr(ev, "retrieve", lambda rows, cards, top_k=5: [
+        {"candidates": [{"gri_code": "GRI 302-1"}]}
+    ])
+    rows = [{"sample_id": "S", "labels": ["GRI 301-1", "GRI 302-1"]}]
+    model = {"classes": ["GRI 301-1", "GRI 302-1"]}
+    metrics = ev.candidate_metrics(
+        rows, [], model, {"retrieval_type": "flat_top_k", "retriever_k": 1,
+                          "max_candidates": 8},
+        baseline_predictions=np.asarray([[.8, .01]]))
+    assert metrics["baseline_missed_labels"] == 1
+    assert metrics["retriever_rescued_baseline_misses"] == 1
+    assert metrics["retriever_rescue_recall_on_baseline_misses"] == 1.0
 
 
 def test_tlg_short_block_guard_regressions():
@@ -300,6 +324,23 @@ def test_tlg_short_block_guard_regressions():
     # Table linearized được giữ vì số phải được hiểu cùng header trong target.
     assert deterministic_short_block_level(
         {"target_text": "Nước thải | 221", "content_type": "table", "block_type": "table"}) == (None, None)
+    assert deterministic_short_block_level(
+        {"target_text": "Bảng 3 - Nước thải", "content_type": "paragraph", "block_type": "caption"})[0] == "ENV"
+    assert deterministic_short_block_level(
+        {"target_text": "Bảng 4 - Chất thải thông thường", "content_type": "paragraph", "block_type": "text"})[0] == "ENV"
+
+
+def test_mixed_topic_table_gets_review_reason_without_forcing_label():
+    from vigri.label_excel import mixed_table_review_issue, review_tier
+
+    text = ("Nguyên, nhiên liệu và điện, nước tiêu thụ | Khối lượng năm 2024\n"
+            "Dầu DO | Tấn | 59,925\nNước mặt | m3 | 33.160.813")
+    issue = mixed_table_review_issue("table", text, ["GRI 302-1"])
+    assert issue and "energy" in issue and "water" in issue
+    assert review_tier([issue], 0.92) == "RECOMMENDED"
+    assert mixed_table_review_issue("paragraph", text, ["GRI 302-1"]) is None
+    assert mixed_table_review_issue("table", "Điện tiêu thụ | kWh | 100", ["GRI 302-1"]) is None
+    assert mixed_table_review_issue("table", text, []) is None
 
 
 def test_evidence_gate_downgrades_hallucinated_tlg_labels(monkeypatch, tmp_path):
@@ -581,10 +622,10 @@ def test_precision_first_disclosure_requirements():
     from vigri.rules import disclosure_requirements_met
 
     accepted = [
-        ("Nước (m3): 41.435", "GRI 303-3"),
+        ("Lượng nước khai thác từ nguồn nước cấp (m3): 41.435", "GRI 303-3"),
         ("Dầu DO (lít): 800", "GRI 302-1"),
         ("Tổng lượng điện tiêu thụ là 8.050.570 kWh.", "GRI 302-1"),
-        ("Hệ thống giúp tiết kiệm 3% lượng điện tiêu thụ từ lưới điện.", "GRI 302-1"),
+        ("Hệ thống giúp tiết kiệm 3% lượng điện tiêu thụ từ lưới điện.", "GRI 302-4"),
         ("Hệ thống giúp giảm khoảng 221 tấn CO2 thải ra môi trường.", "GRI 305-5"),
         ("Nhựa phế liệu được tái sử dụng 461.794 kg, chiếm 15%.", "GRI 306-4"),
         ("Nước thải được xử lý đạt QCVN trước khi xả.", "GRI 303-2"),
@@ -595,6 +636,9 @@ def test_precision_first_disclosure_requirements():
         ("221 tấn CO2/năm", "GRI 305-2"),
         ("Giá nguyên liệu chiếm 70% giá thành.", "GRI 301-1"),
         ("Lắp đèn LED để tiết kiệm điện.", "GRI 302-1"),
+        ("Hệ thống giúp tiết kiệm 3% lượng điện tiêu thụ từ lưới điện.", "GRI 302-1"),
+        ("Lượng nước tiêu thụ năm 2023 đạt 120 m3.", "GRI 303-3"),
+        ("Bảng 3 - Nước thải", "GRI 303-2"),
         ("Theo dõi và khoán định mức sử dụng nước.", "GRI 303-5"),
         ("Chủ động nguồn nguyên liệu khi chuỗi cung ứng đứt gãy.", "GRI 308-1"),
         ("Công trình bể chứa nước rửa bụi đang xây dựng, dự kiến nghiệm thu trong tháng 5/2025.", "GRI 303-1"),
@@ -622,6 +666,118 @@ def test_water_and_energy_rules_require_code_specific_relations():
     assert not disclosure_requirements_met(
         "Hệ thống điện mặt trời tạo 248.146 kWh/năm và giúp giảm phát thải 221 tấn CO2.",
         "GRI 302-4")[0]
+    assert disclosure_requirements_met(
+        "Năng lượng tiết kiệm trong năm đạt 1.150.000 MMBTU.", "GRI 302-4")[0]
+    assert disclosure_requirements_met(
+        "Lượng điện sử dụng giảm hơn 2% so với năm 2022.", "GRI 302-4")[0]
+    assert not disclosure_requirements_met(
+        "Mục tiêu tiết kiệm 10% năng lượng đến năm 2030.", "GRI 302-4")[0]
+
+
+def test_baseline_disclosures_without_minimum_evidence_are_review_proposals():
+    from vigri.label_excel import route_baseline_disclosure_codes
+
+    accepted, pending, issues = route_baseline_disclosure_codes(
+        "Bảng 3 - Nước thải", ["GRI 303-2"], {"GRI 303-2": ["Bảng 3 - Nước thải"]})
+    assert accepted == [] and pending == ["GRI 303-2"]
+    assert "đề xuất chờ review" in issues[0]
+
+
+def test_prompt_contains_pairwise_disambiguation_for_candidate_siblings():
+    from vigri.label_excel import build_block_prompt
+
+    cards = {
+        code: {"gri_code": code, "title_vi": code, "description": "desc",
+               "standard": code.split("-")[0], "topic": "Năng lượng",
+               "reporting_requirements": ["Lượng năng lượng tiêu thụ"],
+               "inclusion_cues": [], "exclusion_notes": []}
+        for code in ("GRI 302-1", "GRI 302-4")
+    }
+    kb = {"cards": cards, "examples": {}, "hardneg": {}, "general": []}
+    block = {"document_id": "DOC", "page": 1, "sample_id": "B1", "target_text": "Điện tiêu thụ 10 kWh.",
+             "chapter": "", "section_title": "", "subsection_title": ""}
+    prompt = build_block_prompt(block, list(cards), kb, prompt_variant="enriched")
+    assert "CẶP MÃ DỄ NHẦM" in prompt
+    assert "302-1 là mức tiêu thụ năng lượng" in prompt
+    assert "302-4 là mức giảm năng lượng đã đạt được" in prompt
+    assert "ENV → GRI 302 (Năng lượng)" in prompt
+    assert "Yêu cầu công bố: Lượng năng lượng tiêu thụ" in prompt
+
+
+def test_legacy_prompt_variant_removes_only_recent_taxonomy_enrichment():
+    from vigri.label_excel import build_block_prompt
+
+    cards = {code: {"gri_code": code, "title_vi": code, "standard": "GRI 302",
+                    "topic": "Năng lượng", "description": "Mô tả", "reporting_requirements": ["Chỉ tiêu"],
+                    "inclusion_cues": [], "exclusion_notes": []}
+             for code in ("GRI 302-1", "GRI 302-4")}
+    block = {"document_id": "D", "page": 1, "sample_id": "S", "target_text": "Điện giảm 10%"}
+    kb = {"cards": cards, "examples": {}, "hardneg": {}, "contrasts": [], "general": []}
+    legacy = build_block_prompt(block, list(cards), kb, prompt_variant="legacy")
+    enriched = build_block_prompt(block, list(cards), kb, prompt_variant="enriched")
+    assert "ENV → GRI 302" in legacy and "ENV → GRI 302 (Năng lượng)" not in legacy
+    assert "Yêu cầu công bố:" not in legacy and "Yêu cầu công bố: Chỉ tiêu" in enriched
+    assert "302-1 là mức tiêu thụ năng lượng" not in legacy
+    assert "302-1 là mức tiêu thụ năng lượng" in enriched
+
+
+def test_rare_label_discovery_queue_requires_multiple_target_cues():
+    from scripts.build_rare_label_review_queue import rare_label_matches
+
+    assert "GRI 304-3" not in rare_label_matches("Chúng tôi bảo vệ môi trường.")
+    assert "GRI 304-3" not in rare_label_matches(
+        "Tối ưu kinh tế tuần hoàn để mỗi trang trại trở thành một hệ sinh thái xanh.")
+    assert "GRI 304-3" in rare_label_matches("Phục hồi 12 ha sinh cảnh rừng ngập mặn.")
+    assert "GRI 308-2" not in rare_label_matches("Chúng tôi đánh giá nhà cung cấp.")
+    assert "GRI 308-2" in rare_label_matches(
+        "Đánh giá nhà cung cấp ghi nhận tác động môi trường tiêu cực và yêu cầu khắc phục.")
+    assert "GRI 308-2" not in rare_label_matches(
+        "Đánh giá lựa chọn nhà cung cấp được thực hiện, kiểm tra và kiểm soát bởi phòng quản lý chất lượng.")
+    assert "GRI 304-4" not in rare_label_matches(
+        "Công bố danh sách doanh nghiệp đạt chuẩn công bố thông tin của năm.")
+
+
+def test_adjudicated_queue_adds_only_train_rejected_hard_negatives(tmp_path):
+    import csv
+    from vigri.d3_kb import adjudicated_hard_negative_cards
+
+    text = "Mục tiêu trồng cây trong tương lai."
+    queue = tmp_path / "queue.csv"
+    fields = ["sample_id", "gri_code_candidate", "review_status", "source_split",
+              "target_text", "reason"]
+    with queue.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow({"sample_id": "TRAIN1", "gri_code_candidate": "GRI 304-3",
+                         "review_status": "REJECTED", "source_split": "train",
+                         "target_text": text, "reason": "Chỉ là mục tiêu."})
+        writer.writerow({"sample_id": "TEST1", "gri_code_candidate": "GRI 304-3",
+                         "review_status": "REJECTED", "source_split": "test",
+                         "target_text": text, "reason": "Không được dùng test."})
+    cards = adjudicated_hard_negative_cards(
+        [{"sample_id": "TRAIN1", "target_text": text, "labels": []}], queue)
+    assert len(cards) == 1
+    assert cards[0]["source_type"] == "expert_adjudication"
+    assert cards[0]["gri_code"] == "GRI 304-3"
+    assert cards[0]["adjudication_reason"] == "Chỉ là mục tiêu."
+
+
+def test_3043_prompt_requires_completed_or_actively_protected_habitat_and_allows_dual_label():
+    from vigri.label_excel import build_block_prompt
+
+    card = {"gri_code": "GRI 304-3", "title_vi": "Khu vực sinh cảnh được bảo vệ hoặc phục hồi",
+            "standard": "GRI 304", "description": "Mô tả", "inclusion_cues": [],
+            "exclusion_notes": []}
+    negative = {"knowledge_id": "N1", "gri_code": "GRI 304-3", "text": "Mục tiêu trồng cây.",
+                "source_type": "expert_adjudication", "adjudication_reason": "Chỉ là mục tiêu."}
+    kb = {"cards": {"GRI 304-3": card}, "examples": {},
+          "hardneg": {"GRI 304-3": [negative]}, "general": [], "contrasts": []}
+    block = {"document_id": "D", "page": 1, "sample_id": "S",
+             "target_text": "Phục hồi khu vực rừng ngập mặn đã hoàn thành."}
+    prompt = build_block_prompt(block, ["GRI 304-3"], kb)
+    assert "khu vực sinh cảnh/địa điểm cụ thể" in prompt
+    assert "không loại trừ đa nhãn" in prompt
+    assert "adjudication: Chỉ là mục tiêu." in prompt
 
 
 def test_context_evidence_is_source_linked_and_never_auto_accepted():
@@ -684,22 +840,6 @@ def test_external_interface_holdout_is_rejected_from_corpus():
         assert_no_external_holdout_records([{"document_id": "DPM_2024_BCTN"}], "unit-test")
 
 
-def test_expert_gold_review_is_conservative_and_deterministic():
-    from vigri.expert_gold_review import choose_semantic_review, conservative_decision
-
-    rows = [
-        {"sample_id": "A", "gri_code": "GRI 302-1", "audit_status": "ACCEPT_CANDIDATE"},
-        {"sample_id": "B", "gri_code": "GRI 302-1", "audit_status": "ACCEPT_CANDIDATE"},
-        {"sample_id": "C", "gri_code": "GRI 303-2", "audit_status": "REVIEW_RULE_CONFLICT"},
-    ]
-    first = choose_semantic_review(rows, accept_sample=0.5)
-    assert first == choose_semantic_review(rows, accept_sample=0.5)
-    assert ("C", "GRI 303-2") in first and len(first) == 2
-    assert conservative_decision({"d": "R", "c": "M", "k": "WRONG_CODE"})[0] == "UNCERTAIN"
-    assert conservative_decision({"d": "R", "c": "H", "k": "WRONG_CODE"})[0] == "REJECT"
-    assert conservative_decision({"d": "A", "c": "L", "k": "MATCH"})[0] == "UNCERTAIN"
-
-
 def test_apply_manifest_split_keeps_company_boundaries():
     from vigri.evaluate import apply_manifest_split
 
@@ -707,29 +847,6 @@ def test_apply_manifest_split_keeps_company_boundaries():
     rows = apply_manifest_split(records, {"assignment": {"A": "train", "B": "test"}})
     assert rows["train"][0]["split"] == "train" and rows["test"][0]["split"] == "test"
     assert not rows["validation"] and not rows["calibration"]
-
-
-def test_gold_adjudication_manifest_is_traceable_and_never_auto_promoted(tmp_path):
-    from vigri.common import write_jsonl
-    from vigri.gold_audit import build_adjudication_manifest
-
-    samples = tmp_path / "samples.jsonl.gz"
-    queue = tmp_path / "review.csv"
-    output = tmp_path / "shadow.jsonl.gz"
-    write_jsonl(samples, [{"sample_id": "A", "labels": ["GRI 302-1"]}])
-    queue.write_text("sample_id,gri_code,adjudication,reviewer\nA,GRI 302-1,ACCEPT,expert_1\n",
-                     encoding="utf-8")
-    write_jsonl(output, [{"sample_id": "A", "labels": ["GRI 302-1"]}])
-    rows = [{"sample_id": "A", "gri_code": "GRI 302-1", "adjudication": "ACCEPT",
-             "reviewer": "expert_1"}]
-
-    manifest = build_adjudication_manifest(samples, queue, output, rows, {"ACCEPT": 1})
-
-    assert manifest["production_promoted"] is False
-    assert manifest["status"] == "shadow_candidate_not_independently_signed"
-    assert manifest["inputs"]["samples"]["sha256"]
-    assert manifest["output"]["sha256"]
-    assert manifest["reviewer_counts"] == {"expert_1": 1}
 
 
 def test_release_gate_separates_non_regression_from_readiness():
@@ -774,63 +891,6 @@ def test_llm_cache_invalidates_when_output_schema_changes(monkeypatch, tmp_path)
     llm.cached_call("prompt", cache, model="fake", json_mode=schema_a)
     llm.cached_call("prompt", cache, model="fake", json_mode=schema_b)
     assert calls == [schema_a, schema_b]
-
-
-def test_gold_priority_is_read_only_and_groups_duplicate_targets():
-    from vigri.gold_review_priority import prioritize, summarize
-
-    rows = [{"sample_id": "A", "gri_code": "GRI 302-1", "target_text": "Điện tiêu thụ",
-             "audit_status": "REVIEW_RULE_CONFLICT", "requirement_ok": "FALSE",
-             "valid_evidence_count": "0", "adjudication": ""},
-            {"sample_id": "B", "gri_code": "GRI 302-1", "target_text": "  điện TIÊU THỤ ",
-             "audit_status": "REVIEW_RULE_CONFLICT", "requirement_ok": "FALSE",
-             "valid_evidence_count": "0", "adjudication": ""}]
-    baseline = {"test": {"multilabel_on_true_environmental": {"per_label": {
-        "GRI 302-1": {"f1": 0.5}}}}}
-    taxonomy = {"labels": {"GRI 302-1": {"total_occurrences": 10}}}
-    prioritized = prioritize(rows, baseline, taxonomy)
-    report = summarize(prioritized, "priority.csv")
-    assert all(row["adjudication"] == "" for row in prioritized)
-    assert {row["duplicate_group_size"] for row in prioritized} == {2}
-    assert report["unique_code_target_groups"] == 1
-    assert report["adjudication_counts_unchanged"] == {"BLANK": 2}
-
-
-def test_human_gold_checklist_representative_decisions():
-    from vigri.human_gold_review import expert_decide
-
-    def decide(code, text):
-        return expert_decide({"gri_code": code, "target_text": text})[0]
-
-    assert decide("GRI 302-1", "Điện (kWh): 20.291.812") == "ACCEPT"
-    assert decide("GRI 302-1", "Công suất điện mặt trời dự kiến 5 MW") == "REJECT"
-    assert decide("GRI 302-3", "Mức tiêu hao đạt 38,21 kWh/tấn sản phẩm") == "ACCEPT"
-    assert decide("GRI 303-3", "Nước ngầm thu về: 3.023.848 m3") == "ACCEPT"
-    assert decide("GRI 303-5", "Tổng lượng nước tiêu thụ: 371.520 m3/năm") == "ACCEPT"
-    assert decide("GRI 305-1", "Phạm vi 1: 12.450 tấn CO2e") == "ACCEPT"
-    assert decide("GRI 305-1", "Đã hoàn tất kiểm kê khí nhà kính ISO 14064-1") == "REJECT"
-    assert decide("GRI 306-3", "Chất thải phát sinh trung bình 70 kg/tháng") == "ACCEPT"
-    assert decide("GRI 307-1", "Không có vi phạm pháp luật về bảo vệ môi trường") == "ACCEPT"
-
-
-def test_human_gold_checklist_rejects_years_epr_and_non_ghg_numbers():
-    from vigri.human_gold_review import expert_decide
-
-    def decide(code, text):
-        return expert_decide({"gri_code": code, "target_text": text})[0]
-
-    assert decide("GRI 301-2", "Năm 2022 công ty sử dụng nguyên liệu tái chế") == "REJECT"
-    assert decide("GRI 301-3", "Tỷ lệ tái chế bao bì EPR đạt 15%") == "REJECT"
-    assert decide("GRI 301-3", "Đã thu hồi 15% bao bì sản phẩm bán ra") == "ACCEPT"
-    assert decide("GRI 305-3", "Năm 2025 sản lượng tăng 39%, phát thải phạm vi 3 tăng") == "REJECT"
-    assert decide("GRI 302-1", "Tiêu thụ 16.153.065 kwhă điện năng") == "ACCEPT"
-    assert decide("GRI 301-2", "Đã chuyển sang nguyên liệu tái chế, tận dụng vải vụn") == "REJECT"
-    assert decide("GRI 301-2", "Lộ trình đạt 100% tỷ lệ sợi tái chế năm 2025") == "REJECT"
-    assert decide("GRI 304-2", "Xây dựng vùng đệm xanh để bảo vệ động vật hoang dã") == "ACCEPT"
-    assert decide("GRI 304-2", "Cam kết bảo vệ đa dạng sinh học") == "REJECT"
-    assert decide("GRI 306-3", "Nếu áp dụng có thể giúp giảm 202 tấn rác nhựa") == "REJECT"
-    assert decide("GRI 306-5", "Dầu thải 5.860 kg; phương pháp xử lí: thiêu đốt") == "ACCEPT"
-    assert decide("GRI 308-1", "Nâng cao vị thế trong chuỗi cung ứng nhờ đánh giá môi trường") == "REJECT"
 
 
 def test_filter_guards_business_context_and_keeps_short_measurements():

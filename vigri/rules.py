@@ -121,7 +121,7 @@ NUMBER_RE = re.compile(r"\d[\d.,]*")
 PHYSICAL_UNIT_RE = re.compile(
     r"(?<!\w)(?:tấn|kg|g|m3|m³|lít|lít|kj|mj|gj|tj|kwh|mwh|gwh|nm3|nm³|tco2e?|kgco2e?)(?!\w)"
 )
-ENERGY_UNIT_RE = re.compile(r"(?<!\w)(?:kj|mj|gj|tj|kwh|mwh|gwh|nm3|nm³|lít|lít)(?!\w)")
+ENERGY_UNIT_RE = re.compile(r"(?<!\w)(?:mmbtu|ktoe|mtoe|toe|btu|kcal|kj|mj|gj|tj|kwh|mwh|gwh|nm3|nm³|lít)(?!\w)")
 WATER_UNIT_RE = re.compile(r"(?<!\w)(?:m3|m³|lít|lít)(?!\w)")
 MASS_UNIT_RE = re.compile(r"(?<!\w)(?:tấn|kg|g)(?!\w)")
 GHG_UNIT_RE = re.compile(r"(?<!\w)(?:tấn|kg)?\s*(?:co2e?|tco2e?|kgco2e?)(?!\w)")
@@ -204,6 +204,23 @@ def disclosure_requirements_met(text, code):
         or re.search(r"(?:điện|năng lượng|nhiên liệu)[^.;!?]{0,24}"
                      r"(?:giảm|cắt giảm|tiết kiệm)[^.;!?]{0,20}\d[\d.,]*\s*%", t)
     )
+    if not energy_reduction_amount:
+        # Reports commonly phrase achieved savings as “năng lượng tiết kiệm ...
+        # 1.150.000 MMBTU” or put the reduction after the measured energy term.
+        # Accept only when energy, a reduction cue, and a quantity occur in one
+        # bounded local window; future-only claims are rejected below.
+        reduction_cues = list(re.finditer(r"giảm|cắt giảm|tiết kiệm|mức giảm", t))
+        for match in reduction_cues:
+            window = t[max(0, match.start() - 120):min(len(t), match.end() + 120)]
+            following = t[match.end():match.end() + 55]
+            if re.match(r"\s*(?:lượng )?(?:phát thải|khí nhà kính|co2|carbon)", following):
+                continue
+            has_energy = bool(re.search(r"điện|năng lượng|nhiên liệu|xăng|dầu|than|gas", window))
+            has_quantity = bool(NUMBER_RE.search(window) and
+                                (ENERGY_UNIT_RE.search(window) or re.search(r"\d[\d.,]*\s*%", window)))
+            if has_energy and has_quantity:
+                energy_reduction_amount = True
+                break
 
     # For 303-1 require a water-specific interaction. Generic actions such as
     # "tiết kiệm năng lượng" elsewhere in a paragraph are not water evidence.
@@ -225,15 +242,17 @@ def disclosure_requirements_met(text, code):
         "GRI 301-3": bool(re.search(r"sản phẩm|bao bì|đóng gói", t)
                           and re.search(r"thu hồi|hoàn trả", t) and (pct or number)),
         "GRI 302-1": bool(re.search(r"điện|năng lượng|nhiên liệu|dầu\s*do|xăng|than|gas|hơi nước|mặt trời", t)
-                          and (_has_number_and(t, ENERGY_UNIT_RE)
-                               or (pct and re.search(r"lượng điện tiêu thụ|điện tiêu thụ", t)))),
+                          and _has_number_and(t, ENERGY_UNIT_RE)),
         "GRI 302-3": bool(re.search(r"cường độ năng lượng|năng lượng[^.;]{0,40}(?:trên|mỗi)\s+(?:sản phẩm|doanh thu|đơn vị)", t)
                           and number),
         "GRI 302-4": bool(energy_reduction_amount and not is_future_only(t)),
         "GRI 303-1": water_interaction,
         "GRI 303-2": bool(re.search(r"nước thải|nước xả", t)
                           and re.search(r"xử lý|quy chuẩn|tiêu chuẩn|chất lượng|kiểm soát", t)),
+        # 303-3 is water withdrawal. A measured amount of water consumption is
+        # not enough; require an input/source cue to separate it from 303-4/303-5.
         "GRI 303-3": bool(re.search(r"nước", t) and _has_number_and(t, WATER_UNIT_RE)
+                          and re.search(r"khai thác|rút nước|lấy nước|nước cấp|nguồn nước|water withdrawal|withdrawn", t)
                           and not re.search(r"nước thải|nước xả", t)),
         "GRI 303-4": bool(re.search(r"nước thải|nước xả|xả nước", t) and _has_number_and(t, WATER_UNIT_RE)),
         "GRI 303-5": bool(re.search(r"nước", t) and re.search(r"tiêu thụ|sử dụng|tái sử dụng", t)
