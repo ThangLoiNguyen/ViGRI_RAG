@@ -2,7 +2,7 @@
 
 > **Ảnh chụp lịch sử:** báo cáo này phản ánh taxonomy 24 mã và trạng thái dự án ngày 24/11/2026.
 > Quy trình hiện hành dùng workbook chuẩn 32 mã và dữ liệu chuyên gia trong `data/raw`; xem
-> [`reports/project_results_2026-12-16.md`](../reports/project_results_2026-12-16.md) cho kết quả mới.
+> [`reports/project_results_2026-12-18.md`](../reports/project_results_2026-12-18.md) cho kết quả mới.
 
 ## Kết luận điều hành
 

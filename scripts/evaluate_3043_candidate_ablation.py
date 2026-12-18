@@ -102,7 +102,7 @@ def main():
             "baseline_candidate_min_score": CANDIDATE_BASELINE_MIN_SCORE,
             "baseline_candidate_max_extra": CANDIDATE_BASELINE_EXTRA,
             "fused_candidates_from_production_prepare_blocks": True,
-            "prompt_variant": "legacy plus 304-3 evidence rule and expert adjudication negatives",
+            "prompt_configuration": "single runtime prompt with 304-3 evidence rule and expert adjudication negatives",
             "legacy_reference_artifact": "reports/llm_candidate_ablation_3043_2026-12-16.json",
             "temperature": 0,
             "cache_policy": "separate fresh arm directories; prompt/model cache cannot cross arms",
@@ -141,7 +141,7 @@ def main():
             candidates = block_candidates([current["_cands"]])
             start = time.time()
             pred = label_block(block, current, know, model=args.model, use_llm=True,
-                               cache_dir=cache, include_debug=True, prompt_variant="legacy")
+                               cache_dir=cache, include_debug=True)
             elapsed = time.time() - start
             final_codes = codes(pred.get("gri_codes"))
             evidence_spans = parse_evidence(pred.get("evidence", ""))

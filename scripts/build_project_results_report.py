@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 sys.path.insert(0, str(ROOT))
+from vigri.common import active_baseline_report_path
 
 
 def load(path):
@@ -25,13 +26,44 @@ def metric(value, digits=3):
     return "—" if value is None else f"{value:.{digits}f}"
 
 
+def assert_quality_report_matches_release(quality, release, corpus):
+    expected = {
+        "corpus_release_id": release.get("release_id"),
+        "samples_sha256": corpus.get("artifact", {}).get("sha256"),
+        "taxonomy_sha256": corpus.get("taxonomy", {}).get("sha256"),
+        "canonical_library_sha256": corpus.get("taxonomy", {}).get("canonical_library_sha256"),
+    }
+    mismatches = {key: {"expected": value, "actual": quality.get(key)}
+                  for key, value in expected.items() if value and quality.get(key) != value}
+    if mismatches:
+        raise ValueError(
+            "data_quality_report.json không khớp corpus release/hash hiện hành; "
+            "chạy scripts/audit_current_corpus_quality.py để tạo lại. "
+            + json.dumps(mismatches, ensure_ascii=False)
+        )
+
+
 def main():
     release = load(ROOT / "data/processed/corpus_release.json")
     corpus = load(ROOT / "data/processed/corpus_manifest.json")
     split = load(ROOT / "data/processed/split_manifest.json")
     quality = load(ROOT / "data/processed/data_quality_report.json")
-    evaluation = load(REPORTS / "baseline_report.json")
-    baseline = load(REPORTS / "baseline_report.json")
+    assert_quality_report_matches_release(quality, release, corpus)
+    benchmark_path = active_baseline_report_path()
+    if not benchmark_path.exists():
+        raise FileNotFoundError(
+            "Không có baseline report khớp corpus/hash hiện hành; cần tạo benchmark cho active release trước."
+        )
+    evaluation = load(benchmark_path)
+    provenance = evaluation.get("corpus_provenance", {})
+    expected_provenance = {
+        "release_id": release.get("release_id"),
+        "samples_sha256": corpus.get("artifact", {}).get("sha256"),
+        "taxonomy_sha256": corpus.get("taxonomy", {}).get("sha256"),
+        "canonical_library_sha256": corpus.get("taxonomy", {}).get("canonical_library_sha256"),
+    }
+    if any(value and provenance.get(key) != value for key, value in expected_provenance.items()):
+        raise ValueError(f"Baseline report {benchmark_path.name} không khớp corpus release/hash hiện hành")
     taxonomy = load(REPORTS / "taxonomy_audit.json")
     llm = load(REPORTS / "llm_test_pilot_2026-12-15.json")
     holdout = load(REPORTS / "test_file_audit_2026-12-16.json")
@@ -117,8 +149,8 @@ def main():
         "",
         "| Hạng mục | Kết quả |",
         "|---|---:|",
-        "| Test snapshot | 55 passed ở lần chạy trước; chưa chạy lại sau các thay đổi mới nhất |",
-        "| Test suite | `\.venv\\Scripts\\python.exe -m pytest -q` |",
+        "| Test snapshot | Báo cáo này không chạy lại test; dùng kết quả đã ghi trong báo cáo triển khai có ngày tương ứng |",
+        r"| Test suite | `.venv\Scripts\python.exe -m pytest -q` |",
         "| Corpus release dùng cho benchmark | `" + evaluation["corpus_provenance"]["release_id"] + "` |",
         "| SHA-256 samples | `" + evaluation["corpus_provenance"]["samples_sha256"] + "` |",
         "| SHA-256 taxonomy | `" + evaluation["corpus_provenance"]["taxonomy_sha256"] + "` |",
@@ -331,7 +363,8 @@ def main():
         "- Current baseline outputs: `outputs/labeled/{DPM_2024_BCTN,TLG_2021_BCTN,VGT_2023_BCTN}.gri_details.xlsx`.",
         "",
     ]
-    out = REPORTS / "project_results_2026-12-16.md"
+    report_date = datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d")
+    out = REPORTS / f"project_results_{report_date}.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     print(out)
 

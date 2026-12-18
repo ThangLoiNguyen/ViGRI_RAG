@@ -22,7 +22,53 @@ F_GRI_LIBRARY = KB / "Thu_vien_GRI_32_ma.xlsx"       # canonical runtime taxonom
 F_STANDARDS = KB / "gri_env_standards.json"          # synchronized runtime taxonomy
 F_CONTRASTS = KB / "gri_contrasts.json"              # các cặp mã dễ nhầm, dùng trong prompt và audit
 F_TAXONOMY_AUDIT = ROOT / "reports" / "taxonomy_audit.json"
-F_BASELINE_REPORT = ROOT / "reports" / "baseline_report.json"
+def active_baseline_report_path(reports_dir=None, release_path=None, manifest_path=None):
+    """Return the benchmark artifact matching the active corpus release and data hashes.
+
+    The generic ``baseline_report.json`` may be a historical snapshot. Runtime policy
+    must never silently load thresholds from a different immutable corpus release.
+    """
+    reports_dir = Path(reports_dir or (ROOT / "reports"))
+    release_path = Path(release_path or (PROC / "corpus_release.json"))
+    manifest_path = Path(manifest_path or (PROC / "corpus_manifest.json"))
+    fallback = reports_dir / "baseline_report_current.json"
+    try:
+        release_id = json.loads(release_path.read_text(encoding="utf-8")).get("release_id")
+    except (OSError, ValueError, TypeError):
+        return fallback
+    if not release_id:
+        return fallback
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        expected_samples = manifest.get("artifact", {}).get("sha256")
+        taxonomy = manifest.get("taxonomy", {})
+        expected_taxonomy = taxonomy.get("sha256")
+        expected_library = taxonomy.get("canonical_library_sha256")
+    except (OSError, ValueError, TypeError):
+        expected_samples = None
+
+    matches = []
+    for candidate in reports_dir.glob("baseline_report*.json"):
+        try:
+            report = json.loads(candidate.read_text(encoding="utf-8"))
+            provenance = report.get("corpus_provenance", {})
+        except (OSError, ValueError, TypeError):
+            continue
+        if provenance.get("release_id") != release_id:
+            continue
+        if expected_samples and provenance.get("samples_sha256") != expected_samples:
+            continue
+        if expected_taxonomy and provenance.get("taxonomy_sha256") != expected_taxonomy:
+            continue
+        if expected_library and provenance.get("canonical_library_sha256") != expected_library:
+            continue
+        matches.append(candidate)
+    if not matches:
+        return fallback
+    return max(matches, key=lambda path: (path.stat().st_mtime_ns, path.name))
+
+
+F_BASELINE_REPORT = active_baseline_report_path()
 F_RARE_LABEL_QUEUE = ROOT / "data" / "qa" / "rare_label_adjudication_queue_2026-12-16.csv"
 F_EXTERNAL_HOLDOUT_MANIFEST = PROC / "external_holdout_manifest.json"
 

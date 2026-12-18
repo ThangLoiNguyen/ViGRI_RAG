@@ -71,7 +71,7 @@ Các hàng là phân loại theo mã, tổng mỗi nhánh bằng 72 lượt nhã
 
 ## Quyết định triển khai
 
-Chưa có bằng chứng đủ mạnh để đặt enriched làm mặc định. Đã chuyển default của `build_block_prompt`, `label_block` và evaluator về **legacy**; `prompt_variant="enriched"` vẫn giữ để chạy ablation có chủ đích. Quyết định này dựa trên việc micro-F1/exact match không tăng và ENV recall giảm, dù macro-F1/raw micro-F1 nhích lên.
+Tại thời điểm báo cáo, chưa có bằng chứng đủ mạnh để đặt enriched làm mặc định; runtime dùng **legacy**. Sau đó, nhánh enriched và runner paired-validation đã được gỡ khỏi ứng dụng để tránh duy trì một tùy chọn thử nghiệm không cải thiện metric chính. Các JSON/Markdown kết quả paired được giữ lại như hồ sơ lịch sử, không phải tùy chọn runtime.
 
 ## Giới hạn và bước tiếp theo
 

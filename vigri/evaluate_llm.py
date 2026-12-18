@@ -109,7 +109,7 @@ def code_cover_sample(records, n_env=4, n_negative=4):
     return selected
 
 
-def evaluate(rows, know, model, env_threshold, prompt_variant="legacy", cache_dir=None):
+def evaluate(rows, know, model, env_threshold, cache_dir=None, runtime_config=None):
     # filter_blocks cần record theo cùng schema và sẽ gắn metadata tạm trực tiếp.
     blocks = [{**r, "_prev": r.get("previous_text", "")} for r in rows]
     kept = filter_blocks(blocks, know, env_threshold)
@@ -119,7 +119,7 @@ def evaluate(rows, know, model, env_threshold, prompt_variant="legacy", cache_di
     for i, b in enumerate(kept, 1):
         t0 = time.time()
         pred = label_block(b, prepared[b["sample_id"]], know, model=model, use_llm=True,
-                           cache_dir=cache, include_debug=True, prompt_variant=prompt_variant)
+                           cache_dir=cache, include_debug=True, runtime_config=runtime_config)
         latencies[b["sample_id"]] = time.time() - t0
         predictions[b["sample_id"]] = pred
         print(f"{i}/{len(kept)} {b['sample_id']} -> {pred['label_level']} {pred['gri_codes']} "

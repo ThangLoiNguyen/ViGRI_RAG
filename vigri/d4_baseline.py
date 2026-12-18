@@ -35,7 +35,7 @@ def record_weight(r):
 
 class WeightedOneVsRest:
     """OvR cho phép trọng số positive riêng theo confidence của từng disclosure."""
-    def fit(self, X, Y, records, classes, estimator="logreg"):
+    def fit(self, X, Y, records, classes, estimator="logreg", logreg_c=4.0):
         self.estimators_ = []
         for j, code in enumerate(classes):
             weights = np.ones(len(records), dtype=np.float32)
@@ -45,7 +45,7 @@ class WeightedOneVsRest:
                     weights[i] = CONFIDENCE_WEIGHT.get(str(level).upper(), record_weight(r))
                 elif code in (r.get("hard_negative_labels") or []):
                     weights[i] = 1.5  # chỉ từ REJECT đã có reviewer, không sinh tự động
-            clf = make_binary_classifier(estimator)
+            clf = make_binary_classifier(estimator, logreg_c=logreg_c)
             self.estimators_.append(clf.fit(X, Y[:, j], sample_weight=weights))
         return self
 
@@ -55,24 +55,37 @@ class WeightedOneVsRest:
 
 class Features:
     """TF-IDF từ + ký tự. float32 và giới hạn số đặc trưng để vừa RAM máy laptop (khi Ollama chạy cùng lúc)."""
+    MODES = {"word", "char", "word_char"}
+
+    def __init__(self, mode="word_char"):
+        if mode not in self.MODES:
+            raise ValueError(f"feature_mode không hỗ trợ: {mode}")
+        self.mode = mode
+
+    def _vectorizers(self):
+        vecs = {
+            "word": TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=2,
+                                    sublinear_tf=True, max_features=60_000, dtype=np.float32),
+            "char": TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2,
+                                    sublinear_tf=True, max_features=80_000, dtype=np.float32),
+        }
+        return ([vecs["word"], vecs["char"]] if self.mode == "word_char" else [vecs[self.mode]])
+
     def fit(self, texts):
-        self.vecs = [TfidfVectorizer(analyzer="word", ngram_range=(1, 2), min_df=2, sublinear_tf=True,
-                                     max_features=60_000, dtype=np.float32),
-                     TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True,
-                                     max_features=80_000, dtype=np.float32)]
+        self.vecs = self._vectorizers()
         return hstack([v.fit_transform(texts) for v in self.vecs]).tocsr()
 
     def transform(self, texts):
         return hstack([v.transform(texts) for v in self.vecs]).tocsr()
 
 
-def make_binary_classifier(estimator="logreg"):
+def make_binary_classifier(estimator="logreg", logreg_c=4.0):
     if estimator == "sgd":
         return SGDClassifier(loss="log_loss", alpha=1e-5, class_weight="balanced",
                              max_iter=1000, tol=1e-3, average=True, random_state=42)
     if estimator != "logreg":
         raise ValueError(f"estimator không hỗ trợ: {estimator}")
-    return LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)
+    return LogisticRegression(C=float(logreg_c), class_weight="balanced", max_iter=3000)
 
 
 class ProbabilityCalibrator:
@@ -105,16 +118,16 @@ class ProbabilityCalibrator:
 
 
 def fit_baseline(records, min_count=2, include_env_hard_negatives=False, hierarchical=False,
-                 estimator="logreg"):
+                 estimator="logreg", logreg_c=4.0, feature_mode="word_char"):
     """Huấn luyện ENV và disclosure; hỗ trợ ablation phân cấp/hard-negative.
 
     Production mặc định chỉ dùng positive disclosure đã gán. Không tự coi mọi block ENV
     là hard negative vì audit cho thấy gold policy còn mâu thuẫn. Hai tùy chọn thử nghiệm
     chỉ nên bật sau khi hard-negative queue đã được chuyên gia adjudicate.
     """
-    fa = Features()
+    fa = Features(feature_mode)
     Xa = fa.fit([text_of(r) for r in records])
-    clf_a = make_binary_classifier(estimator).fit(
+    clf_a = make_binary_classifier(estimator, logreg_c=logreg_c).fit(
         Xa, [int(r["is_environmental"]) for r in records],
         sample_weight=np.asarray([record_weight(r) for r in records]))
     env_recs = ([r for r in records if r["is_environmental"] or r["labels"]]
@@ -124,9 +137,9 @@ def fit_baseline(records, min_count=2, include_env_hard_negatives=False, hierarc
     classes = sorted(l for l, c in counts.items() if c >= min_count)
     mlb = MultiLabelBinarizer(classes=classes)
     Y = mlb.fit_transform([[l for l in r["labels"] if l in classes] for r in env_recs])
-    fb = Features()
+    fb = Features(feature_mode)
     Xb = fb.fit([text_of(r) for r in env_recs])
-    clf_b = WeightedOneVsRest().fit(Xb, Y, env_recs, classes, estimator)
+    clf_b = WeightedOneVsRest().fit(Xb, Y, env_recs, classes, estimator, logreg_c)
     standards = sorted({c.split("-")[0] for c in classes})
     clf_std = None
     if hierarchical:
@@ -134,11 +147,11 @@ def fit_baseline(records, min_count=2, include_env_hard_negatives=False, hierarc
         Y_std = std_mlb.fit_transform([
             sorted({l.split("-")[0] for l in r["labels"] if l in classes}) for r in env_recs
         ])
-        clf_std = WeightedOneVsRest().fit(Xb, Y_std, env_recs, standards, estimator)
+        clf_std = WeightedOneVsRest().fit(Xb, Y_std, env_recs, standards, estimator, logreg_c)
     return {"fa": fa, "clf_a": clf_a, "fb": fb, "clf_b": clf_b,
             "clf_std": clf_std, "classes": classes, "standards": standards,
             "hierarchical": hierarchical, "include_env_hard_negatives": include_env_hard_negatives,
-            "estimator": estimator,
+            "estimator": estimator, "logreg_c": float(logreg_c), "feature_mode": feature_mode,
             "calibration": None,
             "training_stats": {"records": len(records),
                                "environmental_training_records": len(env_recs),

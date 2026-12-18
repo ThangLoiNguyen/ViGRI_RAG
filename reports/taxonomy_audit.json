@@ -1,10 +1,10 @@
 {
   "protocol": {
     "data_policy": "existing_data_only_no_synthetic_samples",
-    "corpus_release_id": "official-2026-12-15-v1",
+    "corpus_release_id": "official-2026-12-16-v2",
     "taxonomy_source": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\kb\\gri_env_standards.json",
     "canonical_library_source": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\kb\\Thu_vien_GRI_32_ma.xlsx",
-    "canonical_library_sha256": "e03ae61c86d94c2d7dc2c3821def8be7ebeafcc1e3252640f5fd927a35df0156",
+    "canonical_library_sha256": "dd280de504afa226311b15de51a4077b6ee6cf4b9999140d8cb88f514eb4305f",
     "corpus_source": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\samples.jsonl.gz",
     "split_sources": {
       "train": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\train.jsonl.gz",
@@ -15,10 +15,10 @@
   },
   "summary": {
     "kb_labels": 32,
-    "observed_labels": 27,
+    "observed_labels": 28,
     "contrast_pairs": 19,
-    "zero_positive_labels": 5,
-    "baseline_not_trainable_labels": 6,
+    "zero_positive_labels": 4,
+    "baseline_not_trainable_labels": 4,
     "labels_without_validation_support": 6,
     "labels_without_test_support": 6,
     "unknown_observed_labels": []
@@ -35,16 +35,13 @@
   },
   "lists": {
     "zero_positive": [
-      "GRI 302-2",
       "GRI 304-1",
       "GRI 304-4",
       "GRI 305-6",
       "GRI 308-2"
     ],
     "not_trainable_from_train": [
-      "GRI 302-2",
       "GRI 304-1",
-      "GRI 304-3",
       "GRI 304-4",
       "GRI 305-6",
       "GRI 308-2"
@@ -71,7 +68,6 @@
       "severity": "warning",
       "type": "zero_positive_labels",
       "codes": [
-        "GRI 302-2",
         "GRI 304-1",
         "GRI 304-4",
         "GRI 305-6",
@@ -178,19 +174,21 @@
       "version": "GRI 302: Energy 2016",
       "title_en": "Energy consumption outside of the organization",
       "title_vi": "Tiêu thụ năng lượng bên ngoài tổ chức",
-      "total_occurrences": 0,
-      "companies": 0,
-      "documents": 0,
-      "confidence": {},
+      "total_occurrences": 2,
+      "companies": 1,
+      "documents": 2,
+      "confidence": {
+        "UNSPECIFIED": 2
+      },
       "split_occurrences": {
-        "train": 0,
+        "train": 2,
         "validation": 0,
         "calibration": 0,
         "test": 0
       },
-      "support_tier": "zero_shot_only",
-      "baseline_mode": "not_trainable_from_current_train",
-      "rag_mode": "normative_zero_shot",
+      "support_tier": "very_rare",
+      "baseline_mode": "supervised",
+      "rag_mode": "few_shot",
       "has_validation_support": false,
       "has_test_support": false
     },
@@ -427,20 +425,20 @@
       "version": "GRI 304: Biodiversity 2016 (legacy)",
       "title_en": "Habitats protected or restored",
       "title_vi": "Sinh cảnh được bảo vệ hoặc phục hồi",
-      "total_occurrences": 8,
+      "total_occurrences": 11,
       "companies": 4,
-      "documents": 8,
+      "documents": 10,
       "confidence": {
-        "UNSPECIFIED": 8
+        "UNSPECIFIED": 11
       },
       "split_occurrences": {
-        "train": 1,
+        "train": 4,
         "validation": 1,
         "calibration": 0,
         "test": 6
       },
-      "support_tier": "very_rare",
-      "baseline_mode": "not_trainable_from_current_train",
+      "support_tier": "limited",
+      "baseline_mode": "supervised",
       "rag_mode": "few_shot",
       "has_validation_support": true,
       "has_test_support": true

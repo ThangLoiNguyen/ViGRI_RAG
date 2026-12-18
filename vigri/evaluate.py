@@ -12,7 +12,7 @@ from sklearn.metrics import (fbeta_score, hamming_loss, jaccard_score,
                              recall_score, brier_score_loss)
 from sklearn.preprocessing import MultiLabelBinarizer
 
-from vigri.common import (F_CALIBRATION, F_TEST, F_TRAIN, F_VALIDATION, ROOT, read_jsonl,
+from vigri.common import (F_BASELINE_REPORT, F_CALIBRATION, F_TEST, F_TRAIN, F_VALIDATION, ROOT, read_jsonl,
                           assert_no_external_holdout_records)
 from vigri.d3_kb import build_cards
 from vigri.d4_baseline import fit_baseline, fit_calibration, predict_baseline
@@ -380,11 +380,15 @@ def evaluate(train, validation, calibration, test, standards, baseline_options=N
 
 def main():
     ap = argparse.ArgumentParser(description="Đánh giá baseline + candidate trên split cố định")
-    ap.add_argument("--out", default=str(ROOT / "reports" / "baseline_report.json"))
+    ap.add_argument("--out", default=str(F_BASELINE_REPORT))
     ap.add_argument("--hierarchical", action="store_true", help="thử nghiệm cổng Standard -> Disclosure")
     ap.add_argument("--include-env-hard-negatives", action="store_true",
                     help="thử nghiệm: coi mọi block ENV không mã là negative; không dùng trước adjudication")
     ap.add_argument("--estimator", choices=("logreg", "sgd"), default="logreg")
+    ap.add_argument("--logreg-c", type=float, default=4.0,
+                    help="C cho Logistic Regression; chọn trên validation, mặc định 4.0")
+    ap.add_argument("--feature-mode", choices=("word", "char", "word_char"), default="word_char",
+                    help="TF-IDF word, character, hoặc kết hợp; chọn trên validation")
     ap.add_argument("--no-refit", action="store_true",
                     help="không refit classifier với calibration split sau khi fit calibrator")
     a = ap.parse_args()
@@ -395,7 +399,9 @@ def main():
     report = evaluate(train, validation, calibration, test, standards,
                       {"hierarchical": a.hierarchical,
                        "include_env_hard_negatives": a.include_env_hard_negatives,
-                       "estimator": a.estimator}, refit_after_calibration=not a.no_refit)
+                       "estimator": a.estimator, "logreg_c": a.logreg_c,
+                       "feature_mode": a.feature_mode},
+                      refit_after_calibration=not a.no_refit)
     corpus_manifest = ROOT / "data" / "processed" / "corpus_manifest.json"
     if corpus_manifest.exists():
         provenance = json.loads(corpus_manifest.read_text(encoding="utf-8"))

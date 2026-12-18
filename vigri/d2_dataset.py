@@ -279,6 +279,13 @@ def build_dataset():
         raise SystemExit(f"✗ Dừng dựng corpus: có nhãn ngoài taxonomy runtime: {codes}. Xem {F_DATA_QUALITY_REPORT}")
     write_jsonl(F_SAMPLES, records)
     write_corpus_manifest(records, files, standards)
+    manifest = json.loads((PROC / "corpus_manifest.json").read_text(encoding="utf-8"))
+    quality.update({
+        "samples_sha256": manifest.get("artifact", {}).get("sha256"),
+        "taxonomy_sha256": manifest.get("taxonomy", {}).get("sha256"),
+        "canonical_library_sha256": manifest.get("taxonomy", {}).get("canonical_library_sha256"),
+    })
+    F_DATA_QUALITY_REPORT.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(records)} block từ {len({r['source_file'] for r in records})} file -> {F_SAMPLES}")
     print(f"  môi trường: {sum(r['is_environmental'] for r in records)} | có mã disclosure: "
           f"{sum(bool(r['labels']) for r in records)}")
