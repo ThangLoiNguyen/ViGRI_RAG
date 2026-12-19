@@ -1,0 +1,178 @@
+{
+  "protocol": {
+    "model": "gemma4:e2b",
+    "split": "test",
+    "sample_strategy": "single cached disclosure case from fixed test split",
+    "sample_size": 1,
+    "interpretation": "diagnostic only; not a performance estimate"
+  },
+  "result": {
+    "sample_size": 1,
+    "blocks_after_environment_filter": 1,
+    "prediction_path_counts": {
+      "llm_output": 1
+    },
+    "structured_output": {
+      "attempts": 1,
+      "failures": 0,
+      "failure_rate_per_attempt": 0.0,
+      "blocks_falling_back_after_failure": 0
+    },
+    "environment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "multilabel": {
+      "micro_precision": 1.0,
+      "micro_recall": 0.75,
+      "micro_f1": 0.8571428571428571,
+      "macro_f1": 0.75,
+      "per_code": {
+        "GRI 301-2": {
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "GRI 303-2": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "GRI 306-1": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "GRI 306-2": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "exact_match": 0.0,
+      "exact_match_disclosure_blocks": 0.0,
+      "candidate_contains_all_truth_disclosure_blocks": 1.0,
+      "n_disclosure_blocks": 1
+    },
+    "raw_llm_disclosure": {
+      "micro_precision": 0.6666666666666666,
+      "micro_recall": 1.0,
+      "micro_f1": 0.8,
+      "exact_match": 0.0,
+      "n_disclosure_blocks": 1
+    },
+    "stage_diagnostics": {
+      "gold_blocks_filtered_before_llm": [],
+      "gold_codes_missing_from_candidates": [],
+      "gold_code_outcome_counts": {
+        "review_pending": 1,
+        "final_correct": 3
+      },
+      "per_code_gold_outcome_counts": {
+        "GRI 301-2": {
+          "review_pending": 1
+        },
+        "GRI 303-2": {
+          "final_correct": 1
+        },
+        "GRI 306-1": {
+          "final_correct": 1
+        },
+        "GRI 306-2": {
+          "final_correct": 1
+        }
+      },
+      "outcome_legend": {
+        "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+        "retrieval_miss": "gold code was absent from the candidate set",
+        "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+        "review_pending": "raw LLM selected the code and final pipeline retained it for human review",
+        "postprocessor_rejected": "raw LLM selected the code but a post-processing rule rejected it",
+        "postprocessor_removed": "raw LLM selected the code but it appears in neither final, review, nor rejected outputs",
+        "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+        "final_correct": "gold code appears in final disclosure output"
+      }
+    },
+    "latency": {
+      "total_seconds": 0.1809678077697754,
+      "mean_seconds_per_call": 0.1809678077697754
+    },
+    "review_rate": 1.0,
+    "details": [
+      {
+        "sample_id": "STK_2022_BCTN_block_000542",
+        "document_id": "STK_2022_BCTN",
+        "truth_environmental": true,
+        "truth_labels": [
+          "GRI 301-2",
+          "GRI 303-2",
+          "GRI 306-1",
+          "GRI 306-2"
+        ],
+        "predicted_level": "DISCLOSURE",
+        "predicted_labels": [
+          "GRI 303-2",
+          "GRI 306-1",
+          "GRI 306-2"
+        ],
+        "candidate_codes": [
+          "GRI 306-1",
+          "GRI 301-2",
+          "GRI 303-1",
+          "GRI 306-2",
+          "GRI 306-3",
+          "GRI 303-2",
+          "GRI 305-7"
+        ],
+        "raw_llm_codes": [
+          "GRI 301-2",
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 305-7",
+          "GRI 306-1",
+          "GRI 306-2"
+        ],
+        "review_codes": [
+          "GRI 301-2",
+          "GRI 303-1",
+          "GRI 305-7"
+        ],
+        "rejected_codes": [],
+        "gold_code_stage_outcomes": {
+          "GRI 301-2": "review_pending",
+          "GRI 303-2": "final_correct",
+          "GRI 306-1": "final_correct",
+          "GRI 306-2": "final_correct"
+        },
+        "confidence": 0.55,
+        "raw_confidence": 1.0,
+        "confidence_method": "risk_ranking_score_v2_not_probability",
+        "structured_output_attempts": 1,
+        "structured_output_failures": [],
+        "prediction_source": "llm:gemma4:e2b",
+        "execution_path": "llm_output",
+        "needs_review": true,
+        "review_reason": "thiếu evidence hợp lệ cho GRI 302; dùng trích xuất fallback; chuyển GRI 301-2 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 303-1 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; chuyển GRI 305-7 sang đề xuất chờ review: thiếu số liệu/phạm vi/biện pháp đúng yêu cầu mã; bảng OCR gộp nhiều nhóm chỉ tiêu (energy, water, waste, materials); cần review mã theo từng hàng/header; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; điểm tin cậy vận hành thấp (0.55)",
+        "evidence": "GRI 303-2: «Đối với nước thải: có hệ thống thu gom nước thải để xử lý trước khi đưa vào mạng lưới xử lý nước thải của Khu công nghiệp»\nGRI 306-1: «Trong quá trình sản xuất và hoạt động của Công ty có thể gây ra tác động đến môi trường như các chất thải rắn và lỏng, khí thải, nước thải, tiếng ồn và bụi»\nGRI 306-2: «Đối với chất thải độc hại và không độc hại: phân loại và thu gom tập trung tại nơi quy định cho từng loại chất thải»\nGRI 302: «Công ty đang vận hành hệ thống điện mặt trời áp mái với công suất 10,5MWp, giúp tiết kiệm lượng tiêu thụ điện năng, giảm khí thải CO 2 .»",
+        "latency_seconds": 0.1809678077697754
+      }
+    ]
+  }
+}

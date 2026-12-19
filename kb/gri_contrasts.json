@@ -1,0 +1,135 @@
+[
+  {
+    "codes": [
+      "GRI 302-1",
+      "GRI 302-4"
+    ],
+    "distinction": "302-1 là lượng tiêu thụ; 302-4 là mức giảm/tiết kiệm đã đạt."
+  },
+  {
+    "codes": [
+      "GRI 302-1",
+      "GRI 302-5"
+    ],
+    "distinction": "302-1 là năng lượng tiêu thụ; 302-5 là mức giảm nhu cầu năng lượng của sản phẩm/dịch vụ."
+  },
+  {
+    "codes": [
+      "GRI 305-1",
+      "GRI 305-2"
+    ],
+    "distinction": "305-1 là Scope 1 trực tiếp; 305-2 là Scope 2 từ năng lượng mua."
+  },
+  {
+    "codes": [
+      "GRI 305-2",
+      "GRI 305-3"
+    ],
+    "distinction": "305-2 là Scope 2; 305-3 là Scope 3 trong chuỗi giá trị."
+  },
+  {
+    "codes": [
+      "GRI 305-1",
+      "GRI 305-4"
+    ],
+    "distinction": "305-1 là lượng Scope 1; 305-4 là cường độ phát thải trên đơn vị hoạt động."
+  },
+  {
+    "codes": [
+      "GRI 305-2",
+      "GRI 305-4"
+    ],
+    "distinction": "305-2 là lượng Scope 2; 305-4 là cường độ phát thải trên đơn vị hoạt động."
+  },
+  {
+    "codes": [
+      "GRI 305-3",
+      "GRI 305-4"
+    ],
+    "distinction": "305-3 là lượng Scope 3; 305-4 là cường độ phát thải trên đơn vị hoạt động."
+  },
+  {
+    "codes": [
+      "GRI 304-2",
+      "GRI 304-3"
+    ],
+    "distinction": "304-2 là tác động đáng kể lên đa dạng sinh học; 304-3 là sinh cảnh được bảo vệ hoặc phục hồi."
+  },
+  {
+    "codes": [
+      "GRI 305-1",
+      "GRI 305-7"
+    ],
+    "distinction": "305-1 là khí nhà kính Scope 1; 305-7 là NOx, SOx và các phát thải khí đáng kể khác."
+  },
+  {
+    "codes": [
+      "GRI 305-2",
+      "GRI 305-7"
+    ],
+    "distinction": "305-2 là khí nhà kính Scope 2; 305-7 là NOx, SOx và các phát thải khí đáng kể khác."
+  },
+  {
+    "codes": [
+      "GRI 305-3",
+      "GRI 305-7"
+    ],
+    "distinction": "305-3 là khí nhà kính Scope 3; 305-7 là NOx, SOx và các phát thải khí đáng kể khác."
+  },
+  {
+    "codes": [
+      "GRI 303-3",
+      "GRI 303-4"
+    ],
+    "distinction": "303-3 là nước khai thác; 303-4 là nước xả."
+  },
+  {
+    "codes": [
+      "GRI 303-3",
+      "GRI 303-5"
+    ],
+    "distinction": "303-3 là nước khai thác; 303-5 là nước tiêu thụ."
+  },
+  {
+    "codes": [
+      "GRI 303-4",
+      "GRI 303-5"
+    ],
+    "distinction": "303-4 là nước xả; 303-5 là nước tiêu thụ."
+  },
+  {
+    "codes": [
+      "GRI 308-1",
+      "GRI 308-2"
+    ],
+    "distinction": "308-1 là sàng lọc nhà cung cấp; 308-2 là tác động môi trường đáng kể."
+  },
+  {
+    "codes": [
+      "GRI 301-1",
+      "GRI 301-2"
+    ],
+    "distinction": "301-1 là khối lượng nguyên liệu; 301-2 là tỷ lệ/khối lượng nguyên liệu tái chế."
+  },
+  {
+    "codes": [
+      "GRI 301-2",
+      "GRI 301-3"
+    ],
+    "distinction": "301-2 là đầu vào tái chế; 301-3 là sản phẩm/bao bì thu hồi."
+  },
+  {
+    "codes": [
+      "GRI 306-3",
+      "GRI 306-4"
+    ],
+    "distinction": "306-3 là lượng chất thải phát sinh; 306-4 là chất thải được chuyển hướng khỏi thải bỏ."
+  },
+  {
+    "codes": [
+      "GRI 306-3",
+      "GRI 306-5"
+    ],
+    "distinction": "306-3 là lượng phát sinh; 306-5 là lượng đưa đi thải bỏ."
+  }
+]

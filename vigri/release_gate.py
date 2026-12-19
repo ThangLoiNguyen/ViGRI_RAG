@@ -1,68 +1,38 @@
-"""Release gate cho artifact benchmark; không đọc external interface holdout."""
-import argparse
-import json
-from pathlib import Path
-
-from vigri.common import ROOT
+"""Separate metric non-regression from operational readiness."""
 
 
-def _get(report, path):
-    value = report
-    for key in path.split("."):
-        value = value[key]
-    return float(value)
-
-
-NON_REGRESSION = {
-    "environment_f1": ("test.environment_filter.f1", 0.01),
-    "environment_recall": ("test.environment_filter.recall", 0.01),
-    "multilabel_micro_f1": ("test.multilabel_on_true_environmental.micro_f1", 0.01),
-    "exact_match_disclosure": ("test.multilabel_on_true_environmental.exact_match_disclosure_blocks", 0.02),
-    "fused_candidate_recall": ("test.candidate.fused_label_recall", 0.01),
-}
-
-READINESS_TARGETS = {
-    "environment_f1": ("test.environment_filter.f1", 0.80),
-    "environment_recall": ("test.environment_filter.recall", 0.85),
-    "multilabel_micro_f1": ("test.multilabel_on_true_environmental.micro_f1", 0.60),
-    "exact_match_disclosure": ("test.multilabel_on_true_environmental.exact_match_disclosure_blocks", 0.50),
-    "fused_candidate_recall": ("test.candidate.fused_label_recall", 0.95),
-}
-
-
-def assess_release(candidate, reference):
-    regression = {}
-    for name, (path, tolerance) in NON_REGRESSION.items():
-        current, previous = _get(candidate, path), _get(reference, path)
-        regression[name] = {"candidate": current, "reference": previous, "delta": current - previous,
-                            "tolerance": tolerance, "pass": current >= previous - tolerance}
-    readiness = {}
-    for name, (path, target) in READINESS_TARGETS.items():
-        current = _get(candidate, path)
-        readiness[name] = {"value": current, "target": target, "pass": current >= target}
+def _metrics(report):
+    test = report.get("test", {})
+    env = test.get("environment_filter", {})
+    multi = test.get("multilabel_on_true_environmental", {})
+    candidate = test.get("candidate", {})
     return {
-        "non_regression_pass": all(item["pass"] for item in regression.values()),
-        "readiness_pass": all(item["pass"] for item in readiness.values()),
-        "regression_checks": regression,
-        "readiness_checks": readiness,
-        "policy": "non_regression_does_not_imply_production_readiness",
+        "env_f1": float(env.get("f1", 0.0)),
+        "env_recall": float(env.get("recall", 0.0)),
+        "micro_f1": float(multi.get("micro_f1", 0.0)),
+        "exact_match": float(multi.get("exact_match_disclosure_blocks", 0.0)),
+        "candidate_recall": float(candidate.get("fused_label_recall", 0.0)),
     }
 
 
-def main():
-    ap = argparse.ArgumentParser(description="So sánh benchmark candidate với reference đã khóa")
-    ap.add_argument("--candidate", required=True)
-    ap.add_argument("--reference", default=str(ROOT / "reports" / "baseline_report.json"))
-    ap.add_argument("--out", default=str(ROOT / "reports" / "release_gate_report.json"))
-    a = ap.parse_args()
-    candidate = json.loads(Path(a.candidate).read_text(encoding="utf-8"))
-    reference = json.loads(Path(a.reference).read_text(encoding="utf-8"))
-    report = assess_release(candidate, reference)
-    dst = Path(a.out); dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    print("Report:", dst)
+def assess_release(candidate_report, reference_report, tolerances=None, readiness=None):
+    """Assess no material regression and minimum readiness independently.
 
-
-if __name__ == "__main__":
-    main()
+    Tolerances/readiness are explicit fractions; defaults are conservative gates,
+    not claims of a universal production standard.
+    """
+    tolerances = tolerances or {"env_f1": .01, "env_recall": .01, "micro_f1": .01,
+                                "exact_match": .02, "candidate_recall": .01}
+    readiness = readiness or {"env_f1": .85, "env_recall": .90, "micro_f1": .65,
+                              "exact_match": .60, "candidate_recall": .98}
+    current, reference = _metrics(candidate_report), _metrics(reference_report)
+    regression = {key: current[key] + float(tolerances.get(key, 0.0)) >= reference[key]
+                  for key in current}
+    ready = {key: current[key] >= float(readiness.get(key, 0.0)) for key in current}
+    return {"non_regression_pass": all(regression.values()),
+            "readiness_pass": all(ready.values()),
+            "candidate_metrics": current,
+            "reference_metrics": reference,
+            "non_regression_checks": regression,
+            "readiness_checks": ready,
+            "tolerances": dict(tolerances), "readiness_thresholds": dict(readiness)}

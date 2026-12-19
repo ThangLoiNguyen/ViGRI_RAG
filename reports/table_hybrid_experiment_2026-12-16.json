@@ -1,0 +1,331 @@
+{
+  "scope": "diagnostic_only_three_ocr_files_company_overlap_with_train",
+  "training_or_holdout_modified": false,
+  "llm_row_decision_executed": false,
+  "llm_limitation": "Ollama API at localhost:11434 was unavailable during the run; row decisions below use the existing baseline-only classifier.",
+  "candidate_policy": {
+    "parent_table_candidates": "preserve all ranked parent candidates",
+    "row_candidate_additions": 3,
+    "aggregation": "parent candidates first, append up to three row-consensus codes"
+  },
+  "documents": {
+    "DPM_2024_BCTN": {
+      "coverage": {
+        "structured_tables": 93,
+        "expanded_rows": 989,
+        "input_blocks": 1629,
+        "experiment_blocks": 2525
+      },
+      "baseline_parent": {
+        "disclosure_final": {
+          "precision": 0.9230769230769231,
+          "recall": 0.41379310344827586,
+          "f1": 0.5714285714285715,
+          "tp": 12,
+          "fp": 1,
+          "fn": 17
+        },
+        "proposals_including_pending": {
+          "precision": 0.68,
+          "recall": 0.5862068965517241,
+          "f1": 0.6296296296296295,
+          "tp": 17,
+          "fp": 8,
+          "fn": 12
+        },
+        "exact_match_blocks": 8,
+        "disclosure_blocks": 23,
+        "candidate_hits": 27,
+        "candidate_support": 29,
+        "candidate_recall": 0.9310344827586207,
+        "evaluated_labeled_blocks": 1195
+      },
+      "row_local_decision": {
+        "disclosure_final": {
+          "precision": 0.9285714285714286,
+          "recall": 0.4482758620689655,
+          "f1": 0.6046511627906977,
+          "tp": 13,
+          "fp": 1,
+          "fn": 16
+        },
+        "proposals_including_pending": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6206896551724138,
+          "f1": 0.6428571428571429,
+          "tp": 18,
+          "fp": 9,
+          "fn": 11
+        },
+        "exact_match_blocks": 9,
+        "disclosure_blocks": 23,
+        "candidate_hits": 28,
+        "candidate_support": 29,
+        "candidate_recall": 0.9655172413793104,
+        "evaluated_labeled_blocks": 1195
+      },
+      "hybrid_parent_retrieval_row_decision": {
+        "disclosure_final": {
+          "precision": 0.9285714285714286,
+          "recall": 0.4482758620689655,
+          "f1": 0.6046511627906977,
+          "tp": 13,
+          "fp": 1,
+          "fn": 16
+        },
+        "proposals_including_pending": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6206896551724138,
+          "f1": 0.6428571428571429,
+          "tp": 18,
+          "fp": 9,
+          "fn": 11
+        },
+        "exact_match_blocks": 9,
+        "disclosure_blocks": 23,
+        "candidate_hits": 28,
+        "candidate_support": 29,
+        "candidate_recall": 0.9655172413793104,
+        "evaluated_labeled_blocks": 1195
+      }
+    },
+    "TLG_2021_BCTN": {
+      "coverage": {
+        "structured_tables": 68,
+        "expanded_rows": 630,
+        "input_blocks": 1359,
+        "experiment_blocks": 1921
+      },
+      "baseline_parent": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "tp": 10,
+          "fp": 0,
+          "fn": 15
+        },
+        "proposals_including_pending": {
+          "precision": 0.9230769230769231,
+          "recall": 0.48,
+          "f1": 0.631578947368421,
+          "tp": 12,
+          "fp": 1,
+          "fn": 13
+        },
+        "exact_match_blocks": 3,
+        "disclosure_blocks": 18,
+        "candidate_hits": 24,
+        "candidate_support": 25,
+        "candidate_recall": 0.96,
+        "evaluated_labeled_blocks": 1007
+      },
+      "row_local_decision": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "tp": 10,
+          "fp": 0,
+          "fn": 15
+        },
+        "proposals_including_pending": {
+          "precision": 0.9230769230769231,
+          "recall": 0.48,
+          "f1": 0.631578947368421,
+          "tp": 12,
+          "fp": 1,
+          "fn": 13
+        },
+        "exact_match_blocks": 3,
+        "disclosure_blocks": 18,
+        "candidate_hits": 24,
+        "candidate_support": 25,
+        "candidate_recall": 0.96,
+        "evaluated_labeled_blocks": 1007
+      },
+      "hybrid_parent_retrieval_row_decision": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "tp": 10,
+          "fp": 0,
+          "fn": 15
+        },
+        "proposals_including_pending": {
+          "precision": 0.9230769230769231,
+          "recall": 0.48,
+          "f1": 0.631578947368421,
+          "tp": 12,
+          "fp": 1,
+          "fn": 13
+        },
+        "exact_match_blocks": 3,
+        "disclosure_blocks": 18,
+        "candidate_hits": 24,
+        "candidate_support": 25,
+        "candidate_recall": 0.96,
+        "evaluated_labeled_blocks": 1007
+      }
+    },
+    "VGT_2023_BCTN": {
+      "coverage": {
+        "structured_tables": 17,
+        "expanded_rows": 143,
+        "input_blocks": 592,
+        "experiment_blocks": 718
+      },
+      "baseline_parent": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "tp": 12,
+          "fp": 0,
+          "fn": 5
+        },
+        "proposals_including_pending": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7647058823529411,
+          "f1": 0.7647058823529412,
+          "tp": 13,
+          "fp": 4,
+          "fn": 4
+        },
+        "exact_match_blocks": 9,
+        "disclosure_blocks": 14,
+        "candidate_hits": 16,
+        "candidate_support": 17,
+        "candidate_recall": 0.9411764705882353,
+        "evaluated_labeled_blocks": 454
+      },
+      "row_local_decision": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "tp": 12,
+          "fp": 0,
+          "fn": 5
+        },
+        "proposals_including_pending": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7647058823529411,
+          "f1": 0.7647058823529412,
+          "tp": 13,
+          "fp": 4,
+          "fn": 4
+        },
+        "exact_match_blocks": 9,
+        "disclosure_blocks": 14,
+        "candidate_hits": 16,
+        "candidate_support": 17,
+        "candidate_recall": 0.9411764705882353,
+        "evaluated_labeled_blocks": 454
+      },
+      "hybrid_parent_retrieval_row_decision": {
+        "disclosure_final": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "tp": 12,
+          "fp": 0,
+          "fn": 5
+        },
+        "proposals_including_pending": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7647058823529411,
+          "f1": 0.7647058823529412,
+          "tp": 13,
+          "fp": 4,
+          "fn": 4
+        },
+        "exact_match_blocks": 9,
+        "disclosure_blocks": 14,
+        "candidate_hits": 16,
+        "candidate_support": 17,
+        "candidate_recall": 0.9411764705882353,
+        "evaluated_labeled_blocks": 454
+      }
+    }
+  },
+  "aggregate": {
+    "baseline_parent": {
+      "disclosure_final": {
+        "tp": 34,
+        "fp": 1,
+        "fn": 37,
+        "precision": 0.9714285714285714,
+        "recall": 0.4788732394366197,
+        "f1": 0.6415094339622641
+      },
+      "proposals_including_pending": {
+        "tp": 42,
+        "fp": 13,
+        "fn": 29,
+        "precision": 0.7636363636363637,
+        "recall": 0.5915492957746479,
+        "f1": 0.6666666666666666
+      },
+      "exact_match_blocks": 20,
+      "disclosure_blocks": 55,
+      "exact_match_rate": 0.36363636363636365,
+      "candidate_hits": 67,
+      "candidate_support": 71,
+      "candidate_recall": 0.9436619718309859,
+      "evaluated_labeled_blocks": 2656
+    },
+    "row_local_decision": {
+      "disclosure_final": {
+        "tp": 35,
+        "fp": 1,
+        "fn": 36,
+        "precision": 0.9722222222222222,
+        "recall": 0.49295774647887325,
+        "f1": 0.6542056074766356
+      },
+      "proposals_including_pending": {
+        "tp": 43,
+        "fp": 14,
+        "fn": 28,
+        "precision": 0.7543859649122807,
+        "recall": 0.6056338028169014,
+        "f1": 0.671875
+      },
+      "exact_match_blocks": 21,
+      "disclosure_blocks": 55,
+      "exact_match_rate": 0.38181818181818183,
+      "candidate_hits": 68,
+      "candidate_support": 71,
+      "candidate_recall": 0.9577464788732394,
+      "evaluated_labeled_blocks": 2656
+    },
+    "hybrid_parent_retrieval_row_decision": {
+      "disclosure_final": {
+        "tp": 35,
+        "fp": 1,
+        "fn": 36,
+        "precision": 0.9722222222222222,
+        "recall": 0.49295774647887325,
+        "f1": 0.6542056074766356
+      },
+      "proposals_including_pending": {
+        "tp": 43,
+        "fp": 14,
+        "fn": 28,
+        "precision": 0.7543859649122807,
+        "recall": 0.6056338028169014,
+        "f1": 0.671875
+      },
+      "exact_match_blocks": 21,
+      "disclosure_blocks": 55,
+      "exact_match_rate": 0.38181818181818183,
+      "candidate_hits": 68,
+      "candidate_support": 71,
+      "candidate_recall": 0.9577464788732394,
+      "evaluated_labeled_blocks": 2656
+    }
+  },
+  "interpretation": "The hybrid candidate list combines parent-level candidates with row candidate consensus. Final code decisions and evidence are still produced by the baseline-only row runs, not an LLM. This tests candidate coverage and a baseline proxy, not the proposed full LLM architecture."
+}

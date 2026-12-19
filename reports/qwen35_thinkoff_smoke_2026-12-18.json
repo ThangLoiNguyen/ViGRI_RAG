@@ -1,0 +1,188 @@
+{
+  "protocol": {
+    "kind": "screening pilot; not a production-quality estimate",
+    "cohort_source": "reports/prompt_paired_validation_broad_2026-12-16.json",
+    "source_model_run": "reports/retriever_e2e_ablation_post_schema_2026-12-17.json",
+    "split": "validation",
+    "sample_size": 1,
+    "sample_ids": [
+      "MCH_2024_BCTN_block_000090"
+    ],
+    "selection": "greedy rare-code coverage with company diversity",
+    "fixed_candidate_policy": "current fused hierarchical retriever plus baseline additions",
+    "fixed_pipeline": "same prompt, schema, evidence gate, postprocessor, and env threshold",
+    "held_out_test_used": false,
+    "runtime_profile": {
+      "think": false,
+      "timeout_seconds": 180.0
+    },
+    "models": {
+      "gemma4:e2b": {
+        "source": "existing full-cohort fresh-cache run",
+        "metrics": {
+          "disclosure_blocks": 1,
+          "gold_codes": 4,
+          "candidate_recall": 0.75,
+          "micro_precision": 0.5,
+          "micro_recall": 0.25,
+          "micro_f1": 0.3333333333333333,
+          "exact_match": 0.0,
+          "blocks_needing_review_rate": 1.0,
+          "review_suggestions_per_disclosure_block": 3.0,
+          "review_suggestions": 3,
+          "review_true_positives": 2,
+          "review_false_positives": 1,
+          "forced_accept_precision": 0.6,
+          "forced_accept_recall": 0.75,
+          "forced_accept_f1": 0.6666666666666665,
+          "mean_latency_seconds": 135.5351026058197,
+          "stage_outcomes": {
+            "review_pending": 2,
+            "retrieval_miss": 1,
+            "final_correct": 1
+          }
+        },
+        "details": [
+          {
+            "sample_id": "MCH_2024_BCTN_block_000090",
+            "document_id": "MCH_2024_BCTN",
+            "truth_environmental": true,
+            "truth_labels": [
+              "GRI 302-1",
+              "GRI 302-4",
+              "GRI 305-5",
+              "GRI 305-4"
+            ],
+            "predicted_level": "DISCLOSURE",
+            "predicted_labels": [
+              "GRI 305-1",
+              "GRI 305-4"
+            ],
+            "candidate_codes": [
+              "GRI 301-2",
+              "GRI 302-1",
+              "GRI 302-4",
+              "GRI 305-4",
+              "GRI 303-1",
+              "GRI 305-1",
+              "GRI 305-2",
+              "GRI 306-3"
+            ],
+            "raw_llm_codes": [
+              "GRI 302-4",
+              "GRI 302-1",
+              "GRI 305-1",
+              "GRI 305-2",
+              "GRI 305-4"
+            ],
+            "review_codes": [
+              "GRI 302-4",
+              "GRI 302-1",
+              "GRI 305-2"
+            ],
+            "rejected_codes": [],
+            "gold_code_stage_outcomes": {
+              "GRI 302-1": "review_pending",
+              "GRI 302-4": "review_pending",
+              "GRI 305-5": "retrieval_miss",
+              "GRI 305-4": "final_correct"
+            },
+            "confidence": 0.47,
+            "raw_confidence": 1.0,
+            "confidence_method": "risk_ranking_score_v2_not_probability",
+            "structured_output_attempts": 1,
+            "structured_output_failures": [],
+            "prediction_source": "llm:gemma4:e2b",
+            "execution_path": "llm_output",
+            "needs_review": true,
+            "review_reason": "evidence nguyên văn không chứng minh GRI 305-2; thiếu evidence hợp lệ cho GRI 305-2; dùng trích xuất fallback; chuyển GRI 302-4 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo định nghĩa thư viện; chuyển GRI 302-1 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo định nghĩa thư viện; chuyển GRI 305-2 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo định nghĩa thư viện; kết quả đa nhãn bắt buộc người duyệt từng mã và evidence; nhãn ít positive sample trong knowledge pool: GRI 305-4; điểm tin cậy vận hành thấp (0.47)",
+            "evidence": "GRI 305-1: «Năm 2024, cường độ phát thải KNK trung bình của chúng tôi là 0,076 tCO₂e trên mỗi tấn sản phẩm hoàn thành, giảm 22,12% so với năm 2023, phản ánh những tiến bộ đáng kể trong chiến lược giảm thiểu khí thải của doanh nghiệp.»\nGRI 305-4: «Năm 2024, cường độ phát thải KNK trung bình của chúng tôi là 0,076 tCO₂e trên mỗi tấn sản phẩm hoàn thành, giảm 22,12% so với năm 2023, phản ánh những tiến bộ đáng kể trong chiến lược giảm thiểu khí thải của doanh nghiệp.»",
+            "latency_seconds": 135.5351026058197
+          }
+        ]
+      },
+      "qwen3.5:4b": {
+        "source": "fresh isolated cache",
+        "metrics": {
+          "disclosure_blocks": 1,
+          "gold_codes": 4,
+          "candidate_recall": 0.75,
+          "micro_precision": 1.0,
+          "micro_recall": 0.25,
+          "micro_f1": 0.4,
+          "exact_match": 0.0,
+          "blocks_needing_review_rate": 1.0,
+          "review_suggestions_per_disclosure_block": 1.0,
+          "review_suggestions": 1,
+          "review_true_positives": 1,
+          "review_false_positives": 0,
+          "forced_accept_precision": 1.0,
+          "forced_accept_recall": 0.5,
+          "forced_accept_f1": 0.6666666666666666,
+          "mean_latency_seconds": 322.89079689979553,
+          "stage_outcomes": {
+            "llm_decision_miss": 1,
+            "review_pending": 1,
+            "retrieval_miss": 1,
+            "final_correct": 1
+          }
+        },
+        "details": [
+          {
+            "sample_id": "MCH_2024_BCTN_block_000090",
+            "document_id": "MCH_2024_BCTN",
+            "truth_environmental": true,
+            "truth_labels": [
+              "GRI 302-1",
+              "GRI 302-4",
+              "GRI 305-5",
+              "GRI 305-4"
+            ],
+            "predicted_level": "DISCLOSURE",
+            "predicted_labels": [
+              "GRI 305-4"
+            ],
+            "candidate_codes": [
+              "GRI 301-2",
+              "GRI 302-1",
+              "GRI 302-4",
+              "GRI 305-4",
+              "GRI 303-1",
+              "GRI 305-1",
+              "GRI 305-2",
+              "GRI 306-3"
+            ],
+            "raw_llm_codes": [
+              "GRI 301-2",
+              "GRI 302-4",
+              "GRI 305-4"
+            ],
+            "review_codes": [
+              "GRI 302-4"
+            ],
+            "rejected_codes": [],
+            "gold_code_stage_outcomes": {
+              "GRI 302-1": "llm_decision_miss",
+              "GRI 302-4": "review_pending",
+              "GRI 305-5": "retrieval_miss",
+              "GRI 305-4": "final_correct"
+            },
+            "confidence": 0.42,
+            "raw_confidence": 0.85,
+            "confidence_method": "risk_ranking_score_v2_not_probability",
+            "structured_output_attempts": 2,
+            "structured_output_failures": [
+              "TimeoutError: timed out"
+            ],
+            "prediction_source": "llm:qwen3.5:4b",
+            "execution_path": "llm_output",
+            "needs_review": true,
+            "review_reason": "lý do không phải tiếng Việt; không có evidence hợp lệ trong target cho GRI 301-2; evidence nguyên văn không chứng minh GRI 302-4; thiếu evidence hợp lệ cho GRI 302-4; dùng trích xuất fallback; đã loại nhãn không có evidence hợp lệ: GRI 301-2; chuyển GRI 302-4 sang đề xuất chờ review: LLM chưa xác nhận đủ evidence theo định nghĩa thư viện; nhãn ít positive sample trong knowledge pool: GRI 305-4; điểm tin cậy vận hành thấp (0.42)",
+            "evidence": "GRI 305-4: «Năm 2024, cường độ phát thải KNK trung bình của chúng tôi là 0,076 tCO₂e trên mỗi tấn sản phẩm hoàn thành, giảm 22,12% so với năm 2023»",
+            "latency_seconds": 322.89079689979553
+          }
+        ]
+      }
+    }
+  }
+}

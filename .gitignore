@@ -8,6 +8,7 @@ venv/
 
 # Kết quả chạy (app và dòng lệnh tự tạo lại)
 outputs/
+reports/*_cache/
 
 # Dữ liệu không dùng trong luồng gán nhãn
 data/processed/*.jsonl

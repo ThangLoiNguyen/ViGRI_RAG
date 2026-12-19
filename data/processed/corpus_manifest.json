@@ -1,0 +1,766 @@
+{
+  "release_id": "official-2026-12-16-v2",
+  "status": "official_training_corpus",
+  "source_batch": "Gán nhãn mới",
+  "label_status": "expert_confirmed_training_labels",
+  "approval_basis": "The user confirmed that labels in this annotation batch were checked and approved for official project use.",
+  "reviewer_identity_recorded": false,
+  "notes": [
+    "Expert-confirmed labels are the canonical labels for model training and split-based evaluation.",
+    "The standard pipeline constructs modeling data directly from data/raw; fixed company assignments produce the four splits.",
+    "The three external interface holdout workbooks remain excluded from the corpus."
+  ],
+  "training_source": "data/raw",
+  "evaluation_policy": "company_grouped_splits_from_the_same_expert_labeled_corpus",
+  "generated_at_utc": "2026-12-16T09:40:46.984604+00:00",
+  "source": {
+    "directory": "data/raw",
+    "batch": "Gán nhãn mới",
+    "files": [
+      {
+        "name": "BAF_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 276759,
+        "sha256": "69875aa2861be390a385c341ed75dbec062810ab79ca48408e79a4227ba5f6c5",
+        "records": 729
+      },
+      {
+        "name": "BAF_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 137327,
+        "sha256": "bcc9526357c451aa326507bdb34f608f5b772b46d173abda37354c348c202b21",
+        "records": 341
+      },
+      {
+        "name": "BAF_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 104732,
+        "sha256": "80590eb6e851e0234bc798cd22a5c4f860dd55f24e127167f96c0ec7e7a0be30",
+        "records": 265
+      },
+      {
+        "name": "BAF_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1155130,
+        "sha256": "d555d381a8ad2088e4d9fcd01385ebe6f09ca487a825be2d21b8ae703cf9ced0",
+        "records": 2639
+      },
+      {
+        "name": "BAF_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 715023,
+        "sha256": "b8b656d8cbc0bdc6baf7308ebf6f6beac5d79163c396898e54169e46bfa2e7ce",
+        "records": 2125
+      },
+      {
+        "name": "BSR_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 438663,
+        "sha256": "687c338bfd3340e6371d01f5e9b9187b8c076fe453eb20132c86a617802f8adf",
+        "records": 1528
+      },
+      {
+        "name": "BSR_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 473226,
+        "sha256": "1e165cbb869541debb2b5178a29f9cba555ef0b8a022a60b0e8476f4bff1e2dc",
+        "records": 1152
+      },
+      {
+        "name": "BSR_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 445615,
+        "sha256": "fa813b88ad841d055b7ef037f4a1ddd301bdbffdd79fbe185ca652dbc3dddcba",
+        "records": 1575
+      },
+      {
+        "name": "BSR_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 223899,
+        "sha256": "c11c95dab088636b75b91c2c2f2698e2e68ef61e885a9f033fc8baa4e635b374",
+        "records": 573
+      },
+      {
+        "name": "CMX_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 148850,
+        "sha256": "d8ddcc4f0f6bb68b28cf84b7c523e33e87f9de0b65f748bd7f665487138228f2",
+        "records": 343
+      },
+      {
+        "name": "CMX_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 169387,
+        "sha256": "371438a4443b33f5957c246398741fc308e061376e37d87eb184d1b086cf2d88",
+        "records": 493
+      },
+      {
+        "name": "CMX_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 170015,
+        "sha256": "db54ec646c7f1482e741b6fe9842352ba6021f62fe170e9ade75c8715138d0df",
+        "records": 425
+      },
+      {
+        "name": "CMX_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 222784,
+        "sha256": "34371ff5371daa83ee30de0f14dd58dc6db70cd4df71e408fa45ba08a7138e34",
+        "records": 602
+      },
+      {
+        "name": "CMX_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 218439,
+        "sha256": "8b389384909442f568781903688ad01efc17c31654206524b34e02fa5aa8765a",
+        "records": 568
+      },
+      {
+        "name": "DBC_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 153266,
+        "sha256": "f32261754ceb559f9870474a2907466d978f2030fe96b72e721ddae37d2cf859",
+        "records": 411
+      },
+      {
+        "name": "DBC_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 146262,
+        "sha256": "e4c0457f07b2703af780e836c1dea92372d88c22aad855fda3e4c00e759c315f",
+        "records": 420
+      },
+      {
+        "name": "DBC_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 218447,
+        "sha256": "da386fc0090945be425e1dd0b0e1bf3a6a56c3bf531ab68b65e10b9e84564972",
+        "records": 641
+      },
+      {
+        "name": "DBC_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 256293,
+        "sha256": "c816bf80cc45918fe125bac724149b37118ada5ca49b6bca7692aa408bdb70cf",
+        "records": 715
+      },
+      {
+        "name": "DBC_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 268493,
+        "sha256": "49052082fa3c89ddc20e5c90a873c37f220199e5f327c91c6e7db41b37270535",
+        "records": 568
+      },
+      {
+        "name": "DPM_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 480245,
+        "sha256": "0c654e6fb1d03ff01c2ae76186322570b78c2d576bda9d34b8a1fc15fd3474f1",
+        "records": 1241
+      },
+      {
+        "name": "DPM_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 470895,
+        "sha256": "67dfb635e2058178bae2d8e9741b977cece45b00cb59690ea41e3fdf87707fd3",
+        "records": 994
+      },
+      {
+        "name": "DPM_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 444214,
+        "sha256": "08c5b44d575141d7a1cd7a77681762d964a1575665d5f83ba8ddfc22b4406c6a",
+        "records": 1121
+      },
+      {
+        "name": "DPM_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 719452,
+        "sha256": "2337884172203061a03857c200bf829e3fc6030a1d1c02a5e3977cfd03ccaddf",
+        "records": 1920
+      },
+      {
+        "name": "DQC_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 180736,
+        "sha256": "79e50fc97b8d1b6f8a34e82735689e00534c4d40e92ba6a89a43eb60f491ce86",
+        "records": 614
+      },
+      {
+        "name": "DQC_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 345764,
+        "sha256": "9f11f8a0bad03852ad0953755ff62e43ca8724838830222d5397ba5eea76f53b",
+        "records": 954
+      },
+      {
+        "name": "DQC_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 476417,
+        "sha256": "9cd2e84ab0dbc95d037e0a50c2374adbd303ecd1b2d931aa4a9015ad59814aee",
+        "records": 2352
+      },
+      {
+        "name": "DQC_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 15659,
+        "sha256": "e55551a61b2069d3486693183769b614fe193599edf1791a0824f3659c4bece3",
+        "records": 0
+      },
+      {
+        "name": "DQC_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 244668,
+        "sha256": "d65d1dae70f94c997658da4fadf8c3a09dabd43e458c54c57addaa32085cb653",
+        "records": 474
+      },
+      {
+        "name": "HPG_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 606174,
+        "sha256": "d7d3cf108b6f2f8bcfef50122319c5bd7f3c1b9aa170fe96c1e8c4e00913e6f9",
+        "records": 1123
+      },
+      {
+        "name": "HPG_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 516515,
+        "sha256": "44f32028962734c8da80246fe7f27420170e9bfa0477673b1fefae81ffdac071",
+        "records": 1088
+      },
+      {
+        "name": "HPG_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 472687,
+        "sha256": "f5a2333234d50289a0984034e072cab32d1a4f48d3d290d97f0444ae538729f4",
+        "records": 1064
+      },
+      {
+        "name": "HPG_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 599630,
+        "sha256": "d5f27d00128e71c37ae6dfd29c5e5c6dd471ed70c9d042006a281740df4fe48c",
+        "records": 1919
+      },
+      {
+        "name": "HPG_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 345906,
+        "sha256": "d9204d43087c3290aff6ed3cdbb896a8532519c08aa44fb211914308378c5cb4",
+        "records": 1188
+      },
+      {
+        "name": "IMP_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 416868,
+        "sha256": "5d6dfd8e42fa8e7f7e3ed60a02effae7c1b6d5011ccbd8f175c10dc74d793cb5",
+        "records": 1093
+      },
+      {
+        "name": "IMP_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 545531,
+        "sha256": "3725ddaca3b729cb28dd26c7df9dd6e2bd9120a6d9bdf819474f445eec5b14df",
+        "records": 1461
+      },
+      {
+        "name": "IMP_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 413683,
+        "sha256": "c8fd66d0dcdaab2e8d1fcc971bda981f96b021dc4430bdceb21aec7d38769d95",
+        "records": 1037
+      },
+      {
+        "name": "IMP_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 746509,
+        "sha256": "9b31c4681927fcf3d05d2d59c7c9bcd77a6228f5de57081d17fefef29b00f97e",
+        "records": 1965
+      },
+      {
+        "name": "IMP_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 911398,
+        "sha256": "a45ae18128beeb890f093d94ed3a70a9c0db45de5e2cd0b9b53630f6386bce88",
+        "records": 2247
+      },
+      {
+        "name": "MCH_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 356206,
+        "sha256": "810aec3fe4619bcf1d4e5a95ef799ef4367d6fcbba7fc1030f831a190fd47cb6",
+        "records": 769
+      },
+      {
+        "name": "MCH_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 352601,
+        "sha256": "24ad842766dd8e159067371f6ccf87327ef4d0eb5916d7434c0413ee097e2042",
+        "records": 709
+      },
+      {
+        "name": "MCH_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 429651,
+        "sha256": "ed8463cd465ae18d7bde0712033176079b0f1c0b840be94635998f45234113d9",
+        "records": 799
+      },
+      {
+        "name": "MCH_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 166164,
+        "sha256": "0b971580cb41bdeff34118e1783ac42c7c68ce0cca6d176d6f59952323b475f1",
+        "records": 392
+      },
+      {
+        "name": "MCH_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 682024,
+        "sha256": "f5746897d908a723b1b7bde671d884a95b18818669e556aaa65440f5556a461f",
+        "records": 1565
+      },
+      {
+        "name": "MPC_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 150043,
+        "sha256": "a3f66c9873211781f2ed66c1968a50dee353ce2cf971d9b1991fb9bd33a98949",
+        "records": 436
+      },
+      {
+        "name": "MPC_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 203574,
+        "sha256": "c94c76a0aab140fe0fc59ffee0246f3818cee9e4e610aa01a8a80ddf62f2c46b",
+        "records": 600
+      },
+      {
+        "name": "MPC_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 222756,
+        "sha256": "85d9d644fcfacd13885c029b46fd95ef97dd417998f319fb54fe12658aff830b",
+        "records": 492
+      },
+      {
+        "name": "MPC_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 258128,
+        "sha256": "bab663cd091792a3440cd08f73bbea3d251a10957c8cdd973b87677e3bd360db",
+        "records": 510
+      },
+      {
+        "name": "MPC_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 233392,
+        "sha256": "2f05a68c184494428daad9c5f04ea3f603a661212d0b0b70792185770443cdc1",
+        "records": 477
+      },
+      {
+        "name": "NKG_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 357263,
+        "sha256": "e211ee4db4453f9d4a46866d60011fa1cba1535f87244e116d7178a6e54a90ff",
+        "records": 931
+      },
+      {
+        "name": "NKG_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 273921,
+        "sha256": "19f255f2b209bfd33ba81fd5c85a107f62afecfd306c89ac55905c881cd134f9",
+        "records": 745
+      },
+      {
+        "name": "NKG_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 395143,
+        "sha256": "2700ef980664f4ed7b2bf9f9207990e832ed7cbe79931d66061c7bdd1b3aaee4",
+        "records": 1080
+      },
+      {
+        "name": "NTP_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 161940,
+        "sha256": "deef3dd41ea9d9b05ec8df852cc42ba47502e10e2ae91beded909396706839a5",
+        "records": 573
+      },
+      {
+        "name": "NTP_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 275090,
+        "sha256": "ff4753050546d197aafe8ebaba2ac71f65a3d1a9933d51d866cd1a0054c30a49",
+        "records": 732
+      },
+      {
+        "name": "NTP_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 282429,
+        "sha256": "40edfb1b8bd4fdc3306be13461fbec2db2527bca19d5cc5cafeb1b598304a462",
+        "records": 799
+      },
+      {
+        "name": "NTP_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 333039,
+        "sha256": "5616be526059dab5643e782942fbf83e5478d2e277fd3227d85a7a06b3c6683b",
+        "records": 687
+      },
+      {
+        "name": "PAN_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 640982,
+        "sha256": "f03a146e619741150c770899c09211403570bb20b2a512b93c36dc7100df0c1a",
+        "records": 1470
+      },
+      {
+        "name": "PAN_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 668017,
+        "sha256": "0dab9603edd6b8567ab5fda4d6a9857267fb8e396fc5c25d39b6b1e3f566c419",
+        "records": 1336
+      },
+      {
+        "name": "PAN_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 592767,
+        "sha256": "1b8e4631c495f1667bd3489d2ce39ff6d5b489a5e61187eac63a83d94b38552b",
+        "records": 1169
+      },
+      {
+        "name": "PAN_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 640966,
+        "sha256": "c1306dbb22fef4b8226ab10c159e1f7fa93a427e6dffd4af1300765c9a373de0",
+        "records": 1775
+      },
+      {
+        "name": "PAN_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 601735,
+        "sha256": "33b07b43864e4186660fba3023bd8dd092dd350229bb19639474ba0918c1ebd1",
+        "records": 1272
+      },
+      {
+        "name": "PLX_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 745235,
+        "sha256": "58026ad26473aed02d84297420b2390bcebcb430b91e2ab55ec5944575b94124",
+        "records": 1833
+      },
+      {
+        "name": "PLX_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 787901,
+        "sha256": "b8e5e1c85975ac8df572957670e7f3fe4b5adecc8cd5e5e4dac1d179bf4f99fb",
+        "records": 2067
+      },
+      {
+        "name": "PLX_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 576743,
+        "sha256": "aa9c4002351c0ed509dfd31c1c65ecc47391462ba9132df7c46e5346cd042f5a",
+        "records": 1665
+      },
+      {
+        "name": "PLX_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 615767,
+        "sha256": "a3a9349a5fc225c420300adebe614b75361b1867b2f3f7cfe401ccfa435132cc",
+        "records": 1695
+      },
+      {
+        "name": "PLX_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 598096,
+        "sha256": "100580bc0f99010a86c1025d000b2b4a141fb9632dabe71d421497495c7d07d2",
+        "records": 1432
+      },
+      {
+        "name": "QNS_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 403900,
+        "sha256": "987e46af5e695ac3fe582a9d8c1faadee69cd406167ff60cfb3def3fa9d3079d",
+        "records": 1026
+      },
+      {
+        "name": "QNS_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 147427,
+        "sha256": "84c85e72c83299411b2ccf7e5b041343d9a8dfa142eba7f5c9d6776341ea26e4",
+        "records": 478
+      },
+      {
+        "name": "QNS_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 489097,
+        "sha256": "0287f705f9754a3703cf359711a2d054b8c783c6654a5e9134e51185b46aeaf4",
+        "records": 1194
+      },
+      {
+        "name": "QNS_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 197852,
+        "sha256": "704f510d2f06c6b6fd8cde883e9b083ffa110d23d677df7d335a89462b4e8586",
+        "records": 489
+      },
+      {
+        "name": "QNS_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 233790,
+        "sha256": "3ce538ede3ce40b5776e03897c5132d91a5e07fdd010473a934159bb3287ed23",
+        "records": 844
+      },
+      {
+        "name": "SAB_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 590556,
+        "sha256": "8857561c626a3ad8a6baec8b8e5eb2c3ddcd3204ebbc03614664140f81590a3b",
+        "records": 1527
+      },
+      {
+        "name": "SAB_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 641556,
+        "sha256": "3365a5f2105d1b14e80d14bc8d1980733dbef217416af38b81767f9823b44f61",
+        "records": 1583
+      },
+      {
+        "name": "SAB_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 675547,
+        "sha256": "0e85581f4de5f0c45a5464e62f00fc30d40cceee1906ae005eef9e77760e7d7d",
+        "records": 1708
+      },
+      {
+        "name": "SAB_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 541634,
+        "sha256": "09b55d75dc93345249bd1b4f8c79eb9bc19cfc3d889831de69db66b014473e1a",
+        "records": 1525
+      },
+      {
+        "name": "SAB_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 650642,
+        "sha256": "fa1f81dd3d51a9235429a37e2bab0200c86c758cfe367edd289d391a6376a134",
+        "records": 1520
+      },
+      {
+        "name": "SBT_2020_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1143917,
+        "sha256": "af373042ec00fdc6585aabdd3fd45266263d4f6adb584530237f0336b6cbeb93",
+        "records": 3016
+      },
+      {
+        "name": "SBT_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1210591,
+        "sha256": "11915c3afb7255162f3df64fb65d44387faa6478a89eb60c7296ccedd42b70bf",
+        "records": 3266
+      },
+      {
+        "name": "SBT_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1147992,
+        "sha256": "e3a5459045f3194dc17bdd76db5568654442a458aba76738b588eba060d6b690",
+        "records": 3666
+      },
+      {
+        "name": "SBT_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1515712,
+        "sha256": "78e313fe732515099f895cfd8d0fe7e1852a0155d37918e62e4c321df2a1e3fb",
+        "records": 4758
+      },
+      {
+        "name": "SBT_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 1787756,
+        "sha256": "373e46d295c8df395ac1c8fa34d063c576de355d6a196a930d9401684671d460",
+        "records": 5570
+      },
+      {
+        "name": "STK_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 309232,
+        "sha256": "da60d419d492b188e7d98807f1b384ec2a757d11c82865705f96773af3799f7e",
+        "records": 958
+      },
+      {
+        "name": "STK_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 494115,
+        "sha256": "3e6b4c0cce196a0e513814217f0b436558891a76c01d6dbd9854f29fbdcc4a42",
+        "records": 1149
+      },
+      {
+        "name": "STK_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 544762,
+        "sha256": "48b378f07d3cdf20742ae7fcb6dcaae51fdead68fb15f193c8191bdda58c9c22",
+        "records": 1267
+      },
+      {
+        "name": "STK_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 610436,
+        "sha256": "03a5cb7104421e0e9b782b62e931f9d09f440e1b185320e70cd5c38fa60ef790",
+        "records": 1523
+      },
+      {
+        "name": "STK_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 706148,
+        "sha256": "89a2c28f6ed6e84168b7b5bd2f45306fc74b9a3983b162b88820bc45778ed087",
+        "records": 1483
+      },
+      {
+        "name": "TLG_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 407391,
+        "sha256": "ac00c1ab4624bf00e726739e6cc7c93c7f099bff6a9f9479ca79f9979e3f83e8",
+        "records": 1150
+      },
+      {
+        "name": "TLG_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 401779,
+        "sha256": "94a006b32c7271fd35d09c5730b11926743e990f1770aa39d72c50e32cb6fc5a",
+        "records": 931
+      },
+      {
+        "name": "TNG_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 600621,
+        "sha256": "0471d015e1942dbc053d0a4c60ab672a6d0f36a5d8301a5379207ce7c5f43a77",
+        "records": 1436
+      },
+      {
+        "name": "TNG_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 621850,
+        "sha256": "66a0dd6dce2e9272f345df73cb812282a0869c4ed6fe6c0ae8feb1479863bd1b",
+        "records": 1476
+      },
+      {
+        "name": "TNG_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 650017,
+        "sha256": "2d203aa83af1fa999aa2994c13cfefcebd3b478f54dcf12d35194d734dda7913",
+        "records": 1571
+      },
+      {
+        "name": "TNG_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 816264,
+        "sha256": "b5ab5310c5c7e02083fcea5b28c532e1b22c03917c3489d710774e5fc742d8fb",
+        "records": 1763
+      },
+      {
+        "name": "TNG_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 750535,
+        "sha256": "e380d1ea2d15a4c47a24ac5bdaefb7d36e6fa7a119eaf9642ee4596b8314cb46",
+        "records": 1734
+      },
+      {
+        "name": "VCS_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 629554,
+        "sha256": "69234634e4d9a17fbc07c8a7c9b1185ae5795752725a607fa66ba057c0db7778",
+        "records": 1393
+      },
+      {
+        "name": "VCS_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 735589,
+        "sha256": "07428295e2b570392d7dd1570275907919a91d8bfcdb532b91441d8fd5092afe",
+        "records": 1780
+      },
+      {
+        "name": "VCS_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 728209,
+        "sha256": "3863d83d2eeee310a03d404c8267d0656857a8d5b5ec1ad3756da9a6c0d2d868",
+        "records": 1800
+      },
+      {
+        "name": "VCS_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 761342,
+        "sha256": "24a990caf3fae32f9774865e95b1f3a576d2c69963bbe41b0c0b160707fc8fcc",
+        "records": 2049
+      },
+      {
+        "name": "VCS_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 832442,
+        "sha256": "2f8e7b00ed94bf777c858c11a958b9d49ae89705e684092eb4e3dc188c52759f",
+        "records": 2359
+      },
+      {
+        "name": "VGS_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 147675,
+        "sha256": "67848614ebe8b3a2e91ee788e90a3a98dff7e16addb92f5b1ea82c98bf206d40",
+        "records": 468
+      },
+      {
+        "name": "VGS_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 148219,
+        "sha256": "283420796097a02ea61e058c661f5c6b9fffe31d1403b72c92da2f46de913c21",
+        "records": 506
+      },
+      {
+        "name": "VGS_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 322528,
+        "sha256": "1e97ee1d066763a6f3247dbe1bc5688914d67a78528c806b3e8059c6d8d5fbd1",
+        "records": 721
+      },
+      {
+        "name": "VGS_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 166966,
+        "sha256": "527f5cd82a04061c048e1da131e1934c5a8fc7e6f1e485ae41034d9372b73e48",
+        "records": 365
+      },
+      {
+        "name": "VGT_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 437920,
+        "sha256": "917e75f506a0792fcfb012b1de6cafa692fd677567bc27d5a0a6fec31791de6c",
+        "records": 843
+      },
+      {
+        "name": "VGT_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 442404,
+        "sha256": "86804e36c661f59346d3b1eb762ec59c7979ea093fd502eae082b41cee4cf12d",
+        "records": 764
+      },
+      {
+        "name": "VGT_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 257940,
+        "sha256": "e070d21dda46bfa2219a16ea0b19be36db9ad8e0056d4b4ca87a11fa0fb9503b",
+        "records": 597
+      },
+      {
+        "name": "VGT_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 251024,
+        "sha256": "6a91b108f32b84373810e281c64bfb05cec1dee664920551182e08122c483bc6",
+        "records": 675
+      },
+      {
+        "name": "VNM_2021_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 598305,
+        "sha256": "6d0ed16a31b5d7be300bcc74ce1f23cd1795abb4948f7fff60ef9c3ecb865585",
+        "records": 1650
+      },
+      {
+        "name": "VNM_2022_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 532351,
+        "sha256": "193789519cd3740d893767b1fd4b241b128210e8be73d9dc8b08b552c501be18",
+        "records": 1488
+      },
+      {
+        "name": "VNM_2023_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 629723,
+        "sha256": "fc5e8a1a84f7d4d756936378fca0650ebb2827634b7b9820d73a5eafdcf785c8",
+        "records": 1706
+      },
+      {
+        "name": "VNM_2024_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 588755,
+        "sha256": "b73684357205e3b65dabab02922b407f1965cbea1f5ee9864a30d74a5327e341",
+        "records": 1925
+      },
+      {
+        "name": "VNM_2025_BCTN_gan_nhan_GRI.xlsx",
+        "size_bytes": 631792,
+        "sha256": "c0d47b2debbea44edf17d76b54c26aafe3873658c769844e3b46693a2f621d12",
+        "records": 2351
+      }
+    ]
+  },
+  "taxonomy": {
+    "path": "kb/gri_env_standards.json",
+    "sha256": "eb3195a6eb05d438599fc87284d477cd3624ef23dcab02b1775d09d531c8ffdb",
+    "canonical_library_path": "kb/Thu_vien_GRI_32_ma.xlsx",
+    "canonical_library_sha256": "dd280de504afa226311b15de51a4077b6ee6cf4b9999140d8cb88f514eb4305f",
+    "active_codes": [
+      "GRI 301-1",
+      "GRI 301-2",
+      "GRI 301-3",
+      "GRI 302-1",
+      "GRI 302-2",
+      "GRI 302-3",
+      "GRI 302-4",
+      "GRI 302-5",
+      "GRI 303-1",
+      "GRI 303-2",
+      "GRI 303-3",
+      "GRI 303-4",
+      "GRI 303-5",
+      "GRI 304-1",
+      "GRI 304-2",
+      "GRI 304-3",
+      "GRI 304-4",
+      "GRI 305-1",
+      "GRI 305-2",
+      "GRI 305-3",
+      "GRI 305-4",
+      "GRI 305-5",
+      "GRI 305-6",
+      "GRI 305-7",
+      "GRI 306-1",
+      "GRI 306-2",
+      "GRI 306-3",
+      "GRI 306-4",
+      "GRI 306-5",
+      "GRI 307-1",
+      "GRI 308-1",
+      "GRI 308-2"
+    ]
+  },
+  "dataset": {
+    "records": 140029,
+    "source_files": 110,
+    "source_files_with_records": 109,
+    "documents": 109,
+    "companies": 24,
+    "environmental": 10935,
+    "disclosure_records": 2009,
+    "label_occurrences": {
+      "GRI 301-1": 24,
+      "GRI 301-2": 75,
+      "GRI 301-3": 10,
+      "GRI 302-1": 245,
+      "GRI 302-2": 2,
+      "GRI 302-3": 44,
+      "GRI 302-4": 118,
+      "GRI 302-5": 2,
+      "GRI 303-1": 182,
+      "GRI 303-2": 496,
+      "GRI 303-3": 87,
+      "GRI 303-4": 27,
+      "GRI 303-5": 48,
+      "GRI 304-2": 56,
+      "GRI 304-3": 11,
+      "GRI 305-1": 122,
+      "GRI 305-2": 78,
+      "GRI 305-3": 20,
+      "GRI 305-4": 14,
+      "GRI 305-5": 56,
+      "GRI 305-7": 36,
+      "GRI 306-1": 69,
+      "GRI 306-2": 515,
+      "GRI 306-3": 28,
+      "GRI 306-4": 57,
+      "GRI 306-5": 14,
+      "GRI 307-1": 64,
+      "GRI 308-1": 28
+    }
+  },
+  "artifact": {
+    "path": "data/processed/samples.jsonl.gz",
+    "size_bytes": 17186671,
+    "sha256": "b89bfe36f1c30c38a46178e228e105a9fd0596873c8cd62245d249d1412ab0b5"
+  }
+}

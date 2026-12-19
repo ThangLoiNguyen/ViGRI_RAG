@@ -1,0 +1,1917 @@
+{
+  "protocol": {
+    "model": "gemma4:e2b",
+    "split": "validation",
+    "split_path": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\validation.jsonl.gz",
+    "sample_strategy": "deterministic rare-label-balanced sample with company diversity",
+    "protocol_name": "broad",
+    "sample_size": 52,
+    "sample_ids": [
+      "MCH_2024_BCTN_block_000090",
+      "MPC_2021_BCTN_block_000547",
+      "VNM_2024_BCTN_block_002502",
+      "VGS_2025_BCTN_block_000382",
+      "MCH_2025_BCTN_block_000743",
+      "MPC_2023_BCTN_block_000563",
+      "MCH_2023_BCTN_block_000279",
+      "VNM_2021_BCTN_block_001860",
+      "MCH_2022_BCTN_block_000217",
+      "MPC_2024_BCTN_block_000664",
+      "VNM_2022_BCTN_block_000759",
+      "MPC_2022_BCTN_block_000641",
+      "MPC_2025_BCTN_block_000678",
+      "VNM_2025_BCTN_block_003153",
+      "VNM_2023_BCTN_block_001282",
+      "MCH_2021_BCTN_block_000199",
+      "VGS_2021_BCTN_block_000804",
+      "VGS_2024_BCTN_block_000929",
+      "VGS_2022_BCTN_block_000288",
+      "MCH_2024_BCTN_block_000149",
+      "VNM_2024_BCTN_block_000959",
+      "MCH_2024_BCTN_block_000055",
+      "MPC_2025_BCTN_block_000690",
+      "MPC_2023_BCTN_block_000711",
+      "MPC_2023_BCTN_block_000578",
+      "MCH_2024_BCTN_block_000114",
+      "MCH_2023_BCTN_block_000321",
+      "VNM_2025_BCTN_block_000825",
+      "MCH_2021_BCTN_block_000204",
+      "MPC_2023_BCTN_block_000585",
+      "MPC_2023_BCTN_block_000566",
+      "MPC_2023_BCTN_block_000592",
+      "MPC_2025_BCTN_block_000650",
+      "MPC_2023_BCTN_block_000590",
+      "MCH_2025_BCTN_block_000572",
+      "MPC_2024_BCTN_block_000688",
+      "VNM_2024_BCTN_block_002544",
+      "VNM_2022_BCTN_block_000766",
+      "VNM_2021_BCTN_block_002423",
+      "VNM_2022_BCTN_block_000887",
+      "VGS_2022_BCTN_block_000775",
+      "VNM_2025_BCTN_block_002853",
+      "VNM_2025_BCTN_block_001653",
+      "VNM_2025_BCTN_block_003013",
+      "MCH_2022_BCTN_block_000144",
+      "MCH_2022_BCTN_block_000684",
+      "VGS_2024_BCTN_block_001173",
+      "VNM_2022_BCTN_block_001294",
+      "VNM_2024_BCTN_block_002611",
+      "MCH_2021_BCTN_block_000747",
+      "MCH_2021_BCTN_block_000564",
+      "VNM_2021_BCTN_block_001609"
+    ],
+    "same_candidates_asserted_for_all_ids": true,
+    "prompt_variants": {
+      "legacy": "prompt equivalent to checkout HEAD before topic path/reporting requirements/manual sibling contrasts",
+      "enriched": "adds taxonomy topic in path, up to two reporting requirements per candidate, and curated sibling contrasts"
+    },
+    "temperature": 0,
+    "cache": "isolated temporary directories; all measured calls uncached; removed after run",
+    "run_order": "all legacy calls followed by all enriched calls; first-call latency reported separately",
+    "thresholds_and_post_validation": "same runtime configuration for both arms",
+    "candidate_hashes_and_prompt_hashes": {
+      "MCH_2024_BCTN_block_000090": {
+        "candidate_codes": [
+          "GRI 301-2",
+          "GRI 302-4",
+          "GRI 302-1",
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 303-1",
+          "GRI 306-3",
+          "GRI 305-4"
+        ],
+        "legacy_prompt_sha256": "4d011307ff136c7aea37cc27b175a8c40f4e91ee3165f3dc4a9fdd2ec0706be4",
+        "enriched_prompt_sha256": "7802770ffbac489c82ebf8b74b6dc82221af0d2ea246e0714da2ca2d2d3d723a"
+      },
+      "MPC_2021_BCTN_block_000547": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 303-1",
+          "GRI 306-1",
+          "GRI 306-4"
+        ],
+        "legacy_prompt_sha256": "4ef6d3ca34abc436284c932e6b3d8e3250e7e5e95c440f6becbf3ff2a0fb4dac",
+        "enriched_prompt_sha256": "e1f66bf21e86b006fab947ab8a279bbceb9daf7780b7a380d1e6f1c228659bf6"
+      },
+      "VNM_2024_BCTN_block_002502": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-3",
+          "GRI 305-4",
+          "GRI 305-5",
+          "GRI 302-1"
+        ],
+        "legacy_prompt_sha256": "0235bfad352776756201a66df4cd4a77025b7fc684d5eac394dd8d9a2688a663",
+        "enriched_prompt_sha256": "afb57e097f9d0572353ea76477d84f9d4795cd1d568cbcca3e3196f1492144da"
+      },
+      "VGS_2025_BCTN_block_000382": {
+        "candidate_codes": [
+          "GRI 303-3",
+          "GRI 303-5",
+          "GRI 302-1",
+          "GRI 306-1",
+          "GRI 303-1",
+          "GRI 302-4",
+          "GRI 305-3",
+          "GRI 307-1"
+        ],
+        "legacy_prompt_sha256": "f0d3ee53276d0cb711130dcab2e1b780c4652ac0f89f21d603ae3908e0859e8e",
+        "enriched_prompt_sha256": "1dfee7040dfdcfdb9bc93c534285a6346734c3f53e5ef235b70d5f2426dffd82"
+      },
+      "MCH_2025_BCTN_block_000743": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 301-2",
+          "GRI 303-1",
+          "GRI 306-3",
+          "GRI 302-1",
+          "GRI 306-1",
+          "GRI 302-4",
+          "GRI 302-3"
+        ],
+        "legacy_prompt_sha256": "ddad296a5d7127a0f3dfa615f348618946b922fc336012d98607f103dd24a123",
+        "enriched_prompt_sha256": "8a924f8012fef0c02711ba6ffcc485a40b076dcd76670220819266d9694b2187"
+      },
+      "MPC_2023_BCTN_block_000563": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 303-1",
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 303-5",
+          "GRI 306-4",
+          "GRI 301-2"
+        ],
+        "legacy_prompt_sha256": "426bfb9433a845aeda21ec4ecae08c7efb0f67904d858b9832bd2a702daec8f2",
+        "enriched_prompt_sha256": "778a26df1359ee51bf3acb66f3b1fe6b249a288090f7c4be0284bb87ce926d71"
+      },
+      "MCH_2023_BCTN_block_000279": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-3",
+          "GRI 305-5",
+          "GRI 302-1",
+          "GRI 301-2",
+          "GRI 302-4",
+          "GRI 303-2"
+        ],
+        "legacy_prompt_sha256": "8506538fcdc60c9a07f44afcd839a49cae43c04005a915bebd567cd16dfa00a7",
+        "enriched_prompt_sha256": "d6406e2936b8be3947f375e53c6a885c92f8ddef522a2ec40746a308fa4b0b8d"
+      },
+      "VNM_2021_BCTN_block_001860": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 303-1",
+          "GRI 308-1",
+          "GRI 305-1"
+        ],
+        "legacy_prompt_sha256": "6ab93395501156f8bdf375f1a529b698f52e8a65d0f36d7e99af6bfb9afc7495",
+        "enriched_prompt_sha256": "737ead842f125e57d098465c3442cc2c1e3d9670c0ee9250f1dbf3f16185ce6b"
+      },
+      "MCH_2022_BCTN_block_000217": {
+        "candidate_codes": [
+          "GRI 301-2",
+          "GRI 306-2",
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 302-4",
+          "GRI 301-3",
+          "GRI 302-1",
+          "GRI 306-4"
+        ],
+        "legacy_prompt_sha256": "d19b8cbdfde844425034e49ae8bb526c5aaacf9978b27518815cb3649421e7ff",
+        "enriched_prompt_sha256": "940f5620553d8fe6972650e9bb37109a16f12be2cadd01d275622f8025fb90eb"
+      },
+      "MPC_2024_BCTN_block_000664": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 302-1",
+          "GRI 305-2",
+          "GRI 303-2",
+          "GRI 305-3",
+          "GRI 306-2",
+          "GRI 303-3",
+          "GRI 302-4"
+        ],
+        "legacy_prompt_sha256": "6b191f22fc47c52f5d0006f9a90319d28666931163f39586e2b8f933625c406c",
+        "enriched_prompt_sha256": "f8e131fbaefcf2d503e6ad55116cc78a2bb4a78ea565971a6c02df01c13f9850"
+      },
+      "VNM_2022_BCTN_block_000759": {
+        "candidate_codes": [
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 305-5",
+          "GRI 304-2",
+          "GRI 302-1",
+          "GRI 303-1",
+          "GRI 306-1",
+          "GRI 306-4"
+        ],
+        "legacy_prompt_sha256": "b264ddfa46bc534fbcfc3262b902313b2b4c0738763388d620bae7ee4640b668",
+        "enriched_prompt_sha256": "f5a9e7e4787fea52948d913ba4771528f65696d5cf140b02550f81a7a5f89cf9"
+      },
+      "MPC_2022_BCTN_block_000641": {
+        "candidate_codes": [
+          "GRI 307-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 305-1",
+          "GRI 304-2",
+          "GRI 303-1",
+          "GRI 305-2",
+          "GRI 306-1"
+        ],
+        "legacy_prompt_sha256": "489df8cc732b43a8ce2fdf996a7d25b97130312b6e5d0865a45f6e122fc44dec",
+        "enriched_prompt_sha256": "cd14bc619eb2de8143d2797a929196b9d2ec8ae70e071f7ba1e5e33967a15f28"
+      },
+      "MPC_2025_BCTN_block_000678": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 306-5",
+          "GRI 306-1",
+          "GRI 301-1",
+          "GRI 303-2",
+          "GRI 306-4",
+          "GRI 307-1"
+        ],
+        "legacy_prompt_sha256": "d18545f69b01b2af9aca06a95c59df572cf29396072977ace1f5ec9160b709e9",
+        "enriched_prompt_sha256": "e8889de14ae48ed19dbfb7ff454e41b1b89f679352fd54c1ed40163af21d73c6"
+      },
+      "VNM_2025_BCTN_block_003153": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 301-2",
+          "GRI 301-3",
+          "GRI 306-4",
+          "GRI 303-2",
+          "GRI 307-1"
+        ],
+        "legacy_prompt_sha256": "a95e811b4db3672cca316d889e75edab2622a97d352daa077cf36bdf7c576054",
+        "enriched_prompt_sha256": "644e6e6df4ab8578791c9388776a5aec9c44f1cd730ae9036d5290bec26323c9"
+      },
+      "MCH_2021_BCTN_block_000199": {
+        "candidate_codes": [
+          "GRI 303-2",
+          "GRI 303-4",
+          "GRI 303-1",
+          "GRI 301-2",
+          "GRI 303-3",
+          "GRI 306-4",
+          "GRI 306-2"
+        ],
+        "legacy_prompt_sha256": "157d2dd9c618a5f87ef2147dc5098f8ad230d48c56e8739c52f32b2dcbab3119",
+        "enriched_prompt_sha256": "fbcab0e6e6cb96f562f5156227d20316e6f0f69b90c0db7afe139099915368b8"
+      },
+      "VGS_2021_BCTN_block_000804": {
+        "candidate_codes": [
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 305-7",
+          "GRI 303-1",
+          "GRI 306-1"
+        ],
+        "legacy_prompt_sha256": "e483ea42f17fae38afbb8ecbc73ee871b99db6be58d2eaae0a829f4599148bd6",
+        "enriched_prompt_sha256": "4cdf4e63142c57bac1e189c87dd49002c2221cd11eda1d92c8f2f9349b5f27b3"
+      },
+      "VGS_2024_BCTN_block_000929": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 305-5",
+          "GRI 302-1",
+          "GRI 305-2",
+          "GRI 308-1",
+          "GRI 305-7"
+        ],
+        "legacy_prompt_sha256": "677e42a512afbcc9b34e4adc148fca644245ab4401a34f556edb04bbf0dc7f3c",
+        "enriched_prompt_sha256": "ae43b3649cfb7e79da0d4875b9dab804e88c735142700ad23341ebeb483051fb"
+      },
+      "VGS_2022_BCTN_block_000288": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 306-1",
+          "GRI 307-1",
+          "GRI 305-7"
+        ],
+        "legacy_prompt_sha256": "53039e05bcf1c6d862329ec624eb252f387f6be37536abacee43095aa7a997b0",
+        "enriched_prompt_sha256": "0747e1e1f5bbdf6715c7e1518517975f21efa39c356e31a5afa6095e15e8e475"
+      },
+      "MCH_2024_BCTN_block_000149": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 304-2",
+          "GRI 301-2",
+          "GRI 303-2",
+          "GRI 306-4",
+          "GRI 303-1",
+          "GRI 308-1",
+          "GRI 306-1"
+        ],
+        "legacy_prompt_sha256": "9e63685eeffaa5a1aabff554036e0ed6bf3443a5f2fec8d75b79d68e74c22399",
+        "enriched_prompt_sha256": "7702cc9e830c5df02ff51b0d7dd6643fc0bdc4ce625bea3419c1f4e7858dcadb"
+      },
+      "VNM_2024_BCTN_block_000959": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-3",
+          "GRI 305-5",
+          "GRI 305-4",
+          "GRI 302-1"
+        ],
+        "legacy_prompt_sha256": "eb839527e5097b4a9ade81d31554d7f580a1a8a7a4aa49e3f82920fcb9f50aa7",
+        "enriched_prompt_sha256": "a4786e247071b37e94eb188ca503235fcda3e4ad029cffb41cee878b16dd0f87"
+      },
+      "MCH_2024_BCTN_block_000055": {
+        "candidate_codes": [
+          "GRI 308-1",
+          "GRI 305-1",
+          "GRI 305-3",
+          "GRI 306-2",
+          "GRI 308-2",
+          "GRI 303-2",
+          "GRI 305-2",
+          "GRI 302-1"
+        ],
+        "legacy_prompt_sha256": "27f679e941779970f66ffba4701bd1ccf98ce7415d9bc4b33bf3f8f1243f2529",
+        "enriched_prompt_sha256": "dedda2de0e7a5328aef9d84996b17c75b5266b42fe686f4e3b0d129478d02c5a"
+      },
+      "MPC_2025_BCTN_block_000690": {
+        "candidate_codes": [
+          "GRI 303-4",
+          "GRI 303-2",
+          "GRI 303-3",
+          "GRI 302-1",
+          "GRI 306-3",
+          "GRI 303-5",
+          "GRI 305-1",
+          "GRI 303-1"
+        ],
+        "legacy_prompt_sha256": "c18e441a641b38f562aa2c7269a8c4d753535a8e56ee309ebf3fb6a18ed2a0d4",
+        "enriched_prompt_sha256": "ac644b20fb6b3f7aa87be7c752bb2b0b2af92d18a46baa0d820bc1aff383ec7e"
+      },
+      "MPC_2023_BCTN_block_000711": {
+        "candidate_codes": [
+          "GRI 307-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 306-1",
+          "GRI 304-2",
+          "GRI 308-1",
+          "GRI 305-7",
+          "GRI 302-4"
+        ],
+        "legacy_prompt_sha256": "647e44ba187c393c482f676c470968a5eb130d2989c31d9d7daa82306eaf521a",
+        "enriched_prompt_sha256": "da22442f0dc5059204d3c2fcd27070c31b6b97678978323a3dca441783eb66cf"
+      },
+      "MPC_2023_BCTN_block_000578": {
+        "candidate_codes": [
+          "GRI 302-1",
+          "GRI 305-1",
+          "GRI 302-3",
+          "GRI 305-5",
+          "GRI 305-2",
+          "GRI 303-2"
+        ],
+        "legacy_prompt_sha256": "cf515c8addb418bf2dc407d32e440c8ba37f2c63687ffaf4b8be37622904130f",
+        "enriched_prompt_sha256": "20c892bb168401fa22be76cdcb60e630c7dfb14a212476ddce1b248b3cdc0bf1"
+      },
+      "MCH_2024_BCTN_block_000114": {
+        "candidate_codes": [
+          "GRI 302-1",
+          "GRI 302-4",
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 306-3",
+          "GRI 302-3",
+          "GRI 305-3",
+          "GRI 303-3"
+        ],
+        "legacy_prompt_sha256": "63e132e117c2d91a73c28aee8f174045b9bffefb875b6e77f5ad06fd23c1d684",
+        "enriched_prompt_sha256": "adf7a86a915d05e934eec320990da7d05d38d1696bdf559613b95bda1df19a16"
+      },
+      "MCH_2023_BCTN_block_000321": {
+        "candidate_codes": [
+          "GRI 303-5",
+          "GRI 303-3",
+          "GRI 302-1",
+          "GRI 303-1",
+          "GRI 305-5",
+          "GRI 302-4",
+          "GRI 303-2",
+          "GRI 303-4"
+        ],
+        "legacy_prompt_sha256": "b3a2ce48e41e16221a39d983366b77c105f49c0299f0c106fc885edcecab265a",
+        "enriched_prompt_sha256": "917a344df7bbef7806c1d1a30e0d7c0dc1b0e9483078bf2da063453bf752c7a4"
+      },
+      "VNM_2025_BCTN_block_000825": {
+        "candidate_codes": [
+          "GRI 306-3",
+          "GRI 306-2",
+          "GRI 303-2",
+          "GRI 305-1",
+          "GRI 305-5",
+          "GRI 308-1",
+          "GRI 305-3",
+          "GRI 304-2"
+        ],
+        "legacy_prompt_sha256": "539c6483543f7f4cb8c43e6c7d576cec8dceef9a9792eac358c11ccb12dc4a04",
+        "enriched_prompt_sha256": "150a45429d9248a0c272027ca16954e4c2037134bdab411386e33477f7dee970"
+      },
+      "MCH_2021_BCTN_block_000204": {
+        "candidate_codes": [
+          "GRI 301-2",
+          "GRI 306-2",
+          "GRI 302-1",
+          "GRI 302-4",
+          "GRI 301-3",
+          "GRI 303-2",
+          "GRI 306-4",
+          "GRI 303-1"
+        ],
+        "legacy_prompt_sha256": "ae72e8346b9f0f3b9f5e4261480b2e334578af7629bf227da1ddbc3bd1a30cfb",
+        "enriched_prompt_sha256": "a594f3ff4409b3cb19151dc2b03b82a617211876e863fbc0042be6e84c39ce91"
+      },
+      "MPC_2023_BCTN_block_000585": {
+        "candidate_codes": [
+          "GRI 306-4",
+          "GRI 306-2",
+          "GRI 301-3",
+          "GRI 301-2",
+          "GRI 306-1",
+          "GRI 306-3",
+          "GRI 303-5"
+        ],
+        "legacy_prompt_sha256": "0b5d3c8e94488cc6ccb0670f5bcd016db46c7e0f6cfa649a4b78ce44929f7fb8",
+        "enriched_prompt_sha256": "52e139474ed33766201633416d882303abd1f6ca9f26adbdfa733ab28ed01a2c"
+      },
+      "MPC_2023_BCTN_block_000566": {
+        "candidate_codes": [
+          "GRI 307-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 305-1",
+          "GRI 304-2",
+          "GRI 303-1",
+          "GRI 305-2",
+          "GRI 306-1"
+        ],
+        "legacy_prompt_sha256": "7f1e2a1b50217cefd94ae090a62f154ae6531e88a4f34e190b1d81c36674520b",
+        "enriched_prompt_sha256": "4ef6cbf3ea0e03a6ab03e8b72a14659e9c053350990787901a471d3bc2e4eaf1"
+      },
+      "MPC_2023_BCTN_block_000592": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 303-4",
+          "GRI 306-1",
+          "GRI 306-3",
+          "GRI 306-5",
+          "GRI 306-4",
+          "GRI 303-2",
+          "GRI 302-1"
+        ],
+        "legacy_prompt_sha256": "88380cc0a49eb90206223346ce7813e34abf529f5fa887eb5c24d65cf66743a7",
+        "enriched_prompt_sha256": "4ae446639ff7bd7b69063672f90b78bb92d8ed9763c1c71fa6fac68e38c972ad"
+      },
+      "MPC_2025_BCTN_block_000650": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 304-3",
+          "GRI 306-5",
+          "GRI 303-1",
+          "GRI 301-3"
+        ],
+        "legacy_prompt_sha256": "247b094245c3fb87ec7381b7bfa843badb19cbb875c017ec1fc298771e55bc13",
+        "enriched_prompt_sha256": "bc9ba27b7516549b8ee73c6649a9091d802cbbe7cbd278234fa6759fb5391404"
+      },
+      "MPC_2023_BCTN_block_000590": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 306-5",
+          "GRI 306-1",
+          "GRI 303-2",
+          "GRI 306-4",
+          "GRI 306-3",
+          "GRI 307-1"
+        ],
+        "legacy_prompt_sha256": "8b9a0ce136b99cbc72c2ef3ff196c2cb2133a5bbf82a2b2affe58c2a5f98b719",
+        "enriched_prompt_sha256": "157b09efe8d1216d5bad6fa880466f8f739601125f1c3c324c664055ca1e4da1"
+      },
+      "MPC_2024_BCTN_block_000688": {
+        "candidate_codes": [
+          "GRI 302-3",
+          "GRI 303-3",
+          "GRI 302-1",
+          "GRI 303-2",
+          "GRI 303-5",
+          "GRI 303-4"
+        ],
+        "legacy_prompt_sha256": "ad8f43fc7fff3fb0a3d570827e67f5aa17791b22f56c15c343d241faab704e59",
+        "enriched_prompt_sha256": "fa1540ae50bd84b1fe88d23bc859d73ba8a509411abbf506c3bb656905b9d00b"
+      },
+      "VNM_2024_BCTN_block_002544": {
+        "candidate_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-4",
+          "GRI 305-5",
+          "GRI 303-2",
+          "GRI 305-3",
+          "GRI 302-1",
+          "GRI 306-2"
+        ],
+        "legacy_prompt_sha256": "2b4e8a503debd422e0155776dca84b0456a93fcda639cf85515edda3d8f5ee50",
+        "enriched_prompt_sha256": "b2199070c5fe63d74411da3a399b2278ea0beca3165569f0377b9e2d4a1c23fa"
+      },
+      "VNM_2022_BCTN_block_000766": {
+        "candidate_codes": [],
+        "execution_path": "deterministic_guard"
+      },
+      "VNM_2021_BCTN_block_002423": {
+        "candidate_codes": [
+          "GRI 306-2",
+          "GRI 305-1",
+          "GRI 303-1",
+          "GRI 302-1",
+          "GRI 303-2",
+          "GRI 305-2",
+          "GRI 304-2",
+          "GRI 308-1"
+        ],
+        "legacy_prompt_sha256": "7f81df212b51b47d0393c08c882bda5889992022bca700510ef90ee9219b239e",
+        "enriched_prompt_sha256": "9acedb3a27316552ad39228af0e919105b008e6ea401d2c6a082bca74d7f9fd3"
+      },
+      "VNM_2022_BCTN_block_000887": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 306-2",
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 302-1",
+          "GRI 305-1",
+          "GRI 304-3"
+        ],
+        "legacy_prompt_sha256": "2a24c7e71a9f67727b877b28ffce02b02b5809d8c42c9ceec5f0ae8731d5dc79",
+        "enriched_prompt_sha256": "3b7162a5b3b48bf269adde3d06aacab6343d814d6c6f2bc4b7fa21657bd861a7"
+      },
+      "VGS_2022_BCTN_block_000775": {
+        "candidate_codes": [
+          "GRI 306-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 304-2",
+          "GRI 307-1",
+          "GRI 301-2",
+          "GRI 302-4",
+          "GRI 303-1"
+        ],
+        "legacy_prompt_sha256": "8c5375fa6a402c8668a9dea34bef2f2e28aff26cd884daed372f83fb96088edc",
+        "enriched_prompt_sha256": "b0a66017ad5299815a8a03f5bde0d60c8be93dc0f7a3d78cc40575c36791b086"
+      },
+      "VNM_2025_BCTN_block_002853": {
+        "candidate_codes": [
+          "GRI 302-1",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 307-1",
+          "GRI 303-1",
+          "GRI 302-4",
+          "GRI 301-2",
+          "GRI 305-1"
+        ],
+        "legacy_prompt_sha256": "be0cd0a5e24382c5bfd1de1a7d9bcf0d302db617864f7c3d1162b23e21fa4e09",
+        "enriched_prompt_sha256": "44ae6b8e4c94c0b46bde6ebb7bc89b414e585d651da319ed045c6c8d75a14733"
+      },
+      "VNM_2025_BCTN_block_001653": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 303-1",
+          "GRI 305-1",
+          "GRI 302-4",
+          "GRI 305-2"
+        ],
+        "legacy_prompt_sha256": "911fd410b7915a7a270be097b908fcfa912e812ef092dedc5346129213e3e981",
+        "enriched_prompt_sha256": "45ebc7e1b4d42b37bf14be60175f8166166befd5f0c45f8d22913d69b3ed0e1a"
+      },
+      "VNM_2025_BCTN_block_003013": {
+        "candidate_codes": [
+          "GRI 305-5",
+          "GRI 302-4",
+          "GRI 303-2",
+          "GRI 306-2",
+          "GRI 303-1",
+          "GRI 301-2",
+          "GRI 302-3"
+        ],
+        "legacy_prompt_sha256": "6268a90637562b20ebde24eb22c79829e46c391aa93dee7b14ee8c0cf45f60e3",
+        "enriched_prompt_sha256": "98adf51eef49610b48ff232372a7df15dcfe6bc7be39545af149369741069a05"
+      },
+      "VNM_2024_BCTN_block_002611": {
+        "candidate_codes": [
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 302-1",
+          "GRI 305-7",
+          "GRI 306-2",
+          "GRI 306-5",
+          "GRI 303-1",
+          "GRI 302-4"
+        ],
+        "legacy_prompt_sha256": "ad61da90783a41ac47f6945b55c3bc7609480c82fe0ec7774769f108ab50490a",
+        "enriched_prompt_sha256": "31975a30e07955f9d90b8074d001c159ee4cc4fd7758f7ac6b78ea4a51b2d627"
+      }
+    },
+    "gold_support_by_code_in_sample": {
+      "GRI 302-1": 4,
+      "GRI 302-4": 3,
+      "GRI 305-5": 3,
+      "GRI 305-4": 2,
+      "GRI 303-1": 5,
+      "GRI 303-2": 7,
+      "GRI 306-1": 2,
+      "GRI 306-2": 10,
+      "GRI 305-1": 4,
+      "GRI 305-2": 3,
+      "GRI 303-3": 3,
+      "GRI 303-5": 2,
+      "GRI 301-1": 2,
+      "GRI 304-2": 2,
+      "GRI 301-2": 2,
+      "GRI 302-3": 2,
+      "GRI 306-3": 2,
+      "GRI 305-7": 2,
+      "GRI 306-5": 2,
+      "GRI 301-3": 1,
+      "GRI 304-3": 1,
+      "GRI 306-4": 2,
+      "GRI 305-3": 1,
+      "GRI 308-1": 2,
+      "GRI 303-4": 2,
+      "GRI 307-1": 1
+    },
+    "distinct_companies_in_sample": 4,
+    "control_counts": {
+      "env_only": 8,
+      "none": 8
+    }
+  },
+  "legacy": {
+    "metrics": {
+      "sample_size": 52,
+      "blocks_after_environment_filter": 43,
+      "prediction_path_counts": {
+        "llm_output": 42,
+        "environment_filter": 9,
+        "deterministic_or_baseline": 1
+      },
+      "structured_output": {
+        "attempts": 43,
+        "failures": 1,
+        "failure_rate_per_attempt": 0.023255813953488372,
+        "blocks_falling_back_after_failure": 0
+      },
+      "environment": {
+        "precision": 1.0,
+        "recall": 0.8863636363636364,
+        "f1": 0.9397590361445783
+      },
+      "multilabel": {
+        "micro_precision": 0.75,
+        "micro_recall": 0.375,
+        "micro_f1": 0.5,
+        "macro_f1": 0.27612942612942615,
+        "per_code": {
+          "GRI 301-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 301-2": {
+            "support": 2,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 301-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-1": {
+            "support": 4,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "GRI 302-3": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-4": {
+            "support": 3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 303-1": {
+            "support": 5,
+            "tp": 3,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666665
+          },
+          "GRI 303-2": {
+            "support": 7,
+            "tp": 4,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.8,
+            "recall": 0.5714285714285714,
+            "f1": 0.6666666666666666
+          },
+          "GRI 303-3": {
+            "support": 3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 303-4": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 303-5": {
+            "support": 2,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "GRI 304-2": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 304-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-1": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-2": {
+            "support": 3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-4": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-5": {
+            "support": 3,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "GRI 305-7": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-2": {
+            "support": 10,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889
+          },
+          "GRI 306-3": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 306-4": {
+            "support": 2,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "GRI 306-5": {
+            "support": 2,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 307-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "GRI 308-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 0.36538461538461536,
+        "exact_match_disclosure_blocks": 0.08333333333333333,
+        "candidate_contains_all_truth_disclosure_blocks": 0.7222222222222222,
+        "n_disclosure_blocks": 36
+      },
+      "raw_llm_disclosure": {
+        "micro_precision": 0.4883720930232558,
+        "micro_recall": 0.5833333333333334,
+        "micro_f1": 0.5316455696202531,
+        "exact_match": 0.19444444444444445,
+        "n_disclosure_blocks": 36
+      },
+      "stage_diagnostics": {
+        "gold_blocks_filtered_before_llm": [
+          "VNM_2023_BCTN_block_001282",
+          "MCH_2025_BCTN_block_000572"
+        ],
+        "gold_codes_missing_from_candidates": [
+          {
+            "sample_id": "MCH_2024_BCTN_block_000090",
+            "missing_codes": [
+              "GRI 305-5"
+            ]
+          },
+          {
+            "sample_id": "MCH_2025_BCTN_block_000743",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          },
+          {
+            "sample_id": "MPC_2024_BCTN_block_000664",
+            "missing_codes": [
+              "GRI 302-3"
+            ]
+          },
+          {
+            "sample_id": "VNM_2022_BCTN_block_000759",
+            "missing_codes": [
+              "GRI 306-3"
+            ]
+          },
+          {
+            "sample_id": "MPC_2022_BCTN_block_000641",
+            "missing_codes": [
+              "GRI 305-7"
+            ]
+          },
+          {
+            "sample_id": "VNM_2023_BCTN_block_001282",
+            "missing_codes": [
+              "GRI 304-3"
+            ]
+          },
+          {
+            "sample_id": "MPC_2023_BCTN_block_000578",
+            "missing_codes": [
+              "GRI 305-4"
+            ]
+          },
+          {
+            "sample_id": "VNM_2025_BCTN_block_000825",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          },
+          {
+            "sample_id": "MPC_2023_BCTN_block_000566",
+            "missing_codes": [
+              "GRI 305-7"
+            ]
+          },
+          {
+            "sample_id": "MCH_2025_BCTN_block_000572",
+            "missing_codes": [
+              "GRI 308-1"
+            ]
+          }
+        ],
+        "gold_code_outcome_counts": {
+          "llm_decision_miss": 15,
+          "postprocessor_removed": 20,
+          "retrieval_miss": 8,
+          "final_correct": 27,
+          "environment_gate_miss": 2
+        },
+        "per_code_gold_outcome_counts": {
+          "GRI 301-1": {
+            "retrieval_miss": 2
+          },
+          "GRI 301-2": {
+            "llm_decision_miss": 2
+          },
+          "GRI 301-3": {
+            "postprocessor_removed": 1
+          },
+          "GRI 302-1": {
+            "llm_decision_miss": 1,
+            "final_correct": 3
+          },
+          "GRI 302-3": {
+            "retrieval_miss": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 302-4": {
+            "postprocessor_removed": 2,
+            "llm_decision_miss": 1
+          },
+          "GRI 303-1": {
+            "llm_decision_miss": 1,
+            "postprocessor_removed": 1,
+            "final_correct": 3
+          },
+          "GRI 303-2": {
+            "final_correct": 4,
+            "postprocessor_removed": 1,
+            "llm_decision_miss": 2
+          },
+          "GRI 303-3": {
+            "postprocessor_removed": 3
+          },
+          "GRI 303-4": {
+            "postprocessor_removed": 1,
+            "final_correct": 1
+          },
+          "GRI 303-5": {
+            "final_correct": 2
+          },
+          "GRI 304-2": {
+            "llm_decision_miss": 2
+          },
+          "GRI 304-3": {
+            "environment_gate_miss": 1
+          },
+          "GRI 305-1": {
+            "postprocessor_removed": 3,
+            "llm_decision_miss": 1
+          },
+          "GRI 305-2": {
+            "postprocessor_removed": 3
+          },
+          "GRI 305-3": {
+            "postprocessor_removed": 1
+          },
+          "GRI 305-4": {
+            "postprocessor_removed": 1,
+            "retrieval_miss": 1
+          },
+          "GRI 305-5": {
+            "retrieval_miss": 1,
+            "final_correct": 2
+          },
+          "GRI 305-7": {
+            "retrieval_miss": 2
+          },
+          "GRI 306-1": {
+            "llm_decision_miss": 1,
+            "postprocessor_removed": 1
+          },
+          "GRI 306-2": {
+            "final_correct": 8,
+            "llm_decision_miss": 2
+          },
+          "GRI 306-3": {
+            "retrieval_miss": 1,
+            "final_correct": 1
+          },
+          "GRI 306-4": {
+            "final_correct": 2
+          },
+          "GRI 306-5": {
+            "postprocessor_removed": 2
+          },
+          "GRI 307-1": {
+            "final_correct": 1
+          },
+          "GRI 308-1": {
+            "llm_decision_miss": 1,
+            "environment_gate_miss": 1
+          }
+        },
+        "outcome_legend": {
+          "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+          "retrieval_miss": "gold code was absent from the candidate set",
+          "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+          "postprocessor_removed": "raw LLM selected the code but final pipeline did not retain it",
+          "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+          "final_correct": "gold code appears in final disclosure output"
+        }
+      },
+      "latency": {
+        "total_seconds": 3302.623079061508,
+        "mean_seconds_per_call": 76.80518788515135
+      },
+      "review_rate": 0.7692307692307693
+    },
+    "latency": {
+      "uncached_calls": 42,
+      "first_call_seconds": 60.72023820877075,
+      "mean_seconds_all_calls": 78.63388283479782,
+      "median_seconds_all_calls": 70.27531516551971,
+      "mean_seconds_excluding_first_call": 79.07080099640822,
+      "call_seconds": [
+        60.72023820877075,
+        68.24575352668762,
+        60.73589205741882,
+        49.69410490989685,
+        80.34587621688843,
+        89.62821292877197,
+        56.083046436309814,
+        180.13199543952942,
+        70.36504435539246,
+        150.1118688583374,
+        92.46568608283997,
+        83.49281930923462,
+        70.18558597564697,
+        66.43755435943604,
+        79.79815125465393,
+        76.43116617202759,
+        69.8171010017395,
+        68.32272863388062,
+        91.8129894733429,
+        60.23219633102417,
+        64.07578372955322,
+        77.09884667396545,
+        79.74557590484619,
+        89.66184139251709,
+        130.91782188415527,
+        70.63113641738892,
+        87.76857781410217,
+        50.93547821044922,
+        60.577956438064575,
+        113.84875440597534,
+        106.72951149940491,
+        62.98978590965271,
+        66.80746865272522,
+        75.8843891620636,
+        62.972180128097534,
+        80.69738459587097,
+        47.06235980987549,
+        57.65902590751648,
+        120.27976679801941,
+        50.71221208572388,
+        67.88879013061523,
+        52.62041997909546
+      ]
+    }
+  },
+  "enriched": {
+    "metrics": {
+      "sample_size": 52,
+      "blocks_after_environment_filter": 43,
+      "prediction_path_counts": {
+        "llm_output": 42,
+        "environment_filter": 9,
+        "deterministic_or_baseline": 1
+      },
+      "structured_output": {
+        "attempts": 42,
+        "failures": 0,
+        "failure_rate_per_attempt": 0.0,
+        "blocks_falling_back_after_failure": 0
+      },
+      "environment": {
+        "precision": 1.0,
+        "recall": 0.8636363636363636,
+        "f1": 0.926829268292683
+      },
+      "multilabel": {
+        "micro_precision": 0.75,
+        "micro_recall": 0.375,
+        "micro_f1": 0.5,
+        "macro_f1": 0.2876500692290166,
+        "per_code": {
+          "GRI 301-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 301-2": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 301-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-1": {
+            "support": 4,
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285715
+          },
+          "GRI 302-3": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 302-4": {
+            "support": 3,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "GRI 303-1": {
+            "support": 5,
+            "tp": 3,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666665
+          },
+          "GRI 303-2": {
+            "support": 7,
+            "tp": 4,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273
+          },
+          "GRI 303-3": {
+            "support": 3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 303-4": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 303-5": {
+            "support": 2,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "GRI 304-2": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 304-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-1": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-2": {
+            "support": 3,
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-3": {
+            "support": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-4": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 305-5": {
+            "support": 3,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285715
+          },
+          "GRI 305-7": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 306-2": {
+            "support": 10,
+            "tp": 8,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8888888888888888,
+            "recall": 0.8,
+            "f1": 0.8421052631578948
+          },
+          "GRI 306-3": {
+            "support": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "GRI 306-4": {
+            "support": 2,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "GRI 306-5": {
+            "support": 2,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "GRI 307-1": {
+            "support": 1,
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "GRI 308-1": {
+            "support": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 0.36538461538461536,
+        "exact_match_disclosure_blocks": 0.08333333333333333,
+        "candidate_contains_all_truth_disclosure_blocks": 0.7222222222222222,
+        "n_disclosure_blocks": 36
+      },
+      "raw_llm_disclosure": {
+        "micro_precision": 0.5,
+        "micro_recall": 0.5972222222222222,
+        "micro_f1": 0.5443037974683543,
+        "exact_match": 0.1388888888888889,
+        "n_disclosure_blocks": 36
+      },
+      "stage_diagnostics": {
+        "gold_blocks_filtered_before_llm": [
+          "VNM_2023_BCTN_block_001282",
+          "MCH_2025_BCTN_block_000572"
+        ],
+        "gold_codes_missing_from_candidates": [
+          {
+            "sample_id": "MCH_2024_BCTN_block_000090",
+            "missing_codes": [
+              "GRI 305-5"
+            ]
+          },
+          {
+            "sample_id": "MCH_2025_BCTN_block_000743",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          },
+          {
+            "sample_id": "MPC_2024_BCTN_block_000664",
+            "missing_codes": [
+              "GRI 302-3"
+            ]
+          },
+          {
+            "sample_id": "VNM_2022_BCTN_block_000759",
+            "missing_codes": [
+              "GRI 306-3"
+            ]
+          },
+          {
+            "sample_id": "MPC_2022_BCTN_block_000641",
+            "missing_codes": [
+              "GRI 305-7"
+            ]
+          },
+          {
+            "sample_id": "VNM_2023_BCTN_block_001282",
+            "missing_codes": [
+              "GRI 304-3"
+            ]
+          },
+          {
+            "sample_id": "MPC_2023_BCTN_block_000578",
+            "missing_codes": [
+              "GRI 305-4"
+            ]
+          },
+          {
+            "sample_id": "VNM_2025_BCTN_block_000825",
+            "missing_codes": [
+              "GRI 301-1"
+            ]
+          },
+          {
+            "sample_id": "MPC_2023_BCTN_block_000566",
+            "missing_codes": [
+              "GRI 305-7"
+            ]
+          },
+          {
+            "sample_id": "MCH_2025_BCTN_block_000572",
+            "missing_codes": [
+              "GRI 308-1"
+            ]
+          }
+        ],
+        "gold_code_outcome_counts": {
+          "llm_decision_miss": 15,
+          "postprocessor_removed": 20,
+          "retrieval_miss": 8,
+          "final_correct": 27,
+          "environment_gate_miss": 2
+        },
+        "per_code_gold_outcome_counts": {
+          "GRI 301-1": {
+            "retrieval_miss": 2
+          },
+          "GRI 301-2": {
+            "llm_decision_miss": 2
+          },
+          "GRI 301-3": {
+            "postprocessor_removed": 1
+          },
+          "GRI 302-1": {
+            "llm_decision_miss": 1,
+            "final_correct": 2,
+            "postprocessor_removed": 1
+          },
+          "GRI 302-3": {
+            "retrieval_miss": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 302-4": {
+            "postprocessor_removed": 1,
+            "final_correct": 1,
+            "llm_decision_miss": 1
+          },
+          "GRI 303-1": {
+            "postprocessor_removed": 2,
+            "final_correct": 3
+          },
+          "GRI 303-2": {
+            "final_correct": 4,
+            "postprocessor_removed": 1,
+            "llm_decision_miss": 2
+          },
+          "GRI 303-3": {
+            "postprocessor_removed": 3
+          },
+          "GRI 303-4": {
+            "postprocessor_removed": 1,
+            "final_correct": 1
+          },
+          "GRI 303-5": {
+            "final_correct": 2
+          },
+          "GRI 304-2": {
+            "llm_decision_miss": 2
+          },
+          "GRI 304-3": {
+            "environment_gate_miss": 1
+          },
+          "GRI 305-1": {
+            "postprocessor_removed": 2,
+            "llm_decision_miss": 2
+          },
+          "GRI 305-2": {
+            "postprocessor_removed": 2,
+            "llm_decision_miss": 1
+          },
+          "GRI 305-3": {
+            "postprocessor_removed": 1
+          },
+          "GRI 305-4": {
+            "postprocessor_removed": 1,
+            "retrieval_miss": 1
+          },
+          "GRI 305-5": {
+            "retrieval_miss": 1,
+            "final_correct": 2
+          },
+          "GRI 305-7": {
+            "retrieval_miss": 2
+          },
+          "GRI 306-1": {
+            "postprocessor_removed": 2
+          },
+          "GRI 306-2": {
+            "final_correct": 8,
+            "llm_decision_miss": 2
+          },
+          "GRI 306-3": {
+            "retrieval_miss": 1,
+            "final_correct": 1
+          },
+          "GRI 306-4": {
+            "final_correct": 2
+          },
+          "GRI 306-5": {
+            "postprocessor_removed": 2
+          },
+          "GRI 307-1": {
+            "final_correct": 1
+          },
+          "GRI 308-1": {
+            "llm_decision_miss": 1,
+            "environment_gate_miss": 1
+          }
+        },
+        "outcome_legend": {
+          "environment_gate_miss": "gold label was filtered before candidate retrieval/LLM",
+          "retrieval_miss": "gold code was absent from the candidate set",
+          "llm_decision_miss": "candidate reached LLM but was absent from raw LLM codes",
+          "postprocessor_removed": "raw LLM selected the code but final pipeline did not retain it",
+          "baseline_or_fallback_miss": "LLM output unavailable and fallback path missed the code",
+          "final_correct": "gold code appears in final disclosure output"
+        }
+      },
+      "latency": {
+        "total_seconds": 3096.6968986988068,
+        "mean_seconds_per_call": 72.01620694648388
+      },
+      "review_rate": 0.75
+    },
+    "latency": {
+      "uncached_calls": 42,
+      "first_call_seconds": 78.41346287727356,
+      "mean_seconds_all_calls": 73.73087854044778,
+      "median_seconds_all_calls": 69.72999095916748,
+      "mean_seconds_excluding_first_call": 73.61666916637886,
+      "call_seconds": [
+        78.41346287727356,
+        69.76447820663452,
+        59.43960785865784,
+        49.88015079498291,
+        81.86140441894531,
+        91.16785836219788,
+        66.63778781890869,
+        74.70481753349304,
+        72.95280385017395,
+        100.83741497993469,
+        81.70035171508789,
+        85.42245197296143,
+        69.69550371170044,
+        68.80725240707397,
+        78.02647376060486,
+        80.95943260192871,
+        72.7589168548584,
+        68.70629119873047,
+        85.70586466789246,
+        56.545072078704834,
+        62.66014099121094,
+        56.057072162628174,
+        80.98823142051697,
+        97.96307277679443,
+        115.48850393295288,
+        79.67710661888123,
+        86.15866589546204,
+        55.07297134399414,
+        68.48514223098755,
+        94.29439687728882,
+        125.73672723770142,
+        52.288777351379395,
+        66.79071879386902,
+        67.44251465797424,
+        63.555625677108765,
+        56.58634924888611,
+        64.72722601890564,
+        56.318113803863525,
+        81.22584986686707,
+        49.70332956314087,
+        67.20799565315247,
+        54.28096890449524
+      ]
+    }
+  },
+  "paired_disclosure_exact_match": {
+    "n_disclosure_blocks": 36,
+    "legacy_exact": 3,
+    "enriched_exact": 3,
+    "enriched_wins": 0,
+    "legacy_wins": 0,
+    "ties": 36,
+    "per_block": [
+      {
+        "sample_id": "MCH_2024_BCTN_block_000090",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2021_BCTN_block_000547",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002502",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VGS_2025_BCTN_block_000382",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000743",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000563",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000279",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001860",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000217",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000664",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000759",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2022_BCTN_block_000641",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000678",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_003153",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2023_BCTN_block_001282",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000199",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VGS_2021_BCTN_block_000804",
+        "legacy_exact": true,
+        "enriched_exact": true,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VGS_2024_BCTN_block_000929",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VGS_2022_BCTN_block_000288",
+        "legacy_exact": true,
+        "enriched_exact": true,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000149",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_000959",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000055",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000690",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000711",
+        "legacy_exact": true,
+        "enriched_exact": true,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000578",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000114",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000321",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_000825",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000204",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000585",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000566",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000592",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000650",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000590",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000572",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000688",
+        "legacy_exact": false,
+        "enriched_exact": false,
+        "paired_result": "tie"
+      }
+    ],
+    "interpretation": "diagnostic pilot only; this sample is too small for a general quality claim"
+  }
+}

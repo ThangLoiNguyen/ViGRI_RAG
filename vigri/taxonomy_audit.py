@@ -9,13 +9,14 @@ Mọi số đếm đều được suy ra từ JSONL hiện có; không sinh, nh�
 nội suy nhãn cho bất kỳ block nào.
 """
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from vigri.common import (F_CALIBRATION, F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
-                          F_TRAIN, F_VALIDATION, read_jsonl)
+from vigri.common import (F_CALIBRATION, F_CONTRASTS, F_GRI_LIBRARY, F_SAMPLES, F_STANDARDS, F_TAXONOMY_AUDIT, F_TEST,
+                          F_TRAIN, F_VALIDATION, load_standards, read_jsonl)
 
 REQUIRED_FIELDS = {"gri_code", "standard", "version", "topic", "title_en", "title_vi",
                    "description", "reporting_requirements", "inclusion_cues", "exclusion_notes"}
@@ -50,7 +51,7 @@ def _record_stats(records):
     return counts, companies, documents, confidence
 
 
-def audit(standards, corpus, splits):
+def audit(standards, corpus, splits, contrasts=None):
     issues = []
     codes = [s.get("gri_code") for s in standards]
     duplicates = sorted(code for code, n in Counter(codes).items() if n > 1)
@@ -70,6 +71,21 @@ def audit(standards, corpus, splits):
                            "standard": item.get("standard")})
 
     kb_codes = set(codes)
+    contrast_keys = []
+    for index, edge in enumerate(contrasts or []):
+        pair = edge.get("codes", [])
+        if len(pair) != 2 or pair[0] == pair[1] or not edge.get("distinction"):
+            issues.append({"severity": "error", "type": "invalid_contrast_edge", "index": index})
+            continue
+        unknown_pair = sorted(set(pair) - kb_codes)
+        if unknown_pair:
+            issues.append({"severity": "error", "type": "contrast_code_missing_from_kb",
+                           "index": index, "codes": unknown_pair})
+        key = tuple(sorted(pair))
+        if key in contrast_keys:
+            issues.append({"severity": "error", "type": "duplicate_contrast_edge",
+                           "index": index, "codes": list(key)})
+        contrast_keys.append(key)
     observed = {code for row in corpus for code in row.get("labels", [])}
     unknown = sorted(observed - kb_codes)
     if unknown:
@@ -113,12 +129,17 @@ def audit(standards, corpus, splits):
     return {
         "protocol": {
             "data_policy": "existing_data_only_no_synthetic_samples",
+            "corpus_release_id": (json.loads((F_SAMPLES.parent / "corpus_manifest.json").read_text(encoding="utf-8"))
+                                  .get("release_id") if (F_SAMPLES.parent / "corpus_manifest.json").exists() else None),
             "taxonomy_source": str(F_STANDARDS),
+            "canonical_library_source": str(F_GRI_LIBRARY),
+            "canonical_library_sha256": hashlib.sha256(F_GRI_LIBRARY.read_bytes()).hexdigest(),
             "corpus_source": str(F_SAMPLES),
             "split_sources": {k: str(v) for k, v in SPLIT_PATHS.items()},
         },
         "summary": {
             "kb_labels": len(kb_codes), "observed_labels": len(observed),
+            "contrast_pairs": len(contrasts or []),
             "zero_positive_labels": len(zero), "baseline_not_trainable_labels": len(not_trainable),
             "labels_without_validation_support": len(missing_val),
             "labels_without_test_support": len(missing_test),
@@ -146,9 +167,10 @@ def main():
     ap.add_argument("--out", default=str(F_TAXONOMY_AUDIT))
     ap.add_argument("--strict", action="store_true", help="trả mã lỗi nếu có taxonomy/schema error")
     args = ap.parse_args()
-    standards = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    standards = load_standards()
+    contrasts = json.loads(F_CONTRASTS.read_text(encoding="utf-8")) if F_CONTRASTS.exists() else []
     report = audit(standards, read_jsonl(F_SAMPLES),
-                   {name: read_jsonl(path) for name, path in SPLIT_PATHS.items()})
+                   {name: read_jsonl(path) for name, path in SPLIT_PATHS.items()}, contrasts)
     dst = Path(args.out)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

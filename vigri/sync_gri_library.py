@@ -1,56 +1,129 @@
-"""Hợp nhất thư viện Excel và khóa taxonomy runtime đúng 24 mã của dự án.
-
-`gri_all_standards.json` giữ taxonomy tham khảo đầy đủ. `gri_env_standards.json`
-chỉ chứa các mã có trong workbook và là label space duy nhất của runtime.
-"""
+"""Build the runtime GRI taxonomy from the canonical 32-code workbook."""
 import argparse
+import copy
+import hashlib
 import json
+import re
 from pathlib import Path
 
-import pandas as pd
+from openpyxl import load_workbook
 
-from vigri.common import F_ALL_STANDARDS, F_STANDARDS
+from vigri.common import F_GRI_LIBRARY, F_STANDARDS
 
 
-def sync(library_path, output_path=F_STANDARDS, reference_path=F_ALL_STANDARDS):
-    library_path, output_path, reference_path = map(Path, (library_path, output_path, reference_path))
-    source = reference_path if reference_path.exists() else output_path
-    taxonomy = json.loads(source.read_text(encoding="utf-8"))
-    by_code = {row["gri_code"]: row for row in taxonomy}
-    frames = [pd.read_excel(library_path, sheet_name=name) for name in ("Thu_vien_19_ma", "Bo_sung_5_ma")]
-    merged = pd.concat(frames, ignore_index=True)
-    updated = []
-    for values in merged.itertuples(index=False, name=None):
-        code, version, title_en, description_vi, anti_confusion, source_url = values[:6]
-        code = str(code).strip()
-        if code not in by_code:
-            raise ValueError(f"Mã {code} có trong thư viện nhưng chưa có trong taxonomy JSON")
-        row = by_code[code]
-        row["version"] = str(version).strip()
-        row["title_en"] = str(title_en).strip()
-        row["description"] = str(description_vi).strip()
-        note = str(anti_confusion).strip()
-        if note and note.lower() != "nan" and note not in row["exclusion_notes"]:
-            row["exclusion_notes"].append(note)
-        row["library_source_url"] = str(source_url).strip()
-        row["library_source_file"] = library_path.name
-        updated.append(code)
-    if len(updated) != 24 or len(set(updated)) != 24:
-        raise ValueError(f"Profile ViGRI phải có đúng 24 mã duy nhất, nhận được {len(set(updated))}")
-    runtime = [by_code[code] for code in updated]
-    reference_path.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    output_path.write_text(json.dumps(runtime, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return updated
+def _text(value):
+    return str(value).strip() if value is not None else ""
+
+
+def read_library(library_path):
+    workbook = load_workbook(library_path, data_only=True, read_only=True)
+    sheet_name = "Thu_vien_32_ma"
+    if sheet_name not in workbook.sheetnames:
+        raise ValueError(f"Workbook thiếu sheet bắt buộc: {sheet_name}")
+    rows = workbook[sheet_name].iter_rows(values_only=True)
+    headers = [_text(value) for value in next(rows)]
+    required = ["Mã GRI", "Phiên bản tiêu chuẩn", "Tên disclosure (EN)",
+                "Mô tả tiếng Việt đã chuẩn hóa", "Lưu ý chống gán nhầm",
+                "Nguồn tham khảo (URL)", "Trạng thái hiệu lực"]
+    missing = sorted(set(required) - set(headers))
+    if missing:
+        raise ValueError(f"Workbook thiếu cột: {missing}")
+    positions = {name: headers.index(name) for name in required}
+    entries = []
+    for row_number, values in enumerate(rows, start=2):
+        if not values or not any(value is not None for value in values):
+            continue
+        entry = {name: _text(values[index]) if index < len(values) else ""
+                 for name, index in positions.items()}
+        code = entry["Mã GRI"]
+        if not re.fullmatch(r"GRI 30[1-8]-\d+", code):
+            raise ValueError(f"Mã GRI không hợp lệ tại dòng {row_number}: {code!r}")
+        for name in required[1:]:
+            if not entry[name]:
+                raise ValueError(f"Ô trống tại dòng {row_number}, cột {name}")
+        entries.append(entry)
+    codes = [entry["Mã GRI"] for entry in entries]
+    if len(entries) != 32 or len(codes) != len(set(codes)):
+        raise ValueError(f"Thư viện cần đúng 32 mã duy nhất; nhận {len(entries)} dòng, {len(set(codes))} mã")
+    return entries
+
+
+def _runtime_record(entry, previous, library_sha256, library_path):
+    code = entry["Mã GRI"]
+    version = entry["Phiên bản tiêu chuẩn"]
+    standard = code.split("-")[0]
+    topic = version.split(":", 1)[-1].strip()
+    # Keep the reviewed operational cues for existing labels. For newly added
+    # labels, the library description is the only normative guidance available.
+    record = copy.deepcopy(previous) if previous else {
+        "gri_code": code,
+        "standard": standard,
+        "version": version,
+        "topic": topic,
+        "title_en": entry["Tên disclosure (EN)"],
+        "title_vi": entry["Mô tả tiếng Việt đã chuẩn hóa"],
+        "description": entry["Mô tả tiếng Việt đã chuẩn hóa"],
+        "reporting_requirements": [],
+        "inclusion_cues": [entry["Tên disclosure (EN)"], entry["Mô tả tiếng Việt đã chuẩn hóa"].split(";")[0]],
+        "exclusion_notes": [],
+    }
+    record.update({
+        "gri_code": code,
+        "standard": standard,
+        "version": version,
+        "topic": topic,
+        "title_en": entry["Tên disclosure (EN)"],
+        "description": entry["Mô tả tiếng Việt đã chuẩn hóa"],
+        "library_anti_confusion_note": entry["Lưu ý chống gán nhầm"],
+        "library_source_url": entry["Nguồn tham khảo (URL)"],
+        "library_status": entry["Trạng thái hiệu lực"],
+        "guidance_scope": "library_summary_not_full_standard" if not previous else previous.get("guidance_scope"),
+        "library_source_file": Path(library_path).name,
+        "library_sha256": library_sha256,
+    })
+    note = entry["Lưu ý chống gán nhầm"]
+    exclusions = list(record.get("exclusion_notes") or [])
+    if note and note not in exclusions:
+        exclusions.append(note)
+    record["exclusion_notes"] = exclusions
+    return record
+
+
+def sync(library_path=F_GRI_LIBRARY, output_path=F_STANDARDS):
+    library_path, output_path = map(Path, (library_path, output_path))
+    entries = read_library(library_path)
+    digest = hashlib.sha256(library_path.read_bytes()).hexdigest()
+    # Keep reviewed enrichment from the existing runtime taxonomy as the workbook
+    # is synchronized; the workbook remains authoritative for code and metadata.
+    previous_rows = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() else []
+    previous_by_code = {row["gri_code"]: row for row in previous_rows}
+    runtime = [_runtime_record(entry, previous_by_code.get(entry["Mã GRI"]), digest, library_path)
+               for entry in entries]
+    serialized = json.dumps(runtime, ensure_ascii=False, indent=1) + "\n"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(serialized, encoding="utf-8")
+    return [row["gri_code"] for row in runtime]
+
+
+def ensure_synced():
+    if not F_GRI_LIBRARY.exists():
+        raise FileNotFoundError(f"Không tìm thấy thư viện GRI chuẩn: {F_GRI_LIBRARY}")
+    expected = hashlib.sha256(F_GRI_LIBRARY.read_bytes()).hexdigest()
+    try:
+        current = json.loads(F_STANDARDS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        current = []
+    if len(current) != 32 or any(row.get("library_sha256") != expected for row in current):
+        sync()
+    return json.loads(F_STANDARDS.read_text(encoding="utf-8"))
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Đồng bộ workbook thư viện nhãn vào kb/gri_env_standards.json")
-    ap.add_argument("library", nargs="?", default="kb/Thu_vien_nhan_GRI_ViGRI_RAG.xlsx")
-    ap.add_argument("--output", default=str(F_STANDARDS))
-    ap.add_argument("--reference", default=str(F_ALL_STANDARDS))
+    ap = argparse.ArgumentParser(description="Đồng bộ taxonomy runtime từ thư viện GRI 32 mã")
+    ap.add_argument("library", nargs="?", default=str(F_GRI_LIBRARY))
     args = ap.parse_args()
-    updated = sync(args.library, args.output, args.reference)
-    print(f"Đã khóa runtime {len(updated)} mã: {', '.join(updated)}")
+    updated = sync(args.library)
+    print(f"Đã đồng bộ {len(updated)} mã từ thư viện chuẩn: {', '.join(updated)}")
 
 
 if __name__ == "__main__":

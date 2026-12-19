@@ -1,0 +1,1219 @@
+{
+  "protocol": {
+    "source_report": "prompt_paired_validation_broad_2026-12-16.json",
+    "split": "validation",
+    "sample_size": 52,
+    "sample_ids_unchanged": true,
+    "method": "offline replay from existing prompt caches; Ollama calls disabled",
+    "scope": "reclassify stage disposition only; no new model inference or model-quality claim",
+    "cache_replay_note": "One legacy cache entry was missing. Ollama requests were disabled, so that block used the evaluator fail-closed fallback; treat the per-stage disposition as diagnostic and do not treat this as a new paired inference run."
+  },
+  "legacy": {
+    "outcome_counts": {
+      "environment_gate_miss": 2,
+      "final_correct": 27,
+      "llm_decision_miss": 15,
+      "postprocessor_removed": 1,
+      "retrieval_miss": 8,
+      "review_pending": 19
+    },
+    "per_code_outcomes": {
+      "GRI 301-1": {
+        "retrieval_miss": 2
+      },
+      "GRI 301-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 301-3": {
+        "postprocessor_removed": 1
+      },
+      "GRI 302-1": {
+        "final_correct": 3,
+        "llm_decision_miss": 1
+      },
+      "GRI 302-3": {
+        "llm_decision_miss": 1,
+        "retrieval_miss": 1
+      },
+      "GRI 302-4": {
+        "llm_decision_miss": 1,
+        "review_pending": 2
+      },
+      "GRI 303-1": {
+        "final_correct": 3,
+        "llm_decision_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 303-2": {
+        "final_correct": 4,
+        "llm_decision_miss": 2,
+        "review_pending": 1
+      },
+      "GRI 303-3": {
+        "review_pending": 3
+      },
+      "GRI 303-4": {
+        "final_correct": 1,
+        "review_pending": 1
+      },
+      "GRI 303-5": {
+        "final_correct": 2
+      },
+      "GRI 304-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 304-3": {
+        "environment_gate_miss": 1
+      },
+      "GRI 305-1": {
+        "llm_decision_miss": 1,
+        "review_pending": 3
+      },
+      "GRI 305-2": {
+        "review_pending": 3
+      },
+      "GRI 305-3": {
+        "review_pending": 1
+      },
+      "GRI 305-4": {
+        "retrieval_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 305-5": {
+        "final_correct": 2,
+        "retrieval_miss": 1
+      },
+      "GRI 305-7": {
+        "retrieval_miss": 2
+      },
+      "GRI 306-1": {
+        "llm_decision_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 306-2": {
+        "final_correct": 8,
+        "llm_decision_miss": 2
+      },
+      "GRI 306-3": {
+        "final_correct": 1,
+        "retrieval_miss": 1
+      },
+      "GRI 306-4": {
+        "final_correct": 2
+      },
+      "GRI 306-5": {
+        "review_pending": 2
+      },
+      "GRI 307-1": {
+        "final_correct": 1
+      },
+      "GRI 308-1": {
+        "environment_gate_miss": 1,
+        "llm_decision_miss": 1
+      }
+    },
+    "details": [
+      {
+        "sample_id": "MCH_2021_BCTN_block_000199",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "final_correct",
+          "GRI 303-2": "final_correct",
+          "GRI 303-3": "review_pending"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000204",
+        "gold_code_stage_outcomes": {
+          "GRI 301-2": "llm_decision_miss",
+          "GRI 303-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000564",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000747",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000144",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000217",
+        "gold_code_stage_outcomes": {
+          "GRI 301-2": "llm_decision_miss",
+          "GRI 303-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000684",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000279",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "review_pending",
+          "GRI 305-2": "review_pending",
+          "GRI 305-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 305-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000321",
+        "gold_code_stage_outcomes": {
+          "GRI 303-3": "review_pending",
+          "GRI 303-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000055",
+        "gold_code_stage_outcomes": {
+          "GRI 308-1": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000090",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "llm_decision_miss",
+          "GRI 302-4": "review_pending",
+          "GRI 305-5": "retrieval_miss",
+          "GRI 305-4": "review_pending"
+        },
+        "review_codes": [
+          "GRI 302-4",
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-4"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000114",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "final_correct",
+          "GRI 302-3": "llm_decision_miss",
+          "GRI 302-4": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000149",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "llm_decision_miss",
+          "GRI 306-2": "final_correct",
+          "GRI 306-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 306-1",
+          "GRI 303-1",
+          "GRI 308-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000572",
+        "gold_code_stage_outcomes": {
+          "GRI 308-1": "environment_gate_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000743",
+        "gold_code_stage_outcomes": {
+          "GRI 301-1": "retrieval_miss",
+          "GRI 302-1": "final_correct",
+          "GRI 302-4": "review_pending"
+        },
+        "review_codes": [
+          "GRI 302-4",
+          "GRI 306-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2021_BCTN_block_000547",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "llm_decision_miss",
+          "GRI 303-2": "final_correct",
+          "GRI 306-1": "llm_decision_miss",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2022_BCTN_block_000641",
+        "gold_code_stage_outcomes": {
+          "GRI 305-7": "retrieval_miss",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000563",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "review_pending",
+          "GRI 303-2": "review_pending",
+          "GRI 306-1": "review_pending",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000566",
+        "gold_code_stage_outcomes": {
+          "GRI 305-7": "retrieval_miss",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 306-1",
+          "GRI 304-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000578",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "final_correct",
+          "GRI 305-2": "review_pending",
+          "GRI 305-4": "retrieval_miss"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 305-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000585",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "llm_decision_miss",
+          "GRI 306-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 301-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000590",
+        "gold_code_stage_outcomes": {
+          "GRI 306-5": "review_pending"
+        },
+        "review_codes": [
+          "GRI 306-5"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000592",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "final_correct",
+          "GRI 306-3": "final_correct"
+        },
+        "review_codes": [
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000711",
+        "gold_code_stage_outcomes": {
+          "GRI 307-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000664",
+        "gold_code_stage_outcomes": {
+          "GRI 302-3": "retrieval_miss",
+          "GRI 305-1": "review_pending"
+        },
+        "review_codes": [
+          "GRI 302-1",
+          "GRI 305-1",
+          "GRI 306-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000688",
+        "gold_code_stage_outcomes": {
+          "GRI 303-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000650",
+        "gold_code_stage_outcomes": {
+          "GRI 304-2": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000678",
+        "gold_code_stage_outcomes": {
+          "GRI 306-5": "review_pending"
+        },
+        "review_codes": [
+          "GRI 306-5",
+          "GRI 306-2",
+          "GRI 307-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000690",
+        "gold_code_stage_outcomes": {
+          "GRI 303-4": "review_pending"
+        },
+        "review_codes": [
+          "GRI 303-4"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2021_BCTN_block_000804",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "final_correct",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-7",
+          "GRI 303-1",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2022_BCTN_block_000288",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2022_BCTN_block_000775",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2024_BCTN_block_000929",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2024_BCTN_block_001173",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2025_BCTN_block_000382",
+        "gold_code_stage_outcomes": {
+          "GRI 303-3": "review_pending",
+          "GRI 303-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001609",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001860",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "llm_decision_miss",
+          "GRI 304-2": "llm_decision_miss",
+          "GRI 306-2": "llm_decision_miss"
+        },
+        "review_codes": [
+          "GRI 305-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_002423",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000759",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "final_correct",
+          "GRI 306-3": "retrieval_miss"
+        },
+        "review_codes": [
+          "GRI 302-1",
+          "GRI 305-5",
+          "GRI 304-2",
+          "GRI 306-1",
+          "GRI 306-4"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000766",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000887",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_001294",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2023_BCTN_block_001282",
+        "gold_code_stage_outcomes": {
+          "GRI 304-3": "environment_gate_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_000959",
+        "gold_code_stage_outcomes": {
+          "GRI 305-3": "review_pending"
+        },
+        "review_codes": [
+          "GRI 305-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002502",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "review_pending",
+          "GRI 305-2": "review_pending"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-5"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002544",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002611",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_000825",
+        "gold_code_stage_outcomes": {
+          "GRI 301-1": "retrieval_miss",
+          "GRI 305-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_001653",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_002853",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_003013",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_003153",
+        "gold_code_stage_outcomes": {
+          "GRI 301-3": "postprocessor_removed"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      }
+    ]
+  },
+  "enriched": {
+    "outcome_counts": {
+      "environment_gate_miss": 2,
+      "final_correct": 27,
+      "llm_decision_miss": 15,
+      "retrieval_miss": 8,
+      "review_pending": 20
+    },
+    "per_code_outcomes": {
+      "GRI 301-1": {
+        "retrieval_miss": 2
+      },
+      "GRI 301-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 301-3": {
+        "review_pending": 1
+      },
+      "GRI 302-1": {
+        "final_correct": 2,
+        "llm_decision_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 302-3": {
+        "llm_decision_miss": 1,
+        "retrieval_miss": 1
+      },
+      "GRI 302-4": {
+        "final_correct": 1,
+        "llm_decision_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 303-1": {
+        "final_correct": 3,
+        "review_pending": 2
+      },
+      "GRI 303-2": {
+        "final_correct": 4,
+        "llm_decision_miss": 2,
+        "review_pending": 1
+      },
+      "GRI 303-3": {
+        "review_pending": 3
+      },
+      "GRI 303-4": {
+        "final_correct": 1,
+        "review_pending": 1
+      },
+      "GRI 303-5": {
+        "final_correct": 2
+      },
+      "GRI 304-2": {
+        "llm_decision_miss": 2
+      },
+      "GRI 304-3": {
+        "environment_gate_miss": 1
+      },
+      "GRI 305-1": {
+        "llm_decision_miss": 2,
+        "review_pending": 2
+      },
+      "GRI 305-2": {
+        "llm_decision_miss": 1,
+        "review_pending": 2
+      },
+      "GRI 305-3": {
+        "review_pending": 1
+      },
+      "GRI 305-4": {
+        "retrieval_miss": 1,
+        "review_pending": 1
+      },
+      "GRI 305-5": {
+        "final_correct": 2,
+        "retrieval_miss": 1
+      },
+      "GRI 305-7": {
+        "retrieval_miss": 2
+      },
+      "GRI 306-1": {
+        "review_pending": 2
+      },
+      "GRI 306-2": {
+        "final_correct": 8,
+        "llm_decision_miss": 2
+      },
+      "GRI 306-3": {
+        "final_correct": 1,
+        "retrieval_miss": 1
+      },
+      "GRI 306-4": {
+        "final_correct": 2
+      },
+      "GRI 306-5": {
+        "review_pending": 2
+      },
+      "GRI 307-1": {
+        "final_correct": 1
+      },
+      "GRI 308-1": {
+        "environment_gate_miss": 1,
+        "llm_decision_miss": 1
+      }
+    },
+    "details": [
+      {
+        "sample_id": "MCH_2021_BCTN_block_000199",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "final_correct",
+          "GRI 303-2": "final_correct",
+          "GRI 303-3": "review_pending"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000204",
+        "gold_code_stage_outcomes": {
+          "GRI 301-2": "llm_decision_miss",
+          "GRI 303-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000564",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2021_BCTN_block_000747",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000144",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000217",
+        "gold_code_stage_outcomes": {
+          "GRI 301-2": "llm_decision_miss",
+          "GRI 303-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2022_BCTN_block_000684",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000279",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "review_pending",
+          "GRI 305-2": "review_pending",
+          "GRI 305-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 305-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2023_BCTN_block_000321",
+        "gold_code_stage_outcomes": {
+          "GRI 303-3": "review_pending",
+          "GRI 303-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000055",
+        "gold_code_stage_outcomes": {
+          "GRI 308-1": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000090",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "llm_decision_miss",
+          "GRI 302-4": "review_pending",
+          "GRI 305-5": "retrieval_miss",
+          "GRI 305-4": "review_pending"
+        },
+        "review_codes": [
+          "GRI 302-4",
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-4"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000114",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "review_pending",
+          "GRI 302-3": "llm_decision_miss",
+          "GRI 302-4": "llm_decision_miss"
+        },
+        "review_codes": [
+          "GRI 302-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2024_BCTN_block_000149",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "llm_decision_miss",
+          "GRI 306-2": "final_correct",
+          "GRI 306-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 306-1",
+          "GRI 303-1",
+          "GRI 308-1",
+          "GRI 301-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000572",
+        "gold_code_stage_outcomes": {
+          "GRI 308-1": "environment_gate_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MCH_2025_BCTN_block_000743",
+        "gold_code_stage_outcomes": {
+          "GRI 301-1": "retrieval_miss",
+          "GRI 302-1": "final_correct",
+          "GRI 302-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 301-2",
+          "GRI 306-1",
+          "GRI 306-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2021_BCTN_block_000547",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "review_pending",
+          "GRI 303-2": "final_correct",
+          "GRI 306-1": "review_pending",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-1",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2022_BCTN_block_000641",
+        "gold_code_stage_outcomes": {
+          "GRI 305-7": "retrieval_miss",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-1",
+          "GRI 305-1",
+          "GRI 306-1",
+          "GRI 307-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000563",
+        "gold_code_stage_outcomes": {
+          "GRI 303-1": "review_pending",
+          "GRI 303-2": "review_pending",
+          "GRI 306-1": "review_pending",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-1",
+          "GRI 303-2",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000566",
+        "gold_code_stage_outcomes": {
+          "GRI 305-7": "retrieval_miss",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000578",
+        "gold_code_stage_outcomes": {
+          "GRI 302-1": "final_correct",
+          "GRI 305-2": "llm_decision_miss",
+          "GRI 305-4": "retrieval_miss"
+        },
+        "review_codes": [
+          "GRI 305-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000585",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "llm_decision_miss",
+          "GRI 306-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 301-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000590",
+        "gold_code_stage_outcomes": {
+          "GRI 306-5": "review_pending"
+        },
+        "review_codes": [
+          "GRI 306-2",
+          "GRI 306-5"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000592",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "final_correct",
+          "GRI 306-3": "final_correct"
+        },
+        "review_codes": [
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2023_BCTN_block_000711",
+        "gold_code_stage_outcomes": {
+          "GRI 307-1": "final_correct"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000664",
+        "gold_code_stage_outcomes": {
+          "GRI 302-3": "retrieval_miss",
+          "GRI 305-1": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2024_BCTN_block_000688",
+        "gold_code_stage_outcomes": {
+          "GRI 303-4": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000650",
+        "gold_code_stage_outcomes": {
+          "GRI 304-2": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000678",
+        "gold_code_stage_outcomes": {
+          "GRI 306-5": "review_pending"
+        },
+        "review_codes": [
+          "GRI 306-2",
+          "GRI 306-5",
+          "GRI 307-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "MPC_2025_BCTN_block_000690",
+        "gold_code_stage_outcomes": {
+          "GRI 303-4": "review_pending"
+        },
+        "review_codes": [
+          "GRI 303-4"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2021_BCTN_block_000804",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "final_correct",
+          "GRI 306-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-1",
+          "GRI 306-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2022_BCTN_block_000288",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-7",
+          "GRI 306-1",
+          "GRI 306-2",
+          "GRI 307-1"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2022_BCTN_block_000775",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2024_BCTN_block_000929",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2024_BCTN_block_001173",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VGS_2025_BCTN_block_000382",
+        "gold_code_stage_outcomes": {
+          "GRI 303-3": "review_pending",
+          "GRI 303-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 303-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001609",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_001860",
+        "gold_code_stage_outcomes": {
+          "GRI 303-2": "llm_decision_miss",
+          "GRI 304-2": "llm_decision_miss",
+          "GRI 306-2": "llm_decision_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2021_BCTN_block_002423",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000759",
+        "gold_code_stage_outcomes": {
+          "GRI 306-2": "final_correct",
+          "GRI 306-3": "retrieval_miss"
+        },
+        "review_codes": [
+          "GRI 302-1",
+          "GRI 304-2"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000766",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_000887",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2022_BCTN_block_001294",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2023_BCTN_block_001282",
+        "gold_code_stage_outcomes": {
+          "GRI 304-3": "environment_gate_miss"
+        },
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_000959",
+        "gold_code_stage_outcomes": {
+          "GRI 305-3": "review_pending"
+        },
+        "review_codes": [
+          "GRI 305-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002502",
+        "gold_code_stage_outcomes": {
+          "GRI 305-1": "review_pending",
+          "GRI 305-2": "review_pending"
+        },
+        "review_codes": [
+          "GRI 305-1",
+          "GRI 305-2",
+          "GRI 305-5"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002544",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2024_BCTN_block_002611",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_000825",
+        "gold_code_stage_outcomes": {
+          "GRI 301-1": "retrieval_miss",
+          "GRI 305-5": "final_correct"
+        },
+        "review_codes": [
+          "GRI 305-3"
+        ],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_001653",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_002853",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_003013",
+        "gold_code_stage_outcomes": {},
+        "review_codes": [],
+        "rejected_codes": []
+      },
+      {
+        "sample_id": "VNM_2025_BCTN_block_003153",
+        "gold_code_stage_outcomes": {
+          "GRI 301-3": "review_pending"
+        },
+        "review_codes": [
+          "GRI 301-2",
+          "GRI 301-3",
+          "GRI 306-2",
+          "GRI 306-4",
+          "GRI 307-1"
+        ],
+        "rejected_codes": []
+      }
+    ]
+  }
+}

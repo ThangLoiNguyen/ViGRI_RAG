@@ -1,0 +1,27 @@
+{
+  "corpus_release_id": "official-2026-12-16-v2",
+  "samples_sha256": "b89bfe36f1c30c38a46178e228e105a9fd0596873c8cd62245d249d1412ab0b5",
+  "queue_sha256": "adc2d635445ea7ccf4f22275bfbb3b38ffc20c2b9584674d7061ef81827956ed",
+  "queue_rows": 542,
+  "issue_counts_nonexclusive": {
+    "evidence_not_in_target": 3,
+    "target_over_5_sentences": 539
+  },
+  "long_targets_with_disclosure_labels": 26,
+  "by_split": {
+    "calibration": 26,
+    "test": 74,
+    "train": 307,
+    "validation": 135
+  },
+  "by_priority": {
+    "FROZEN_TEST_INSPECTION_ONLY": 74,
+    "P1_EXPERT_CHECK_EVIDENCE_SPAN": 2,
+    "P1_REVIEW_DISCLOSURE_BLOCK_BOUNDARY": 22,
+    "P2_REVIEW_LONG_BLOCK_SEGMENTATION": 444
+  },
+  "test_rows_inspection_only": 74,
+  "source_labels_modified": false,
+  "source_corpus_modified": false,
+  "csv_path": "data\\qa\\corpus_quality_adjudication_queue_2026-12-18.csv"
+}

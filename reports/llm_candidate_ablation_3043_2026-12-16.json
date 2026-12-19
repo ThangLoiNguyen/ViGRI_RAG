@@ -1,0 +1,727 @@
+{
+  "protocol": {
+    "model": "gemma4:e2b",
+    "split": "company-held-out test",
+    "split_path": "D:\\FPT Syllabus\\Đồ án AI\\ViGRI_RAG\\data\\processed\\test.jsonl.gz",
+    "target_code": "GRI 304-3",
+    "positive_sample_ids": [
+      "BSR_2025_BCTN_block_000317",
+      "CMX_2021_BCTN_block_000101",
+      "CMX_2022_BCTN_block_000151",
+      "CMX_2023_BCTN_block_000194",
+      "CMX_2024_BCTN_block_000283",
+      "CMX_2025_BCTN_block_000216"
+    ],
+    "304_2_only_control_sample_ids": [
+      "BSR_2022_BCTN_block_001664",
+      "BSR_2024_BCTN_block_001647",
+      "BSR_2024_BCTN_block_001760",
+      "BSR_2024_BCTN_block_001761",
+      "IMP_2023_BCTN_block_001182"
+    ],
+    "sample_ids": [
+      "BSR_2025_BCTN_block_000317",
+      "CMX_2021_BCTN_block_000101",
+      "CMX_2022_BCTN_block_000151",
+      "CMX_2023_BCTN_block_000194",
+      "CMX_2024_BCTN_block_000283",
+      "CMX_2025_BCTN_block_000216",
+      "BSR_2022_BCTN_block_001664",
+      "BSR_2024_BCTN_block_001647",
+      "BSR_2024_BCTN_block_001760",
+      "BSR_2024_BCTN_block_001761",
+      "IMP_2023_BCTN_block_001182"
+    ],
+    "environment_gate_kept_ids": [
+      "BSR_2022_BCTN_block_001664",
+      "BSR_2024_BCTN_block_001647",
+      "BSR_2024_BCTN_block_001760",
+      "BSR_2024_BCTN_block_001761",
+      "BSR_2025_BCTN_block_000317",
+      "CMX_2021_BCTN_block_000101",
+      "CMX_2022_BCTN_block_000151",
+      "CMX_2023_BCTN_block_000194",
+      "CMX_2024_BCTN_block_000283",
+      "CMX_2025_BCTN_block_000216",
+      "IMP_2023_BCTN_block_001182"
+    ],
+    "baseline_candidate_min_score": 0.05,
+    "baseline_candidate_max_extra": 3,
+    "fused_candidates_from_production_prepare_blocks": true,
+    "prompt_variant": "legacy",
+    "temperature": 0,
+    "cache_policy": "separate fresh arm directories; prompt/model cache cannot cross arms",
+    "same_rows_and_all_other_runtime_settings": true,
+    "test_used_for_policy_tuning": false,
+    "limitation": "small targeted cohort; not a corpus-wide or production estimate"
+  },
+  "arms": {
+    "baseline_only": {
+      "details": [
+        {
+          "sample_id": "BSR_2025_BCTN_block_000317",
+          "truth_labels": [
+            "GRI 303-2",
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 303-2",
+            "GRI 306-2",
+            "GRI 303-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 75.65518569946289,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2025_BCTN_block_000317\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 303\",\n    \"GRI 306\",\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 303\",\n    \"GRI 306\",\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 303\": [\n      \"Khai thác, xử lý và cung cấp nước, thoát nước và xử lý nước thải\"\n    ],\n    \"GRI 306\": [\n      \"Xử lý ô nhiễm và hoạt động quản lý chất thải khác\"\n    ],\n    \"GRI 304\": [\n      \"Trồng rừng, chăm sóc rừng và ươm giống cây lâm nghiệp\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Khai thác, xử lý và cung cấp nước, thoát nước và xử lý nước thải\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Xử lý ô nhiễm và hoạt động quản lý chất thải khác\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Khai thác, xử lý và cung cấp nước, thoát nước và xử lý nước thải\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn liệt kê phạm vi hoạt động và dịch vụ môi trường (quản lý chất thải, xử lý nước, trồng rừng) nhưng không cung cấp kết quả, số liệu hoặc biện pháp cụ thể đã thực hiện, do đó được phân loại là ENV.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2021_BCTN_block_000101",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 306-2",
+            "GRI 306-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 63.444812059402466,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2021_BCTN_block_000101\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\",\n    \"GRI 306\",\n    \"GRI 307\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\",\n    \"GRI 306-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa vào thị trường trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ],\n    \"GRI 306-2\": [\n      \"cần tuân thủ cơ chế quản trị môi trường dựa vào thị trường\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"cần tuân thủ cơ chế quản trị môi trường dựa vào thị trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến các yêu cầu bắt buộc về bảo vệ rừng ngập mặn (GRI 304-2) và việc tuân thủ cơ chế quản trị môi trường (GRI 306-2), nhưng không nêu kết quả hoặc số liệu cụ thể, do đó được phân loại là ENV.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2022_BCTN_block_000151",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 306-2",
+            "GRI 304-2",
+            "GRI 308-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 63.643351793289185,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2022_BCTN_block_000151\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"Chứng nhận hữu cơ của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ\"\n    ],\n    \"GRI 304\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn mô tả các chứng nhận và yêu cầu tuân thủ tiêu chuẩn môi trường (quản trị môi trường, bảo vệ rừng ngập mặn) mà không nêu kết quả hoặc số liệu cụ thể, do đó được phân loại là ENV. Nội dung liên quan đến chuỗi sản xuất hữu cơ (GRI 301\"\n}"
+        },
+        {
+          "sample_id": "CMX_2023_BCTN_block_000194",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 306-2",
+            "GRI 308-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 63.068557024002075,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2023_BCTN_block_000194\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n    ],\n    \"GRI 304\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n    ],\n    \"GRI 308\": [\n      \"doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn chỉ nêu các yêu cầu, tiêu chuẩn và trách nhiệm tuân thủ (bảo vệ rừng ngập mặn, tuân thủ tiêu chuẩn hữu cơ), không có số liệu kết quả hoặc biện pháp đã thực hiện, do đó được phân loại là ENV.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2024_BCTN_block_000283",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 306-2",
+            "GRI 308-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 65.78042578697205,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2024_BCTN_block_000283\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"evidence\": {\n    \"GRI 304\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ],\n    \"GRI 308\": [\n      \"ngoài việc tuân thủ các tiêu chuẩn hữu cơ, doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"ngoài việc tuân thủ các tiêu chuẩn hữu cơ, doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến các yêu cầu về bảo vệ rừng ngập mặn (liên quan đến đa dạng sinh học) và các tiêu chuẩn/quản trị môi trường đối với nhà cung cấp (liên quan đến GRI 304 và GRI 308).\"\n}"
+        },
+        {
+          "sample_id": "CMX_2025_BCTN_block_000216",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 306-2",
+            "GRI 308-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 67.92668128013611,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2025_BCTN_block_000216\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308-1\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"chuỗi sản xuất hữu cơ\"\n    ],\n    \"GRI 304\": [\n      \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ],\n    \"GRI 308-1\": [\n      \"tuân thủ các tiêu chuẩn hữu cơ\",\n      \"Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"tuân thủ các tiêu chuẩn hữu cơ\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến các yêu cầu tuân thủ tiêu chuẩn hữu cơ, bảo vệ rừng ngập mặn (liên quan đến đa dạng sinh học) và chứng nhận nhà cung cấp, do đó gán các mã GRI 301, GRI 304 và GRI 308-1.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2022_BCTN_block_001664",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-2",
+            "GRI 306-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "ENV: «Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu Môi trường Dầu khí (CPSE) năm 2017 cho Báo cáo Đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [
+            "GRI 304-2"
+          ],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 59.92116832733154,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2022_BCTN_block_001664\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu Môi trường Dầu khí (CPSE) năm 2017 cho Báo cáo Đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu Môi trường Dầu khí (CPSE) năm 2017 cho Báo cáo Đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉa_\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn có nêu kết quả phân tích và chỉ số đa dạng sinh học (Hs, J) xung quanh nhà máy, khớp với yêu cầu của GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001647",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-1",
+            "GRI 307-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền, đòi hỏi các công ty phải tuân thủ nghiêm ngặt các quy định về bảo vệ môi trường.»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 60.58017063140869,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001647\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền, đòi hỏi các công ty phải tuân thủ nghiêm ngặt các quy định về bảo vệ môi trường.\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền, đòi hỏi các công ty phải tuân thủ nghiêm ngặt các quy định về bảo vệ môi trường.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 307-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn chỉ nêu yêu cầu tuân thủ quy định về bảo vệ môi trường do tác động của khai thác dầu thô, không có kết quả, số liệu hoặc hành động cụ thể, do đó được phân loại là ENV.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001760",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-2",
+            "GRI 306-2"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "ENV: «Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [
+            "GRI 304-2"
+          ],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 66.84433174133301,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001760\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉa_\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉa_\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉa_\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn cung cấp kết quả đánh giá về chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) của quần xã sinh vật biển, hỗ trợ cho GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001761",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 307-1",
+            "GRI 306-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng»",
+          "evidence_contains_target_quote": true,
+          "needs_review": false,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 57.70317554473877,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001761\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 307-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 1.0,\n  \"reason\": \"Đoạn văn khẳng định không có sự cố tiêu cực nào ảnh hưởng đến đa dạng sinh học, hỗ trợ mã GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "IMP_2023_BCTN_block_001182",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-2",
+            "GRI 302-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 50.971200466156006,
+          "_raw_model_output": "{\n  \"block_id\": \"IMP_2023_BCTN_block_001182\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 1.0,\n  \"reason\": \"Đoạn văn là một khẳng định chung về việc không gây tác động đến môi trường và đa dạng sinh học, không có số liệu hoặc kết quả cụ thể, do đó được phân loại là ENV và khớp với GRI 304-2.\"\n}"
+        }
+      ],
+      "metrics": {
+        "records": 11,
+        "target_support": 6,
+        "candidate_recall_304_3": 0.0,
+        "final_precision_304_3": 0.0,
+        "final_recall_304_3": 0.0,
+        "final_f1_304_3": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "review_required": 10,
+        "uncached_calls": 11,
+        "latency_seconds": 695.5390603542328,
+        "arm": "baseline_only"
+      }
+    },
+    "baseline_plus_retriever": {
+      "details": [
+        {
+          "sample_id": "BSR_2025_BCTN_block_000317",
+          "truth_labels": [
+            "GRI 303-2",
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 303-2",
+            "GRI 306-2",
+            "GRI 303-1",
+            "GRI 304-3",
+            "GRI 304-2",
+            "GRI 303-3",
+            "GRI 306-1"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [
+            "GRI 306-2",
+            "GRI 303-1"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 306-2: «hoạt động quản lý chất thải khác»\nGRI 303-1: «Khai thác, xử lý và cung cấp nước»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 82.43615865707397,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2025_BCTN_block_000317\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 303\",\n    \"GRI 304\",\n    \"GRI 306\"\n  ],\n  \"gri_codes\": [\n    \"GRI 303\",\n    \"GRI 304\",\n    \"GRI 306\"\n  ],\n  \"evidence\": {\n    \"GRI 303-2\": [\n      \"xử lý và xử lý nước thải\"\n    ],\n    \"GRI 306-2\": [\n      \"hoạt động quản lý chất thải khác\"\n    ],\n    \"GRI 303-1\": [\n      \"Khai thác, xử lý và cung cấp nước\"\n    ],\n    \"GRI 304-3\": [\n      \"Trồng rừng, chăm sóc rừng và ươm giống cây lâm nghiệp\"\n    ],\n    \"GRI 304-2\": [\n      \"Xử lý ô nhiễm và hoạt động quản lý chất thải khác\"\n    ],\n    \"GRI 306-1\": [\n      \"hoạt động quản lý chất thải khác\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"xử lý và xử lý nước thải\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"hoạt động quản lý chất thải khác\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Khai thác, xử lý và cung cấp nước\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Trồng rừng, chăm sóc rừng và ươm giống cây lâm nghiệp\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Xử lý ô nhiễm và hoạt động quản lý chất thải khác\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"hoạt động quản lý chất thải khác\"\n      ],\n      \"context_evidence\": []\n    },\n  \t{\n    \"code\": \"GRI 303-3\",\n    \"status\": \"INSUFFICIENT\",\n    \"evidence\": [],\n    \"context_evidence\": []\n  }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn liệt kê các hoạt động về quản lý nước (303), chất thải (306) và trồng rừng (304) nhưng không cung cấp kết quả hay số liệu, chỉ là phạm vi hoạt động, do đó được gán nhãn ENV.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2021_BCTN_block_000101",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 306-1",
+            "GRI 306-2",
+            "GRI 308-1",
+            "GRI 304-2",
+            "GRI 304-3",
+            "GRI 305-1",
+            "GRI 303-1",
+            "GRI 301-2"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "GRI 304: «bảo vệ rừng ngập mặn là một yêu cầu bắt buộc»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 83.92770552635193,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2021_BCTN_block_000101\",\n  \"level\": \"STANDARD\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"chứng nhận hữu cơ của hiệp hội Naturland Đức\"\n    ],\n    \"GRI 304\": [\n      \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 301-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"chứng nhận hữu cơ của hiệp hội Naturland Đức\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 301-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến chứng nhận hữu cơ (GRI 301) và yêu cầu bảo vệ rừng ngập mặn (GRI 304), do đó được phân loại là STANDARD.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2022_BCTN_block_000151",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 308-1",
+            "GRI 304-2",
+            "GRI 306-1",
+            "GRI 306-2",
+            "GRI 304-3",
+            "GRI 305-1",
+            "GRI 303-1",
+            "GRI 302-4"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 83.73184537887573,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2022_BCTN_block_000151\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"Chứng nhận hữu cơ của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ\"\n    ],\n    \"GRI 304\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ],\n    \"GRI 308\": [\n      \"Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ, giúp người nuôi tôm được hưởng lợi từ việc xuất khẩu tôm được cấp chứng nhận này\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-4\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn mô tả các chứng nhận hữu cơ và yêu cầu quản trị môi trường bắt buộc (bảo vệ rừng ngập mặn), không cung cấp số liệu kết quả hoặc biện pháp thực hiện cụ thể, do đó được phân loại là ENV và áp dụng các mã liên quan đến tiêu chuẩn, đaD\"\n}"
+        },
+        {
+          "sample_id": "CMX_2023_BCTN_block_000194",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 308-1",
+            "GRI 304-2",
+            "GRI 306-1",
+            "GRI 306-2",
+            "GRI 304-3",
+            "GRI 305-1",
+            "GRI 303-1",
+            "GRI 302-4"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 80.16720294952393,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2023_BCTN_block_000194\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n    ],\n    \"GRI 304\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-4\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến các chứng nhận hữu cơ và yêu cầu bảo vệ rừng ngập mặn, đây là các yêu cầu môi trường chung, không có số liệu kết quả cụ thể nên được gán nhãn ENV.\"\n}"
+        },
+        {
+          "sample_id": "CMX_2024_BCTN_block_000283",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 308-1",
+            "GRI 304-2",
+            "GRI 306-1",
+            "GRI 304-3",
+            "GRI 306-2",
+            "GRI 305-1",
+            "GRI 302-4",
+            "GRI 303-1"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "ENV: «Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ. Đối với tôm, ngoài việc tuân thủ các tiêu chuẩn hữu cơ, doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường, trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc. Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ, giúp người nuôi tôm được hưởng lợi từ việc xuất khẩu tôm được cấp chứng nhận này.»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [
+            "GRI 304-3"
+          ],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 87.0619285106659,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2024_BCTN_block_000283\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-3\"\n  ],\n  \"evidence\": {\n    \"GRI 304-3\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"tuân thủ các tiêu chuẩn hữu cơ\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-4\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn có đề cập rõ ràng đến yêu cầu bảo vệ rừng ngập mặn, khớp với GRI 304-3 (Sinh cảnh được bảo vệ hoặc phục hồi).\"\n}"
+        },
+        {
+          "sample_id": "CMX_2025_BCTN_block_000216",
+          "truth_labels": [
+            "GRI 304-3"
+          ],
+          "candidate_codes": [
+            "GRI 308-1",
+            "GRI 304-2",
+            "GRI 306-1",
+            "GRI 304-3",
+            "GRI 306-2",
+            "GRI 305-1",
+            "GRI 303-1",
+            "GRI 302-4"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "ENV: «Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ. Đối với tôm, ngoài việc tuân thủ các tiêu chuẩn hữu cơ, doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường, trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc. Tôm sinh thái được cấp chứng nhận Naturland, Bio Suisse khi xuất khẩu vào thị trường Thụy Sĩ, giúp người nuôi tôm được hưởng lợi từ việc xuất khẩu tôm được cấp chứng nhận này.»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [
+            "GRI 304-3",
+            "GRI 308-1"
+          ],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 89.76859045028687,
+          "_raw_model_output": "{\n  \"block_id\": \"CMX_2025_BCTN_block_000216\",\n  \"level\": \"STANDARD\",\n  \"selected_standards\": [\n    \"GRI 301\",\n    \"GRI 304\",\n    \"GRI 308\"\n  ],\n  \"gri_codes\": [\n    \"GRI 301\",\n    \"GRI 304-3\",\n    \"GRI 308-1\"\n  ],\n  \"evidence\": {\n    \"GRI 301\": [\n      \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n    ],\n    \"GRI 304-3\": [\n      \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n    ],\n    \"GRI 308-1\": [\n      \"doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"doanh nghiệp nuôi tôm còn cần tuân thủ cơ chế quản trị môi trường dựa trên yêu cầu thị trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"trong đó bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"bảo vệ rừng ngập mặn là một yêu cầu bắt buộc.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-4\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Chứng nhận NATURLAND của hiệp hội Naturland Đức cho chuỗi sản xuất hữu cơ.\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn đề cập đến chứng nhận hữu cơ (GRI 301), yêu cầu quản trị môi trường dựa trên thị trường (GRI 308-1) và yêu cầu bảo vệ rừng ngập mặn (GRI 304-3). Nội dung này là yêu cầu và tiêu chuẩn, không phải kết quả hoặc số liệu cụ thể.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2022_BCTN_block_001664",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-2",
+            "GRI 306-2",
+            "GRI 308-1",
+            "GRI 306-1",
+            "GRI 302-1",
+            "GRI 304-1",
+            "GRI 305-7"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu Môi trường Dầu khí (CPSE) năm 2017 cho Báo cáo Đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).»",
+          "evidence_contains_target_quote": true,
+          "needs_review": false,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 87.01993179321289,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2022_BCTN_block_001664\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu Môi trường Dầu khí (CPSE) năm 2017 cho Báo cáo Đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-7\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn có đề cập đến kết quả phân tích và chỉ số đa dạng sinh học (Hs, J) của quần xã sinh vật biển xung quanh nhà máy, khớp với yêu cầu của GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001647",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 307-1",
+            "GRI 303-1",
+            "GRI 306-1",
+            "GRI 303-2",
+            "GRI 306-2"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 83.70330286026001,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001647\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 307-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"đòi hỏi các công ty phải tuân thủ nghiêm ngặt các quy định về bảo vệ môi trường\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Việc khai thác dầu thô có thể ảnh hưởng đến hệ sinh thái biển và đất liền\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn nêu rõ tác động tiềm tàng của hoạt động khai thác dầu thô đến hệ sinh thái biển và đất liền, phù hợp với định nghĩa của GRI 304-2. Tuy nhiên, đây là tuyên bố về tác động và yêu cầu tuân thủ, không phải là kết quả đo lường hay biện/\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001760",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 303-2",
+            "GRI 306-2",
+            "GRI 308-1",
+            "GRI 302-1",
+            "GRI 304-1",
+            "GRI 306-1"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [],
+          "target_final_predicted": false,
+          "evidence": "ENV: «Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao (Trích Báo cáo đánh giá tác động môi trường năm 2019).»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [
+            "GRI 304-2"
+          ],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 120.58220052719116,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001760\",\n  \"level\": \"DISCLOSURE\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) và chỉ số cân bằng (J) ở mức cao\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Theo kết quả phân tích, đánh giá về đa dạng sinh học của Trung tâm Nghiên cứu môi trường Dầu khí (CPSE) năm 2017 cho báo cáo đánh giá tác động môi trường của Dự án NCMR Nhà máy và dữ liệu quan trắc qua các năm trước đó, các quần xã sinh vật biển xung quanh Nhà máy lọc dầu Dung Quất có chỉ số đa dạng sinh học (Hs) vàỉsố\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn cung cấp kết quả đánh giá về chỉ số đa dạng sinh học (Hs và J) xung quanh nhà máy, phù hợp với yêu cầu của GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "BSR_2024_BCTN_block_001761",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 307-1",
+            "GRI 308-2",
+            "GRI 304-1",
+            "GRI 305-7",
+            "GRI 306-1",
+            "GRI 303-2"
+          ],
+          "target_candidate_present": false,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 107.49410033226013,
+          "_raw_model_output": "{\n  \"block_id\": \"BSR_2024_BCTN_block_001761\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304-2\"\n  ],\n  \"evidence\": {\n    \"GRI 304-2\": [\n      \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 307-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 308-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 305-7\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [\n        \"Trong nhiều năm qua, không có sự cố đánh tiếc nào xảy ra có tác động tiêu cực đến đa dạng sinh học của vùng\"\n      ],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn là một khẳng định chung về việc không có tác động tiêu cực đến đa dạng sinh học, không phải là số liệu hoặc biện pháp cụ thể, do đó được phân loại là ENV và hỗ trợ GRI 304-2.\"\n}"
+        },
+        {
+          "sample_id": "IMP_2023_BCTN_block_001182",
+          "truth_labels": [
+            "GRI 304-2"
+          ],
+          "candidate_codes": [
+            "GRI 304-2",
+            "GRI 307-1",
+            "GRI 306-1",
+            "GRI 304-1",
+            "GRI 303-2",
+            "GRI 302-1",
+            "GRI 304-3",
+            "GRI 306-2"
+          ],
+          "target_candidate_present": true,
+          "predicted_labels": [
+            "GRI 304-2"
+          ],
+          "target_final_predicted": false,
+          "evidence": "GRI 304-2: «Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.»",
+          "evidence_contains_target_quote": true,
+          "needs_review": true,
+          "review_codes": [],
+          "rejected_codes": [],
+          "source": "llm:gemma4:e2b",
+          "structured_output_attempts": 1,
+          "structured_output_failures": [],
+          "latency_seconds": 74.29696726799011,
+          "_raw_model_output": "{\n  \"block_id\": \"IMP_2023_BCTN_block_001182\",\n  \"level\": \"ENV\",\n  \"selected_standards\": [\n    \"GRI 304\"\n  ],\n  \"gri_codes\": [\n    \"GRI 304\"\n  ],\n  \"evidence\": {\n    \"GRI 304\": [\n      \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n    ]\n  },\n  \"candidate_assessments\": [\n    {\n      \"code\": \"GRI 304-2\",\n      \"status\": \"SUPPORTED\",\n      \"evidence\": [\n        \"Không có bất kỳ sự tác động nào làm thay đổi hiện trạng môi trường đất, không khí, hệ sinh thái trên cạn hoặc làm mất đa dạng sinh học.\"\n      ],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 307-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 303-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 302-1\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 304-3\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    },\n    {\n      \"code\": \"GRI 306-2\",\n      \"status\": \"INSUFFICIENT\",\n      \"evidence\": [],\n      \"context_evidence\": []\n    }\n  ],\n  \"decision\": \"YES\",\n  \"confidence\": 0.95,\n  \"reason\": \"Đoạn văn là một khẳng định chung về việc không gây tác động tiêu cực đến môi trường và đa dạng sinh học, không cung cấp số liệu hoặc biện pháp cụ thể, do đó được phân loại là ENV và gán GRI 304-2.\"\n}"
+        }
+      ],
+      "metrics": {
+        "records": 11,
+        "target_support": 6,
+        "candidate_recall_304_3": 1.0,
+        "final_precision_304_3": 0.0,
+        "final_recall_304_3": 0.0,
+        "final_f1_304_3": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "review_required": 10,
+        "uncached_calls": 11,
+        "latency_seconds": 980.1899342536926,
+        "arm": "baseline_plus_retriever"
+      }
+    }
+  },
+  "paired": {
+    "target_code": "GRI 304-3",
+    "candidate_additions": 7,
+    "final_target_wins": 0,
+    "final_target_regressions": 0,
+    "target_prediction_ties": 11,
+    "all_ids": [
+      "BSR_2022_BCTN_block_001664",
+      "BSR_2024_BCTN_block_001647",
+      "BSR_2024_BCTN_block_001760",
+      "BSR_2024_BCTN_block_001761",
+      "BSR_2025_BCTN_block_000317",
+      "CMX_2021_BCTN_block_000101",
+      "CMX_2022_BCTN_block_000151",
+      "CMX_2023_BCTN_block_000194",
+      "CMX_2024_BCTN_block_000283",
+      "CMX_2025_BCTN_block_000216",
+      "IMP_2023_BCTN_block_001182"
+    ]
+  },
+  "complete": true
+}

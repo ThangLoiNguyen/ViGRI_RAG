@@ -1,0 +1,646 @@
+{
+  "protocol": {
+    "kind": "GroupKFold diagnostic",
+    "group": "company_id",
+    "folds": 3,
+    "records": 100658,
+    "companies": 16,
+    "evaluation_label_vocabulary_size": 28,
+    "unseen_gold_labels_counted_as_false_negatives": true,
+    "data_splits": [
+      "train",
+      "calibration"
+    ],
+    "validation_records_used_for_cv": false,
+    "test_records_used_for_cv": false,
+    "candidate_metrics_included": false,
+    "threshold_source": "locked baseline report selected on separate validation split",
+    "external_holdout_used": false,
+    "note": "Diagnostic stability only; not a replacement for locked final test."
+  },
+  "aggregate": {
+    "environment_f1": {
+      "mean": 0.7194294046161337,
+      "std": 0.027908933203967232,
+      "min": 0.684931506849315,
+      "max": 0.7532851026133176
+    },
+    "environment_recall": {
+      "mean": 0.8228200731601968,
+      "std": 0.04675244650445947,
+      "min": 0.759493670886076,
+      "max": 0.8709457152611813
+    },
+    "multilabel_micro_f1": {
+      "mean": 0.47082854311096606,
+      "std": 0.011204707130925874,
+      "min": 0.4629032258064516,
+      "max": 0.48667439165701043
+    },
+    "multilabel_macro_f1_supported": {
+      "mean": 0.23607014824926884,
+      "std": 0.027887210436455447,
+      "min": 0.20827427210057192,
+      "max": 0.27419795860424334
+    },
+    "exact_match_disclosure": {
+      "mean": 0.37226905177583297,
+      "std": 0.023481659844622513,
+      "min": 0.3391167192429022,
+      "max": 0.3905109489051095
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_records": 67496,
+      "heldout_records": 33162,
+      "train_companies": 12,
+      "heldout_companies": [
+        "BAF",
+        "NKG",
+        "QNS",
+        "SBT"
+      ],
+      "model_label_count": 28,
+      "train_missing_development_labels": [],
+      "heldout_gold_labels_unseen_to_model": [],
+      "environment": {
+        "precision": 0.6237006237006237,
+        "recall": 0.759493670886076,
+        "f1": 0.684931506849315,
+        "f2": 0.727802037845706
+      },
+      "multilabel": {
+        "micro_precision": 0.5570291777188329,
+        "micro_recall": 0.43209876543209874,
+        "micro_f1": 0.48667439165701043,
+        "macro_f1": 0.23502682166078,
+        "macro_f1_supported": 0.27419795860424334,
+        "exact_match": 0.867631103074141,
+        "exact_match_disclosure_blocks": 0.3871794871794872,
+        "disclosure_blocks": 390,
+        "hamming_loss": 0.005722035649702919,
+        "samples_jaccard": 0.06329113924050633,
+        "per_label": {
+          "GRI 301-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "GRI 301-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "GRI 301-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 302-1": {
+            "precision": 0.5,
+            "recall": 0.5476190476190477,
+            "f1": 0.5227272727272727,
+            "support": 42
+          },
+          "GRI 302-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 302-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 21
+          },
+          "GRI 302-4": {
+            "precision": 0.7272727272727273,
+            "recall": 0.36363636363636365,
+            "f1": 0.48484848484848486,
+            "support": 22
+          },
+          "GRI 302-5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 303-1": {
+            "precision": 0.7142857142857143,
+            "recall": 0.40540540540540543,
+            "f1": 0.5172413793103449,
+            "support": 74
+          },
+          "GRI 303-2": {
+            "precision": 0.638095238095238,
+            "recall": 0.6836734693877551,
+            "f1": 0.6600985221674877,
+            "support": 98
+          },
+          "GRI 303-3": {
+            "precision": 0.6666666666666666,
+            "recall": 0.35294117647058826,
+            "f1": 0.46153846153846156,
+            "support": 17
+          },
+          "GRI 303-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "GRI 303-5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 304-2": {
+            "precision": 0.5384615384615384,
+            "recall": 0.3888888888888889,
+            "f1": 0.45161290322580644,
+            "support": 36
+          },
+          "GRI 304-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 305-1": {
+            "precision": 0.38095238095238093,
+            "recall": 0.8888888888888888,
+            "f1": 0.5333333333333333,
+            "support": 9
+          },
+          "GRI 305-2": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "support": 5
+          },
+          "GRI 305-3": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "support": 3
+          },
+          "GRI 305-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "GRI 305-5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "GRI 305-7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 306-1": {
+            "precision": 0.6,
+            "recall": 0.2,
+            "f1": 0.3,
+            "support": 15
+          },
+          "GRI 306-2": {
+            "precision": 0.425,
+            "recall": 0.4594594594594595,
+            "f1": 0.44155844155844154,
+            "support": 74
+          },
+          "GRI 306-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "GRI 306-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "GRI 306-5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 307-1": {
+            "precision": 0.6363636363636364,
+            "recall": 0.6363636363636364,
+            "f1": 0.6363636363636364,
+            "support": 11
+          },
+          "GRI 308-1": {
+            "precision": 0.75,
+            "recall": 0.46153846153846156,
+            "f1": 0.5714285714285714,
+            "support": 13
+          }
+        }
+      },
+      "fit_and_score_seconds": 295.75
+    },
+    {
+      "fold": 2,
+      "train_records": 66884,
+      "heldout_records": 33774,
+      "train_companies": 10,
+      "heldout_companies": [
+        "DPM",
+        "HPG",
+        "NTP",
+        "SAB",
+        "TLG",
+        "VCS"
+      ],
+      "model_label_count": 25,
+      "train_missing_development_labels": [],
+      "heldout_gold_labels_unseen_to_model": [
+        "GRI 301-3",
+        "GRI 302-5",
+        "GRI 306-5"
+      ],
+      "environment": {
+        "precision": 0.6636316337148803,
+        "recall": 0.8709457152611813,
+        "f1": 0.7532851026133176,
+        "f2": 0.8197300771208226
+      },
+      "multilabel": {
+        "micro_precision": 0.6478555304740407,
+        "micro_recall": 0.3601003764115433,
+        "micro_f1": 0.4629032258064516,
+        "macro_f1": 0.20961405589706325,
+        "macro_f1_supported": 0.22573821404299121,
+        "exact_match": 0.8139296688289519,
+        "exact_match_disclosure_blocks": 0.3391167192429022,
+        "disclosure_blocks": 634,
+        "hamming_loss": 0.008120762815197776,
+        "samples_jaccard": 0.08410151359963582,
+        "per_label": {
+          "GRI 301-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "GRI 301-2": {
+            "precision": 0.6,
+            "recall": 0.23076923076923078,
+            "f1": 0.3333333333333333,
+            "support": 13
+          },
+          "GRI 302-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "GRI 302-2": {
+            "precision": 0.7959183673469388,
+            "recall": 0.4482758620689655,
+            "f1": 0.5735294117647058,
+            "support": 87
+          },
+          "GRI 302-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 302-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "GRI 303-1": {
+            "precision": 0.2702702702702703,
+            "recall": 0.30303030303030304,
+            "f1": 0.2857142857142857,
+            "support": 33
+          },
+          "GRI 303-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 303-3": {
+            "precision": 0.47058823529411764,
+            "recall": 0.2,
+            "f1": 0.2807017543859649,
+            "support": 40
+          },
+          "GRI 303-4": {
+            "precision": 0.7674418604651163,
+            "recall": 0.6513157894736842,
+            "f1": 0.7046263345195729,
+            "support": 152
+          },
+          "GRI 303-5": {
+            "precision": 0.6666666666666666,
+            "recall": 0.13333333333333333,
+            "f1": 0.2222222222222222,
+            "support": 30
+          },
+          "GRI 304-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "GRI 304-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 20
+          },
+          "GRI 305-1": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "GRI 305-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 305-3": {
+            "precision": 0.26785714285714285,
+            "recall": 0.375,
+            "f1": 0.3125,
+            "support": 40
+          },
+          "GRI 305-4": {
+            "precision": 0.6,
+            "recall": 0.3333333333333333,
+            "f1": 0.42857142857142855,
+            "support": 18
+          },
+          "GRI 305-5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          },
+          "GRI 305-7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "GRI 306-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "GRI 306-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "GRI 306-3": {
+            "precision": 1.0,
+            "recall": 0.0967741935483871,
+            "f1": 0.17647058823529413,
+            "support": 31
+          },
+          "GRI 306-4": {
+            "precision": 0.7798165137614679,
+            "recall": 0.4336734693877551,
+            "f1": 0.5573770491803278,
+            "support": 196
+          },
+          "GRI 307-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "GRI 308-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 23
+          }
+        }
+      },
+      "fit_and_score_seconds": 256.18
+    },
+    {
+      "fold": 3,
+      "train_records": 66936,
+      "heldout_records": 33722,
+      "train_companies": 10,
+      "heldout_companies": [
+        "DBC",
+        "DQC",
+        "PAN",
+        "PLX",
+        "TNG",
+        "VGT"
+      ],
+      "model_label_count": 25,
+      "train_missing_development_labels": [
+        "GRI 302-2",
+        "GRI 304-3"
+      ],
+      "heldout_gold_labels_unseen_to_model": [
+        "GRI 302-2",
+        "GRI 302-5",
+        "GRI 304-3"
+      ],
+      "environment": {
+        "precision": 0.6312279325225578,
+        "recall": 0.8380208333333333,
+        "f1": 0.7200716043857687,
+        "f2": 0.7864893929025321
+      },
+      "multilabel": {
+        "micro_precision": 0.45614035087719296,
+        "micro_recall": 0.46987951807228917,
+        "micro_f1": 0.4629080118694362,
+        "macro_f1": 0.18595917151836777,
+        "macro_f1_supported": 0.20827427210057192,
+        "exact_match": 0.8453125,
+        "exact_match_disclosure_blocks": 0.3905109489051095,
+        "disclosure_blocks": 274,
+        "hamming_loss": 0.006733630952380953,
+        "samples_jaccard": 0.0671875,
+        "per_label": {
+          "GRI 301-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 301-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          },
+          "GRI 301-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "GRI 302-1": {
+            "precision": 0.38333333333333336,
+            "recall": 0.8846153846153846,
+            "f1": 0.5348837209302325,
+            "support": 26
+          },
+          "GRI 302-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "GRI 302-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "GRI 303-1": {
+            "precision": 0.25,
+            "recall": 0.2413793103448276,
+            "f1": 0.24561403508771928,
+            "support": 29
+          },
+          "GRI 303-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 303-3": {
+            "precision": 0.23076923076923078,
+            "recall": 0.42857142857142855,
+            "f1": 0.3,
+            "support": 14
+          },
+          "GRI 303-4": {
+            "precision": 0.6470588235294118,
+            "recall": 0.5116279069767442,
+            "f1": 0.5714285714285714,
+            "support": 86
+          },
+          "GRI 303-5": {
+            "precision": 0.5,
+            "recall": 0.4166666666666667,
+            "f1": 0.45454545454545453,
+            "support": 12
+          },
+          "GRI 304-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "GRI 305-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "GRI 305-2": {
+            "precision": 0.5714285714285714,
+            "recall": 0.8,
+            "f1": 0.6666666666666666,
+            "support": 5
+          },
+          "GRI 305-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "GRI 305-4": {
+            "precision": 0.4,
+            "recall": 0.9090909090909091,
+            "f1": 0.5555555555555556,
+            "support": 11
+          },
+          "GRI 305-5": {
+            "precision": 0.5,
+            "recall": 0.8571428571428571,
+            "f1": 0.631578947368421,
+            "support": 7
+          },
+          "GRI 305-7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 306-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 306-2": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "GRI 306-3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "GRI 306-4": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "GRI 306-5": {
+            "precision": 0.4731182795698925,
+            "recall": 0.6470588235294118,
+            "f1": 0.546583850931677,
+            "support": 68
+          },
+          "GRI 307-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "GRI 308-1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      },
+      "fit_and_score_seconds": 121.09
+    }
+  ]
+}
